@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState, use } from 'react';
+import React, { useEffect, useRef, useState, use } from 'react';
 import { useRouter } from 'next/navigation';
 import { api, getUser } from '@/lib/api';
 import { FormattedContent } from '@/components/KatexMath';
@@ -254,6 +254,7 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
   const [checkedFillState, setCheckedFillState] = useState<Record<string, 'CORRECT' | 'WRONG'>>({});
   const [shakingFillInput, setShakingFillInput] = useState<string | null>(null);
   const [soundMuted, setSoundMuted] = useState<boolean>(false);
+  const navTimestampsRef = useRef<number[]>([]);
 
   useEffect(() => {
     sfx.muted = soundMuted;
@@ -358,17 +359,28 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
   const totalQuestions = questions.length;
   const currentQ = questions[currentIndex] || null;
 
-  // Keyboard Navigation
+  // Keyboard Navigation (rate-limited to max 3 question jumps per 1 second)
   useEffect(() => {
+    const canNavigateByKey = () => {
+      const now = Date.now();
+      const recent = navTimestampsRef.current.filter((ts) => now - ts < 1000);
+      if (recent.length >= 3) {
+        navTimestampsRef.current = recent;
+        return false;
+      }
+      navTimestampsRef.current = [...recent, now];
+      return true;
+    };
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
 
       if (e.key === 'ArrowRight' || e.key === 'Enter') {
-        if (currentIndex < totalQuestions - 1) {
+        if (currentIndex < totalQuestions - 1 && canNavigateByKey()) {
           setCurrentIndex((prev) => prev + 1);
         }
       } else if (e.key === 'ArrowLeft') {
-        if (currentIndex > 0) {
+        if (currentIndex > 0 && canNavigateByKey()) {
           setCurrentIndex((prev) => prev - 1);
         }
       } else if (['1', '2', '3', '4'].includes(e.key)) {
