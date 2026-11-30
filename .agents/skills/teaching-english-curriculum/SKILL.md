@@ -46,7 +46,7 @@ Khi người dùng yêu cầu tạo bài, tự động nhận diện đối tư�
 
 ---
 
-### Bước 1: Khai Thác PDF Nguồn & Nghiên Cứu Qua MCPs
+### Bước 1: Khai Thác PDF Nguồn, Fallback Scan & Nghiên Cứu Qua MCPs
 
 > [!IMPORTANT]
 > **Tuyệt đối KHÔNG đọc file `.md` hay `.txt` truyền vào nữa.** Thay vào đó, toàn bộ dữ liệu bài học được trích xuất trực tiếp từ các file PDF SGK chuẩn trong thư mục `PDF_of_documents/` ở thư mục gốc của dự án, kết hợp nghiên cứu thực tiễn qua MCPs.
@@ -54,12 +54,17 @@ Khi người dùng yêu cầu tạo bài, tự động nhận diện đối tư�
 1. **Kho file PDF SGK trong thư mục `PDF_of_documents/`:**
    - **Thái (Lớp 11):** `PDF_of_documents/SGK – Tiếng Anh 11 – Chương trình mới.pdf`
    - **Nam Việt (Lớp 12):** `PDF_of_documents/tieng-anh-12-global-success.pdf` và `PDF_of_documents/tieng-anh-12-global-success-sbt.pdf`
-2. **Khai thác dữ liệu bằng `pdftotext`:**
-   - Sử dụng lệnh `pdftotext -f <trang_dau> -l <trang_cuoi> PDF_of_documents/<file.pdf> -` để trích xuất chính xác từ vựng, ngữ pháp, bài đọc và bài tập của Unit tương ứng.
-3. **Nghiên cứu mở rộng bằng MCPs (`firecrawl`, WebSearch, Docs Lookup):**
+2. **Khai thác dữ liệu bằng `pdftotext` & Fallback `pdftoppm` + Vision:**
+   - Thử trích xuất văn bản bằng `pdftotext -f <trang_dau> -l <trang_cuoi> PDF_of_documents/<file.pdf> -`.
+   - **Nếu PDF là bản Scan (ra trang trắng/rỗng) hoặc trang SGK có bảng biểu, hộp hội thoại, infographic dạng ảnh:** Xuất trang sang PNG sắc nét bằng `pdftoppm -png -r 150 -f <trang_dau> -l <trang_cuoi> PDF_of_documents/<file.pdf> /tmp/opencode/page` rồi dùng công cụ `read` đọc trực tiếp ảnh PNG để lấy chuẩn xác 100% từ vựng, phiên âm và ngữ pháp.
+3. **Xác định Chế độ soạn bài (3 Operational Modes — mặc định `BOTH`):**
+   - `BOTH` (Mặc định): Trọn gói Bài giảng (hỗ trợ tùy chọn Markdown rút gọn khi đã có Interactive Web Studio) + Phòng học Web Studio + Bộ 60–100 câu bài tập.
+   - `EXERCISE_ONLY`: Chỉ tạo đề ôn tập / giải đề 60–100 câu (ví dụ tổng ôn HKI/HKII) kèm tóm tắt hướng dẫn ngắn gọn trong `learning_units`.
+   - `LECTURE_ONLY`: Chỉ tạo Bài giảng + Interactive Web Studio, không tạo bài kiểm tra tính điểm.
+4. **Nghiên cứu mở rộng bằng MCPs (`firecrawl`, WebSearch, Docs Lookup):**
    - Sử dụng MCP `firecrawl` hoặc WebSearch để cào (crawl) các bài đọc thời sự quốc tế từ BBC, The Guardian, National Geographic liên quan đến chủ đề bài học để làm ngữ liệu đọc hiểu và ví dụ.
    - **Giới hạn nội dung đúng với bài học, không quá khó:** Bám sát chuẩn kiến thức kỹ năng của chương trình Bộ GD&ĐT và mục tiêu điểm số của từng học sinh (8.5+ cho Thái, 7+ cho Nam Việt), không ra đề vượt quá xa kiến thức hay đánh đố vô lý.
-4. **Xuất bản đề thi trên giấy (nếu Thầy yêu cầu bản in):**
+5. **Xuất bản đề thi trên giấy (nếu Thầy yêu cầu bản in):**
    - Sử dụng `pandoc` để biên dịch sang file Word `.docx`: `pandoc de_kiem_tra.md -o de_kiem_tra.docx`.
 
 ---
@@ -110,16 +115,20 @@ Tạo thư mục `frontend/public/lectures/<slug>/` gồm 4 tệp:
 
 ---
 
-### Bước 4: Biên Soạn Bộ Bài Tập 60 - 100 Câu (Tuân Thủ 5 Quy Tắc Vàng)
+### Bước 4: Biên Soạn Bộ Bài Tập 60 - 100 Câu (6 Quy Tắc Vàng & Worker Song Song)
 
 > [!CAUTION]
-> **5 QUY TẮC VÀNG BẮT BUỘC KHI SOẠN BÀI TẬP:**
+> **6 QUY TẮC VÀNG BẮT BUỘC KHI SOẠN BÀI TẬP:**
 > 1. **Sử dụng từ vựng bài học:** Tất cả câu hỏi phải ứng dụng trực tiếp các từ vựng đã dạy trong bài giảng của Unit.
 > 2. **Tối thiểu 2 từ vựng của Unit trong 4 phương án:** Đối với các câu hỏi về từ vựng, phần 4 đáp án A, B, C, D **phải chứa tối thiểu 2 từ vựng của Unit đang học**. Tuyệt đối không để chỉ có duy nhất 1 từ mới trong 4 đáp án (khiến học sinh khoanh lụi mà không đọc câu).
 > 3. **Chống trùng lặp đáp án đúng liên tiếp:** Các đáp án đúng của các câu hỏi kế nhau **phải khác nhau hoàn toàn**. Tuyệt đối không để 2 câu hỏi liên tiếp có cùng 1 từ/cụm từ đáp án đúng (ví dụ câu 5 đáp án đúng là "mass media" thì câu 6 đáp án đúng KHÔNG ĐƯỢC là "mass media").
 > 4. **Luôn có đúng 10 câu hỏi chia từ loại (Word Formation):** Trong bộ đề trắc nghiệm, **luôn luôn phải có đúng 10 câu hỏi dành cho dạng chia từ loại (Word Formation)**: cho 4 dạng Danh từ, Tính từ, Trạng từ, Động từ của cùng một gốc từ trong 4 phương án A, B, C, D để học sinh chọn đúng từ loại phù hợp với cấu trúc ngữ pháp của câu.
 > 5. **Từ vựng ngữ cảnh câu hỏi phải CƠ BẢN NHẤT CÓ THỂ (CRITICAL - Basic Context Vocabulary):** Do học sinh (cả Thái và Nam Việt) khá yếu trong mảng từ vựng chung, **ngoài phần từ vựng mục tiêu học trong Unit ra, TẤT CẢ các từ vựng khác dùng trong câu hỏi (câu dẫn đề bài, ngữ cảnh xung quanh, các đáp án nhiễu ngoài Unit) BẮT BUỘC phải dùng từ vựng cơ bản, thông dụng nhất có thể (A1 - A2 / B1 quen thuộc hàng ngày)**. Tuyệt đối không dùng các từ vựng hoa mỹ, hiếm gặp, từ vựng C1/C2 hoặc học thuật nâng cao ngoài Unit làm học sinh bị ngợp hoặc không dịch được câu dẫn. Câu văn cần ngắn gọn, rõ ràng, gãy gọn để học sinh tập trung tối đa vào việc nhận diện và áp dụng đúng từ vựng và ngữ pháp của bài học.
+> 6. **Chống bẫy đáp án dài nhất (Anti-Longest-Option Bias):** Trong các câu Ngữ pháp, Viết lại câu, Đọc hiểu, độ dài 4 phương án A, B, C, D phải tương đương nhau hoặc phân bổ ngẫu nhiên giữa ngắn/vừa/dài (tỷ lệ đáp án đúng là phương án dài nhất **$\le 30\%$**), triệt tiêu thói quen đoán mò theo câu dài nhất.
 
+- **Quy trình Worker Song Song & Quality Gate (Khuyến nghị cho đề 60–100 câu):**
+  - Giao song song cho các `worker`: 1 worker xây Interactive Web Studio; 2–3 worker biên soạn từng nhóm câu hỏi (Từ vựng + Word Formation, Ngữ pháp + Viết lại câu, Đọc hiểu + Đọc điền khuyết) xuất ra `/tmp/opencode/*.json`.
+  - Trước khi seed, chạy script Node.js **Quality Gate** kiểm tra toàn bộ mảng câu hỏi: đủ 60–100 câu, tổng điểm = `10.00`, đúng 10 câu Word Formation, 0 cặp câu liên tiếp trùng đáp án đúng, tỷ lệ đáp án dài nhất $\le 30\%$, phân bố đều A/B/C/D.
 - **Thứ tự sắp xếp:**
   - **Nam Việt (Lớp 12):** Bắt buộc xếp: **Từ vựng $\to$ Word Formation $\to$ Ngữ pháp $\to$ Đọc hiểu**.
   - **Thái (Lớp 11):** Bỏ Phonetics, tập trung sâu vào Từ vựng, Word Formation, Ngữ pháp nâng cao, Đồng nghĩa/Trái nghĩa, Viết lại câu.
@@ -129,24 +138,31 @@ Tạo thư mục `frontend/public/lectures/<slug>/` gồm 4 tệp:
   - **Phân nhóm Section:** Luôn gán `section_name` (hoặc `sectionName`) rõ ràng trong `question_payload` để UI tự động tạo **Section Navigator** giúp học sinh nhảy nhanh giữa các phần (Từ vựng, Word Formation, Ngữ pháp, Đọc hiểu) trong đề 60–100 câu.
   - **Tách Đọc Hiểu 2 Cột (Split Reader):** Đối với các câu Đọc điền khuyết, Thông báo, Tờ rơi, Đọc hiểu, hãy đặt đoạn văn vào `question_payload.passage` HOẶC ngăn cách bằng `\n\n**Question X:** ...` để giao diện tự động đưa văn bản sang **Khung Đọc Trái** (nền giấy kem `#FFFDF7`, viền xanh trái) và đặt câu hỏi + 4 đáp án ở **Khung Phải**.
   - **Hỗ trợ `FILL_IN_BLANK` tiếng Anh:** Có thể xen kẽ câu hỏi gõ từ/chia dạng từ trực tiếp (`type: 'FILL_IN_BLANK'`) kèm mảng `accepted_answers` (chấm tự động tức thì qua `Kiểm tra`).
-- Mỗi câu hỏi phải có đầy đủ: `content`, `options` (A, B, C, D) hoặc `accepted_answers`, `correct_answer`, `section_name` và `explanation` chi tiết từ Thầy Thức.
+- **Chuẩn Schema JSON bắt buộc khớp 100% với `HighSchoolExamStudio.tsx`:**
+  - `MULTIPLE_CHOICE`: `question_payload: { content_markdown, section_name, passage?, options, correct_option_id }` + `grading_key_payload: { correct_option_id, explanation_markdown }`.
+  - `FILL_IN_BLANK`: `question_payload: { content_markdown, section_name, passage?, accepted_answers }` + `grading_key_payload: { accepted_answers, explanation_markdown }`.
+  - Lưu ý: Bắt buộc dùng đúng tên trường **`explanation_markdown`** trong `grading_key_payload` để UI hiển thị hộp giải thích tức thì khi học sinh chọn đúng.
 
 ---
 
 ### Bước 5: Nạp Dữ Liệu Tự Động Vào Database (A-Z Seeding)
 
-1. Tạo tệp payload hoặc script seed Node.js / Prisma Client:
-   - `learning_units` (tiêu đề, mô tả, nội dung bài giảng Markdown chi tiết kèm link phòng học tương tác).
+1. Tạo tệp payload hoặc script seed Node.js / Prisma Client (bỏ qua bước tạo `assessments`/`questions` nếu `mode === 'LECTURE_ONLY'`):
+   - `learning_units` (tiêu đề, mô tả, nội dung bài giảng Markdown chi tiết hoặc bản rút gọn kèm `lecture_attachments: [{ title, url, type: "INTERACTIVE_STUDIO" }]`).
    - `daily_student_assignments` (gán ngày học và lời dặn dò của Thầy Thức).
    - `assessments` (bài kiểm tra 90 phút tại lớp).
-   - `questions` (nạp toàn bộ câu hỏi, 4 phương án, đáp án đúng và lời giải).
+   - `questions` (nạp toàn bộ câu hỏi, 4 phương án, đáp án đúng và `explanation_markdown`).
    - `assessment_attempts` (khởi tạo trạng thái `NOT_STARTED` sẵn sàng cho học sinh làm).
 
 ---
 
-### Bước 6: Kiểm Tra & Triển Khai Production
+### Bước 6: Kiểm Tra Static JS, Build & Triển Khai Production
 
-1. Chạy biên dịch kiểm tra trong thư mục frontend:
+1. **Kiểm tra cú pháp Static JS trong Web Studio** (vì `next build` không kiểm tra lỗi JS trong `frontend/public/`):
+   ```bash
+   node --check frontend/public/lectures/<slug>/data.js && node --check frontend/public/lectures/<slug>/app.js
+   ```
+2. Chạy biên dịch kiểm tra trong thư mục frontend:
    ```bash
    npm --prefix frontend run build
    ```
