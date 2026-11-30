@@ -35,23 +35,42 @@ Thực hiện quy trình tạo bài giảng và bài tập theo đúng hướng 
    - **Tích hợp bài tập nhanh vận dụng ngay (Quick Check Drills):**
      + Trên Card Markdown: Mỗi chuyên đề có 3–4 câu trắc nghiệm/điền từ/viết lại câu kèm bảng [Đáp án & Giải thích chi tiết].
      + Trong Web Studio: Nhúng module tương tác **Interactive Quick Quiz Widget** vào trực tiếp từng Accordion chuyên đề ngữ pháp (đổi màu xanh/đỏ tức thì, âm thanh Chime/Buzzer, trượt mở box giải thích chi tiết).
-4. **Tạo Phòng học tương tác (Interactive Studio) - CHỈ GỒM 2 PHẦN:** Sinh ứng dụng web tại `frontend/public/lectures/<slug>/` chỉ gồm đúng 2 phần:
-   - **Phần 1. Flashcard 3D (2 Chiều):** Luyện phản xạ từ vựng cả 2 chiều (EN ➔ VI và VI ➔ EN), phát âm chuẩn Web Speech API, chế độ Luyện từng thẻ (Deck) và Lưới thẻ (Grid), hỗ trợ phím tắt bàn phím và xem toàn màn hình.
-   - **Phần 2. Lý Thuyết & xx Từ Vựng Cốt Lõi:** Bộ tra cứu từ vựng và chuyên đề ngữ pháp kĩ càng, tích hợp module **Interactive Quick Quiz Widget** (đổi màu xanh/đỏ tức thì, âm thanh feedback, trượt mở box giải thích chi tiết).
-   - **TUYỆT ĐỐI BỎ CÁC PHẦN 3, 4, 5, 6:** Bỏ hoàn toàn Collocation game, Word family tree, Active recall, Sentence writing.
-5. **Biên soạn bài tập trắc nghiệm (60 - 100 câu) theo 6 quy tắc vàng & Workflow Worker Song Song:**
+4. **Tạo Phòng học tương tác (Web Studio - Dùng Shared Engine) - CHỈ GỒM 2 PHẦN:**
+   - **KHÔNG viết lại `style.css` và `app.js`!** Tái sử dụng trực tiếp bộ khung dùng chung tại `/lectures/_shared/eng-studio/` (`style.css`, `app.js`, `template.html`).
+   - Với mỗi bài mới tại `frontend/public/lectures/<slug>/`, **CHỈ tạo đúng 2 file**:
+     + `index.html` (~100–215 dòng copy/chỉnh từ `frontend/public/lectures/_shared/eng-studio/template.html`, link `/lectures/_shared/eng-studio/style.css` và `/lectures/_shared/eng-studio/app.js`).
+     + `data.js` (< 400 dòng, khai báo `window.LECTURE_DATA = { meta, vocabGroups?, vocabList, grammarModules }` gồm từ vựng + ngữ pháp + Quick Check `drills`).
+   - **Chỉ gồm đúng 2 phần, tuyệt đối bỏ các phần 3, 4, 5, 6:**
+     + **Phần 1. Flashcard 3D (2 Chiều):** Luyện phản xạ từ vựng cả 2 chiều (EN ➔ VI và VI ➔ EN), phát âm chuẩn Web Speech API, chế độ Luyện từng thẻ (Deck) và Lưới thẻ (Grid), hỗ trợ phím tắt bàn phím và xem toàn màn hình.
+     + **Phần 2. Lý Thuyết & xx Từ Vựng Cốt Lõi:** Bộ tra cứu từ vựng và chuyên đề ngữ pháp kĩ càng, tích hợp module **Interactive Quick Quiz Widget** (đổi màu xanh/đỏ tức thì, âm thanh feedback, trượt mở box giải thích chi tiết).
+     + **TUYỆT ĐỐI BỎ CÁC PHẦN 3, 4, 5, 6:** Bỏ hoàn toàn Collocation game, Word family tree, Active recall, Sentence writing.
+     + **Giao diện:** Chuẩn Light Theme (sáng sủa, thanh lịch, hiện đại).
+5. **Biên soạn bài tập trắc nghiệm (60 - 100 câu) theo 6 quy tắc vàng & Chia Worker Song Song:**
    - **Quy tắc 1:** Tất cả câu hỏi phải sử dụng từ vựng của bài giảng Unit đang học.
    - **Quy tắc 2:** Các câu hỏi từ vựng, trong 4 đáp án A, B, C, D **bắt buộc có tối thiểu 2 từ vựng của Unit đang học** (hoặc **tối thiểu 3 từ vựng mới** đối với các bài tập trung từ vựng core để tránh học sinh khoanh lụi).
    - **Quy tắc 3:** **Đáp án đúng của các câu hỏi kế nhau phải khác nhau** (không trùng lặp liên tiếp, ví dụ 2 câu kế nhau không thể đều có đáp án đúng là "mass media").
    - **Quy tắc 4:** **Luôn có đúng 10 câu hỏi dạng chia từ loại (Word Formation)**: cho 4 dạng Danh từ, Tính từ, Trạng từ, Động từ của cùng 1 gốc từ trong 4 đáp án A, B, C, D để học sinh chọn.
    - **Quy tắc 5 (Từ vựng ngữ cảnh cơ bản nhất có thể - Basic Context Words):** Vì cả Thái và Nam Việt đều khá yếu trong mảng từ vựng, **ngoài các từ vựng trọng tâm cần học trong Unit**, TẤT CẢ các từ ngữ khác dùng trong câu hỏi (câu dẫn ngữ cảnh, phương án nhiễu) **cố gắng dùng từ ngữ cơ bản, thông dụng nhất có thể (Basic A1 - A2 / B1 quen thuộc)**. Câu văn ngắn gọn, dễ hiểu, tránh các từ vựng hoa mỹ/quá khó ngoài Unit để học sinh không bị ngợp và làm được bài.
    - **Quy tắc 6 (Chống bẫy đáp án dài nhất - Anti-Longest-Option Bias):** Trong các câu trắc nghiệm Ngữ pháp, Viết lại câu, Đọc hiểu, độ dài 4 phương án A, B, C, D phải tương đương nhau hoặc phân bổ ngẫu nhiên ngắn/vừa/dài (tỷ lệ đáp án đúng là phương án dài nhất **$\le 30\%$**), ngăn học sinh đoán mò theo độ dài câu.
-   - **Chia Worker Song Song & Quality Gate:** Với đề 60–100 câu + Web Studio, khuyến khích giao song song cho nhiều `worker` (1 worker dựng Web Studio; 2–3 worker soạn từng nhóm câu hỏi vào `/tmp/opencode/*.json`), sau đó chạy script Node.js kiểm tra tự động (đủ số câu, đúng 10 câu Word Formation, 0 cặp liền kề trùng đáp án, phân bố độ dài A/B/C/D, tổng điểm = `10.00`) trước khi seed.
+   - **Bắt buộc chia Worker Song Song & Batch JSON $\le$ 25 câu:**
+     + Bắt buộc chia `worker` song song: 1 worker tạo `index.html` + `data.js` (Web Studio); 3–4 worker soạn các batch câu hỏi nhỏ (tối đa **20–25 câu / < 350 dòng** mỗi file `/tmp/opencode/batch_1.json ... batch_4.json`).
+     + **Tuyệt đối không viết 60–100 câu trong một lượt `write`** hay nhét thẳng vào file `seed_*.js` khổng lồ.
    - Nam Việt (Lớp 12): Luôn ưu tiên đưa câu hỏi Từ vựng lên trước.
    - **Chuẩn Schema & UI Phòng Luyện Tập (`HighSchoolExamStudio`):**
      + Luôn gắn `section_name` rõ ràng trong `question_payload` để hiển thị thanh chuyển phần (Section Pills); bài đọc hiểu/điền khuyết dùng `passage` hoặc ngăn cách bằng `\n\n**Question X:**` để UI chia 2 cột Đọc – Trả lời (`A-/A/A+`, Light Theme `variant="light"`).
      + **Bắt buộc đúng tên key JSON cho UI:** `question_payload` gồm `{ content_markdown, section_name, passage?, options?, correct_option_id?, accepted_answers? }`; `grading_key_payload` gồm `{ correct_option_id?, accepted_answers?, explanation_markdown }` (**đúng tên trường `explanation_markdown`** để UI kích hoạt nút xem giải thích tức thì!).
-6. **Nạp dữ liệu vào Database:** Chạy script seed Node.js (`learning_units`, `daily_student_assignments`, `assessments`, `questions`, `assessment_attempts`; bỏ qua tạo `assessments`/`questions` nếu `mode === 'LECTURE_ONLY'`).
+6. **Quality Gate & Seed Dùng Chung Vào Database:**
+   - Chạy lệnh kiểm tra Quality Gate tự động trước khi seed:
+     ```bash
+     node backend/scripts/lib/quality_gate.js --profile=eng --expected-count=<N> /tmp/opencode/batch_*.json
+     ```
+     (Kiểm tra: đủ 10 câu Word Formation, 0 cặp trùng đáp án liên tiếp, tỷ lệ đáp án dài nhất $\le 30\%$, tổng điểm `10.00`, đủ `explanation_markdown`).
+   - Nạp dữ liệu vào Database bằng Seed Script dùng chung: Chuẩn bị `/tmp/opencode/meta.json` chứa metadata rồi chạy:
+     ```bash
+     node backend/scripts/lib/seed_from_json.js --meta=/tmp/opencode/meta.json --profile=eng /tmp/opencode/batch_*.json
+     ```
+     (Bỏ qua batch files nếu `mode === 'LECTURE_ONLY'`).
 7. **Kiểm tra Static JS, Build & Deploy:**
-   - Nếu có Web Studio, chạy `node --check frontend/public/lectures/<slug>/data.js && node --check frontend/public/lectures/<slug>/app.js` (vì `next build` không kiểm tra lỗi cú pháp JS trong `public/`).
-   - Chạy `npm --prefix frontend run build`, commit & push lên `main` để Vercel cập nhật.
+   - Kiểm tra cú pháp static JS trong Web Studio: `node --check frontend/public/lectures/<slug>/data.js`
+   - Kiểm tra build frontend: `npm --prefix frontend run build`
+   - Commit & push lên nhánh `main` để Vercel cập nhật.

@@ -59,6 +59,15 @@ Defined in `student_profiles.ui_theme`:
 
 ### 4. Interactive Lecture Studios (`frontend/public/lectures/`)
 - Independent, high-performance HTML/CSS/JS learning environments (e.g., `eng11-midterm`, `eng11-unit4`, `eng12-unit6`, `eng12-unit6-vocab`, `chem9-acetic-acid`).
+- **Shared Core Libraries (`frontend/public/lectures/_shared/`):** All NEW studios MUST reuse the shared templates/engines instead of regenerating CSS or boilerplate JS:
+  - `_shared/eng-studio/` (`style.css`, `app.js`, `template.html`) — Grade 11 & 12 English (`data.js` defines `window.LECTURE_DATA`).
+  - `_shared/chem9-lab/` (`style.css`, `lab-core.js`, `template.html`) — Grade 9 Chemistry (`lesson.js` uses `window.ChemLabCore`).
+  - `_shared/math7-lab/` (`style.css`, `katex/`, `lab-core.js`, `template.html`) — Grade 7 Math (`app.js` defines `window.MATH7_LESSON`).
+  - `_shared/kids-princess/` (`style.css`, `princess-core.js`, `template.html`) — Grade 1 / An Lake (`data.js` defines `window.PRINCESS_LESSON`).
+- **Batching, Quality Gate & Shared Seed Pipeline (`backend/scripts/lib/`):**
+  - Keep every `write` under **350 lines** (max **20–25 questions** per JSON batch `/tmp/opencode/batch_*.json`).
+  - For An Lake (`MATH_1`) multi-SVG sets, use `scripts/generate_kids_svg.js` + `scripts/verify-svg.js`.
+  - Validate with `node backend/scripts/lib/quality_gate.js --profile=<eng|chem9|math7|math1> ...` and seed via `node backend/scripts/lib/seed_from_json.js --meta=...`.
 - **Launch Behavior**: Student dashboard opens interactive rooms in a separate tab (`target="_blank"`) while notifying `api.markLectureViewed(assignment.id)` asynchronously.
 - **Design Guidelines**: Follow Linear/Apple HIG aesthetics (near-black `#090d16` typography on neutral slate ground, single blue accent, structured grammar compendium formula cards, interactive quick quiz widgets with instant feedback, and 2-way 3D flashcard mechanics with keyboard shortcuts).
 

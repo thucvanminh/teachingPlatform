@@ -30,25 +30,49 @@ $ARGUMENTS
 ### Bước 2: Xác định chế độ soạn bài (3 Chế độ)
 1. `EXERCISE_ONLY` (Chỉ làm bài tập): Soạn bộ 25-30 câu trắc nghiệm chia 8 Trạm Hành Tinh trong 90 phút.
 2. `BOTH` (Cả bài giảng & bài tập): Tóm tắt lý thuyết không gian KaTeX cô đọng trong `learning_units` + Web Studio mô phỏng 5 Sector tại `frontend/public/lectures/chem9-<slug>/` (đặt link trong Markdown, **không** nhét link HTML vào `lecture_attachments`) + Bộ câu hỏi 90 phút.
-3. `LECTURE_ONLY` (Chỉ bài giảng): Tạo bài giảng Deep Space Flight Briefing, không áp lực làm bài tính điểm.
+3. `LECTURE_ONLY` (Chỉ bài giảng): Tạo bài giảng Deep Space Flight Briefing kèm Web Studio, không áp lực làm bài tính điểm.
 
-### Bước 3: Tiêu chuẩn nội dung BẮT BUỘC & Worker Song Song
+#### Quy chuẩn Web Studio (Mode `BOTH` / `LECTURE_ONLY`) — Tái sử dụng `_shared/chem9-lab/`:
+- **KHÔNG viết lại `style.css` và core JS** (`SpaceSoundFX`, `renderKatexIn`, `initStarfield`, `launchConfetti`, `initSectorNavigation`, `initChemQuiz`, `createOrbitalScene`).
+- Tại `frontend/public/lectures/chem9-<slug>/`, **CHỈ tạo 2 file ngắn**:
+  - `index.html` (~120–170 dòng từ `frontend/public/lectures/_shared/chem9-lab/template.html`, link `/lectures/_shared/chem9-lab/style.css` và `/lectures/_shared/chem9-lab/lab-core.js`).
+  - `lesson.js` (< 350 dòng, dùng `window.ChemLabCore` để nạp mô hình phân tử 3D, Reactor/Lab riêng và `QUIZ_QUESTIONS`).
+
+### Bước 3: Tiêu chuẩn nội dung BẮT BUỘC & Chia Worker Song Song
 - **100% Tiếng Anh chuẩn Quốc tế:** Tuyệt đối không có tiếng Việt.
 - **Chủ đề Vũ Trụ (Cosmic Space Mission):** Ẩn dụ phi thuyền, quặng thiên thạch, 8 Trạm Hành Tinh từ Thủy Tinh (Mercury) đến Hải Vương Tinh (Neptune).
 - **KaTeX Hóa học chuẩn xác:** Sử dụng đúng KaTeX render chuẩn (ví dụ: `\text{CH}_3\text{COOH}`, `\text{mol}`, phản ứng hóa học có điều kiện nhiệt độ).
 - **Cân bằng phương án trắc nghiệm & Chống bẫy đáp án dài nhất:**
   - **Không phải lúc nào đáp án dài nhất cũng là đáp án đúng!**
   - 4 phương án A, B, C, D phải có độ dài tương đương nhau, hoặc đáp án đúng phân bổ ngẫu nhiên giữa ngắn, vừa, dài (tỷ lệ đáp án đúng là phương án dài nhất $\le 30\%$).
-- **Worker Song Song & Quality Gate:** Có thể chia song song 3 `worker` (1 worker dựng Web Studio; 2 worker soạn Q1–Q15 và Q16–Q30) rồi chạy script kiểm tra tự động (0 tiếng Việt, tổng điểm `10.00`, chống trùng đáp án liên tiếp, Term Scope Guard) trước khi seed.
+- **Chia Worker Song Song & Batch JSON (<= 15 câu/batch):**
+  - Với chế độ `BOTH`, chia song song 3 `worker`:
+    - **Worker 1:** Tạo Web Studio `index.html` + `lesson.js` (dựa trên `_shared/chem9-lab/`).
+    - **Worker 2:** Soạn câu hỏi Q1–Q15 xuất ra `/tmp/opencode/batch_1.json` (< 350 dòng).
+    - **Worker 3:** Soạn câu hỏi Q16–Q30 xuất ra `/tmp/opencode/batch_2.json` (< 350 dòng).
 - **ĐẶC BIỆT QUAN TRỌNG:**
   - Trong `question_payload` của từng câu hỏi **BẮT BUỘC** có `"correct_option_id": "<ID_ĐÁP_ÁN_ĐÚNG>"` để kích hoạt Buzzer, Chime và animation rung lắc.
   - Trong `grading_key_payload` của từng câu hỏi **BẮT BUỘC** có `"explanation_markdown"` để trang kết quả `/student/results/[id]` hiển thị giải thích chi tiết.
 
-### Bước 4: Nạp dữ liệu vào Database (Prisma Seed)
-- Chạy hoặc tạo script nạp dữ liệu (tham khảo `.agents/skills/keithley-chemistry/scripts/seed_keithley_chemistry.js`).
-- Seed vào các bảng: `learning_units`, `daily_student_assignments`, `assessments`, `questions`, `assessment_attempts`.
+### Bước 4: Quality Gate & Nạp Dữ Liệu (Prisma Seed) Dùng Chung
+1. **Kiểm tra Quality Gate:**
+   ```bash
+   node backend/scripts/lib/quality_gate.js --profile=chem9 --expected-count=<N> /tmp/opencode/batch_*.json
+   ```
+   *(Kiểm tra tự động 0 tiếng Việt, Term Scope Guard, `correct_option_id` trong `question_payload`, `explanation_markdown`, tỷ lệ đáp án dài nhất $\le 30\%$, không trùng liên tiếp, tổng điểm `10.00`).*
+2. **Nạp dữ liệu vào Database:**
+   ```bash
+   node backend/scripts/lib/seed_from_json.js --meta=/tmp/opencode/meta.json --profile=chem9 /tmp/opencode/batch_*.json
+   ```
+   *(Hoặc chạy script seed Prisma tương thích để nạp vào `learning_units`, `daily_student_assignments`, `assessments`, `questions`, `assessment_attempts`).*
 
 ### Bước 5: Kiểm tra Static JS, Build & Push Production
-1. Nếu có Web Studio, chạy `node --check frontend/public/lectures/chem9-<slug>/app.js` (vì `next build` không check lỗi JS trong `public/`).
-2. Kiểm tra build frontend: `npm --prefix frontend run build`
+1. Nếu có Web Studio, kiểm tra cú pháp JS:
+   ```bash
+   node --check frontend/public/lectures/chem9-<slug>/lesson.js
+   ```
+2. Kiểm tra build frontend:
+   ```bash
+   npm --prefix frontend run build
+   ```
 3. Commit và push lên nhánh `main` để Vercel deploy cập nhật tức thì.

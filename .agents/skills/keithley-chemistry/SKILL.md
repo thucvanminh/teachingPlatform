@@ -4,7 +4,8 @@ description: >-
   End-to-end chemistry curriculum, lecture, and exercise mission generator for student Keithley Lake
   (Astronaut Cadet Thiện, Grade 9 Chemistry / CHEM_9) under Thầy Thức. Supports 3 operational modes
   from PDF_of_documents. Generates 100% English cosmic space-themed missions, KaTeX formulas,
-  anti-longest-option balance, real-time audio & shake animation (correct_option_id), automated database seeding, and Vercel git sync.
+  anti-longest-option balance, _shared/chem9-lab/ studios, real-time audio & shake animation (correct_option_id),
+  quality gate, automated database seeding, and Vercel git sync.
   Use when the user requests chemistry lessons, missions, or exercises for Keithley,
   e.g., "tạo bài tập hóa cho keithley", "soạn bài giảng hóa học cho keithley", "tạo mission hóa học keithley".
 ---
@@ -53,7 +54,7 @@ Tùy theo yêu cầu của Thầy trong prompt, hệ thống tự động nhận
 - **Khi nào áp dụng:** Khi Thầy yêu cầu trọn gói: *"soạn cả bài giảng và bài tập bài X"*, *"soạn bài học hôm nay cho Keithley"*.
 - **Sản phẩm đầu ra:**
   - `learning_units`: Bản tóm tắt lý thuyết không gian (Deep Space Flight Briefing Markdown — **cô đọng tối đa 3 mục + bảng công thức + link Web Studio** nếu đã có phòng lab tương tác; **KHÔNG** nhét link HTML vào `lecture_attachments` vì student dashboard render `lecture_attachments` dưới dạng `<img src>`).
-  - Studio tương tác: Thư mục web độc lập tại `frontend/public/lectures/chem9-<chuyen-de>/` (`index.html`, `style.css`, `app.js` gồm 5 Sector: Three.js 3D Viewer, Reactor/Lab Simulator, Properties/Stress Lab, Applications/Eco-Mission, và 6-question Quick Quiz).
+  - Studio tương tác: Thư mục web độc lập tại `frontend/public/lectures/chem9-<slug>/` tái sử dụng `_shared/chem9-lab/` (CHỈ tạo 2 file: `index.html` ~120–170 dòng từ `template.html` và `lesson.js` < 350 dòng dùng `window.ChemLabCore`; **KHÔNG viết lại `style.css` hay core JS**). Gồm 5 Sector: Three.js 3D Viewer, Reactor/Lab Simulator, Properties/Stress Lab, Applications/Eco-Mission, và 6-question Quick Quiz.
   - `daily_student_assignments`: Thẻ bài học hàng ngày hiển thị cả nút *"Đọc bài giảng"* và *"Làm bài tập"*.
   - `assessments` & `questions`: 25 - 30 câu hỏi luyện tập 90 phút.
   - `assessment_attempts`: Lượt làm bài sẵn sàng.
@@ -142,18 +143,37 @@ Tùy theo yêu cầu của Thầy trong prompt, hệ thống tự động nhận
 Chọn 1 trong 3 mode: `EXERCISE_ONLY`, `BOTH`, hoặc `LECTURE_ONLY`.
 
 ### Bước 3: Worker Song Song, Quality Gate & Payload Hóa Học
-1. Có thể chia song song cho 3 `worker`: 1 worker xây Web Studio (`chem9-<slug>`); 2 worker soạn Q1–Q15 và Q16–Q30 theo 8 Phân khu (Sector 1 -> Sector 8) ra `/tmp/opencode/*.json`.
-2. **Chạy Quality Gate trước khi Seed:** kiểm tra đủ 25–30 câu, tổng điểm `10.00`, `0` ký tự tiếng Việt, tỷ lệ đáp án đúng là phương án dài nhất $\le 30\%$, không trùng `correct_option_id` 2 câu liên tiếp, không lọt thuật ngữ vượt cấp, đủ `correct_option_id` trong `question_payload` và `explanation_markdown` trong `grading_key_payload`.
+1. **Chia Worker Song Song & Batch JSON (<= 15 câu/batch):**
+   - Với chế độ `BOTH`, chia song song 3 `worker`:
+     - **Worker 1:** Tạo Web Studio tại `frontend/public/lectures/chem9-<slug>/` gồm `index.html` (~120–170 dòng từ `_shared/chem9-lab/template.html`) và `lesson.js` (< 350 dòng dùng `window.ChemLabCore` để nạp 3D molecule, lab, và `QUIZ_QUESTIONS`). **Tuyệt đối KHÔNG viết lại `style.css` và core JS** (`SpaceSoundFX`, `renderKatexIn`, `initStarfield`, `launchConfetti`, `initSectorNavigation`, `initChemQuiz`, `createOrbitalScene`).
+     - **Worker 2:** Soạn câu hỏi Q1–Q15 xuất ra `/tmp/opencode/batch_1.json` (< 350 dòng, <= 15 câu/batch).
+     - **Worker 3:** Soạn câu hỏi Q16–Q30 xuất ra `/tmp/opencode/batch_2.json` (< 350 dòng, <= 15 câu/batch).
+2. **Quality Gate Dùng Chung:**
+   - Chạy Quality Gate trước khi Seed:
+     ```bash
+     node backend/scripts/lib/quality_gate.js --profile=chem9 --expected-count=<N> /tmp/opencode/batch_*.json
+     ```
+   - Kiểm tra tự động: đủ 25–30 câu, tổng điểm `10.00`, 0 ký tự tiếng Việt, Term Scope Guard (không lọt thuật ngữ vượt cấp), tỷ lệ đáp án đúng là phương án dài nhất $\le 30\%$, không trùng `correct_option_id` 2 câu liên tiếp, đủ `correct_option_id` trong `question_payload` và `explanation_markdown` trong `grading_key_payload`.
 
-### Bước 4: Nạp Tự Động Vào Database
-Chạy script seed:
+### Bước 4: Nạp Tự Động Vào Database (Seed Dùng Chung)
+Chạy script seed dùng chung:
 ```bash
-node .agents/skills/keithley-chemistry/scripts/seed_keithley_chemistry.js
+node backend/scripts/lib/seed_from_json.js --meta=/tmp/opencode/meta.json --profile=chem9 /tmp/opencode/batch_*.json
 ```
+*(Hoặc chạy script seed Prisma tương thích `.agents/skills/keithley-chemistry/scripts/seed_keithley_chemistry.js`).*
 
 ### Bước 5: Kiểm Tra Static JS, Build & Push Git
-1. Nếu có Web Studio, chạy `node --check frontend/public/lectures/chem9-<slug>/app.js` (vì `next build` không kiểm tra lỗi JS trong `public/`).
-2. `npm --prefix frontend run build`
-3. `git add frontend/ backend/ .agents/ .opencode/`
-4. `git commit -m "feat(chem9): add mission for Keithley Lake on <date>"`
-5. `git push origin main`
+1. Nếu có Web Studio, kiểm tra cú pháp JS:
+   ```bash
+   node --check frontend/public/lectures/chem9-<slug>/lesson.js
+   ```
+2. Build frontend:
+   ```bash
+   npm --prefix frontend run build
+   ```
+3. Commit & push lên git:
+   ```bash
+   git add frontend/ backend/ .agents/ .opencode/
+   git commit -m "feat(chem9): add mission for Keithley Lake on <date>"
+   git push origin main
+   ```

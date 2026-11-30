@@ -3,7 +3,7 @@ name: keithley-math
 description: >-
   End-to-end curriculum and mission generator for student Keithley Lake (Grade 7 Math / MATH_7)
   under Thầy Thức. Generates 100% English cosmic space-themed missions from PDF_of_documents, KaTeX formulas,
-  vector SVG diagrams, anti-longest-option balance, automated database seeding, and Vercel git sync.
+  vector SVG diagrams, anti-longest-option balance, _shared/math7-lab/ studios, quality gate, automated database seeding, and Vercel git sync.
   Use when the user asks to create math lessons, homework, or exercise cards for Keithley, e.g.
   "tạo bài tập toán cho keithley", "soạn bài học toán lớp 7 cho keithley", "tạo mission toán cho keithley".
 ---
@@ -58,7 +58,7 @@ Kỹ năng này hướng dẫn thực hiện trọn gói quy trình tạo bài g
 - **Thời lượng:** Đề bài thiết kế từ **25 - 30 câu**, làm trong **90 - 120 phút**.
 - Mỗi câu hỏi tích hợp đồng hồ phụ **2 phút mặc định (Question Chronometer)** kèm các nút điều khiển nhanh `+30s`, `-30s`, `+1m`, `Pause`, `Reset`.
 
-### Trụ cột 3: Đồ Họa Vector SVG Sắc Nét (Nghiêm Cấm Vẽ Bằng Ký Tự ASCII)
+### Trụ cột 3: Đồ Họa Vector SVG Sắc Nét & Generator Hàng Loạt
 - **Tuyệt đối không dùng ký tự bàn phím để vẽ hình** (`---+---`, `\ /`, `x | y`).
 - Mỗi bài toán hình học có hình vẽ minh họa phải được thiết kế thành file vector SVG chuyên dụng đặt tại:
   `frontend/public/images/geometry/<slug_ten_hinh>.svg`
@@ -66,6 +66,7 @@ Kỹ năng này hướng dẫn thực hiện trọn gói quy trình tạo bài g
   ```markdown
   ![Figure: Description of Intersecting Vectors](/images/geometry/<slug_ten_hinh>.svg)
   ```
+- **Generator hàng loạt cho $\ge 4$ hình:** Nếu cần vẽ từ 4 hình SVG trở lên, **bắt buộc viết 1 script generator** (sử dụng template/helper) rồi kiểm tra tự động bằng `node scripts/verify-svg.js` và dùng công cụ `read` thẩm định ảnh PNG xuất ra thay vì viết tay rời rạc từng file SVG.
 
 ### Trụ cột 4: Chuẩn KaTeX & Độ Tương Phản Cao (High Contrast)
 - Toàn bộ công thức và góc phải dùng chuẩn LaTeX: `\widehat{AOB}`, `180^\circ`, `\perp`, `\parallel`, `\dfrac{a}{b}`.
@@ -76,11 +77,19 @@ Kỹ năng này hướng dẫn thực hiện trọn gói quy trình tạo bài g
 > [!CAUTION]
 > **Quy tắc sư phạm tối thượng:** Trong các câu trắc nghiệm lý thuyết hoặc định lý hình học, **tuyệt đối không được để đáp án dài nhất luôn luôn là đáp án đúng!**
 > - Các phương án A, B, C, D phải được diễn đạt súc tích với **độ dài tương đương nhau**.
-> - Đáp án đúng phải được phân bổ cân bằng và ngẫu nhiên (lúc là câu ngắn, lúc là câu trung bình, lúc là câu dài), triệt tiêu thói quen học sinh đoán mò theo "mẹo câu dài nhất" thay vì suy luận toán học.
+> - Đáp án đúng phải được phân bổ cân bằng và ngẫu nhiên (lúc là câu ngắn, lúc là câu trung bình, lúc là câu dài), tỷ lệ đáp án đúng là phương án dài nhất **$\le 30\%$**, triệt tiêu thói quen học sinh đoán mò theo "mẹo câu dài nhất" thay vì suy luận toán học.
+> - **Không trùng lặp liên tiếp:** Đáp án đúng của các câu MCQ kế tiếp nhau phải khác nhau.
+> - **BẮT BUỘC:** Trong `question_payload` có `"correct_option_id"` (kích hoạt Buzzer/Chime/rung giật) và trong `grading_key_payload` có `"explanation_markdown"`.
 - Đề thi gồm 3 dạng câu hỏi đan xen:
   1. **`MULTIPLE_CHOICE` (Trắc nghiệm 4 lựa chọn):** Chiếm ~70%, 4 đáp án A, B, C, D rõ ràng, cân đối.
   2. **`FILL_IN_BLANK` (Điền số đo góc):** Học sinh tự gõ giá trị số (ví dụ: `132` hoặc `72°`).
   3. **`ESSAY_UPLOAD` (Tự luận hình học & Nộp ảnh vở):** Học sinh gõ từng bước suy luận hình học hoặc đính kèm ảnh chụp bài giải trong vở.
+
+### Web Studio (Khi Bài Có Lecture Web) — Tái Sử Dụng `_shared/math7-lab/`
+- **KHÔNG viết lại `style.css`, KaTeX assets hay station shell engine.**
+- Tại `frontend/public/lectures/math7-<slug>/`, **CHỈ tạo 2 file ngắn**:
+  1. `index.html` (~40–50 dòng từ `frontend/public/lectures/_shared/math7-lab/template.html`, link `/lectures/_shared/math7-lab/style.css`, `/lectures/_shared/math7-lab/katex/`, `/lectures/_shared/math7-lab/lab-core.js` và `app.js`).
+  2. `app.js` (< 300 dòng, khai báo `window.MATH7_LESSON = { ... }` với metadata và các station nội dung riêng).
 
 ---
 
@@ -89,13 +98,17 @@ Kỹ năng này hướng dẫn thực hiện trọn gói quy trình tạo bài g
 ```text
 [Bước 1: Trích Xuất Dữ Liệu SGK Toán 7 Từ PDF_of_documents/ & Nghiên Cứu MCPs]
        ↓
-[Bước 2: Thiết Kế File Vector SVG Hình Học (Nếu Có)]
+[Bước 2: Thiết Kế File Vector SVG (Script Generator nếu >= 4 hình & verify-svg.js)]
        ↓
-[Bước 3: Soạn Payload JSON Nhiệm Vụ Vũ Trụ (Cân Đối Độ Dài Đáp Án)]
+[Bước 3: Web Studio Tái Sử Dụng _shared/math7-lab/ (Nếu Có Bài Giảng Web)]
        ↓
-[Bước 4: Nạp Tự Động Vào Database (seed_keithley_math.js)]
+[Bước 4: Soạn Payload JSON Chia 2 Worker Song Song (batch_1.json, batch_2.json)]
        ↓
-[Bước 5: Build Kiểm Tra & Push Lên GitHub / Deploy Vercel]
+[Bước 5: Chạy Quality Gate (quality_gate.js --profile=math7)]
+       ↓
+[Bước 6: Nạp Tự Động Vào Database Dùng Chung (seed_from_json.js)]
+       ↓
+[Bước 7: Kiểm Tra Static JS, Build Kiểm Tra & Push Lên GitHub / Deploy Vercel]
 ```
 
 ### Bước 1: Khai Thác Tài Liệu SGK Toán 7
@@ -106,19 +119,36 @@ Kỹ năng này hướng dẫn thực hiện trọn gói quy trình tạo bài g
 ### Bước 2: Thiết Kế File Vector SVG Hình Học
 1. Tạo file `.svg` trong thư mục `frontend/public/images/geometry/`.
 2. Áp dụng chuẩn thiết kế: kích thước `viewBox="0 0 540 320"`, nền gradient tối `#080D1A`, đường nét phát sáng neon, điểm nút phát quang, nhãn góc rõ ràng.
+3. Nếu cần vẽ $\ge 4$ hình SVG, **viết 1 script generator** và chạy `node scripts/verify-svg.js` + `read` ảnh PNG xuất ra.
 
-### Bước 3: Soạn Payload JSON Nhiệm Vụ Vũ Trụ
-1. Soạn thảo 25 - 30 câu hỏi theo 8 Phân khu (Sector 1 -> Sector 8).
-2. **Kiểm tra độ dài đáp án trắc nghiệm:** Đảm bảo không rơi vào bẫy "đáp án dài nhất luôn đúng".
+### Bước 3: Web Studio Tái Sử Dụng `_shared/math7-lab/` (Nếu Có Bài Giảng Web)
+- Dùng `frontend/public/lectures/_shared/math7-lab/template.html` tạo `index.html` (~40 dòng).
+- Viết `app.js` (< 300 dòng) định nghĩa `window.MATH7_LESSON`.
+- Không viết lại CSS, KaTeX hay lab-core.js.
 
-### Bước 4: Nạp Tự Động Vào Database
-Chạy script seed:
+### Bước 4: Soạn Payload JSON Chia 2 Worker Song Song
+1. Chia 2 `worker` soạn thảo 25 - 30 câu hỏi theo 8 Trạm Hành Tinh:
+   - Worker 1: Q1–Q15 ra `/tmp/opencode/batch_1.json` (< 350 dòng).
+   - Worker 2: Q16–Q30 ra `/tmp/opencode/batch_2.json` (< 350 dòng).
+   - Metadata bài học ra `/tmp/opencode/meta.json`.
+2. **Kiểm tra độ dài đáp án trắc nghiệm:** Tỷ lệ đáp án dài nhất $\le 30\%$, không trùng đáp án liên tiếp giữa các câu MCQ.
+
+### Bước 5: Chạy Quality Gate
+Kiểm tra tự động trước khi nạp DB:
 ```bash
-node .agents/skills/keithley-math/scripts/seed_keithley_math.js
+node backend/scripts/lib/quality_gate.js --profile=math7 --expected-count=<N> /tmp/opencode/batch_*.json
+```
+*(Xác nhận: 0 tiếng Việt, tồn tại mọi file ảnh `/images/...` trên đĩa, tỷ lệ đáp án dài nhất $\le 30\%$, không trùng liên tiếp, tổng điểm 10.00, đủ `correct_option_id` và `explanation_markdown`).*
+
+### Bước 6: Nạp Tự Động Vào Database Dùng Chung
+Chạy script seed dùng chung:
+```bash
+node backend/scripts/lib/seed_from_json.js --meta=/tmp/opencode/meta.json --profile=math7 /tmp/opencode/batch_*.json
 ```
 
-### Bước 5: Build & Push Git
-1. `npm --prefix frontend run build`
-2. `git add frontend/ .agents/ .opencode/ .claude/`
-3. `git commit -m "feat(math7): add mission for Keithley Lake on <date>"`
-4. `git push origin main`
+### Bước 7: Kiểm Tra Static JS, Build & Push Git
+1. Nếu có Web Studio: `node --check frontend/public/lectures/math7-<slug>/app.js`
+2. `npm --prefix frontend run build`
+3. `git add frontend/ .agents/ .opencode/ .claude/`
+4. `git commit -m "feat(math7): add mission for Keithley Lake on <date>"`
+5. `git push origin main`

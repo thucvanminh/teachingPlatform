@@ -81,11 +81,16 @@ Bài giảng ngữ pháp trên cả **Card Markdown** lẫn **Web Studio** phả
 
 ---
 
-### Bước 3: Tạo Phòng Học Tương Tác Web (Interactive Studio)
+### Bước 3: Tạo Phòng Học Tương Tác Web (Web Studio - Dùng Shared Engine)
 
 > [!IMPORTANT]
 > **QUY CHUẨN MỚI CHO BÀI GIẢNG TƯƠNG TÁC:**
-> Phòng học tương tác độc lập tại `frontend/public/lectures/<slug>/` **CHỈ GIỮ LẠI ĐÚNG 2 PHẦN**:
+> **KHÔNG viết lại `style.css` và `app.js`!** Tái sử dụng trực tiếp bộ khung dùng chung tại `/lectures/_shared/eng-studio/` (`style.css`, `app.js`, `template.html`).
+> Với mỗi bài mới tại `frontend/public/lectures/<slug>/`, **CHỈ tạo đúng 2 file**:
+> 1. `index.html` (~100–215 dòng copy/chỉnh từ `frontend/public/lectures/_shared/eng-studio/template.html`, link `/lectures/_shared/eng-studio/style.css` và `/lectures/_shared/eng-studio/app.js`).
+> 2. `data.js` (< 400 dòng, khai báo `window.LECTURE_DATA = { meta, vocabGroups?, vocabList, grammarModules }` gồm từ vựng + ngữ pháp + Quick Check `drills`).
+> 
+> Phòng học tương tác **CHỈ GIỮ LẠI ĐÚNG 2 PHẦN**:
 > 1. **1. Flashcard 3D (2 Chiều):** Luyện phản xạ từ vựng đa chiều với 2 chế độ chính:
 >    - *Chức năng 1 (EN ➔ VI):* Hiện tiếng Anh, IPA, audio phát âm 🔊 ➔ Giấu tiếng Việt ở mặt sau.
 >    - *Chức năng 2 (VI ➔ EN):* Hiện nghĩa tiếng Việt ➔ Giấu từ tiếng Anh, IPA, câu ví dụ ở mặt sau.
@@ -96,26 +101,11 @@ Bài giảng ngữ pháp trên cả **Card Markdown** lẫn **Web Studio** phả
 > 
 > **TUYỆT ĐỐI BỎ CÁC PHẦN 3, 4, 5, 6:**
 > Không đưa các phần Collocations, Word Family Tree, Đoán chữ (Active Recall), Thử thách đặt câu (Writing) vào phòng học tương tác nữa.
-
-Tạo thư mục `frontend/public/lectures/<slug>/` gồm 4 tệp:
-
-1. **`data.js`**: Chứa toàn bộ dữ liệu có cấu trúc (chỉ gồm `vocabList` và `grammarModules`):
-   - `vocabList`: Từ vựng cốt lõi của Unit (có phát âm IPA, từ loại, nghĩa tiếng Việt, Collocation và câu ví dụ song ngữ).
-   - `grammarModules`: Các chuyên đề ngữ pháp chuyên sâu, mỗi module chứa:
-     + `theoryHtml`: Bảng quy tắc, highlight bẫy thi, ví dụ song ngữ.
-     + `drills: [{ id, question, options, correct, explanation }]`: Mảng 3–4 câu hỏi interactive quiz cho từng chuyên đề.
-2. **`style.css`**: Giao diện Light Theme hiện đại, responsive mobile-first, 3D card perspective, stylesheet cho `.grammar-drills-container`, `.drill-card`, `.drill-opt-btn`, `.drill-explanation-box`.
-3. **`index.html`**: Khung ngữ nghĩa gồm đúng 2 tabs: `tab-flashcards` và `tab-vocab`.
-4. **`app.js`**: Bộ điều khiển tương tác:
-   - **Flashcard 3D Engine:** Chuyển đổi 2 chế độ EN ➔ VI và VI ➔ EN, Deck vs Grid, lật thẻ 3D, xáo trộn, phím tắt.
-   - **Web Speech API:** Phát âm giọng bản xứ khi bấm loa 🔊 hoặc phím P.
-   - **Web Audio API:** Âm thanh phản hồi khi làm đúng (`playSuccessSound`)/sai (`playErrorSound`).
-   - **Interactive Quick Quiz Engine:** Gắn sự kiện click cho các nút drill trong từng accordion ngữ pháp, đổi màu xanh/đỏ và mở box giải thích.
-   - **Bộ lọc & Tìm kiếm từ vựng:** Tìm kiếm thời gian thực theo từ khóa, lọc theo nhóm Unit.
+> Giao diện tuân thủ **Light Theme** (nền sáng, thanh lịch, hiện đại).
 
 ---
 
-### Bước 4: Biên Soạn Bộ Bài Tập 60 - 100 Câu (6 Quy Tắc Vàng & Worker Song Song)
+### Bước 4: Biên Soạn Bộ Bài Tập 60 - 100 Câu (6 Quy Tắc Vàng & Chia Worker Song Song)
 
 > [!CAUTION]
 > **6 QUY TẮC VÀNG BẮT BUỘC KHI SOẠN BÀI TẬP:**
@@ -126,9 +116,9 @@ Tạo thư mục `frontend/public/lectures/<slug>/` gồm 4 tệp:
 > 5. **Từ vựng ngữ cảnh câu hỏi phải CƠ BẢN NHẤT CÓ THỂ (CRITICAL - Basic Context Vocabulary):** Do học sinh (cả Thái và Nam Việt) khá yếu trong mảng từ vựng chung, **ngoài phần từ vựng mục tiêu học trong Unit ra, TẤT CẢ các từ vựng khác dùng trong câu hỏi (câu dẫn đề bài, ngữ cảnh xung quanh, các đáp án nhiễu ngoài Unit) BẮT BUỘC phải dùng từ vựng cơ bản, thông dụng nhất có thể (A1 - A2 / B1 quen thuộc hàng ngày)**. Tuyệt đối không dùng các từ vựng hoa mỹ, hiếm gặp, từ vựng C1/C2 hoặc học thuật nâng cao ngoài Unit làm học sinh bị ngợp hoặc không dịch được câu dẫn. Câu văn cần ngắn gọn, rõ ràng, gãy gọn để học sinh tập trung tối đa vào việc nhận diện và áp dụng đúng từ vựng và ngữ pháp của bài học.
 > 6. **Chống bẫy đáp án dài nhất (Anti-Longest-Option Bias):** Trong các câu Ngữ pháp, Viết lại câu, Đọc hiểu, độ dài 4 phương án A, B, C, D phải tương đương nhau hoặc phân bổ ngẫu nhiên giữa ngắn/vừa/dài (tỷ lệ đáp án đúng là phương án dài nhất **$\le 30\%$**), triệt tiêu thói quen đoán mò theo câu dài nhất.
 
-- **Quy trình Worker Song Song & Quality Gate (Khuyến nghị cho đề 60–100 câu):**
-  - Giao song song cho các `worker`: 1 worker xây Interactive Web Studio; 2–3 worker biên soạn từng nhóm câu hỏi (Từ vựng + Word Formation, Ngữ pháp + Viết lại câu, Đọc hiểu + Đọc điền khuyết) xuất ra `/tmp/opencode/*.json`.
-  - Trước khi seed, chạy script Node.js **Quality Gate** kiểm tra toàn bộ mảng câu hỏi: đủ 60–100 câu, tổng điểm = `10.00`, đúng 10 câu Word Formation, 0 cặp câu liên tiếp trùng đáp án đúng, tỷ lệ đáp án dài nhất $\le 30\%$, phân bố đều A/B/C/D.
+- **Bắt buộc chia Worker Song Song & Batch JSON $\le$ 25 câu:**
+  - Bắt buộc chia `worker` song song: 1 worker tạo `index.html` + `data.js` (Web Studio); 3–4 worker biên soạn các batch câu hỏi nhỏ (tối đa **20–25 câu / < 350 dòng** mỗi file `/tmp/opencode/batch_1.json ... batch_4.json`).
+  - **Tuyệt đối không viết 60–100 câu trong một lượt `write`** hay nhét thẳng vào file `seed_*.js` khổng lồ.
 - **Thứ tự sắp xếp:**
   - **Nam Việt (Lớp 12):** Bắt buộc xếp: **Từ vựng $\to$ Word Formation $\to$ Ngữ pháp $\to$ Đọc hiểu**.
   - **Thái (Lớp 11):** Bỏ Phonetics, tập trung sâu vào Từ vựng, Word Formation, Ngữ pháp nâng cao, Đồng nghĩa/Trái nghĩa, Viết lại câu.
@@ -145,31 +135,36 @@ Tạo thư mục `frontend/public/lectures/<slug>/` gồm 4 tệp:
 
 ---
 
-### Bước 5: Nạp Dữ Liệu Tự Động Vào Database (A-Z Seeding)
+### Bước 5: Quality Gate & Seed Dùng Chung Vào Database
 
-1. Tạo tệp payload hoặc script seed Node.js / Prisma Client (bỏ qua bước tạo `assessments`/`questions` nếu `mode === 'LECTURE_ONLY'`):
-   - `learning_units` (tiêu đề, mô tả, nội dung bài giảng Markdown chi tiết hoặc bản rút gọn kèm `lecture_attachments: [{ title, url, type: "INTERACTIVE_STUDIO" }]`).
-   - `daily_student_assignments` (gán ngày học và lời dặn dò của Thầy Thức).
-   - `assessments` (bài kiểm tra 90 phút tại lớp).
-   - `questions` (nạp toàn bộ câu hỏi, 4 phương án, đáp án đúng và `explanation_markdown`).
-   - `assessment_attempts` (khởi tạo trạng thái `NOT_STARTED` sẵn sàng cho học sinh làm).
+1. **Kiểm tra Quality Gate tự động trước khi seed:**
+   ```bash
+   node backend/scripts/lib/quality_gate.js --profile=eng --expected-count=<N> /tmp/opencode/batch_*.json
+   ```
+   (Kiểm tra: đủ 10 câu Word Formation, 0 cặp trùng đáp án liên tiếp, tỷ lệ đáp án dài nhất $\le 30\%$, tổng điểm `10.00`, đủ `explanation_markdown`).
+2. **Nạp dữ liệu vào Database bằng Seed Script dùng chung:**
+   Chuẩn bị file `/tmp/opencode/meta.json` chứa metadata (`studentUsername`, `subjectCode`, `assignedDate`, `unitTitle`, `mode`...) rồi chạy:
+   ```bash
+   node backend/scripts/lib/seed_from_json.js --meta=/tmp/opencode/meta.json --profile=eng /tmp/opencode/batch_*.json
+   ```
+   (Bỏ qua batch files nếu `mode === 'LECTURE_ONLY'`).
 
 ---
 
 ### Bước 6: Kiểm Tra Static JS, Build & Triển Khai Production
 
-1. **Kiểm tra cú pháp Static JS trong Web Studio** (vì `next build` không kiểm tra lỗi JS trong `frontend/public/`):
+1. **Kiểm tra cú pháp Static JS trong Web Studio:**
    ```bash
-   node --check frontend/public/lectures/<slug>/data.js && node --check frontend/public/lectures/<slug>/app.js
+   node --check frontend/public/lectures/<slug>/data.js
    ```
-2. Chạy biên dịch kiểm tra trong thư mục frontend:
+2. **Kiểm tra build frontend:**
    ```bash
    npm --prefix frontend run build
    ```
-2. Commit và đẩy mã nguồn lên nhánh `main`:
+3. **Commit và đẩy mã nguồn lên nhánh `main`:**
    ```bash
-   git add frontend/ .agents/ .opencode/
+   git add frontend/public/lectures/ .agents/ .opencode/ .claude/
    git commit -m "feat(lesson): add English lecture and assignment card for [Student] on [Date]"
    git push origin main
    ```
-3. Báo cáo ngắn gọn cho người dùng kèm link trải nghiệm trực tiếp.
+4. Báo cáo ngắn gọn cho người dùng kèm link trải nghiệm trực tiếp.

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><!-- REPLACE: LESSON TITLE --></title>
+
+  <!-- KaTeX for Chemical Formulas and Equations -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Three.js & OrbitControls for 3D Molecular Simulation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <!-- Shared Chem9 Cosmic Lab Styles & Core Engine -->
+  <link rel="stylesheet" href="/lectures/_shared/chem9-lab/style.css">
+  <script defer src="/lectures/_shared/chem9-lab/lab-core.js"></script>
+  <script defer src="lesson.js"></script>
+</head>
+<body>
+  <canvas id="starfieldCanvas"></canvas>
+  <canvas id="confettiCanvas" class="canvas-confetti"></canvas>
+
+  <div class="app-container">
+    <!-- Orbital Sci-Fi Header -->
+    <header class="station-header">
+      <div class="header-left">
+        <div class="status-badge">
+          <span class="pulse-dot"></span>
+          <span><!-- REPLACE: TELEMETRY BADGE --></span>
+        </div>
+        <h1 class="header-title">
+          <span class="gradient-text"><!-- REPLACE: MAIN TITLE --></span>
+          <span class="sub-title"><!-- REPLACE: SUBTITLE / TOPICS --></span>
+        </h1>
+      </div>
+      <div class="header-right">
+        <div class="cadet-badge">
+          <span class="badge-role">Astronaut Cadet</span>
+          <span class="badge-name">Keithley Lake &bull; Chem 9</span>
+        </div>
+        <button id="soundToggleBtn" class="control-btn" title="Toggle Sound">
+          <span id="soundIcon">🔊</span> Sound
+        </button>
+      </div>
+    </header>
+
+    <!-- 5-Sector Navigation Bar -->
+    <nav class="sector-nav">
+      <button class="nav-tab active" data-sector="sector1">
+        <span class="tab-icon">🧬</span>
+        <span class="tab-label"><!-- REPLACE: SECTOR 1 TAB LABEL --></span>
+      </button>
+      <button class="nav-tab" data-sector="sector2">
+        <span class="tab-icon">⚗️</span>
+        <span class="tab-label"><!-- REPLACE: SECTOR 2 TAB LABEL --></span>
+      </button>
+      <button class="nav-tab" data-sector="sector3">
+        <span class="tab-icon">🔬</span>
+        <span class="tab-label"><!-- REPLACE: SECTOR 3 TAB LABEL --></span>
+      </button>
+      <button class="nav-tab" data-sector="sector4">
+        <span class="tab-icon">🌍</span>
+        <span class="tab-label"><!-- REPLACE: SECTOR 4 TAB LABEL --></span>
+      </button>
+      <button class="nav-tab" data-sector="sector5">
+        <span class="tab-icon">⚡</span>
+        <span class="tab-label">Sector 5: Flight Readiness Quiz</span>
+      </button>
+    </nav>
+
+    <!-- Main Content: 5 Sectors -->
+    <main class="main-content">
+      <!-- Sector 1: 3D Molecular Simulation & Concept -->
+      <section id="sector1" class="sector-pane active">
+        <div class="pane-grid">
+          <div class="card glass-card">
+            <div class="card-header">
+              <div class="header-badge-row">
+                <span class="tag cyan">Three.js 3D Blueprint</span>
+                <span id="moleculeMassBadge" class="molar-mass-badge"><!-- REPLACE: MASS BADGE --></span>
+              </div>
+              <h3 id="moleculeTitle"><!-- REPLACE: 3D VIEWER TITLE --></h3>
+            </div>
+            <p class="card-desc" id="moleculeFormulaDesc"><!-- REPLACE: FORMULA DESC --></p>
+
+            <div class="molecule-3d-wrapper">
+              <div class="molecule-3d-toolbar">
+                <div class="model-badge">
+                  <span class="pulse-dot"></span>
+                  <span id="currentModelLabel"><!-- REPLACE: MODEL LABEL --></span>
+                </div>
+                <div class="model-actions" id="modelActionsContainer">
+                  <!-- REPLACE: MODEL SELECTION BUTTONS (e.g. data-model="...") -->
+                  <button id="toggle3dRotateBtn" class="tool-btn active">Auto-Rotate</button>
+                </div>
+              </div>
+              <div id="molecule3dCanvasContainer" class="molecule-3d-container">
+                <div class="canvas-hint">Drag to rotate 360&deg; &bull; Scroll to zoom</div>
+              </div>
+            </div>
+            <!-- REPLACE: SECTOR 1 LEFT CALLOUT -->
+          </div>
+
+          <div class="card glass-card">
+            <!-- REPLACE: SECTOR 1 RIGHT CARD (Concept / Theory / Tables) -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Sector 2: Reactor / Properties / Laboratory -->
+      <section id="sector2" class="sector-pane">
+        <div class="pane-grid">
+          <!-- REPLACE: SECTOR 2 PANE GRID CONTENT -->
+        </div>
+      </section>
+
+      <!-- Sector 3: Interactive Exploration / Applications -->
+      <section id="sector3" class="sector-pane">
+        <div class="pane-grid">
+          <!-- REPLACE: SECTOR 3 PANE GRID CONTENT -->
+        </div>
+      </section>
+
+      <!-- Sector 4: Real-world / Environment / Aerospace Context -->
+      <section id="sector4" class="sector-pane">
+        <div class="pane-grid">
+          <!-- REPLACE: SECTOR 4 PANE GRID CONTENT -->
+        </div>
+      </section>
+
+      <!-- Sector 5: Flight Readiness Quiz & Master Summary -->
+      <section id="sector5" class="sector-pane">
+        <div class="pane-grid">
+          <!-- Left: Master Reference Briefing -->
+          <div class="card glass-card">
+            <div class="card-header">
+              <div class="header-badge-row">
+                <span class="tag emerald">Mission Briefing</span>
+                <span class="molar-mass-badge">Telemetry Recap</span>
+              </div>
+              <h3>Master Reference Card</h3>
+            </div>
+            <p class="card-desc">Review key core facts before launching flight check verification.</p>
+            <!-- REPLACE: SECTOR 5 REFERENCE NOTES / SUMMARY CALLOUTS -->
+          </div>
+
+          <!-- Right: Interactive Flight Check Quiz -->
+          <div class="card glass-card">
+            <div class="card-header">
+              <div class="header-badge-row">
+                <span class="tag amber">Knowledge Verification</span>
+                <span id="quizScoreBadge" class="molar-mass-badge">Score: 0 / 6</span>
+              </div>
+              <h3>Flight Readiness Quick Quiz</h3>
+            </div>
+            <p class="card-desc">Score 100% to trigger orbital confetti clearance!</p>
+            <div id="quizContainer" class="quiz-container"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

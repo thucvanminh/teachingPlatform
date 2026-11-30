@@ -3,7 +3,7 @@ name: soantoankeithley
 description: >-
   Lệnh nhanh (/soantoan hoặc /soantoankeithley) tạo trọn gói bài giảng và bộ bài tập Toán lớp 7
   cho bạn Keithley Lake theo quy chuẩn Thầy Thức (100% tiếng Anh, chủ đề vũ trụ, đọc PDF_of_documents,
-  vẽ vector SVG, KaTeX chuẩn, chống bẫy đáp án dài nhất, nạp database và push Vercel).
+  vẽ vector SVG, KaTeX chuẩn, chống bẫy đáp án dài nhất, quality gate, nạp database và push Vercel).
 ---
 
 # Lệnh Nhanh Soạn Bài Toán Keithley Lake (/soantoan, /soantoankeithley)
@@ -21,9 +21,25 @@ Thực hiện quy trình tạo bài giảng và bài tập toán theo đúng hư
    - Nếu có hình vẽ hình học trong SGK, xuất ảnh bằng `pdftoppm` và dùng `read` để lập trình lại file vector SVG chuẩn xác.
    - Dùng **MCPs (Firecrawl, WebSearch)** để tra cứu các ứng dụng thực tế về vũ trụ, cơ học không gian, viễn thám liên quan đến bài học.
    - **Giới hạn nội dung đúng với bài học, không quá khó:** Bám sát chuẩn SGK Toán 7.
-2. **Thiết kế hình ảnh Vector:** Vẽ hình học bằng file SVG tại `frontend/public/images/geometry/` (tuyệt đối không dùng ký tự ASCII art).
-3. **Soạn bài 100% Pure English (Chủ đề Vũ Trụ):**
-   - 25 - 30 câu hỏi theo 8 Trạm Hành Tinh trong Hệ Mặt Trời (Mercury $\to$ Neptune), thời lượng 90-120 phút.
-   - **Chống bẫy đáp án dài nhất:** Trong các câu trắc nghiệm lý thuyết, **không phải lúc nào đáp án dài nhất cũng là đáp án đúng** (các phương án A, B, C, D phải có độ dài tương đương hoặc đáp án đúng phân bổ đều ngắn/vừa/dài, ngăn học sinh đoán mò).
-4. **Nạp dữ liệu vào Database:** Chạy `.agents/skills/keithley-math/scripts/seed_keithley_math.js`.
-5. **Build & Push Git:** Kiểm tra build Next.js, commit & push lên `main` để Vercel cập nhật file ảnh và bài học.
+2. **Thiết kế hình ảnh Vector SVG (Generator nếu $\ge 4$ hình):**
+   - Vẽ hình học bằng file SVG tại `frontend/public/images/geometry/` (tuyệt đối không dùng ký tự ASCII art).
+   - Nếu cần vẽ $\ge 4$ hình SVG, **viết 1 script generator** (dùng template/helper) rồi kiểm tra bằng `node scripts/verify-svg.js` + `read` ảnh PNG xuất ra thay vì viết tay rời rạc.
+3. **Web Studio (Khi bài có lecture web) — Tái sử dụng `_shared/math7-lab/`:**
+   - **KHÔNG viết lại `style.css`, KaTeX assets hay station shell engine.**
+   - Tại `frontend/public/lectures/math7-<slug>/`, **CHỈ tạo 2 file ngắn**:
+     + `index.html` (~40–50 dòng từ `frontend/public/lectures/_shared/math7-lab/template.html`, link `/lectures/_shared/math7-lab/style.css`, `/lectures/_shared/math7-lab/katex/`, `/lectures/_shared/math7-lab/lab-core.js`).
+     + `app.js` (< 300 dòng, khai báo `window.MATH7_LESSON = { ... }`).
+4. **Soạn bài 100% Pure English (Chủ đề Vũ Trụ) & Worker Song Song:**
+   - Chia 2 worker soạn 25–30 câu theo 8 Trạm Hành Tinh trong Hệ Mặt Trời (Mercury $\to$ Neptune), thời lượng 90-120 phút:
+     + Worker 1: Q1–Q15 ra `/tmp/opencode/batch_1.json` (< 350 dòng).
+     + Worker 2: Q16–Q30 ra `/tmp/opencode/batch_2.json` (< 350 dòng).
+     + Metadata bài học ra `/tmp/opencode/meta.json`.
+   - **Chống bẫy đáp án dài nhất:** Trong các câu trắc nghiệm lý thuyết, **không phải lúc nào đáp án dài nhất cũng là đáp án đúng** (4 phương án A, B, C, D phải có độ dài tương đương hoặc đáp án đúng phân bổ đều ngắn/vừa/dài, tỷ lệ đáp án dài nhất $\le 30\%$, không trùng đáp án liên tiếp).
+   - **BẮT BUỘC:** Có `correct_option_id` trong `question_payload` và `explanation_markdown` trong `grading_key_payload`.
+5. **Quality Gate & Nạp Database Dùng Chung:**
+   - Chạy `node backend/scripts/lib/quality_gate.js --profile=math7 --expected-count=<N> /tmp/opencode/batch_*.json` (kiểm tra 0 tiếng Việt, tồn tại mọi file ảnh `/images/...` trên đĩa, tỷ lệ đáp án dài nhất $\le 30\%$, không trùng liên tiếp, tổng điểm 10.00, đủ `correct_option_id` + `explanation_markdown`).
+   - Nạp DB: `node backend/scripts/lib/seed_from_json.js --meta=/tmp/opencode/meta.json --profile=math7 /tmp/opencode/batch_*.json`.
+6. **Kiểm tra Static JS, Build & Push Git:**
+   - Nếu có Web Studio, chạy `node --check frontend/public/lectures/math7-<slug>/app.js`.
+   - Kiểm tra build Next.js: `npm --prefix frontend run build`.
+   - Commit & push lên `main` để Vercel cập nhật file ảnh và bài học tức thì.

@@ -3,7 +3,8 @@ name: soanhoakeithley
 description: >-
   Lệnh nhanh (/soanhoa hoặc /soanhoakeithley) tạo trọn gói bài giảng và bộ bài tập Hóa học lớp 9
   cho bạn Keithley Lake theo quy chuẩn Thầy Thức (100% tiếng Anh, chủ đề vũ trụ, đọc PDF_of_documents,
-  KaTeX hóa học chuẩn, chống bẫy đáp án dài nhất, tương thích buzzer/chime, nạp database và push Vercel).
+  KaTeX hóa học chuẩn, chống bẫy đáp án dài nhất, _shared/chem9-lab/ studios, tương thích buzzer/chime,
+  quality gate, nạp database và push Vercel).
 ---
 
 # Lệnh Nhanh Soạn Bài Hóa Học Keithley Lake (/soanhoa, /soanhoakeithley)
@@ -25,12 +26,34 @@ Thực hiện quy trình tạo bài giảng và bài tập Hóa học theo đún
    - Dùng **MCPs (Firecrawl, WebSearch)** để tra cứu các ứng dụng thực tế về điều chế, công nghiệp hóa chất, khai khoáng vũ trụ.
    - **Giới hạn nội dung & Term Scope Guard:** Bám sát chuẩn SGK KHTN 9, không để lọt thuật ngữ vượt cấp (*resol/resite*, *ethylic alcohol*, *copolymer*...); đối chiếu từ điển chuẩn tại `chemistry_standards.md`.
 2. **Xác định chế độ (Mode):**
-   - Chỉ có bài tập (`EXERCISE_ONLY`)
+   - Chỉ có bài tập (`EXERCISE_ONLY`): Bộ 25–30 câu hỏi 90 phút qua 8 Phân Khu Hành Tinh.
    - Cả bài giảng và bài tập (`BOTH`): Bài giảng Markdown tóm gọn tối đa kèm link Interactive Web Studio 5 Sector tại `frontend/public/lectures/chem9-<slug>/` (không đưa link HTML vào `lecture_attachments`) + Bộ 25–30 câu hỏi 90 phút.
-   - Chỉ có bài giảng (`LECTURE_ONLY`)
-3. **Biên soạn nội dung 100% Pure English (Chủ đề Vũ Trụ) & Quality Gate:**
-   - Có thể chia song song cho 3 `worker` (1 worker dựng Web Studio; 2 worker soạn Q1–Q15 & Q16–Q30 theo 8 Phân Khu Hành Tinh Mercury $\to$ Neptune) và chạy script **Quality Gate** kiểm tra trước khi seed.
+   - Chỉ có bài giảng (`LECTURE_ONLY`): Flight Briefing Markdown kèm Web Studio tương tác.
+   - **Tái sử dụng Web Studio `_shared/chem9-lab/`:** Tuyệt đối **KHÔNG viết lại `style.css` và core JS** (`SpaceSoundFX`, `renderKatexIn`, `initStarfield`, `launchConfetti`, `initSectorNavigation`, `initChemQuiz`, `createOrbitalScene`). Tại `frontend/public/lectures/chem9-<slug>/`, **CHỈ tạo 2 file ngắn**:
+     + `index.html` (~120–170 dòng kế thừa từ `_shared/chem9-lab/template.html`, link `/lectures/_shared/chem9-lab/style.css` và `/lectures/_shared/chem9-lab/lab-core.js`).
+     + `lesson.js` (< 350 dòng, dùng `window.ChemLabCore` để nạp 3D molecule, simulator, và `QUIZ_QUESTIONS`).
+3. **Biên soạn nội dung 100% Pure English (Chủ đề Vũ Trụ) & Chia Worker Song Song:**
+   - Với chế độ `BOTH`, chia song song 3 `worker`:
+     + **Worker 1:** Tạo Web Studio `index.html` + `lesson.js` (dựa trên `_shared/chem9-lab/`).
+     + **Worker 2:** Soạn câu hỏi Q1–Q15 xuất ra `/tmp/opencode/batch_1.json` (< 350 dòng, <= 15 câu/batch).
+     + **Worker 3:** Soạn câu hỏi Q16–Q30 xuất ra `/tmp/opencode/batch_2.json` (< 350 dòng, <= 15 câu/batch).
    - **Chống bẫy đáp án dài nhất:** Trong các câu hỏi trắc nghiệm lý thuyết, **không phải lúc nào đáp án dài nhất cũng là đáp án đúng** (4 phương án A, B, C, D phải có độ dài tương đương hoặc phân bổ ngẫu nhiên ngắn/vừa/dài, tỷ lệ đáp án dài nhất $\le 30\%$).
    - **BẮT BUỘC:** Có `correct_option_id` trong `question_payload` (để kích hoạt Buzzer, Chime, và animation rung lắc) VÀ `explanation_markdown` trong `grading_key_payload` (để trang `/student/results/[id]` hiển thị giải thích chi tiết).
-4. **Nạp dữ liệu vào Database:** Chạy `.agents/skills/keithley-chemistry/scripts/seed_keithley_chemistry.js` (hoặc script seed riêng theo ngày).
-5. **Kiểm tra Static JS, Build & Push Git:** Nếu có Web Studio, chạy `node --check frontend/public/lectures/chem9-<slug>/app.js`, sau đó chạy `npm --prefix frontend run build`, commit & push lên `main` để Vercel cập nhật ngay lập tức.
+4. **Quality Gate & Nạp Database Dùng Chung:**
+   - Chạy Quality Gate kiểm tra:
+     ```bash
+     node backend/scripts/lib/quality_gate.js --profile=chem9 --expected-count=<N> /tmp/opencode/batch_*.json
+     ```
+     *(Tự động thẩm định 0 tiếng Việt, Term Scope Guard, `correct_option_id`, `explanation_markdown`, tỷ lệ đáp án dài nhất $\le 30\%$, không trùng liên tiếp, tổng điểm `10.00`).*
+   - Nạp dữ liệu vào DB:
+     ```bash
+     node backend/scripts/lib/seed_from_json.js --meta=/tmp/opencode/meta.json --profile=chem9 /tmp/opencode/batch_*.json
+     ```
+     *(Hoặc chạy script seed Prisma tương thích).*
+5. **Kiểm tra Static JS, Build & Push Git:**
+   - Nếu có Web Studio, kiểm tra cú pháp JS:
+     ```bash
+     node --check frontend/public/lectures/chem9-<slug>/lesson.js
+     ```
+   - Build frontend: `npm --prefix frontend run build`
+   - Commit & push lên `main` để Vercel cập nhật ngay lập tức.
