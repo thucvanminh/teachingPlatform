@@ -70,5 +70,28 @@ Tài liệu quy chuẩn chuyển ngữ, ký hiệu hóa học KaTeX và các h�
    }
    ```
    *Lý do:* Nếu thiếu trường này trong `question_payload`, client sẽ không thể kích hoạt âm thanh còi báo lỗi (Buzzer) và hiệu ứng rung lắc `.animate-shake` khi bé chọn sai.
-2. **KaTeX High-Contrast:**
+2. **`grading_key_payload` PHẢI CHỨA `explanation_markdown`:**
+   Trang xem kết quả (`frontend/src/app/student/results/[id]/page.tsx`) đọc giải thích từ `grading_key_payload.explanation_markdown` (chứ không đọc `explanation`). Luôn ghi `explanation_markdown` trong mọi script seed.
+3. **KaTeX High-Contrast:**
    Bọc công thức hóa học trong `$\text{...}$` hoặc `$$\text{...}$$` để chữ rõ nét và tương phản cao trên nền giao diện tối màu vũ trụ.
+
+---
+
+## 5. Từ Điển Hóa Hữu Cơ & Polymer KHTN 9 + Giới Hạn Thuật Ngữ (Term Scope Guard)
+
+| Thuật ngữ Tiếng Việt | Chuẩn Tiếng Anh KHTN 9 | Lưu ý / Tránh nhầm lẫn |
+| :--- | :--- | :--- |
+| Rượu etylic / Etanol | **Ethanol** ($\text{C}_2\text{H}_5\text{OH}$) | Tránh dùng cách gọi cũ *ethylic alcohol* |
+| Chất béo / Lipit | **Lipid / Fat** | Sản phẩm xà phòng hóa: *soap + glycerol* |
+| Tinh bột / Xenlulozơ | **Starch / Cellulose** | Công thức: $(\text{C}_6\text{H}_{10}\text{O}_5)_n$ |
+| Liên kết peptit | **Peptide bond** ($-\text{CO}-\text{NH}-$) | Không dùng *amide linkage* vượt cấp |
+| Monomer / Mắt xích | **Monomer / Repeating unit** | Công thức polymer: $(-\text{CH}_2-\text{CH}_2-)_n$ (không dư dấu gạch ngoài ngoặc) |
+| Phản ứng trùng hợp | **Addition polymerization** | Điều kiện: $t^\circ, p, \text{cat.}$ |
+| Mạch không phân nhánh / phân nhánh / mạng không gian | **Unbranched chain / Branched chain / 3D network** | Bakelite gọi là *bakelite (cross-linked resin)*, **KHÔNG** dùng từ ĐH *resol/resite* |
+| Polymer nhiệt dẻo | **Thermoplastic polymer** | Mềm/nóng chảy khi đun nóng để đúc khuôn |
+| Chất dẻo / Tính dẻo | **Plastics / Plasticity** | Biến dạng và **giữ nguyên** hình dạng mới |
+| Tơ thiên nhiên / Tơ tổng hợp | **Natural fibers / Synthetic fibers** | Không dùng tên mã phức tạp kiểu *nylon-6,6* |
+| Cao su / Tính đàn hồi | **Rubber / Elasticity** | Biến dạng và **trở lại** hình dạng ban đầu |
+| Vật liệu composite | **Composite material** | Gồm *reinforcement material* (cốt) + *matrix material* (nền) |
+| Nguyên tắc 5R | **5R Principle** | *Renew, Refuse, Reduce, Reuse, Recycle* |
+| Hiệu suất phản ứng | **Reaction yield ($H$)** | $m_{\text{polymer}} = m_{\text{monomer}} \times \frac{H}{100}$ |

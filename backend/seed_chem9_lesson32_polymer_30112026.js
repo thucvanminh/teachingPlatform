@@ -911,6 +911,7 @@ async function seed() {
 
     const gradingPayload = {
       correct_option_id: q.correct_option_id,
+      explanation_markdown: q.explanation,
       explanation: q.explanation
     };
 

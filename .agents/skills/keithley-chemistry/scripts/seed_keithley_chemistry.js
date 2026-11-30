@@ -154,21 +154,27 @@ async function seed(payload) {
 
       let gradingPayload = {};
       if (qType === 'MULTIPLE_CHOICE') {
+        const expText = q.explanation_markdown || q.explanation || 'Reaction stoichiometry verified by Orbital Command.';
         gradingPayload = {
           correct_option_id: q.correct_option_id || 'A',
-          explanation: q.explanation || 'Reaction stoichiometry verified by Orbital Command.'
+          explanation_markdown: expText,
+          explanation: expText
         };
       } else if (qType === 'FILL_IN_BLANK') {
+        const expText = q.explanation_markdown || q.explanation || 'Stoichiometric calculation key.';
         gradingPayload = {
           acceptable_answers: Array.isArray(q.acceptable_answers)
             ? q.acceptable_answers
             : [String(q.expected_value || q.answer || '').trim()],
-          explanation: q.explanation || 'Stoichiometric calculation key.'
+          explanation_markdown: expText,
+          explanation: expText
         };
       } else if (qType === 'ESSAY_UPLOAD') {
+        const expText = q.explanation_markdown || q.explanation || 'Model chemical solution.';
         gradingPayload = {
           rubric_markdown: q.rubric || 'Balanced chemical equations and justified mass calculations.',
-          explanation: q.explanation || 'Model chemical solution.'
+          explanation_markdown: expText,
+          explanation: expText
         };
       }
 

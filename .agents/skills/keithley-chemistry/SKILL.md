@@ -27,10 +27,11 @@ Kỹ năng này hướng dẫn thực hiện trọn gói quy trình tạo bài g
 ### Công Cụ Xử Lý Dữ Liệu & Tài Liệu Nguồn:
 > [!IMPORTANT]
 > **Tuyệt đối KHÔNG đọc file `.md` hay `.txt` truyền vào nữa.** Toàn bộ nội dung bài học được trích xuất trực tiếp từ các file PDF tại `PDF_of_documents/`, kết hợp nghiên cứu qua MCPs.
-- **`pdftotext`:** Trích xuất nhanh nội dung lý thuyết, phương trình hóa học và bài tập từ file PDF SGK & SBT KHTN 9:
-  `pdftotext -f <trang_dau> -l <trang_cuoi> PDF_of_documents/SGK-KHTN-Lop-9.pdf -`
+- **`pdftoppm` + Vision (ĐƯỜNG CHÍNH cho KHTN 9):** Hai file `SGK-KHTN-Lop-9.pdf` và `SBT_KHTN_Lop_9.pdf` là **PDF dạng scan ảnh không có text layer** (`pdftotext` sẽ ra trang trắng). Dùng trực tiếp `pdftoppm` xuất ảnh PNG sắc nét rồi đọc bằng `read` (lưu ý số trang PDF thường lệch +1/+2 so với số trang in góc sách):
+  `pdftoppm -png -r 150 -f <trang_dau> -l <trang_cuoi> PDF_of_documents/SGK-KHTN-Lop-9.pdf /tmp/opencode/sgk`
+  *(Chỉ dùng `pdftotext` làm phụ trợ nếu gặp file có text layer).*
 - **MCP `firecrawl` / WebSearch:** Crawl tra cứu các ứng dụng công nghiệp, mỏ quặng vũ trụ và điều chế hóa học thực tế từ các nguồn tài liệu mở quốc tế để lồng ghép cốt truyện không gian.
-- **Giới hạn nội dung đúng với bài học, không quá khó:** Bám sát chuẩn kiến thức KHTN 9, không đưa các dạng bài đại học hay đánh đố quá mức.
+- **Giới hạn nội dung & Term Scope Guard:** Bám sát chuẩn kiến thức KHTN 9, **tuyệt đối không lọt thuật ngữ đại học/chuyên sâu** (ví dụ: không dùng *resol/resite*, *ethylic alcohol*, *copolymer*, *stereoregular*); xem từ điển chuẩn tại [chemistry_standards.md](./references/chemistry_standards.md).
 - **`pandoc`:** Biên dịch đề thi hoặc nhiệm vụ phi hành đoàn ra file Word `.docx` khi Thầy cần in ấn:
   `pandoc mission_chem9.md -o mission_chem9.docx`
 
@@ -51,8 +52,8 @@ Tùy theo yêu cầu của Thầy trong prompt, hệ thống tự động nhận
 ### 🌟 Chế độ 2: Cả bài giảng và bài tập (Full Flight Mission: Lecture + Exercises)
 - **Khi nào áp dụng:** Khi Thầy yêu cầu trọn gói: *"soạn cả bài giảng và bài tập bài X"*, *"soạn bài học hôm nay cho Keithley"*.
 - **Sản phẩm đầu ra:**
-  - `learning_units`: Bản tóm tắt lý thuyết không gian (Deep Space Flight Briefing Markdown), các định luật và công thức KaTeX, ẩn dụ phi thuyền/quặng thiên thạch.
-  - (Khuyến nghị) Studio tương tác: Thư mục web độc lập tại `frontend/public/lectures/chem9-<chuyen-de>/index.html` với thanh trượt mô phỏng và âm thanh không gian.
+  - `learning_units`: Bản tóm tắt lý thuyết không gian (Deep Space Flight Briefing Markdown — **cô đọng tối đa 3 mục + bảng công thức + link Web Studio** nếu đã có phòng lab tương tác; **KHÔNG** nhét link HTML vào `lecture_attachments` vì student dashboard render `lecture_attachments` dưới dạng `<img src>`).
+  - Studio tương tác: Thư mục web độc lập tại `frontend/public/lectures/chem9-<chuyen-de>/` (`index.html`, `style.css`, `app.js` gồm 5 Sector: Three.js 3D Viewer, Reactor/Lab Simulator, Properties/Stress Lab, Applications/Eco-Mission, và 6-question Quick Quiz).
   - `daily_student_assignments`: Thẻ bài học hàng ngày hiển thị cả nút *"Đọc bài giảng"* và *"Làm bài tập"*.
   - `assessments` & `questions`: 25 - 30 câu hỏi luyện tập 90 phút.
   - `assessment_attempts`: Lượt làm bài sẵn sàng.
@@ -95,7 +96,7 @@ Tùy theo yêu cầu của Thầy trong prompt, hệ thống tự động nhận
 > - Đáp án đúng phải được phân bổ cân bằng và ngẫu nhiên (lúc là phương án ngắn, lúc là phương án trung bình, lúc là phương án dài).
 > - Triệt tiêu hoàn toàn thói quen học sinh đoán mò theo "câu dài nhất là câu đúng" mà không cần suy luận bản chất hóa học.
 
-### Trụ cột 4: Tương Thích Hoàn Hảo Âm Thanh & Rung Lắc (Critical Lesson Learned)
+### Trụ cột 4: Tương Thích Hoàn Hảo Âm Thanh, Rung Lắc & Trang Kết Quả (Critical Lesson Learned)
 - **Trong `question_payload`, BẮT BUỘC PHẢI CÓ `correct_option_id`:**
   ```json
   "question_payload": {
@@ -106,6 +107,8 @@ Tùy theo yêu cầu của Thầy trong prompt, hệ thống tự động nhận
   }
   ```
   *(Khi thiếu trường này, cockpit học sinh sẽ không thể so sánh đáp án thời gian thực, dẫn tới mất âm thanh còi báo sai Buzzer và animation rung lắc `.animate-shake`).*
+- **Trong `grading_key_payload`, BẮT BUỘC PHẢI CÓ `explanation_markdown`:**
+  Trang xem kết quả (`frontend/src/app/student/results/[id]/page.tsx`) đọc giải thích từ `grading_key_payload.explanation_markdown`. Luôn điền `explanation_markdown` (có thể giữ kèm `explanation` để tương thích ngược).
 
 ### Trụ cột 5: Chuẩn Ký Hiệu KaTeX Hóa Học & Tương Phản Cao
 - Toàn bộ phương trình hóa học và công thức phải viết bằng KaTeX:
@@ -131,17 +134,16 @@ Tùy theo yêu cầu của Thầy trong prompt, hệ thống tự động nhận
 ```
 
 ### Bước 1: Trích Xuất Dữ Liệu KHTN 9 Từ PDF_of_documents/ & Nghiên Cứu MCPs
-1. Dùng `pdftotext` đọc trực tiếp từ `PDF_of_documents/SGK-KHTN-Lop-9.pdf` và `PDF_of_documents/SBT_KHTN_Lop_9.pdf`.
+1. Xuất PNG bằng `pdftoppm -png -r 150` và đọc trực tiếp bằng `read` từ `PDF_of_documents/SGK-KHTN-Lop-9.pdf` và `PDF_of_documents/SBT_KHTN_Lop_9.pdf` (do 2 file KHTN 9 là PDF scan).
 2. Tra cứu thêm qua WebSearch / Firecrawl các ứng dụng công nghiệp, mỏ khoáng sản không gian.
-3. **Giới hạn nội dung đúng với bài học, không quá khó.**
+3. **Giới hạn nội dung đúng với bài học, không quá khó & kiểm tra Term Scope Guard.**
 
 ### Bước 2: Xác Định Mode
 Chọn 1 trong 3 mode: `EXERCISE_ONLY`, `BOTH`, hoặc `LECTURE_ONLY`.
 
-### Bước 3: Soạn Payload JSON Nhiệm Vụ Hóa Học
-1. Biên soạn 25 - 30 câu hỏi theo 8 Phân khu (Sector 1 -> Sector 8).
-2. **Kiểm tra độ dài đáp án trắc nghiệm:** Đảm bảo không rơi vào bẫy "đáp án dài nhất luôn đúng".
-3. **BẮT BUỘC:** Có `correct_option_id` trong từng câu.
+### Bước 3: Worker Song Song, Quality Gate & Payload Hóa Học
+1. Có thể chia song song cho 3 `worker`: 1 worker xây Web Studio (`chem9-<slug>`); 2 worker soạn Q1–Q15 và Q16–Q30 theo 8 Phân khu (Sector 1 -> Sector 8) ra `/tmp/opencode/*.json`.
+2. **Chạy Quality Gate trước khi Seed:** kiểm tra đủ 25–30 câu, tổng điểm `10.00`, `0` ký tự tiếng Việt, tỷ lệ đáp án đúng là phương án dài nhất $\le 30\%$, không trùng `correct_option_id` 2 câu liên tiếp, không lọt thuật ngữ vượt cấp, đủ `correct_option_id` trong `question_payload` và `explanation_markdown` trong `grading_key_payload`.
 
 ### Bước 4: Nạp Tự Động Vào Database
 Chạy script seed:
@@ -149,8 +151,9 @@ Chạy script seed:
 node .agents/skills/keithley-chemistry/scripts/seed_keithley_chemistry.js
 ```
 
-### Bước 5: Build & Push Git
-1. `npm --prefix frontend run build`
-2. `git add frontend/ .agents/ .opencode/ .claude/`
-3. `git commit -m "feat(chem9): add mission for Keithley Lake on <date>"`
-4. `git push origin main`
+### Bước 5: Kiểm Tra Static JS, Build & Push Git
+1. Nếu có Web Studio, chạy `node --check frontend/public/lectures/chem9-<slug>/app.js` (vì `next build` không kiểm tra lỗi JS trong `public/`).
+2. `npm --prefix frontend run build`
+3. `git add frontend/ backend/ .agents/ .opencode/`
+4. `git commit -m "feat(chem9): add mission for Keithley Lake on <date>"`
+5. `git push origin main`

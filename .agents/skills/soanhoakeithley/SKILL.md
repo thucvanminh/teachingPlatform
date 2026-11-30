@@ -21,16 +21,16 @@ Thực hiện quy trình tạo bài giảng và bài tập Hóa học theo đún
    - Đọc trực tiếp các file PDF trong thư mục `PDF_of_documents/` ở thư mục gốc của dự án:
      + `PDF_of_documents/SGK-KHTN-Lop-9.pdf`
      + `PDF_of_documents/SBT_KHTN_Lop_9.pdf`
-   - Dùng `pdftotext -f <trang_dau> -l <trang_cuoi>` để trích xuất lý thuyết, phương trình hóa học và bài tập.
+   - **Dùng `pdftoppm` + Vision làm đường chính:** Hai file KHTN 9 là bản scan không có text layer (`pdftotext` ra trang trắng). Xuất ảnh PNG `pdftoppm -png -r 150 -f <trang_dau> -l <trang_cuoi> PDF_of_documents/<file.pdf> /tmp/opencode/page` và đọc trực tiếp bằng `read` (lưu ý trang PDF lệch +1/+2 so với số trang in góc sách).
    - Dùng **MCPs (Firecrawl, WebSearch)** để tra cứu các ứng dụng thực tế về điều chế, công nghiệp hóa chất, khai khoáng vũ trụ.
-   - **Giới hạn nội dung đúng với bài học, không quá khó:** Bám sát chuẩn SGK KHTN 9.
+   - **Giới hạn nội dung & Term Scope Guard:** Bám sát chuẩn SGK KHTN 9, không để lọt thuật ngữ vượt cấp (*resol/resite*, *ethylic alcohol*, *copolymer*...); đối chiếu từ điển chuẩn tại `chemistry_standards.md`.
 2. **Xác định chế độ (Mode):**
    - Chỉ có bài tập (`EXERCISE_ONLY`)
-   - Cả bài giảng và bài tập (`BOTH`)
+   - Cả bài giảng và bài tập (`BOTH`): Bài giảng Markdown tóm gọn tối đa kèm link Interactive Web Studio 5 Sector tại `frontend/public/lectures/chem9-<slug>/` (không đưa link HTML vào `lecture_attachments`) + Bộ 25–30 câu hỏi 90 phút.
    - Chỉ có bài giảng (`LECTURE_ONLY`)
-3. **Biên soạn nội dung 100% Pure English (Chủ đề Vũ Trụ):**
-   - 25 - 30 câu hỏi theo 8 Phân Khu Hành Tinh (Mercury $\to$ Neptune), thời lượng 90 phút.
-   - **Chống bẫy đáp án dài nhất:** Trong các câu hỏi trắc nghiệm lý thuyết, **không phải lúc nào đáp án dài nhất cũng là đáp án đúng** (4 phương án A, B, C, D phải có độ dài tương đương hoặc đáp án đúng phân bổ ngẫu nhiên ngắn/vừa/dài, ngăn học sinh đoán mò).
-   - **BẮT BUỘC:** Có `correct_option_id` trong `question_payload` để kích hoạt còi báo lỗi (Buzzer), âm chuông (Chime), và animation rung lắc.
-4. **Nạp dữ liệu vào Database:** Chạy `.agents/skills/keithley-chemistry/scripts/seed_keithley_chemistry.js`.
-5. **Build & Push Git:** Kiểm tra build Next.js, commit & push lên `main` để Vercel cập nhật bài học ngay lập tức.
+3. **Biên soạn nội dung 100% Pure English (Chủ đề Vũ Trụ) & Quality Gate:**
+   - Có thể chia song song cho 3 `worker` (1 worker dựng Web Studio; 2 worker soạn Q1–Q15 & Q16–Q30 theo 8 Phân Khu Hành Tinh Mercury $\to$ Neptune) và chạy script **Quality Gate** kiểm tra trước khi seed.
+   - **Chống bẫy đáp án dài nhất:** Trong các câu hỏi trắc nghiệm lý thuyết, **không phải lúc nào đáp án dài nhất cũng là đáp án đúng** (4 phương án A, B, C, D phải có độ dài tương đương hoặc phân bổ ngẫu nhiên ngắn/vừa/dài, tỷ lệ đáp án dài nhất $\le 30\%$).
+   - **BẮT BUỘC:** Có `correct_option_id` trong `question_payload` (để kích hoạt Buzzer, Chime, và animation rung lắc) VÀ `explanation_markdown` trong `grading_key_payload` (để trang `/student/results/[id]` hiển thị giải thích chi tiết).
+4. **Nạp dữ liệu vào Database:** Chạy `.agents/skills/keithley-chemistry/scripts/seed_keithley_chemistry.js` (hoặc script seed riêng theo ngày).
+5. **Kiểm tra Static JS, Build & Push Git:** Nếu có Web Studio, chạy `node --check frontend/public/lectures/chem9-<slug>/app.js`, sau đó chạy `npm --prefix frontend run build`, commit & push lên `main` để Vercel cập nhật ngay lập tức.
