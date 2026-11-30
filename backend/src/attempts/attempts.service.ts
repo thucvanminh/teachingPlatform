@@ -84,6 +84,43 @@ export class AttemptsService {
     return attempt;
   }
 
+  async retakeAttempt(attemptId: string, studentId: string) {
+    const attempt = await this.prisma.assessment_attempts.findUnique({
+      where: { id: attemptId },
+    });
+
+    if (!attempt) {
+      throw new NotFoundException('Không tìm thấy lượt làm bài');
+    }
+
+    if (attempt.student_id !== studentId) {
+      throw new ForbiddenException('Bạn không có quyền làm lại bài tập này');
+    }
+
+    return this.prisma.$transaction(async (tx) => {
+      await tx.student_answers.deleteMany({
+        where: { attempt_id: attemptId },
+      });
+
+      return tx.assessment_attempts.update({
+        where: { id: attemptId },
+        data: {
+          status: attempt_status.IN_PROGRESS,
+          started_at: new Date(),
+          submitted_at: null,
+          time_spent_seconds: 0,
+          is_overtime: false,
+          auto_score: 0,
+          manual_score: 0,
+          total_score: 0,
+          overall_feedback: null,
+          graded_by: null,
+          graded_at: null,
+        },
+      });
+    });
+  }
+
   async submitAttempt(dto: SubmitAttemptDto, studentId: string) {
     const attempt = await this.prisma.assessment_attempts.findUnique({
       where: { id: dto.attemptId },

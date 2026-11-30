@@ -25,6 +25,16 @@ export class AttemptsController {
     return this.attemptsService.startAttempt(attemptId, studentId);
   }
 
+  @Post(':id/retake')
+  @Roles(user_role.STUDENT)
+  @ApiOperation({ summary: 'Làm lại bài tập đã nộp (reset lượt làm bài và xóa câu trả lời cũ)' })
+  async retakeAttempt(
+    @Param('id') attemptId: string,
+    @CurrentUser('id') studentId: string,
+  ) {
+    return this.attemptsService.retakeAttempt(attemptId, studentId);
+  }
+
   @Post('submit')
   @Roles(user_role.STUDENT)
   @ApiOperation({ summary: 'Nộp bài làm (Tự động chấm trắc nghiệm & lưu bài làm tự luận)' })

@@ -104,6 +104,10 @@ export const api = {
     request<any>(`/attempts/${id}/start`, {
       method: 'POST',
     }),
+  retakeAttempt: (id: string) =>
+    request<any>(`/attempts/${id}/retake`, {
+      method: 'POST',
+    }),
   submitAttempt: (data: { attemptId: string; answers: any[]; timeSpentSeconds: number }) =>
     request<any>('/attempts/submit', {
       method: 'POST',

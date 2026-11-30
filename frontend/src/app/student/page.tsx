@@ -39,6 +39,7 @@ import {
   ArrowUpRight,
   Check,
   Compass,
+  RotateCcw,
 } from 'lucide-react';
 
 function formatAssignmentDate(dateStr: string): string {
@@ -63,6 +64,23 @@ export default function StudentDashboard() {
   const [loading, setLoading] = useState(true);
   const [activeLectureAssignment, setActiveLectureAssignment] = useState<any>(null);
   const [lectureViewMode, setLectureViewMode] = useState<'interactive' | 'briefing'>('interactive');
+  const [retakingAttemptId, setRetakingAttemptId] = useState<string | null>(null);
+
+  const handleRetakeAttempt = async (attemptId: string, isCosmicUi = false) => {
+    if (retakingAttemptId) return;
+    const msg = isCosmicUi
+      ? 'Restart this mission from scratch? Your previous score and answers will be cleared.'
+      : 'Bạn có chắc muốn làm lại bài này từ đầu? Điểm và câu trả lời cũ của lượt trước sẽ được đặt lại.';
+    if (!window.confirm(msg)) return;
+    setRetakingAttemptId(attemptId);
+    try {
+      await api.retakeAttempt(attemptId);
+      router.push(`/student/mission/${attemptId}`);
+    } catch (e: any) {
+      alert(e.message || (isCosmicUi ? 'Failed to restart mission' : 'Không thể đặt lại lượt làm bài'));
+      setRetakingAttemptId(null);
+    }
+  };
 
   useEffect(() => {
     const currentUser = getUser();
@@ -510,21 +528,45 @@ export default function StudentDashboard() {
 
                                     <div className="mt-6 pt-4 border-t border-slate-800">
                                       {inSessionAttempt.status === 'GRADED' ? (
-                                        <Link
-                                          href={`/student/results/${inSessionAttempt.id}`}
-                                          className="w-full py-2.5 px-4 rounded-xl bg-emerald-600/30 hover:bg-emerald-600/40 border border-emerald-500/50 text-emerald-300 text-sm font-semibold flex items-center justify-center space-x-2 transition"
-                                        >
-                                          <span>View Detailed Graded Review</span>
-                                          <ExternalLink className="w-4 h-4" />
-                                        </Link>
+                                        <div className="flex gap-2">
+                                          <Link
+                                            href={`/student/results/${inSessionAttempt.id}`}
+                                            className="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600/30 hover:bg-emerald-600/40 border border-emerald-500/50 text-emerald-300 text-sm font-semibold flex items-center justify-center space-x-2 transition"
+                                          >
+                                            <span>View Review</span>
+                                            <ExternalLink className="w-4 h-4" />
+                                          </Link>
+                                          <button
+                                            type="button"
+                                            onClick={() => handleRetakeAttempt(inSessionAttempt.id, true)}
+                                            disabled={retakingAttemptId === inSessionAttempt.id}
+                                            className="py-2.5 px-3.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 text-sm font-semibold flex items-center justify-center space-x-1.5 transition disabled:opacity-50"
+                                            title="Retake Mission"
+                                          >
+                                            <RotateCcw className={`w-4 h-4 ${retakingAttemptId === inSessionAttempt.id ? 'animate-spin' : ''}`} />
+                                            <span>{retakingAttemptId === inSessionAttempt.id ? 'Reset...' : 'Retake'}</span>
+                                          </button>
+                                        </div>
                                       ) : inSessionAttempt.status === 'SUBMITTED' ? (
-                                        <Link
-                                          href={`/student/results/${inSessionAttempt.id}`}
-                                          className="w-full py-2.5 px-4 rounded-xl bg-amber-600/20 hover:bg-amber-600/30 border border-amber-500/40 text-amber-300 text-sm font-semibold flex items-center justify-center space-x-2 transition"
-                                        >
-                                          <span>View Submission Debrief ({inSessionAttempt._count?.student_answers ?? inSessionAttempt.student_answers?.length ?? 0}/{inSessionAttempt.assessments?._count?.questions ?? 0} solved)</span>
-                                          <ExternalLink className="w-4 h-4" />
-                                        </Link>
+                                        <div className="flex gap-2">
+                                          <Link
+                                            href={`/student/results/${inSessionAttempt.id}`}
+                                            className="flex-1 py-2.5 px-3 rounded-xl bg-amber-600/20 hover:bg-amber-600/30 border border-amber-500/40 text-amber-300 text-sm font-semibold flex items-center justify-center space-x-2 transition"
+                                          >
+                                            <span>Debrief ({inSessionAttempt._count?.student_answers ?? inSessionAttempt.student_answers?.length ?? 0}/{inSessionAttempt.assessments?._count?.questions ?? 0})</span>
+                                            <ExternalLink className="w-4 h-4" />
+                                          </Link>
+                                          <button
+                                            type="button"
+                                            onClick={() => handleRetakeAttempt(inSessionAttempt.id, true)}
+                                            disabled={retakingAttemptId === inSessionAttempt.id}
+                                            className="py-2.5 px-3.5 rounded-xl bg-cyan-600/25 hover:bg-cyan-600/35 border border-cyan-400/50 text-cyan-200 text-sm font-semibold flex items-center justify-center space-x-1.5 transition disabled:opacity-50"
+                                            title="Retake Mission"
+                                          >
+                                            <RotateCcw className={`w-4 h-4 ${retakingAttemptId === inSessionAttempt.id ? 'animate-spin' : ''}`} />
+                                            <span>{retakingAttemptId === inSessionAttempt.id ? 'Reset...' : 'Retake'}</span>
+                                          </button>
+                                        </div>
                                       ) : (
                                         <Link
                                           href={`/student/mission/${inSessionAttempt.id}`}
@@ -633,21 +675,45 @@ export default function StudentDashboard() {
 
                                     <div className="mt-6 pt-4 border-t border-slate-800">
                                       {homeworkAttempt.status === 'GRADED' ? (
-                                        <Link
-                                          href={`/student/results/${homeworkAttempt.id}`}
-                                          className="w-full py-2.5 px-4 rounded-xl bg-emerald-600/30 hover:bg-emerald-600/40 border border-emerald-500/50 text-emerald-300 text-sm font-semibold flex items-center justify-center space-x-2 transition"
-                                        >
-                                          <span>View Graded Homework</span>
-                                          <ExternalLink className="w-4 h-4" />
-                                        </Link>
+                                        <div className="flex gap-2">
+                                          <Link
+                                            href={`/student/results/${homeworkAttempt.id}`}
+                                            className="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600/30 hover:bg-emerald-600/40 border border-emerald-500/50 text-emerald-300 text-sm font-semibold flex items-center justify-center space-x-2 transition"
+                                          >
+                                            <span>View Review</span>
+                                            <ExternalLink className="w-4 h-4" />
+                                          </Link>
+                                          <button
+                                            type="button"
+                                            onClick={() => handleRetakeAttempt(homeworkAttempt.id, true)}
+                                            disabled={retakingAttemptId === homeworkAttempt.id}
+                                            className="py-2.5 px-3.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 text-sm font-semibold flex items-center justify-center space-x-1.5 transition disabled:opacity-50"
+                                            title="Retake Homework"
+                                          >
+                                            <RotateCcw className={`w-4 h-4 ${retakingAttemptId === homeworkAttempt.id ? 'animate-spin' : ''}`} />
+                                            <span>{retakingAttemptId === homeworkAttempt.id ? 'Reset...' : 'Retake'}</span>
+                                          </button>
+                                        </div>
                                       ) : homeworkAttempt.status === 'SUBMITTED' ? (
-                                        <Link
-                                          href={`/student/results/${homeworkAttempt.id}`}
-                                          className="w-full py-2.5 px-4 rounded-xl bg-amber-600/20 hover:bg-amber-600/30 border border-amber-500/40 text-amber-300 text-sm font-semibold flex items-center justify-center space-x-2 transition"
-                                        >
-                                          <span>View Homework Debrief ({homeworkAttempt._count?.student_answers ?? homeworkAttempt.student_answers?.length ?? 0}/{homeworkAttempt.assessments?._count?.questions ?? 0} solved)</span>
-                                          <ExternalLink className="w-4 h-4" />
-                                        </Link>
+                                        <div className="flex gap-2">
+                                          <Link
+                                            href={`/student/results/${homeworkAttempt.id}`}
+                                            className="flex-1 py-2.5 px-3 rounded-xl bg-amber-600/20 hover:bg-amber-600/30 border border-amber-500/40 text-amber-300 text-sm font-semibold flex items-center justify-center space-x-2 transition"
+                                          >
+                                            <span>Debrief ({homeworkAttempt._count?.student_answers ?? homeworkAttempt.student_answers?.length ?? 0}/{homeworkAttempt.assessments?._count?.questions ?? 0})</span>
+                                            <ExternalLink className="w-4 h-4" />
+                                          </Link>
+                                          <button
+                                            type="button"
+                                            onClick={() => handleRetakeAttempt(homeworkAttempt.id, true)}
+                                            disabled={retakingAttemptId === homeworkAttempt.id}
+                                            className="py-2.5 px-3.5 rounded-xl bg-purple-600/30 hover:bg-purple-600/40 border border-purple-400/50 text-purple-200 text-sm font-semibold flex items-center justify-center space-x-1.5 transition disabled:opacity-50"
+                                            title="Retake Homework"
+                                          >
+                                            <RotateCcw className={`w-4 h-4 ${retakingAttemptId === homeworkAttempt.id ? 'animate-spin' : ''}`} />
+                                            <span>{retakingAttemptId === homeworkAttempt.id ? 'Reset...' : 'Retake'}</span>
+                                          </button>
+                                        </div>
                                       ) : (
                                         <Link
                                           href={`/student/mission/${homeworkAttempt.id}`}
@@ -1014,16 +1080,34 @@ export default function StudentDashboard() {
                                     </div>
                                   )}
                                 </div>
-                                <Link
-                                  href={att.status === 'GRADED' || att.status === 'SUBMITTED' ? `/student/results/${att.id}` : `/student/mission/${att.id}`}
-                                  className="mt-6 block w-full py-3.5 text-center bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-extrabold text-base rounded-2xl shadow-[0_4px_0_#be185d] active:translate-y-1 transition"
-                                >
-                                  {att.status === 'GRADED'
-                                    ? `Xem Lại Bài Làm (${answeredCount}/${totalQuestions} câu) ⭐`
-                                    : att.status === 'SUBMITTED'
-                                    ? `Xem Lại Bài Đã Nộp (${answeredCount}/${totalQuestions} câu) 🌟`
-                                    : 'Bắt Đầu Làm Bài Tập Ngay! 🚀'}
-                                </Link>
+                                {att.status === 'GRADED' || att.status === 'SUBMITTED' ? (
+                                  <div className="mt-6 flex flex-col sm:flex-row gap-2.5">
+                                    <Link
+                                      href={`/student/results/${att.id}`}
+                                      className="flex-1 py-3.5 px-4 text-center bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-extrabold text-sm sm:text-base rounded-2xl shadow-[0_4px_0_#be185d] active:translate-y-1 transition"
+                                    >
+                                      {att.status === 'GRADED'
+                                        ? `Xem Lại (${answeredCount}/${totalQuestions}) ⭐`
+                                        : `Xem Bài Nộp (${answeredCount}/${totalQuestions}) 🌟`}
+                                    </Link>
+                                    <button
+                                      type="button"
+                                      onClick={() => handleRetakeAttempt(att.id, false)}
+                                      disabled={retakingAttemptId === att.id}
+                                      className="py-3.5 px-4 text-center bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-500 hover:to-orange-500 text-slate-900 font-extrabold text-sm sm:text-base rounded-2xl shadow-[0_4px_0_#c2410c] active:translate-y-1 transition flex items-center justify-center gap-1.5 disabled:opacity-60"
+                                    >
+                                      <RotateCcw className={`w-4 h-4 ${retakingAttemptId === att.id ? 'animate-spin' : ''}`} />
+                                      <span>{retakingAttemptId === att.id ? 'Đang tạo...' : 'Làm Lại 🔄'}</span>
+                                    </button>
+                                  </div>
+                                ) : (
+                                  <Link
+                                    href={`/student/mission/${att.id}`}
+                                    className="mt-6 block w-full py-3.5 text-center bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-extrabold text-base rounded-2xl shadow-[0_4px_0_#be185d] active:translate-y-1 transition"
+                                  >
+                                    Bắt Đầu Làm Bài Tập Ngay! 🚀
+                                  </Link>
+                                )}
                               </div>
                             );
                           })}
@@ -1591,19 +1675,41 @@ export default function StudentDashboard() {
 
                                 <div className="mt-5 pt-3 border-t border-slate-100">
                                   {isGraded ? (
-                                    <Link
-                                      href={`/student/results/${att.id}`}
-                                      className="block w-full py-2.5 px-4 text-center bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs sm:text-sm rounded-xl transition-all duration-150 active:scale-[0.98]"
-                                    >
-                                      Xem Kết Quả: {att.total_score}đ ({answeredCount}/{totalQuestions} câu)
-                                    </Link>
+                                    <div className="flex gap-2">
+                                      <Link
+                                        href={`/student/results/${att.id}`}
+                                        className="flex-1 py-2.5 px-3 text-center bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs sm:text-sm rounded-xl transition-all duration-150 active:scale-[0.98]"
+                                      >
+                                        Xem Kết Quả: {att.total_score}đ ({answeredCount}/{totalQuestions})
+                                      </Link>
+                                      <button
+                                        type="button"
+                                        onClick={() => handleRetakeAttempt(att.id, false)}
+                                        disabled={retakingAttemptId === att.id}
+                                        className="py-2.5 px-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm rounded-xl transition-all duration-150 active:scale-[0.98] inline-flex items-center justify-center gap-1.5 disabled:opacity-60"
+                                      >
+                                        <RotateCcw className={`w-3.5 h-3.5 ${retakingAttemptId === att.id ? 'animate-spin' : ''}`} />
+                                        <span>{retakingAttemptId === att.id ? 'Đặt lại...' : 'Làm lại'}</span>
+                                      </button>
+                                    </div>
                                   ) : isSubmitted ? (
-                                    <Link
-                                      href={`/student/results/${att.id}`}
-                                      className="block w-full py-2.5 px-4 text-center bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-bold text-xs sm:text-sm rounded-xl transition-all duration-150 active:scale-[0.98]"
-                                    >
-                                      Đã nộp bài ({answeredCount}/{totalQuestions} câu) • Xem lại
-                                    </Link>
+                                    <div className="flex gap-2">
+                                      <Link
+                                        href={`/student/results/${att.id}`}
+                                        className="flex-1 py-2.5 px-3 text-center bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-bold text-xs sm:text-sm rounded-xl transition-all duration-150 active:scale-[0.98]"
+                                      >
+                                        Đã nộp ({answeredCount}/{totalQuestions}) • Xem lại
+                                      </Link>
+                                      <button
+                                        type="button"
+                                        onClick={() => handleRetakeAttempt(att.id, false)}
+                                        disabled={retakingAttemptId === att.id}
+                                        className="py-2.5 px-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm rounded-xl transition-all duration-150 active:scale-[0.98] inline-flex items-center justify-center gap-1.5 disabled:opacity-60"
+                                      >
+                                        <RotateCcw className={`w-3.5 h-3.5 ${retakingAttemptId === att.id ? 'animate-spin' : ''}`} />
+                                        <span>{retakingAttemptId === att.id ? 'Đặt lại...' : 'Làm lại'}</span>
+                                      </button>
+                                    </div>
                                   ) : (
                                     <Link
                                       href={`/student/mission/${att.id}`}

@@ -24,6 +24,7 @@ import {
   Quote,
   HelpCircle,
   GraduationCap,
+  RotateCcw,
 } from 'lucide-react';
 
 export default function StudentResultPage({ params }: { params: Promise<{ id: string }> }) {
@@ -33,6 +34,7 @@ export default function StudentResultPage({ params }: { params: Promise<{ id: st
 
   const [attempt, setAttempt] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const [retaking, setRetaking] = useState(false);
   const [filter, setFilter] = useState<'ALL' | 'WRONG' | 'CORRECT' | 'UNANSWERED'>('ALL');
 
   useEffect(() => {
@@ -97,6 +99,23 @@ export default function StudentResultPage({ params }: { params: Promise<{ id: st
   };
 
   const rating = getGradeRating(attempt.total_score, maxScore);
+  const canRetake = user?.role === 'STUDENT' && (attempt?.status === 'SUBMITTED' || attempt?.status === 'GRADED');
+
+  const handleRetake = async () => {
+    if (retaking) return;
+    const msg = isCosmic
+      ? 'Restart this mission from scratch? Your previous score and answers for this mission will be cleared.'
+      : 'Bạn có chắc muốn làm lại bài này từ đầu? Điểm và câu trả lời cũ của lượt trước sẽ được đặt lại.';
+    if (!window.confirm(msg)) return;
+    setRetaking(true);
+    try {
+      await api.retakeAttempt(attemptId);
+      router.push(`/student/mission/${attemptId}`);
+    } catch (e: any) {
+      alert(e.message || (isCosmic ? 'Failed to restart mission' : 'Không thể đặt lại lượt làm bài'));
+      setRetaking(false);
+    }
+  };
 
   const displayedQuestions = questions.filter((q: any) => {
     const ans = answersMap.get(q.id);
@@ -113,13 +132,26 @@ export default function StudentResultPage({ params }: { params: Promise<{ id: st
     return (
       <SpaceBackground>
         <div className="max-w-4xl mx-auto px-4 py-10">
-          <button
-            onClick={() => router.push('/student')}
-            className="flex items-center space-x-2 text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition mb-6"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Back to Mission Control</span>
-          </button>
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <button
+              onClick={() => router.push('/student')}
+              className="flex items-center space-x-2 text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Back to Mission Control</span>
+            </button>
+
+            {canRetake && (
+              <button
+                onClick={handleRetake}
+                disabled={retaking}
+                className="flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 shadow-[0_0_18px_rgba(245,158,11,0.35)] transition disabled:opacity-60"
+              >
+                <RotateCcw className={`w-3.5 h-3.5 ${retaking ? 'animate-spin' : ''}`} />
+                <span>{retaking ? 'Resetting Flight...' : 'Retake Mission'}</span>
+              </button>
+            )}
+          </div>
 
           {/* Score Banner */}
           <div className="p-8 rounded-3xl bg-gradient-to-r from-slate-900/90 via-slate-900/95 to-slate-900/90 border border-cyan-500/40 backdrop-blur-xl shadow-[0_0_35px_rgba(6,182,212,0.2)] mb-10 flex flex-col sm:flex-row items-center justify-between gap-6">
@@ -283,9 +315,21 @@ export default function StudentResultPage({ params }: { params: Promise<{ id: st
             <span>Về Bảng Điều Khiển</span>
           </button>
 
-          <span className="text-xs font-bold text-slate-800 bg-white px-3.5 py-1.5 rounded-full border-2 border-slate-300 shadow-2xs">
-            Học sinh: <strong className="text-slate-950">{studentName}</strong>
-          </span>
+          <div className="flex items-center gap-2">
+            {canRetake && (
+              <button
+                onClick={handleRetake}
+                disabled={retaking}
+                className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-xl transition shadow-xs disabled:opacity-60"
+              >
+                <RotateCcw className={`w-4 h-4 ${retaking ? 'animate-spin' : ''}`} />
+                <span>{retaking ? 'Đang đặt lại...' : 'Làm Lại Bài Này'}</span>
+              </button>
+            )}
+            <span className="text-xs font-bold text-slate-800 bg-white px-3.5 py-1.5 rounded-full border-2 border-slate-300 shadow-2xs">
+              Học sinh: <strong className="text-slate-950">{studentName}</strong>
+            </span>
+          </div>
         </div>
 
         {/* =========================================================
