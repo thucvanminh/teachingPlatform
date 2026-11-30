@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orbital Polymer Lab: Lesson 32 Telemetry</title>
+
+  <!-- KaTeX for High-Contrast Chemical Equations -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Three.js & OrbitControls for Interactive 3D Molecular Viewer -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="starfieldCanvas"></canvas>
+  <canvas id="confettiCanvas" class="canvas-confetti"></canvas>
+
+  <div class="app-container">
+    <!-- Sci-Fi Orbital Header -->
+    <header class="station-header">
+      <div class="header-left">
+        <div class="status-badge">
+          <span class="pulse-dot"></span>
+          <span>ORBITAL POLYMER LAB &bull; LESSON 32 TELEMETRY ACTIVE</span>
+        </div>
+        <h1 class="header-title">
+          <span class="gradient-text">POLYMER: MONOMERS, CHAINS &amp; MATERIALS</span>
+          <span class="sub-title">STRUCTURES, POLYMERIZATION REACTOR, PLASTICS / FIBERS / RUBBER / COMPOSITES &amp; 5R ECO-MISSION</span>
+        </h1>
+      </div>
+      <div class="header-right">
+        <div class="cadet-badge">
+          <span class="badge-role">Astronaut Cadet</span>
+          <span class="badge-name">Keithley Lake &bull; Chem 9</span>
+        </div>
+        <button id="soundToggleBtn" class="control-btn" title="Toggle Sound">
+          <span id="soundIcon">🔊</span> Sound
+        </button>
+      </div>
+    </header>
+
+    <!-- Sector Navigation Bar -->
+    <nav class="sector-nav">
+      <button class="nav-tab active" data-sector="sector1">
+        <span class="tab-icon">🧬</span>
+        <span class="tab-label">Sector 1: Concept &amp; 3D Chains</span>
+      </button>
+      <button class="nav-tab" data-sector="sector2">
+        <span class="tab-icon">⚗️</span>
+        <span class="tab-label">Sector 2: Reactor &amp; Properties</span>
+      </button>
+      <button class="nav-tab" data-sector="sector3">
+        <span class="tab-icon">🔬</span>
+        <span class="tab-label">Sector 3: 4 Polymer Materials Lab</span>
+      </button>
+      <button class="nav-tab" data-sector="sector4">
+        <span class="tab-icon">🌍</span>
+        <span class="tab-label">Sector 4: PE &amp; 5R Eco-Mission</span>
+      </button>
+      <button class="nav-tab" data-sector="sector5">
+        <span class="tab-icon">⚡</span>
+        <span class="tab-label">Sector 5: Flight Readiness Quiz</span>
+      </button>
+    </nav>
+
+    <main class="main-content">
+
+      <!-- ============================================== -->
+      <!-- SECTOR 1: CONCEPT & 3D CHAINS                  -->
+      <!-- ============================================== -->
+      <section id="sector1" class="sector-pane active">
+        <div class="pane-grid">
+          <!-- Left: 3D Molecular Viewer -->
+          <div class="card glass-card">
+            <div class="card-header">
+              <div class="header-badge-row">
+                <span class="tag cyan">Three.js 3D Blueprint</span>
+                <span id="moleculeMassBadge" class="molar-mass-badge">Tens of thousands – Millions amu</span>
+              </div>
+              <h3 id="moleculeTitle">Polyethylene (PE) Chain &bull; Linear Unbranched Macromolecule</h3>
+            </div>
+            <p class="card-desc" id="moleculeFormulaDesc">
+              Repeating unit: <strong>$(-\text{CH}_2-\text{CH}_2-)_n$</strong> &bull; Monomer: <strong>Ethylene ($\text{CH}_2=\text{CH}_2$)</strong>
+            </p>
+
+            <div class="molecule-3d-wrapper">
+              <div class="molecule-3d-toolbar">
+                <div class="model-badge">
+                  <span class="pulse-dot"></span>
+                  <span id="currentModelLabel">Polyethylene (PE) Linear Chain</span>
+                </div>
+                <div class="model-actions">
+                  <button class="tool-btn active" data-model="pe">PE Chain</button>
+                  <button class="tool-btn" data-model="pp">PP Chain</button>
+                  <button class="tool-btn" data-model="network">3D Network</button>
+                  <button id="toggle3dRotateBtn" class="tool-btn active">Auto-Rotate</button>
+                </div>
+              </div>
+
+              <div id="molecule3dCanvasContainer" class="molecule-3d-container">
+                <div class="canvas-hint">Drag to rotate 360&deg; &bull; Scroll to zoom &bull; Amber links = Polymer backbone / bridges</div>
+              </div>
+            </div>
+
+            <div class="callout-box">
+              <span class="callout-icon">🔗</span>
+              <div>
+                <strong>Monomer vs. Polymer:</strong> Monomers are small reactant molecules containing reactive double bonds (e.g., $\text{CH}_2=\text{CH}_2$). During polymerization, thousands of units link into giant macromolecules with degree of polymerization $n$.
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Concise SGK Concept Summary -->
+          <div class="card glass-card">
+            <div class="card-header">
+              <span class="tag emerald">SGK Concept Summary</span>
+              <h3>What Is a Polymer? (KHTN 9 Core Facts)</h3>
+            </div>
+            <p class="card-desc">
+              Essential foundational definitions and classifications (SGK Lesson 32 pp. 141–142).
+            </p>
+
+            <div class="callout-box emerald">
+              <span class="callout-icon">📘</span>
+              <div>
+                <strong>Scientific Definition:</strong> Polymers are compounds of <strong>very large molecular mass</strong> ($10^4$ to $10^6\text{ amu}$ or more), composed of many <strong>repeating units</strong> (elementary links) joined together chemically.
+              </div>
+            </div>
+
+            <table class="telemetry-table">
+              <thead>
+                <tr>
+                  <th>Polymer Name</th>
+                  <th>Monomer Molecule</th>
+                  <th>Repeating Unit Link</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Polyethylene (PE)</strong></td>
+                  <td>$\text{CH}_2=\text{CH}_2$</td>
+                  <td>$-\text{CH}_2-\text{CH}_2-$</td>
+                </tr>
+                <tr>
+                  <td><strong>Polypropylene (PP)</strong></td>
+                  <td>$\text{CH}_2=\text{CH}-\text{CH}_3$</td>
+                  <td>$-\text{CH}_2-\text{CH}(\text{CH}_3)-$</td>
+                </tr>
+                <tr>
+                  <td><strong>Poly(vinyl chloride) (PVC)</strong></td>
+                  <td>$\text{CH}_2=\text{CH}-\text{Cl}$</td>
+                  <td>$-\text{CH}_2-\text{CH}(\text{Cl})-$</td>
+                </tr>
+                <tr>
+                  <td><strong>Teflon (PTFE)</strong></td>
+                  <td>$\text{CF}_2=\text{CF}_2$</td>
+                  <td>$-\text{CF}_2-\text{CF}_2-$</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="callout-box amber">
+              <span class="callout-icon">🧬</span>
+              <div>
+                <strong>3 Chain Structures:</strong>
+                <ul style="margin-left:1.25rem; margin-top:0.25rem; line-height:1.45;">
+                  <li><strong>Unbranched Chains:</strong> Linear chains such as amylose in starch, cellulose, and polyethylene.</li>
+                  <li><strong>Branched Chains:</strong> Chains with side branches such as amylopectin and glycogen.</li>
+                  <li><strong>3D Spatial Network:</strong> Polymer chains cross-linked by chemical bridges (e.g., vulcanized rubber, bakelite).</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="callout-box purple">
+              <span class="callout-icon">🌱</span>
+              <div>
+                <strong>2 Origins of Polymers:</strong>
+                <ul style="margin-left:1.25rem; margin-top:0.25rem; line-height:1.45;">
+                  <li><strong>Natural:</strong> Starch, cellulose, natural silk, wool, and natural rubber.</li>
+                  <li><strong>Synthetic:</strong> Man-made in chemical reactors, such as PE, PP, PVC, Teflon, and nylon.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- SECTOR 2: REACTOR & PROPERTIES                 -->
+      <!-- ============================================== -->
+      <section id="sector2" class="sector-pane">
+        <div class="pane-grid">
+          <!-- Left: Polymerization Reactor & Yield Calculator -->
+          <div class="card glass-card">
+            <div class="card-header">
+              <div class="header-badge-row">
+                <span class="tag cyan">Addition Polymerization</span>
+                <span class="molar-mass-badge">SBT 32.11 Reactor Model</span>
+              </div>
+              <h3>Orbital Polymerization Reactor</h3>
+            </div>
+            <p class="card-desc">
+              Select a monomer feedstock to observe addition polymerization and compute manufacturing yields.
+            </p>
+
+            <!-- Monomer Feedstock Selector -->
+            <div class="sample-selector">
+              <button class="sample-pill active" data-monomer="pe">🟢 Ethylene (PE)</button>
+              <button class="sample-pill" data-monomer="pp">🟣 Propylene (PP)</button>
+              <button class="sample-pill" data-monomer="pvc">🔵 Vinyl Chloride (PVC)</button>
+              <button class="sample-pill" data-monomer="ptfe">🟡 Tetrafluoroethylene (PTFE)</button>
+            </div>
+
+            <div class="callout-box purple">
+              <span class="callout-icon">⚗️</span>
+              <div id="reactorEquationDisplay" style="width:100%; overflow-x:auto;">
+                $$n\text{CH}_2=\text{CH}_2 \xrightarrow{t^\circ, p, \text{cat.}} (-\text{CH}_2-\text{CH}_2-)_n$$
+              </div>
+            </div>
+
+            <!-- Animated Reactor Stage -->
+            <div class="reactor-chamber">
+              <div class="monomer-flow-track" id="reactorTrack">
+                <span class="monomer-unit-badge">CH₂=CH₂</span>
+                <span class="chain-connector"></span>
+                <span class="monomer-unit-badge">CH₂=CH₂</span>
+                <span class="chain-connector"></span>
+                <span class="monomer-unit-badge">CH₂=CH₂</span>
+                <span class="chain-connector"></span>
+                <span class="monomer-unit-badge">CH₂=CH₂</span>
+              </div>
+              <div id="reactorStatusText" style="font-size:0.8rem; color:var(--text-muted);">
+                State: Monomer gas under pressure. Click "Run Polymerization" below.
+              </div>
+            </div>
+
+            <div style="display:flex; gap:0.65rem;">
+              <button id="runPolymerizeBtn" class="bench-btn" style="flex:1;">⚡ Run Addition Polymerization</button>
+              <button id="resetReactorBtn" class="control-btn">🔄 Reset</button>
+            </div>
+
+            <!-- Yield Calculator Slider (SBT 32.11) -->
+            <div class="lab-bench">
+              <div class="bench-controls">
+                <div class="control-group">
+                  <label class="control-label">
+                    <span>Monomer Feedstock Mass</span>
+                    <span id="monomerMassVal">500 kg</span>
+                  </label>
+                  <input type="range" id="monomerMassSlider" class="bench-slider" min="100" max="1000" step="50" value="500">
+                </div>
+                <div class="control-group">
+                  <label class="control-label">
+                    <span>Reaction Yield ($H$)</span>
+                    <span id="reactionYieldVal">90%</span>
+                  </label>
+                  <input type="range" id="reactionYieldSlider" class="bench-slider" min="50" max="100" step="1" value="90">
+                </div>
+              </div>
+
+              <div class="yield-display-box">
+                <div class="yield-stat">
+                  <span class="yield-stat-label">Theoretical Polymer Output</span>
+                  <span id="theoMassDisplay" class="yield-stat-val" style="color:var(--text-muted); font-size:1rem;">500 kg</span>
+                </div>
+                <div class="yield-stat" style="text-align:right;">
+                  <span class="yield-stat-label">Actual Polymer Mass ($m_{\text{actual}}$)</span>
+                  <span id="actualMassDisplay" class="yield-stat-val" style="color:var(--emerald-glow);">450 kg</span>
+                </div>
+              </div>
+              <div style="font-size:0.78rem; color:#cbd5e1; line-height:1.4;">
+                <strong>Formula:</strong> $m_{\text{polymer}} = m_{\text{monomer}} \times \frac{H}{100}$. Because matter is conserved in addition reactions, $100\%$ yield would yield equal mass!
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: General Physical Properties & Thermoplastics -->
+          <div class="card glass-card">
+            <div class="card-header">
+              <span class="tag amber">Physical Characteristics</span>
+              <h3>General Physical Properties &amp; Thermoplastics</h3>
+            </div>
+            <p class="card-desc">
+              Due to macromolecular size and intermolecular forces, polymers exhibit unique physical traits.
+            </p>
+
+            <div class="callout-box">
+              <span class="callout-icon">🧊</span>
+              <div>
+                <strong>Key Physical Properties:</strong>
+                <ul style="margin-left:1.25rem; margin-top:0.25rem; line-height:1.45;">
+                  <li><strong>Solid State:</strong> Most polymers are solid at room temperature and non-volatile.</li>
+                  <li><strong>No Sharp Melting Point:</strong> Unlike small molecules, polymers melt/soften across a broad temperature range; some decompose before melting.</li>
+                  <li><strong>Solubility:</strong> Insoluble in water; most resist common acids/bases; some dissolve in special organic solvents (e.g., polystyrene in toluene).</li>
+                  <li><strong>Insulation:</strong> Most polymers do not conduct electricity or heat.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Thermoplastic Molding Cycle Explainer -->
+            <div class="callout-box amber">
+              <span class="callout-icon">🔥</span>
+              <div>
+                <strong>Thermoplastic Molding Cycle:</strong>
+                <p style="margin-top:0.2rem; font-size:0.88rem;">
+                  Thermoplastics (like PE, PP, PVC) soften upon heating, mold into new shapes, and solidify when cooled—repeatedly without chemical breakdown!
+                </p>
+                <div class="thermal-cycle-grid">
+                  <div class="thermal-step">
+                    <span class="step-number">Step 1</span>
+                    <span class="step-title">Heat 🔥</span>
+                    <span class="step-desc">Polymer softens into pliable melt</span>
+                  </div>
+                  <div class="thermal-step">
+                    <span class="step-number">Step 2</span>
+                    <span class="step-title">Mold ⚙️</span>
+                    <span class="step-desc">Injected into precision shape mold</span>
+                  </div>
+                  <div class="thermal-step">
+                    <span class="step-number">Step 3</span>
+                    <span class="step-title">Cool ❄️</span>
+                    <span class="step-desc">Intermolecular forces lock structure</span>
+                  </div>
+                  <div class="thermal-step">
+                    <span class="step-number">Step 4</span>
+                    <span class="step-title">Solid Part 📦</span>
+                    <span class="step-desc">Durable, lightweight product formed</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="callout-box rose">
+              <span class="callout-icon">⚠️</span>
+              <div>
+                <strong>Thermoplastics vs. Thermosets:</strong> Thermoplastics melt and re-mold upon heating. Thermosets (like bakelite, vulcanized rubber) contain 3D cross-linked networks; heating chars them instead of melting!
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- SECTOR 3: 4 POLYMER MATERIALS LAB              -->
+      <!-- ============================================== -->
+      <section id="sector3" class="sector-pane">
+        <div class="pane-grid">
+          <!-- Left: Mechanical Stress Simulator -->
+          <div class="card glass-card">
+            <div class="card-header">
+              <div class="header-badge-row">
+                <span class="tag purple">Mechanical Lab</span>
+                <span class="molar-mass-badge">Deformation Telemetry</span>
+              </div>
+              <h3>4 Polymer Materials Stress Simulator</h3>
+            </div>
+            <p class="card-desc">
+              Test and compare how Plastics, Fibers, Rubber, and Composites respond to applied mechanical forces and heat.
+            </p>
+
+            <!-- Material Selector -->
+            <div class="sample-selector">
+              <button class="sample-pill active" data-mat="plastics">📦 1. Plastics (Plasticity)</button>
+              <button class="sample-pill" data-mat="fibers">🧵 2. Fibers (Tensile Drawing)</button>
+              <button class="sample-pill" data-mat="rubber">🛞 3. Rubber (Elasticity)</button>
+              <button class="sample-pill" data-mat="composite">🛡️ 4. Composite (High Strength)</button>
+            </div>
+
+            <!-- Visual Stress Stage -->
+            <div class="stress-stage">
+              <div class="clamp-track">
+                <div id="materialSampleBar" class="material-sample-bar">Plastics</div>
+              </div>
+
+              <div class="stress-readout">
+                <div class="stress-metric">
+                  <div class="stress-metric-label">Force Applied</div>
+                  <div id="forceReadout" class="stress-metric-val">0 kN</div>
+                </div>
+                <div class="stress-metric">
+                  <div class="stress-metric-label">Elongation / Strain</div>
+                  <div id="strainReadout" class="stress-metric-val">0.0%</div>
+                </div>
+                <div class="stress-metric">
+                  <div class="stress-metric-label">Mechanical Behavior</div>
+                  <div id="behaviorReadout" class="stress-metric-val" style="color:var(--amber-glow);">Resting State</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:0.65rem;">
+              <button id="applyStressBtn" class="bench-btn" style="flex:1;">⚡ Apply Force / Heat</button>
+              <button id="releaseStressBtn" class="control-btn" style="flex:1;">↩️ Release Force</button>
+            </div>
+
+            <div id="stressBehaviorFeedback" class="callout-box" style="margin:0;">
+              <span class="callout-icon">📋</span>
+              <div>
+                <strong>Plastics:</strong> Exhibit <strong>plasticity</strong>. Under heat and pressure, they deform and permanently retain the new shape after force is released.
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Concise Usage & Safety Guide -->
+          <div class="card glass-card">
+            <div class="card-header">
+              <span class="tag emerald">Material Safety &amp; Care</span>
+              <h3>4 Materials: Usage, Hazards &amp; Symbols</h3>
+            </div>
+            <p class="card-desc">
+              Safe handling protocols for household plastics, fabrics, rubber items, and aerospace composites.
+            </p>
+
+            <!-- Household Plastic Symbols -->
+            <div>
+              <strong style="font-size:0.85rem; color:#f8fafc;">Recognizing Household Plastic Symbols (SGK p. 143):</strong>
+              <div class="safety-symbols-grid">
+                <div class="symbol-card">
+                  <span class="symbol-icon">🍽️</span>
+                  <span class="symbol-label">Food Safe</span>
+                  <span class="symbol-desc">Approved for direct contact with food</span>
+                </div>
+                <div class="symbol-card">
+                  <span class="symbol-icon">〰️</span>
+                  <span class="symbol-label">Microwave Safe</span>
+                  <span class="symbol-desc">Resists microwave heating without leaching</span>
+                </div>
+                <div class="symbol-card">
+                  <span class="symbol-icon">❄️</span>
+                  <span class="symbol-label">Freezer Safe</span>
+                  <span class="symbol-desc">Will not become brittle under sub-zero cold</span>
+                </div>
+                <div class="symbol-card">
+                  <span class="symbol-icon">🚿</span>
+                  <span class="symbol-label">Dishwasher Safe</span>
+                  <span class="symbol-desc">Withstands hot wash water jets</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="callout-box amber">
+              <span class="callout-icon">🛞</span>
+              <div>
+                <strong>Rubber Handling Precautions:</strong>
+                <p style="margin-top:0.2rem; font-size:0.86rem; line-height:1.45;">
+                  Rubber exhibits high <strong>elasticity</strong>, water/air impermeability, and electrical insulation. However, keep rubber away from:
+                </p>
+                <ul style="margin-left:1.25rem; margin-top:0.2rem; font-size:0.84rem; line-height:1.4;">
+                  <li><strong>High temperatures:</strong> Softens, becomes sticky, and loses elasticity.</li>
+                  <li><strong>Direct sunlight / UV:</strong> Oxidizes rapidly, causing brittle cracks.</li>
+                  <li><strong>Gasoline, oils &amp; grease:</strong> Swells, softens, and degrades structurally.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="callout-box purple">
+              <span class="callout-icon">🛡️</span>
+              <div>
+                <strong>Composites: High-Tech Synergy:</strong> Combining a <strong>reinforcement material</strong> (glass fibers, carbon fibers, or wood flour) with a <strong>matrix polymer</strong> produces materials lighter than steel yet remarkably strong and corrosion-proof (used in aircraft wings, rocket fairings, and boat hulls).
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- SECTOR 4: PE & 5R ECO-MISSION                  -->
+      <!-- ============================================== -->
+      <section id="sector4" class="sector-pane">
+        <div class="pane-grid">
+          <!-- Left: PE Everyday Applications & Environmental Impact -->
+          <div class="card glass-card">
+            <div class="card-header">
+              <span class="tag cyan">Polyethylene (PE)</span>
+              <h3>Everyday Applications &amp; Environmental Burden</h3>
+            </div>
+            <p class="card-desc">
+              Polyethylene is the most produced synthetic polymer in human history (SGK Fig. 32.7).
+            </p>
+
+            <div class="apps-grid">
+              <div class="app-mini-card">
+                <h4>🛍️ Plastic Shopping Bags</h4>
+                <p>Thin flexible PE films offering high water resistance and low cost.</p>
+              </div>
+              <div class="app-mini-card">
+                <h4>🍱 Cling Wrap &amp; Food Films</h4>
+                <p>Safe food preservation films protecting against moisture loss.</p>
+              </div>
+              <div class="app-mini-card">
+                <h4>🧴 Bottles &amp; Containers</h4>
+                <p>HDPE bottles for milk, cleaning chemicals, and toiletries.</p>
+              </div>
+              <div class="app-mini-card">
+                <h4>🚰 Water &amp; Drainage Pipes</h4>
+                <p>Heavy-duty flexible PE pipes replacing heavy corroding metals.</p>
+              </div>
+              <div class="app-mini-card">
+                <h4>⚡ Electrical Insulation</h4>
+                <p>Insulating sheaths coating electric cables and high-voltage wires.</p>
+              </div>
+              <div class="app-mini-card">
+                <h4>🧸 Molded Toys &amp; Crates</h4>
+                <p>Impact-resistant, durable molded household goods.</p>
+              </div>
+            </div>
+
+            <div class="callout-box rose">
+              <span class="callout-icon">🚨</span>
+              <div>
+                <strong>Environmental Crisis (White Pollution):</strong>
+                <ul style="margin-left:1.25rem; margin-top:0.25rem; line-height:1.45;">
+                  <li>Synthetic plastics take <strong>hundreds of years (100–500 yrs)</strong> to degrade in nature.</li>
+                  <li>Clogs water drainage systems, causes severe soil degradation, and suffocates marine life.</li>
+                  <li>Burning waste plastic openly generates toxic dioxins, furans, and heavy greenhouse gases.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive 5R Principle Explorer -->
+          <div class="card glass-card">
+            <div class="card-header">
+              <span class="tag emerald">Environmental Protocol</span>
+              <h3>The 5R Principle Explorer (SGK Fig. 32.8)</h3>
+            </div>
+            <p class="card-desc">
+              Click each of the 5R principles to explore actions cadet Keithley can take to minimize plastic pollution.
+            </p>
+
+            <!-- 5R Buttons Grid -->
+            <div class="r-buttons-grid">
+              <button class="r-card-btn active" data-r="renew">
+                <span class="r-badge">🌱</span>
+                <span class="r-title">Renew</span>
+              </button>
+              <button class="r-card-btn" data-r="refuse">
+                <span class="r-badge">🚫</span>
+                <span class="r-title">Refuse</span>
+              </button>
+              <button class="r-card-btn" data-r="reduce">
+                <span class="r-badge">📉</span>
+                <span class="r-title">Reduce</span>
+              </button>
+              <button class="r-card-btn" data-r="reuse">
+                <span class="r-badge">🔄</span>
+                <span class="r-title">Reuse</span>
+              </button>
+              <button class="r-card-btn" data-r="recycle">
+                <span class="r-badge">♻️</span>
+                <span class="r-title">Recycle</span>
+              </button>
+            </div>
+
+            <!-- Dynamic 5R Detail Box -->
+            <div id="rDetailContainer" class="r-detail-box">
+              <div class="r-detail-header">
+                <div class="r-detail-title" id="rTitleDisplay">1. Renew (Bio-Based &amp; Renewable)</div>
+                <span class="r-directive-tag" id="rBadgeDisplay">Alternative Materials</span>
+              </div>
+              <p id="rDescDisplay" style="font-size:0.88rem; color:#e2e8f0; line-height:1.5;">
+                Replace fossil petroleum-based plastics with bio-based, compostable polymers derived from renewable biomass such as corn starch, sugarcane, or cassava.
+              </p>
+              <div class="callout-box emerald" id="rActionBox" style="margin:0; padding:0.75rem 1rem;">
+                <span class="callout-icon">🚀</span>
+                <div id="rActionDisplay">
+                  <strong>Cadet Action:</strong> Choose biodegradable PLA starch food containers and natural paper/fabric wraps instead of conventional PE films.
+                </div>
+              </div>
+            </div>
+
+            <div class="callout-box">
+              <span class="callout-icon">💡</span>
+              <div>
+                <strong>The 5R Hierarchy:</strong> Prevention comes first! <strong>Refusing</strong> single-use plastics and <strong>Reducing</strong> consumption are far more energy-efficient than having to clean, collect, and <strong>Recycle</strong> plastic waste.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- SECTOR 5: FLIGHT READINESS QUICK QUIZ          -->
+      <!-- ============================================== -->
+      <section id="sector5" class="sector-pane">
+        <div class="pane-grid">
+          <!-- Left: Master Reference Card -->
+          <div class="card glass-card">
+            <div class="card-header">
+              <div class="header-badge-row">
+                <span class="tag emerald">Mission Briefing</span>
+                <span class="molar-mass-badge">Lesson 32 Telemetry</span>
+              </div>
+              <h3>Polymer Master Reference Card</h3>
+            </div>
+            <p class="card-desc">
+              Key foundational concepts to master before launching your orbital chemistry exam.
+            </p>
+
+            <div class="callout-box">
+              <span class="callout-icon">🧬</span>
+              <div>
+                <strong>1. Definition &amp; Synthesis:</strong>
+                <ul style="margin-left:1.25rem; margin-top:0.25rem; line-height:1.45;">
+                  <li>Polymers are giant molecules with large molecular masses ($10^4\text{–}10^6\text{ amu}$ or more) made of repeating units.</li>
+                  <li>Synthesized via <strong>addition polymerization</strong> of monomers having double bonds ($n\text{CH}_2=\text{CH}_2 \to (-\text{CH}_2-\text{CH}_2-)_n$).</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="callout-box purple">
+              <span class="callout-icon">📐</span>
+              <div>
+                <strong>2. Structural Architectures:</strong>
+                <ul style="margin-left:1.25rem; margin-top:0.25rem; line-height:1.45;">
+                  <li><strong>Unbranched:</strong> Linear chains (PE, cellulose, amylose).</li>
+                  <li><strong>Branched:</strong> Side chains branching out (amylopectin, glycogen).</li>
+                  <li><strong>3D Network:</strong> Cross-linked spatial web (vulcanized rubber, bakelite).</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="callout-box amber">
+              <span class="callout-icon">🔬</span>
+              <div>
+                <strong>3. The 4 Key Materials:</strong>
+                <ul style="margin-left:1.25rem; margin-top:0.25rem; line-height:1.45;">
+                  <li><strong>Plastics:</strong> Exhibit plasticity (deform under heat/pressure and hold shape).</li>
+                  <li><strong>Fibers:</strong> Long, thin, high-tensile threads (natural vs synthetic).</li>
+                  <li><strong>Rubber:</strong> High elasticity (stretches and snaps back).</li>
+                  <li><strong>Composites:</strong> Matrix + reinforcement synergy for maximum strength.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="callout-box emerald">
+              <span class="callout-icon">🌍</span>
+              <div>
+                <strong>4. 5R Environmental Framework:</strong> <strong>Renew</strong> (bio-plastics), <strong>Refuse</strong> (say no to single-use), <strong>Reduce</strong> (minimize use), <strong>Reuse</strong> (repurpose containers), <strong>Recycle</strong> (sort &amp; process).
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Quick Quiz -->
+          <div class="card glass-card">
+            <div class="card-header">
+              <div class="header-badge-row">
+                <span class="tag amber">Knowledge Verification</span>
+                <span id="quizScoreBadge" class="molar-mass-badge">Score: 0 / 6</span>
+              </div>
+              <h3>Flight Readiness Quick Quiz</h3>
+            </div>
+            <p class="card-desc">
+              Score 6 / 6 to unlock orbital confetti clearance for Lesson 32!
+            </p>
+
+            <div id="quizContainer" class="quiz-container"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
