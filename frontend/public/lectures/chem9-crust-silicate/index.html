@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Earth's Crust & Silicate Industry | Orbital Chem 9</title>
+
+  <!-- KaTeX for Chemical Formulas and Equations -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Three.js & OrbitControls for 3D Molecular Simulation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <!-- Shared Chem9 Cosmic Lab Styles & Core Engine -->
+  <link rel="stylesheet" href="/lectures/_shared/chem9-lab/style.css">
+  <script defer src="/lectures/_shared/chem9-lab/lab-core.js"></script>
+  <script defer src="lesson.js"></script>
+</head>
+<body>
+  <canvas id="starfieldCanvas"></canvas>
+  <canvas id="confettiCanvas" class="canvas-confetti"></canvas>
+
+  <div class="app-container">
+    <header class="station-header">
+      <div class="header-left">
+        <div class="status-badge">
+          <span class="pulse-dot"></span>
+          <span>ORBITAL TELEMETRY: LESSONS 33 &amp; 34</span>
+        </div>
+        <h1 class="header-title">
+          <span class="gradient-text">Earth's Crust &amp; Silicate Industry</span>
+          <span class="sub-title">Resource Extraction, Limestone Kilns, Glass, Ceramics &amp; Cement</span>
+        </h1>
+      </div>
+      <div class="header-right">
+        <div class="cadet-badge">
+          <span class="badge-role">Astronaut Cadet</span>
+          <span class="badge-name">Keithley Lake &bull; Chem 9</span>
+        </div>
+        <button id="soundToggleBtn" class="control-btn" title="Toggle Sound">
+          <span id="soundIcon">🔊</span> Sound
+        </button>
+      </div>
+    </header>
+
+    <nav class="sector-nav">
+      <button class="nav-tab active" data-sector="sector1">
+        <span class="tab-icon">🧬</span>
+        <span class="tab-label">Sector 1: Crust &amp; 3D Lattice</span>
+      </button>
+      <button class="nav-tab" data-sector="sector2">
+        <span class="tab-icon">⚗️</span>
+        <span class="tab-label">Sector 2: Limestone Kiln</span>
+      </button>
+      <button class="nav-tab" data-sector="sector3">
+        <span class="tab-icon">🔬</span>
+        <span class="tab-label">Sector 3: Silicate &amp; Silicon</span>
+      </button>
+      <button class="nav-tab" data-sector="sector4">
+        <span class="tab-icon">🌍</span>
+        <span class="tab-label">Sector 4: Sustainable Mining</span>
+      </button>
+      <button class="nav-tab" data-sector="sector5">
+        <span class="tab-icon">⚡</span>
+        <span class="tab-label">Sector 5: Flight Readiness Quiz</span>
+      </button>
+    </nav>
+
+    <main class="main-content">
+      <!-- Sector 1: 3D Molecular Simulation & Earth's Crust Composition -->
+      <section id="sector1" class="sector-pane active">
+        <div class="pane-grid">
+          <div class="card glass-card">
+            <div class="card-header">
+              <div class="header-badge-row">
+                <span class="tag cyan">Three.js 3D Blueprint</span>
+                <span id="moleculeMassBadge" class="molar-mass-badge">$M = 60\text{ g/mol}$</span>
+              </div>
+              <h3 id="moleculeTitle">Silicon Dioxide ($\text{SiO}_2$)</h3>
+            </div>
+            <p class="card-desc" id="moleculeFormulaDesc">Tetrahedral silicate unit: each silicon atom bonds to oxygen atoms, forming quartz and sand.</p>
+
+            <div class="molecule-3d-wrapper">
+              <div class="molecule-3d-toolbar">
+                <div class="model-badge">
+                  <span class="pulse-dot"></span>
+                  <span id="currentModelLabel">Model: SiO2</span>
+                </div>
+                <div class="model-actions" id="modelActionsContainer">
+                  <button class="tool-btn active" data-model="sio2">SiO2</button>
+                  <button class="tool-btn" data-model="caco3">CaCO3</button>
+                  <button class="tool-btn" data-model="cao">CaO</button>
+                  <button id="toggle3dRotateBtn" class="tool-btn active">Auto-Rotate</button>
+                </div>
+              </div>
+              <div id="molecule3dCanvasContainer" class="molecule-3d-container">
+                <div class="canvas-hint">Drag to rotate 360&deg; &bull; Scroll to zoom</div>
+              </div>
+            </div>
+            <div class="callout-box cyan">
+              <strong>Key Insight:</strong> Oxygen ($46.10\%$) and Silicon ($28.20\%$) together make up nearly three-quarters of Earth's crust by mass!
+            </div>
+          </div>
+
+          <div class="card glass-card">
+            <div class="card-header">
+              <div class="header-badge-row">
+                <span class="tag emerald">Lesson 33</span>
+                <span class="molar-mass-badge">Mass % in Crust</span>
+              </div>
+              <h3>Major Elements &amp; Minerals</h3>
+            </div>
+            <p class="card-desc">Most elements in Earth's crust exist as oxides, silicates, and carbonates rather than pure free elements.</p>
+            <div id="crustElementsTable" class="data-table-wrapper"></div>
+            <div class="callout-box amber" style="margin-top: 1rem;">
+              <strong>Common Crustal Compounds:</strong><br>
+              &bull; <strong>Oxides:</strong> $\text{SiO}_2$ (quartz/sand), $\text{Al}_2\text{O}_3$ (bauxite/corundum)<br>
+              &bull; <strong>Carbonates:</strong> $\text{CaCO}_3$ (limestone, marble)<br>
+              &bull; <strong>Silicates:</strong> Clay, feldspar, mica
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sector 2: Limestone Mining & Thermal Kiln Simulator -->
+      <section id="sector2" class="sector-pane">
+        <div class="pane-grid">
+          <div class="card glass-card">
+            <div class="card-header">
+              <div class="header-badge-row">
+                <span class="tag amber">Lesson 34</span>
+                <span class="molar-mass-badge">Interactive Kiln</span>
+              </div>
+              <h3>Limestone Kiln &amp; Slaking Simulator</h3>
+            </div>
+            <p class="card-desc">Select a reaction stage to simulate industrial limestone processing from quarry rock to mortar.</p>
+            <div class="model-actions" id="kilnStageButtons" style="margin-bottom: 1rem;">
+              <button class="tool-btn active" data-stage="calcination">1. Calcination ($\sim 900^\circ\text{C}$)</button>
+              <button class="tool-btn" data-stage="slaking">2. Slaking ($+\text{H}_2\text{O}$)</button>
+              <button class="tool-btn" data-stage="slag">3. Silicate Slag ($+\text{SiO}_2$)</button>
+            </div>
+            <div id="kilnSimOutput" class="callout-box cyan"></div>
+          </div>
+
+          <div class="card glass-card">
+            <div class="card-header">
+              <div class="header-badge-row">
+                <span class="tag emerald">Core Equations</span>
+                <span class="molar-mass-badge">CaCO3 &rarr; CaO &rarr; Ca(OH)2</span>
+              </div>
+              <h3>Limestone Conversion Chain</h3>
+            </div>
+            <p class="card-desc">Limestone ($\text{CaCO}_3$) is a foundational raw material for construction, agriculture, and metallurgy.</p>
+            <div class="callout-box emerald">
+              <strong>1. Thermal Decomposition:</strong><br>
+              $$\text{CaCO}_3 \xrightarrow{t^\circ} \text{CaO} + \text{CO}_2\uparrow$$<br>
+              <strong>2. Slaking Quicklime:</strong><br>
+              $$\text{CaO} + \text{H}_2\text{O} \rightarrow \text{Ca(OH)}_2$$<br>
+              <strong>3. Neutralizing Acidic Soil:</strong> $\text{CaO}$ and $\text{Ca(OH)}_2$ raise soil pH.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sector 3: Silicate Industry & Pure Silicon -->
+      <section id="sector3" class="sector-pane">
+        <div class="pane-grid">
+          <div class="card glass-card">
+            <div class="card-header">
+              <div class="header-badge-row">
+                <span class="tag cyan">High-Tech &amp; Materials</span>
+                <span class="molar-mass-badge">SiO2 &amp; Silicates</span>
+              </div>
+              <h3>Ceramics, Glass &amp; Cement</h3>
+            </div>
+            <p class="card-desc">Silicate industries transform clay, sand ($\text{SiO}_2$), and limestone ($\text{CaCO}_3$) at high temperatures.</p>
+            <div class="callout-box cyan">
+              <strong>&bull; Ceramics:</strong> Clay + water, shaped and fired in a kiln (bricks, tiles, porcelain).<br><br>
+              <strong>&bull; Glass:</strong> Sand ($\text{SiO}_2$), limestone ($\text{CaCO}_3$), and soda ash ($\text{Na}_2\text{CO}_3$) melted together:<br>
+              $$\text{Na}_2\text{CO}_3 + \text{SiO}_2 \xrightarrow{t^\circ} \text{Na}_2\text{SiO}_3 + \text{CO}_2\uparrow$$
+              $$\text{CaCO}_3 + \text{SiO}_2 \xrightarrow{t^\circ} \text{CaSiO}_3 + \text{CO}_2\uparrow$$<br>
+              <strong>&bull; Cement:</strong> Clay + limestone fired to form <strong>clinker</strong>, then ground with <strong>gypsum</strong> ($\text{CaSO}_4 \cdot 2\text{H}_2\text{O}$) to control setting time.
+            </div>
+          </div>
+
+          <div class="card glass-card">
+            <div class="card-header">
+              <div class="header-badge-row">
+                <span class="tag amber">Semiconductors</span>
+                <span class="molar-mass-badge">Ultra-Pure Si</span>
+              </div>
+              <h3>Pure Silicon &amp; Electronics</h3>
+            </div>
+            <p class="card-desc">Silicon extracted from quartz sand ($\text{SiO}_2$) is purified to $99.9999\%+$ for microchips and solar panels.</p>
+            <div class="callout-box amber">
+              <strong>Why Pure Silicon Matters:</strong><br>
+              &bull; Pure crystalline silicon is a <strong>semiconductor</strong>.<br>
+              &bull; Used in computer processors, spacecraft solar arrays, and sensors.<br>
+              &bull; Slag removal in blast furnaces also uses $\text{CaO} + \text{SiO}_2 \xrightarrow{t^\circ} \text{CaSiO}_3$.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sector 4: Sustainable Resource Use & Recycling -->
+      <section id="sector4" class="sector-pane">
+        <div class="pane-grid">
+          <div class="card glass-card">
+            <div class="card-header">
+              <div class="header-badge-row">
+                <span class="tag emerald">Sustainability</span>
+                <span class="molar-mass-badge">Circular Economy</span>
+              </div>
+              <h3>Sustainable Resource Extraction</h3>
+            </div>
+            <p class="card-desc">Earth's mineral deposits are finite. Responsible mining and recycling protect ecosystems and save energy.</p>
+            <div class="callout-box emerald">
+              <strong>Key Practices:</strong><br>
+              &bull; <strong>Recycle Metals &amp; Glass:</strong> Recycling aluminum ($\text{Al}$) saves up to $95\%$ of the energy needed to extract it from bauxite ($\text{Al}_2\text{O}_3$).<br>
+              &bull; <strong>Emission Control:</strong> Capture $\text{CO}_2$ and dust from cement and lime kilns.<br>
+              &bull; <strong>Land Reclamation:</strong> Restore quarries after limestone extraction.
+            </div>
+          </div>
+
+          <div class="card glass-card">
+            <div class="card-header">
+              <div class="header-badge-row">
+                <span class="tag cyan">Aerospace Link</span>
+                <span class="molar-mass-badge">Orbital Engineering</span>
+              </div>
+              <h3>Silicates in Space Missions</h3>
+            </div>
+            <p class="card-desc">From heat-shield tiles to solar cells, crustal chemistry powers orbital exploration.</p>
+            <div class="callout-box cyan">
+              &bull; <strong>Silica Aerogels &amp; Ceramics:</strong> Thermal protection for spacecraft re-entry.<br>
+              &bull; <strong>Silicon Solar Arrays:</strong> Convert sunlight into electrical power for orbital stations.<br>
+              &bull; <strong>Lunar Regolith:</strong> Rich in $\text{SiO}_2$, $\text{Al}_2\text{O}_3$, and $\text{CaO}$ for future moon bases!
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sector 5: Flight Readiness Quiz & Master Summary -->
+      <section id="sector5" class="sector-pane">
+        <div class="pane-grid">
+          <div class="card glass-card">
+            <div class="card-header">
+              <div class="header-badge-row">
+                <span class="tag emerald">Mission Briefing</span>
+                <span class="molar-mass-badge">Telemetry Recap</span>
+              </div>
+              <h3>Master Reference Card</h3>
+            </div>
+            <p class="card-desc">Review key core facts before launching flight check verification.</p>
+            <div class="callout-box emerald">
+              <strong>Top 4 Crust Elements:</strong> $\text{O } (46.10\%) > \text{Si } (28.20\%) > \text{Al } (8.23\%) > \text{Fe } (5.63\%)$.<br><br>
+              <strong>Limestone Chain:</strong> $\text{CaCO}_3 \xrightarrow{t^\circ} \text{CaO} + \text{CO}_2$, then $\text{CaO} + \text{H}_2\text{O} \rightarrow \text{Ca(OH)}_2$.<br><br>
+              <strong>Silicate Products:</strong> Glass ($\text{Na}_2\text{SiO}_3$, $\text{CaSiO}_3$), Cement (clinker + gypsum), Ceramics (fired clay), Semiconductors (pure $\text{Si}$).
+            </div>
+          </div>
+
+          <div class="card glass-card">
+            <div class="card-header">
+              <div class="header-badge-row">
+                <span class="tag amber">Knowledge Verification</span>
+                <span id="quizScoreBadge" class="molar-mass-badge">Score: 0 / 5</span>
+              </div>
+              <h3>Flight Readiness Quick Quiz</h3>
+            </div>
+            <p class="card-desc">Score 100% to trigger orbital confetti clearance!</p>
+            <div id="quizContainer" class="quiz-container"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
