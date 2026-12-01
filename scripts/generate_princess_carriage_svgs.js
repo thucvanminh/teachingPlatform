@@ -262,6 +262,90 @@ function drawScene(type, totalText, perGroupText) {
         </g>
         <text x="305" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#047857">Tổng: ${totalText} • 1 cây: ${perGroupText}</text>
       `;
+    case 'bell':
+      return `
+        <g transform="translate(275, 130)">
+          <path d="M-22 14 C-22 -12 -10 -24 0 -24 C10 -24 22 -12 22 14 L28 20 L-28 20 Z" fill="#E2E8F0" stroke="#64748B" stroke-width="2.4"/>
+          <circle cx="0" cy="24" r="5" fill="#94A3B8"/>
+          <circle cx="0" cy="-28" r="4" fill="#FACC15" stroke="#B45309" stroke-width="1.5"/>
+        </g>
+        <g transform="translate(365, 130)">
+          <rect x="-26" y="-18" width="52" height="40" rx="10" fill="#FCE7F3" stroke="#EC4899" stroke-width="2.4"/>
+          <path d="M-26 0 L26 0 M0 -18 L0 22" stroke="#F472B6" stroke-width="4"/>
+        </g>
+        <text x="332" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#BE185D">Có: ${totalText} • 1 hộp: ${perGroupText}</text>
+      `;
+    case 'wreath':
+      return `
+        <g transform="translate(332, 128)">
+          <circle cx="0" cy="0" r="28" fill="none" stroke="#38BDF8" stroke-width="8"/>
+          <circle cx="0" cy="0" r="28" fill="none" stroke="#BAE6FD" stroke-width="3" stroke-dasharray="6,6"/>
+          <circle cx="-26" cy="-10" r="7" fill="#F472B6"/><circle cx="26" cy="-10" r="7" fill="#A855F7"/>
+          <circle cx="0" cy="-28" r="7" fill="#FACC15"/><circle cx="0" cy="28" r="7" fill="#EC4899"/>
+        </g>
+        <text x="332" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#0284C7">Có: ${totalText} • 1 vòng: ${perGroupText}</text>
+      `;
+    case 'sled':
+      return `
+        <g transform="translate(332, 132)">
+          <path d="M-46 14 L42 14 Q56 14 58 2" fill="none" stroke="#B45309" stroke-width="4" stroke-linecap="round"/>
+          <path d="M-38 -8 L32 -8 L24 10 L-32 10 Z" fill="#EC4899" stroke="#9D174D" stroke-width="2.2"/>
+          <circle cx="-18" cy="-16" r="8" fill="#FACC15"/><circle cx="0" cy="-16" r="8" fill="#38BDF8"/><circle cx="18" cy="-16" r="8" fill="#10B981"/>
+        </g>
+        <text x="332" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#BE185D">Tổng: ${totalText} • 1 xe: ${perGroupText}</text>
+      `;
+    case 'candycane':
+      return `
+        <g transform="translate(290, 130)">
+          <path d="M0 24 L0 -8 C0 -24 22 -24 22 -8" fill="none" stroke="#DC2626" stroke-width="12" stroke-linecap="round"/>
+          <path d="M0 24 L0 -8 C0 -24 22 -24 22 -8" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-dasharray="5,7" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(370, 130)">
+          <rect x="-24" y="-18" width="48" height="42" rx="10" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2.4"/>
+          <text x="0" y="9" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#B45309">6</text>
+        </g>
+        <text x="332" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#DC2626">Có: ${totalText} • 1 túi: ${perGroupText}</text>
+      `;
+    case 'book':
+      return `
+        <g transform="translate(332, 128)">
+          <rect x="-34" y="-24" width="68" height="50" rx="8" fill="#8B5CF6" stroke="#5B21B6" stroke-width="2.4"/>
+          <line x1="-22" y1="-24" x2="-22" y2="26" stroke="#DDD6FE" stroke-width="3"/>
+          ${sparkle(6, 0, 12, '#FACC15')}
+        </g>
+        <text x="332" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#6B21A8">Có: ${totalText} • 1 cuốn: ${perGroupText}</text>
+      `;
+    case 'candle':
+      return `
+        <g transform="translate(332, 132)">
+          <rect x="-42" y="14" width="84" height="10" rx="5" fill="#FACC15" stroke="#B45309" stroke-width="2"/>
+          <rect x="-26" y="-14" width="12" height="28" rx="3" fill="#FBCFE8" stroke="#DB2777" stroke-width="1.8"/>
+          <rect x="-6" y="-20" width="12" height="34" rx="3" fill="#FBCFE8" stroke="#DB2777" stroke-width="1.8"/>
+          <rect x="14" y="-14" width="12" height="28" rx="3" fill="#FBCFE8" stroke="#DB2777" stroke-width="1.8"/>
+          <ellipse cx="-20" cy="-22" rx="4" ry="7" fill="#F97316"/>
+          <ellipse cx="0" cy="-28" rx="4" ry="7" fill="#F97316"/>
+          <ellipse cx="20" cy="-22" rx="4" ry="7" fill="#F97316"/>
+        </g>
+        <text x="332" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#BE185D">Có: ${totalText} • 1 giá: ${perGroupText}</text>
+      `;
+    case 'crystal':
+      return `
+        <g transform="translate(332, 128)">
+          <rect x="-36" y="-22" width="72" height="48" rx="16" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.4"/>
+          <polygon points="-14,-4 -6,-14 2,-4 -6,6" fill="#38BDF8" stroke="#0369A1" stroke-width="1.5"/>
+          <polygon points="8,4 16,-6 24,4 16,14" fill="#60A5FA" stroke="#0369A1" stroke-width="1.5"/>
+        </g>
+        <text x="332" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#0369A1">Có: ${totalText} • 1 lọ: ${perGroupText}</text>
+      `;
+    case 'medal':
+      return `
+        <g transform="translate(332, 128)">
+          <path d="M-16 -28 L0 -6 L16 -28" fill="none" stroke="#EC4899" stroke-width="10"/>
+          <circle cx="0" cy="8" r="22" fill="#FACC15" stroke="#B45309" stroke-width="2.6"/>
+          ${sparkle(0, 8, 10, '#FFFBEB')}
+        </g>
+        <text x="332" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#B45309">Có: ${totalText} • 1 huy chương: ${perGroupText}</text>
+      `;
     case 'card':
     default:
       return `
@@ -288,6 +372,14 @@ const questions = [
   { id: 'q10', title: 'Thử thách 10: Hộp Ngọc Trai Lấp Lánh', type: 'pearl', total: '195 viên', per: '6 viên', eq: '195 : 6 = ?', rule: 'Cần THÊM mấy viên cho đủ?' },
   { id: 'q11', title: 'Thử thách 11: Đèn Lồng Cây Thông Tuyết', type: 'lantern', total: '317 đèn', per: '3 đèn', eq: '317 : 3 = ?', rule: 'Treo HẾT số đèn lồng!' },
   { id: 'q12', title: 'Thử thách 12: Thiệp Mời Lễ Hội Mùa Đông', type: 'card', total: '358 thiệp', per: '4 thiệp', eq: '358 : 4 = ?', rule: 'Đựng ĐỦ 4 thiệp/phong bì!' },
+  { id: 'q13', title: 'Thử thách 13: Hộp Chuông Bạc Hoàng Gia', type: 'bell', total: '617 chuông', per: '3 chuông', eq: '617 : 3 = ?', rule: 'Đựng HẾT số chuông bạc!' },
+  { id: 'q14', title: 'Thử thách 14: Kết Vòng Hoa Tuyết Pha Lê', type: 'wreath', total: '425 bông', per: '4 bông', eq: '425 : 4 = ?', rule: 'Kết NHIỀU NHẤT mấy vòng?' },
+  { id: 'q15', title: 'Thử thách 15: Xe Trượt Tuyết Tuần Lộc', type: 'sled', total: '538 bạn', per: '5 bạn', eq: '538 : 5 = ?', rule: 'Chở HẾT các bạn nhỏ!' },
+  { id: 'q16', title: 'Thử thách 16: Túi Kẹo Gậy Bạc Hà', type: 'candycane', total: '743 cây', per: '6 cây', eq: '743 : 6 = ?', rule: 'Hỏi số kẹo THỪA LẠI?' },
+  { id: 'q17', title: 'Thử thách 17: Mua Sách Phép Thuật Mới', type: 'book', total: '819 xu', per: '8 xu', eq: '819 : 8 = ?', rule: 'Mua NHIỀU NHẤT mấy cuốn?' },
+  { id: 'q18', title: 'Thử thách 18: Giá Nến Pha Lê Cung Điện', type: 'candle', total: '649 nến', per: '7 nến', eq: '649 : 7 = ?', rule: 'Cắm HẾT số nến thơm!' },
+  { id: 'q19', title: 'Thử thách 19: Lọ Hạt Pha Lê Xanh Biếc', type: 'crystal', total: '923 hạt', per: '9 hạt', eq: '923 : 9 = ?', rule: 'Cần THÊM mấy hạt cho đủ?' },
+  { id: 'q20', title: 'Thử thách 20: Đúc Huy Chương Vàng Ròng', type: 'medal', total: '875 gam', per: '6 gam', eq: '875 : 6 = ?', rule: 'Đúc NHIỀU NHẤT mấy chiếc?' },
 ];
 
 for (const q of questions) {

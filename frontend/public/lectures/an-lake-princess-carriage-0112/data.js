@@ -95,7 +95,7 @@ window.PRINCESS_LESSON = {
   quiz: {
     title: '👑 Đấu Trường Thử Thách Lễ Hội Mùa Đông',
     winTitle: 'CHÚC MỪNG CÔNG CHÚA AN LAKE!',
-    winSummaryHtml: 'Công chúa đã giải mã xuất sắc toàn bộ <strong>12/12 bài toán đố phép chia có dư</strong> và giúp Lễ Hội Mùa Đông diễn ra trọn vẹn! 🐴❄️👑',
+    winSummaryHtml: 'Công chúa đã giải mã xuất sắc toàn bộ <strong>20/20 bài toán đố phép chia có dư</strong> và giúp Lễ Hội Mùa Đông diễn ra trọn vẹn! 🐴❄️👑',
     questions: [
       {
         prompt: '🐴 <strong>Thử thách 1:</strong> Có <strong>75</strong> vị khách dự Lễ Hội Mùa Đông, mỗi xe ngựa chở tối đa <strong>6</strong> vị khách. Hỏi cần <strong>ít nhất</strong> bao nhiêu xe ngựa để chở hết tất cả khách mời?',
@@ -240,6 +240,102 @@ window.PRINCESS_LESSON = {
         ],
         correct: 'C',
         explain: '358 : 4 = 89 (dư 2). Còn dư 2 tấm thiệp không đủ 4 tấm nên có nhiều nhất 89 phong bì đựng đủ!'
+      },
+      {
+        prompt: '🔔 <strong>Thử thách 13:</strong> Xưởng quà hoàng gia gói <strong>617</strong> chiếc chuông bạc vào các hộp nhung, mỗi hộp đựng <strong>3</strong> chiếc. Hỏi cần <strong>ít nhất</strong> bao nhiêu chiếc hộp để đựng hết số chuông bạc đó?',
+        img: '/images/lop1/princess_carriage_0112/q13.svg',
+        options: [
+          { id: 'A', text: '206 chiếc hộp' },
+          { id: 'B', text: '205 chiếc hộp' },
+          { id: 'C', text: '26 chiếc hộp' },
+          { id: 'D', text: '207 chiếc hộp' }
+        ],
+        correct: 'A',
+        explain: '617 : 3 = 205 (dư 2). Nhớ viết số 0 ở thương khi 1 < 3! Vì còn dư 2 chuông lẻ nên cần thêm 1 hộp: 205 + 1 = 206 chiếc hộp!'
+      },
+      {
+        prompt: '❄️ <strong>Thử thách 14:</strong> Công chúa An Lake có <strong>425</strong> bông hoa tuyết pha lê. Để kết một vòng hoa đeo đầu cần <strong>4</strong> bông hoa. Hỏi Công chúa kết được <strong>nhiều nhất</strong> bao nhiêu vòng hoa?',
+        img: '/images/lop1/princess_carriage_0112/q14.svg',
+        options: [
+          { id: 'A', text: '107 vòng hoa' },
+          { id: 'B', text: '16 vòng hoa' },
+          { id: 'C', text: '105 vòng hoa' },
+          { id: 'D', text: '106 vòng hoa' }
+        ],
+        correct: 'D',
+        explain: '425 : 4 = 106 (dư 1). Còn dư 1 bông hoa không đủ kết thêm vòng nào nữa ➔ Nhiều nhất 106 vòng hoa!'
+      },
+      {
+        prompt: '🛷 <strong>Thử thách 15:</strong> Có <strong>538</strong> bạn nhỏ tham gia diễu hành, mỗi xe trượt tuyết tuần lộc chở tối đa <strong>5</strong> bạn. Hỏi cần <strong>ít nhất</strong> bao nhiêu xe trượt tuyết để chở hết các bạn?',
+        img: '/images/lop1/princess_carriage_0112/q15.svg',
+        options: [
+          { id: 'A', text: '107 xe trượt tuyết' },
+          { id: 'B', text: '108 xe trượt tuyết' },
+          { id: 'C', text: '18 xe trượt tuyết' },
+          { id: 'D', text: '109 xe trượt tuyết' }
+        ],
+        correct: 'B',
+        explain: '538 : 5 = 107 (dư 3). Còn 3 bạn nhỏ lẻ cần thêm 1 xe nữa: 107 + 1 = 108 xe trượt tuyết!'
+      },
+      {
+        prompt: '🍬 <strong>Thử thách 16:</strong> Bếp trưởng chia <strong>743</strong> cây kẹo gậy bạc hà vào các túi quà, mỗi túi <strong>6</strong> cây. Hỏi sau khi chia đầy các túi thì còn <strong>thừa lại mấy cây</strong> kẹo gậy?',
+        img: '/images/lop1/princess_carriage_0112/q16.svg',
+        options: [
+          { id: 'A', text: '3 cây kẹo gậy' },
+          { id: 'B', text: '4 cây kẹo gậy' },
+          { id: 'C', text: '5 cây kẹo gậy' },
+          { id: 'D', text: '2 cây kẹo gậy' }
+        ],
+        correct: 'C',
+        explain: '743 : 6 = 123 (dư 5). Vậy chia được 123 túi đầy và còn thừa lại 5 cây kẹo gậy!'
+      },
+      {
+        prompt: '📖 <strong>Thử thách 17:</strong> Thư viện hoàng cung có <strong>819</strong> đồng xu bạc. Mỗi cuốn sách phép thuật giá <strong>8</strong> đồng xu. Hỏi thư viện mua được <strong>nhiều nhất</strong> bao nhiêu cuốn sách?',
+        img: '/images/lop1/princess_carriage_0112/q17.svg',
+        options: [
+          { id: 'A', text: '102 cuốn sách' },
+          { id: 'B', text: '103 cuốn sách' },
+          { id: 'C', text: '12 cuốn sách' },
+          { id: 'D', text: '101 cuốn sách' }
+        ],
+        correct: 'A',
+        explain: '819 : 8 = 102 (dư 3). Còn dư 3 đồng xu không đủ mua thêm cuốn nào nên mua được nhiều nhất 102 cuốn sách!'
+      },
+      {
+        prompt: '🕯️ <strong>Thử thách 18:</strong> Cung điện thắp sáng <strong>649</strong> ngọn nến thơm, mỗi giá nến pha lê cắm tối đa <strong>7</strong> ngọn nến. Cần <strong>ít nhất</strong> bao nhiêu giá nến để cắm hết số nến đó?',
+        img: '/images/lop1/princess_carriage_0112/q18.svg',
+        options: [
+          { id: 'A', text: '92 giá nến' },
+          { id: 'B', text: '93 giá nến' },
+          { id: 'C', text: '94 giá nến' },
+          { id: 'D', text: '91 giá nến' }
+        ],
+        correct: 'B',
+        explain: '649 : 7 = 92 (dư 5). Còn 5 ngọn nến lẻ vẫn phải cắm lên 1 giá nến nữa: 92 + 1 = 93 giá nến!'
+      },
+      {
+        prompt: '💎 <strong>Thử thách 19:</strong> Công chúa có <strong>923</strong> hạt pha lê xanh xếp vào các lọ thủy tinh, mỗi lọ đựng đúng <strong>9</strong> hạt. Hỏi cần <strong>thêm ít nhất bao nhiêu hạt pha lê</strong> nữa để xếp đầy thêm được 1 lọ mới?',
+        img: '/images/lop1/princess_carriage_0112/q19.svg',
+        options: [
+          { id: 'A', text: '5 hạt pha lê' },
+          { id: 'B', text: '3 hạt pha lê' },
+          { id: 'C', text: '6 hạt pha lê' },
+          { id: 'D', text: '4 hạt pha lê' }
+        ],
+        correct: 'D',
+        explain: '923 : 9 = 102 (dư 5). Đang có 5 hạt lẻ, để đủ 9 hạt thành 1 lọ mới cần thêm: 9 - 5 = 4 hạt pha lê!'
+      },
+      {
+        prompt: '🏅 <strong>Thử thách 20:</strong> Xưởng đúc hoàng gia có <strong>875</strong> gam vàng ròng, đúc mỗi chiếc huy chương hết <strong>6</strong> gam vàng. Hỏi xưởng đúc được <strong>nhiều nhất</strong> bao nhiêu chiếc huy chương?',
+        img: '/images/lop1/princess_carriage_0112/q20.svg',
+        options: [
+          { id: 'A', text: '145 chiếc huy chương' },
+          { id: 'B', text: '146 chiếc huy chương' },
+          { id: 'C', text: '144 chiếc huy chương' },
+          { id: 'D', text: '147 chiếc huy chương' }
+        ],
+        correct: 'A',
+        explain: '875 : 6 = 145 (dư 5). Còn dư 5 gam vàng không đủ đúc thêm 1 chiếc nên đúc được tối đa 145 chiếc huy chương!'
       }
     ]
   },

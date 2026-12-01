@@ -58,16 +58,16 @@ Vậy khi nào ta cần **cộng thêm 1 (+1)**, và khi nào ta **chỉ lấy p
 ---
 
 ### 🎮 Khám Phá Phòng Phép Thuật Tương Tác:
-Bé bấm **"Khám Phá Bài Học 🎈"** để mở **Studio Xe Ngựa Hoàng Gia** với đũa thần đặt tính chia từng bước và chinh phục **12 thử thách minh họa** rực rỡ nhé! 🐴❄️👑
+Bé bấm **"Khám Phá Bài Học 🎈"** để mở **Studio Xe Ngựa Hoàng Gia** với đũa thần đặt tính chia từng bước và chinh phục **20 thử thách minh họa** rực rỡ nhé! 🐴❄️👑
 `;
 
   const learningUnit = await prisma.learning_units.create({
     data: {
       subject_id: mathSubject.id,
       created_by: teacher.id,
-      title: 'Bí Ẩn Chuyến Xe Ngựa Hoàng Gia: Toán Đố Phép Chia Có Dư (12 Thử Thách Ngày 01/12)',
+      title: 'Bí Ẩn Chuyến Xe Ngựa Hoàng Gia: Toán Đố Phép Chia Có Dư (20 Thử Thách Ngày 01/12)',
       description:
-        'Bài giảng tương tác & 12 thử thách toán đố thực tế dùng phép chia có dư (Dạng Cần thêm 1, Chỉ lấy phần nguyên, và Tìm số dư/số còn thiếu) cho Bé An ngày 01/12/2026.',
+        'Bài giảng tương tác & 20 thử thách toán đố thực tế dùng phép chia có dư (Dạng Cần thêm 1, Chỉ lấy phần nguyên, Tìm số dư/số còn thiếu và chia 3 chữ số cho 1 chữ số) cho Bé An ngày 01/12/2026.',
       lecture_content_markdown: lectureMarkdown,
       lecture_attachments: [],
       is_template: true,
@@ -78,11 +78,11 @@ Bé bấm **"Khám Phá Bài Học 🎈"** để mở **Studio Xe Ngựa Hoàng 
     data: {
       learning_unit_id: learningUnit.id,
       type: 'IN_SESSION_90M',
-      title: 'Lễ Hội Mùa Đông: Giải Mã 12 Bài Toán Đố Phép Chia Có Dư 🐴👑',
+      title: 'Lễ Hội Mùa Đông: Giải Mã 20 Bài Toán Đố Phép Chia Có Dư 🐴👑',
       instructions:
         'Công chúa An Lake hãy quan sát tranh minh họa, đặt tính chia cẩn thận rồi đọc kỹ từ khóa ("ít nhất / chở hết" hay "nhiều nhất / tối đa") để chọn đáp án chính xác nhé!',
       time_limit_minutes: 45,
-      max_score: 12.0,
+      max_score: 20.0,
     },
   });
 
@@ -230,6 +230,102 @@ Bé bấm **"Khám Phá Bài Học 🎈"** để mở **Studio Xe Ngựa Hoàng 
       ],
       correct_option_id: 'C',
       explanation: 'Ta có $358 \\div 4 = 89$ (dư $2$). Còn dư $2$ tấm thiệp không đủ $4$ tấm nên có nhiều nhất $89$ phong bì đựng đủ! 💌',
+    },
+    {
+      order_index: 13,
+      prompt: '![Hộp chuông bạc hoàng gia](/images/lop1/princess_carriage_0112/q13.svg)\n\n🔔 Xưởng quà hoàng gia gói **617** chiếc chuông bạc vào các hộp nhung, mỗi hộp đựng **3** chiếc. Hỏi cần **ít nhất** bao nhiêu chiếc hộp để đựng hết số chuông bạc đó?',
+      options: [
+        { id: 'A', text: '206 chiếc hộp' },
+        { id: 'B', text: '205 chiếc hộp' },
+        { id: 'C', text: '26 chiếc hộp' },
+        { id: 'D', text: '207 chiếc hộp' },
+      ],
+      correct_option_id: 'A',
+      explanation: 'Ta có $617 \\div 3 = 205$ (dư $2$) — nhớ viết chữ số $0$ ở thương khi $1 < 3$! Còn dư $2$ chiếc chuông lẻ nên cần thêm $1$ hộp: $205 + 1 = 206$ chiếc hộp! 🔔',
+    },
+    {
+      order_index: 14,
+      prompt: '![Kết vòng hoa tuyết pha lê](/images/lop1/princess_carriage_0112/q14.svg)\n\n❄️ Công chúa An Lake có **425** bông hoa tuyết pha lê. Để kết một vòng hoa đeo đầu cần **4** bông hoa. Hỏi Công chúa kết được **nhiều nhất** bao nhiêu vòng hoa?',
+      options: [
+        { id: 'A', text: '107 vòng hoa' },
+        { id: 'B', text: '16 vòng hoa' },
+        { id: 'C', text: '105 vòng hoa' },
+        { id: 'D', text: '106 vòng hoa' },
+      ],
+      correct_option_id: 'D',
+      explanation: 'Ta có $425 \\div 4 = 106$ (dư $1$). Còn dư $1$ bông hoa không đủ kết thêm vòng nào nữa nên kết được nhiều nhất $106$ vòng hoa! ❄️',
+    },
+    {
+      order_index: 15,
+      prompt: '![Xe trượt tuyết tuần lộc](/images/lop1/princess_carriage_0112/q15.svg)\n\n🛷 Có **538** bạn nhỏ tham gia diễu hành, mỗi xe trượt tuyết tuần lộc chở tối đa **5** bạn. Hỏi cần **ít nhất** bao nhiêu xe trượt tuyết để chở hết các bạn?',
+      options: [
+        { id: 'A', text: '107 xe trượt tuyết' },
+        { id: 'B', text: '108 xe trượt tuyết' },
+        { id: 'C', text: '18 xe trượt tuyết' },
+        { id: 'D', text: '109 xe trượt tuyết' },
+      ],
+      correct_option_id: 'B',
+      explanation: 'Ta có $538 \\div 5 = 107$ (dư $3$). Còn $3$ bạn nhỏ lẻ chưa có xe nên cần thêm $1$ xe nữa: $107 + 1 = 108$ xe trượt tuyết! 🛷',
+    },
+    {
+      order_index: 16,
+      prompt: '![Túi kẹo gậy bạc hà](/images/lop1/princess_carriage_0112/q16.svg)\n\n🍬 Bếp trưởng chia **743** cây kẹo gậy bạc hà vào các túi quà, mỗi túi **6** cây. Hỏi sau khi chia đầy các túi thì còn **thừa lại mấy cây** kẹo gậy?',
+      options: [
+        { id: 'A', text: '3 cây kẹo gậy' },
+        { id: 'B', text: '4 cây kẹo gậy' },
+        { id: 'C', text: '5 cây kẹo gậy' },
+        { id: 'D', text: '2 cây kẹo gậy' },
+      ],
+      correct_option_id: 'C',
+      explanation: 'Ta có $743 \\div 6 = 123$ (dư $5$). Vậy chia được $123$ túi đầy và còn thừa lại $5$ cây kẹo gậy! 🍬',
+    },
+    {
+      order_index: 17,
+      prompt: '![Mua sách phép thuật mới](/images/lop1/princess_carriage_0112/q17.svg)\n\n📖 Thư viện hoàng cung có **819** đồng xu bạc. Mỗi cuốn sách phép thuật giá **8** đồng xu. Hỏi thư viện mua được **nhiều nhất** bao nhiêu cuốn sách?',
+      options: [
+        { id: 'A', text: '102 cuốn sách' },
+        { id: 'B', text: '103 cuốn sách' },
+        { id: 'C', text: '12 cuốn sách' },
+        { id: 'D', text: '101 cuốn sách' },
+      ],
+      correct_option_id: 'A',
+      explanation: 'Ta có $819 \\div 8 = 102$ (dư $3$). Còn dư $3$ đồng xu không đủ mua thêm cuốn nào nên mua được nhiều nhất $102$ cuốn sách! 📖',
+    },
+    {
+      order_index: 18,
+      prompt: '![Giá nến pha lê cung điện](/images/lop1/princess_carriage_0112/q18.svg)\n\n🕯️ Cung điện thắp sáng **649** ngọn nến thơm, mỗi giá nến pha lê cắm tối đa **7** ngọn nến. Hỏi cần **ít nhất** bao nhiêu giá nến để cắm hết số nến đó?',
+      options: [
+        { id: 'A', text: '92 giá nến' },
+        { id: 'B', text: '93 giá nến' },
+        { id: 'C', text: '94 giá nến' },
+        { id: 'D', text: '91 giá nến' },
+      ],
+      correct_option_id: 'B',
+      explanation: 'Ta có $649 \\div 7 = 92$ (dư $5$). Còn $5$ ngọn nến lẻ vẫn cần thêm $1$ giá nến nữa: $92 + 1 = 93$ giá nến! 🕯️',
+    },
+    {
+      order_index: 19,
+      prompt: '![Lọ hạt pha lê xanh biếc](/images/lop1/princess_carriage_0112/q19.svg)\n\n💎 Công chúa có **923** hạt pha lê xanh xếp vào các lọ thủy tinh, mỗi lọ đựng đúng **9** hạt. Hỏi cần **thêm ít nhất bao nhiêu hạt pha lê** nữa để xếp đầy thêm được 1 lọ mới?',
+      options: [
+        { id: 'A', text: '5 hạt pha lê' },
+        { id: 'B', text: '3 hạt pha lê' },
+        { id: 'C', text: '6 hạt pha lê' },
+        { id: 'D', text: '4 hạt pha lê' },
+      ],
+      correct_option_id: 'D',
+      explanation: 'Ta có $923 \\div 9 = 102$ (dư $5$). Đang có $5$ hạt lẻ, để đủ $9$ hạt thành $1$ lọ mới cần thêm: $9 - 5 = 4$ hạt pha lê! 💎',
+    },
+    {
+      order_index: 20,
+      prompt: '![Đúc huy chương vàng ròng](/images/lop1/princess_carriage_0112/q20.svg)\n\n🏅 Xưởng đúc hoàng gia có **875** gam vàng ròng, đúc mỗi chiếc huy chương hết **6** gam vàng. Hỏi xưởng đúc được **nhiều nhất** bao nhiêu chiếc huy chương?',
+      options: [
+        { id: 'A', text: '145 chiếc huy chương' },
+        { id: 'B', text: '146 chiếc huy chương' },
+        { id: 'C', text: '144 chiếc huy chương' },
+        { id: 'D', text: '147 chiếc huy chương' },
+      ],
+      correct_option_id: 'A',
+      explanation: 'Ta có $875 \\div 6 = 145$ (dư $5$). Còn dư $5$ gam vàng không đủ đúc thêm $1$ chiếc nên đúc được tối đa $145$ chiếc huy chương! 🏅',
     },
   ];
 
