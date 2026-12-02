@@ -119,15 +119,17 @@
 
   // Quiz Engine
   let quizData = [], curQ = 0, score = 0, solvedCurrent = false;
+  const t = (k, fallback) => ((window.PRINCESS_LESSON && window.PRINCESS_LESSON.i18n && window.PRINCESS_LESSON.i18n[k]) || fallback);
+
   window.renderQuiz = () => {
     if (!quizData.length) return;
     const q = quizData[curQ]; solvedCurrent = false;
     const tracker = document.getElementById('quizTracker');
-    if (tracker) tracker.textContent = `Câu hỏi ${curQ + 1} / ${quizData.length}`;
+    if (tracker) tracker.textContent = `${t('questionWord', 'Câu hỏi')} ${curQ + 1} / ${quizData.length}`;
     const prompt = document.getElementById('quizPrompt');
     if (prompt) prompt.innerHTML = q.prompt;
     const visual = document.getElementById('quizVisual');
-    if (visual) visual.innerHTML = q.img ? `<img src="${q.img}" alt="Minh họa câu ${curQ + 1}" />` : '';
+    if (visual) visual.innerHTML = q.img ? `<img src="${q.img}" alt="${t('questionWord', 'Minh họa câu')} ${curQ + 1}" />` : '';
     const fb = document.getElementById('quizFeedback');
     if (fb) fb.innerHTML = '';
     const nextBtn = document.getElementById('btnNextQuiz');
@@ -151,16 +153,16 @@
       const scoreEl = document.getElementById('quizScore');
       if (scoreEl) scoreEl.textContent = score;
       btnEl.classList.add('correct'); window.playWinChime(); window.launchConfetti();
-      if (fb) fb.innerHTML = `<span style="color:#059669;">🎉 TUYỆT VỜI CÔNG CHÚA AN! ${q.explain}</span>`;
+      if (fb) fb.innerHTML = `<span style="color:#059669;">${t('correctPrefix', '🎉 TUYỆT VỜI CÔNG CHÚA AN!')} ${q.explain}</span>`;
       document.querySelectorAll('.quiz-opt-btn').forEach(b => b.disabled = true);
       const nextBtn = document.getElementById('btnNextQuiz');
       if (nextBtn) {
-        nextBtn.textContent = curQ === quizData.length - 1 ? '👑 Nhận Vương Miện Chiến Thắng!' : '➡️ Thử Thách Tiếp Theo';
+        nextBtn.textContent = curQ === quizData.length - 1 ? t('finishBtn', '👑 Nhận Vương Miện Chiến Thắng!') : t('nextBtn', '➡️ Thử Thách Tiếp Theo');
         nextBtn.style.display = 'inline-flex';
       }
     } else {
       btnEl.classList.add('wrong'); window.playWrongBuzzer();
-      if (fb) fb.innerHTML = `<span style="color:#E11D48;">Ôi chưa đúng rồi, Công chúa thử tính lại nhé! 💖</span>`;
+      if (fb) fb.innerHTML = `<span style="color:#E11D48;">${t('wrongMsg', 'Ôi chưa đúng rồi, Công chúa thử tính lại nhé! 💖')}</span>`;
       setTimeout(() => btnEl.classList.remove('wrong'), 450);
     }
   };
@@ -191,7 +193,7 @@
             <div style="font-size: 4.5rem;">👑🧁✨💎</div>
             <h2 style="color:#BE185D; font-size: 2rem; margin: 10px 0;">${winTitle}</h2>
             <p style="font-size: 1.15rem; color:#475569; margin-bottom: 18px;">${winSummary}</p>
-            <button class="big-action-btn" onclick="restartQuiz()">🔄 Chơi Lại Từ Đầu</button>
+            <button class="big-action-btn" onclick="restartQuiz()">${t('playAgainBtn', '🔄 Chơi Lại Từ Đầu')}</button>
           </div>
         `;
       }

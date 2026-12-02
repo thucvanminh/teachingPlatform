@@ -1,104 +1,112 @@
 window.PRINCESS_LESSON = {
+  i18n: {
+    questionWord: 'Question',
+    correctPrefix: '🎉 AWESOME PRINCESS AN!',
+    wrongMsg: 'Oops, not quite! Try calculating one more time, Princess! 💖',
+    nextBtn: '➡️ Next Station',
+    finishBtn: '👑 Claim Victory Crown!',
+    playAgainBtn: '🔄 Play Again'
+  },
   meta: {
-    title: '🚂 Đoàn Tàu Phép Thuật Mùa Đông: Thứ Tự Thực Hiện Phép Tính',
-    dateBadge: '❄️ Ga Tuyết Pha Lê • 02/12/2026',
-    subtitleHtml: 'Dành tặng Công chúa nhỏ <strong>an_lake</strong> thông thái • Chinh phục <strong>Biểu Thức Có Ngoặc &amp; Không Ngoặc</strong>!',
-    storyTabLabel: '📖 1. Bí Kíp Đoàn Tàu',
-    simTabLabel: '🪄 2. Đũa Thần Tính Biểu Thức',
-    quizTabLabel: '👑 3. Đấu Trường 20 Ga Tàu',
-    parentsTabLabel: '💌 4. Cẩm Nang Ba Mẹ',
-    footerHtml: '👑 Học viện Toán Công Chúa • Bé <strong>An Lake</strong> • 02/12/2026'
+    title: '🚂 Winter Magic Express: Order of Operations',
+    dateBadge: '❄️ Crystal Snow Station • 02/12/2026',
+    subtitleHtml: 'Special gift for smart Princess <strong>an_lake</strong> • Master <strong>Expressions with &amp; without Parentheses</strong>!',
+    storyTabLabel: '📖 1. Magic Train Guide',
+    simTabLabel: '🪄 2. Step-by-Step Wand',
+    quizTabLabel: '👑 3. 20-Station Arena',
+    parentsTabLabel: '💌 4. Parents\' Guide',
+    footerHtml: '👑 Princess Math Academy • <strong>An Lake</strong> • 02/12/2026'
   },
   story: {
     emoji: '👸🚂❄️✨',
     html: `
-      <p>Hôm nay Công chúa <strong>An Lake</strong> lên chuyến <strong>Đoàn Tàu Phép Thuật Mùa Đông</strong> qua 20 nhà ga lấp lánh! ❄️</p>
-      <p style="margin-top:8px;">Mỗi toa tàu mang một <strong>biểu thức</strong> gồm nhiều phép tính (+, &minus;, &times;, :). Để tàu chạy đúng đường ray và không bị trật bánh, Công chúa hãy nhớ <strong>3 Quy Tắc Vàng</strong> dưới đây nhé!</p>
+      <p>Today Princess <strong>An Lake</strong> boards the <strong>Winter Magic Express</strong> across 20 sparkling stations! ❄️</p>
+      <p style="margin-top:8px;">Each train car carries a <strong>math expression</strong> with multiple operations (+, &minus;, &times;, &divide;). To keep the train smoothly on track, remember these <strong>3 Golden Rules</strong>!</p>
     `,
     imgSrc: '/images/lop1/magic_train_0212/lecture_magic_train_0212.svg',
-    imgAlt: '3 Quy tắc vàng Đoàn Tàu Phép Thuật',
-    stepsTitle: '🪄 3 Quy Tắc Vàng Thứ Tự Thực Hiện Phép Tính',
+    imgAlt: '3 Golden Rules of the Winter Magic Express',
+    stepsTitle: '🪄 3 Golden Rules for Order of Operations',
     steps: [
       {
-        badge: 'Quy tắc 1: Cùng bậc',
+        badge: 'Rule 1: Same Level',
         color: '#3B82F6',
-        html: 'Nếu biểu thức chỉ có <strong>+ , &minus;</strong> HOẶC chỉ có <strong>&times; , :</strong>, ta tính lần lượt từ <strong>TRÁI sang PHẢI</strong>!'
+        html: 'If an expression has ONLY <strong>+ , &minus;</strong> OR ONLY <strong>&times; , &divide;</strong>, calculate straight from <strong>LEFT to RIGHT</strong>!'
       },
       {
-        badge: 'Quy tắc 2: Nhân chia trước',
+        badge: 'Rule 2: × , ÷ First',
         color: '#EC4899',
-        html: 'Nếu có đủ <strong>+, &minus;, &times;, :</strong> (không có ngoặc), luôn tính <strong>NHÂN, CHIA trước</strong> rồi mới <strong>CỘNG, TRỪ sau</strong>!'
+        html: 'When mixed with <strong>+, &minus;, &times;, &divide;</strong> (no brackets), always do <strong>MULTIPLY &amp; DIVIDE first</strong>, then <strong>ADD &amp; SUBTRACT</strong>!'
       },
       {
-        badge: 'Quy tắc 3: Trong ngoặc ( )',
+        badge: 'Rule 3: Parentheses ( )',
         color: '#F59E0B',
-        html: 'Gặp toa VIP có dấu ngoặc <strong>( ... )</strong> thì tính <strong>TRONG NGOẶC TRƯỚC</strong>, ngoài ngoặc tính sau!'
+        html: 'Spot a VIP car with parentheses <strong>( ... )</strong>? Always calculate <strong>INSIDE ( ) FIRST</strong>, then outside!'
       },
       {
-        badge: 'Mẹo Kiểm Tra Nhanh',
+        badge: 'Quick Check Tip',
         color: '#10B981',
-        html: 'Luôn gạch chân phần phép tính làm ở <strong>Bước 1</strong> và hạ nguyên các số chưa tính xuống đúng vị trí!'
+        html: 'Underline the operation you do in <strong>Step 1</strong> and bring down the other numbers in their exact spots!'
       }
     ],
-    examplesTitle: '✨ 2 Ví Dụ Mẫu Trên Đường Ray Tuyết',
+    examplesTitle: '✨ 2 Quick Examples on the Snow Track',
     examples: [
       {
-        title: '🚂 Ví dụ 1: Không có ngoặc (125 + 24 × 3)',
+        title: '🚂 Example 1: No Brackets (125 + 24 × 3)',
         titleColor: '#BE185D',
-        html: 'Có phép cộng và phép nhân ➔ Làm <strong>24 &times; 3</strong> trước, rồi cộng <strong>125</strong>!',
+        html: 'Has addition and multiplication ➔ Do <strong>24 &times; 3</strong> first, then add <strong>125</strong>!',
         formula: '125 + 24 × 3 = 125 + 72 = 197'
       },
       {
-        title: '🌟 Ví dụ 2: Có dấu ngoặc ((148 + 32) : 5)',
+        title: '🌟 Example 2: With Parentheses ((148 + 32) ÷ 5)',
         titleColor: '#B45309',
-        html: 'Có dấu ngoặc ( ) ➔ Tính <strong>148 + 32</strong> trong ngoặc trước, rồi chia cho <strong>5</strong>!',
-        formula: '(148 + 32) : 5 = 180 : 5 = 36'
+        html: 'Has parentheses ( ) ➔ Calculate <strong>148 + 32</strong> inside first, then divide by <strong>5</strong>!',
+        formula: '(148 + 32) ÷ 5 = 180 ÷ 5 = 36'
       }
     ]
   },
   sim: {
-    title: '🪄 Đũa Thần Giải Biểu Thức Từng Bước',
-    subtitle: 'Chọn một biểu thức và bấm "Bước Tiếp Theo" để xem tàu chạy qua từng bước tính nhé!',
+    title: '🪄 Magic Wand Step-by-Step Expression Solver',
+    subtitle: 'Pick an expression and click "Next Step" to watch the train solve it step by step!',
     cases: [
       {
-        label: '🚂 120 : 4 × 3',
-        dividend: '120 : 4 × 3',
-        divisor: 'Cùng bậc',
+        label: '🚂 120 ÷ 4 × 3',
+        dividend: '120 ÷ 4 × 3',
+        divisor: 'Same Level',
         steps: [
-          { rows: [], q: '?', msg: 'Chỉ có chia và nhân ➔ Tính từ <strong>TRÁI sang PHẢI</strong>!' },
-          { rows: ['= 30 × 3'], q: 'Bước 1', msg: 'Bước 1: Lấy <strong>120 : 4 = 30</strong>. Hạ <strong>× 3</strong> xuống.' },
-          { rows: ['= 30 × 3', '= 90'], q: '90', msg: 'Bước 2: Lấy <strong>30 × 3 = 90</strong>. Hoàn thành!' }
+          { rows: [], q: '?', msg: 'Only division and multiplication ➔ Go <strong>LEFT to RIGHT</strong>!' },
+          { rows: ['= 30 × 3'], q: 'Step 1', msg: 'Step 1: Calculate <strong>120 ÷ 4 = 30</strong>. Bring down <strong>× 3</strong>.' },
+          { rows: ['= 30 × 3', '= 90'], q: '90', msg: 'Step 2: Calculate <strong>30 × 3 = 90</strong>. All done!' }
         ]
       },
       {
         label: '💖 125 + 24 × 3',
         dividend: '125 + 24 × 3',
-        divisor: '× trước',
+        divisor: '× First',
         steps: [
-          { rows: [], q: '?', msg: 'Có cộng và nhân ➔ Làm <strong>NHÂN trước, CỘNG sau</strong>!' },
-          { rows: ['= 125 + 72'], q: 'Bước 1', msg: 'Bước 1: Hạ <strong>125 +</strong>, tính <strong>24 × 3 = 72</strong>.' },
-          { rows: ['= 125 + 72', '= 197'], q: '197', msg: 'Bước 2: Lấy <strong>125 + 72 = 197</strong>. Tuyệt vời!' }
+          { rows: [], q: '?', msg: 'Has addition and multiplication ➔ <strong>MULTIPLY first, ADD last</strong>!' },
+          { rows: ['= 125 + 72'], q: 'Step 1', msg: 'Step 1: Keep <strong>125 +</strong>, calculate <strong>24 × 3 = 72</strong>.' },
+          { rows: ['= 125 + 72', '= 197'], q: '197', msg: 'Step 2: Calculate <strong>125 + 72 = 197</strong>. Awesome!' }
         ]
       },
       {
-        label: '⭐ (148 + 32) : 5',
-        dividend: '(148 + 32) : 5',
-        divisor: 'Ngoặc ( )',
+        label: '⭐ (148 + 32) ÷ 5',
+        dividend: '(148 + 32) ÷ 5',
+        divisor: 'Brackets ( )',
         steps: [
-          { rows: [], q: '?', msg: 'Có dấu ngoặc ( ) ➔ Tính <strong>TRONG NGOẶC trước</strong>!' },
-          { rows: ['= 180 : 5'], q: 'Bước 1', msg: 'Bước 1: Tính <strong>148 + 32 = 180</strong>. Hạ <strong>: 5</strong> xuống.' },
-          { rows: ['= 180 : 5', '= 36'], q: '36', msg: 'Bước 2: Lấy <strong>180 : 5 = 36</strong>. Xuất sắc!' }
+          { rows: [], q: '?', msg: 'Has parentheses ( ) ➔ Calculate <strong>INSIDE ( ) first</strong>!' },
+          { rows: ['= 180 ÷ 5'], q: 'Step 1', msg: 'Step 1: Calculate <strong>148 + 32 = 180</strong>. Bring down <strong>÷ 5</strong>.' },
+          { rows: ['= 180 ÷ 5', '= 36'], q: '36', msg: 'Step 2: Calculate <strong>180 ÷ 5 = 36</strong>. Brilliant!' }
         ]
       }
     ]
   },
   quiz: {
-    title: '👑 Đấu Trường 20 Ga Tàu Phép Thuật',
-    winTitle: 'CHÚC MỪNG CÔNG CHÚA AN LAKE!',
-    winSummaryHtml: 'Công chúa đã xuất sắc vượt qua trọn vẹn <strong>20/20 ga tàu</strong> và làm chủ hoàn toàn Thứ tự thực hiện phép tính! 🚂❄️👑',
+    title: '👑 20-Station Magic Express Arena',
+    winTitle: 'CONGRATULATIONS PRINCESS AN LAKE!',
+    winSummaryHtml: 'You brilliantly conquered all <strong>20/20 stations</strong> and mastered the Order of Operations! 🚂❄️👑',
     questions: [
       {
-        prompt: '🚂 <strong>Ga số 1:</strong> Tính giá trị biểu thức: <strong>245 &minus; 80 + 35</strong>',
+        prompt: '🚂 <strong>Station 1:</strong> Evaluate the expression: <strong>245 &minus; 80 + 35</strong>',
         img: '/images/lop1/magic_train_0212/q01.svg',
         options: [
           { id: 'A', text: '130' },
@@ -107,10 +115,10 @@ window.PRINCESS_LESSON = {
           { id: 'D', text: '210' }
         ],
         correct: 'B',
-        explain: 'Chỉ có trừ và cộng nên tính từ trái sang phải: 245 - 80 = 165, rồi 165 + 35 = 200!'
+        explain: 'Only subtraction and addition, so go left to right: 245 - 80 = 165, then 165 + 35 = 200!'
       },
       {
-        prompt: '🚂 <strong>Ga số 2:</strong> Tính giá trị biểu thức: <strong>120 : 4 &times; 3</strong>',
+        prompt: '🚂 <strong>Station 2:</strong> Evaluate the expression: <strong>120 &divide; 4 &times; 3</strong>',
         img: '/images/lop1/magic_train_0212/q02.svg',
         options: [
           { id: 'A', text: '10' },
@@ -119,10 +127,10 @@ window.PRINCESS_LESSON = {
           { id: 'D', text: '90' }
         ],
         correct: 'D',
-        explain: 'Chỉ có chia và nhân nên tính từ trái sang phải: 120 : 4 = 30, rồi 30 × 3 = 90!'
+        explain: 'Only division and multiplication, so go left to right: 120 ÷ 4 = 30, then 30 × 3 = 90!'
       },
       {
-        prompt: '🚂 <strong>Ga số 3:</strong> Tính giá trị biểu thức: <strong>125 + 24 &times; 3</strong>',
+        prompt: '🚂 <strong>Station 3:</strong> Evaluate the expression: <strong>125 + 24 &times; 3</strong>',
         img: '/images/lop1/magic_train_0212/q03.svg',
         options: [
           { id: 'A', text: '197' },
@@ -131,10 +139,10 @@ window.PRINCESS_LESSON = {
           { id: 'D', text: '207' }
         ],
         correct: 'A',
-        explain: 'Nhân trước, cộng sau: 24 × 3 = 72, rồi 125 + 72 = 197!'
+        explain: 'Multiply first, add second: 24 × 3 = 72, then 125 + 72 = 197!'
       },
       {
-        prompt: '🚂 <strong>Ga số 4:</strong> Tính giá trị biểu thức: <strong>350 &minus; 240 : 4</strong>',
+        prompt: '🚂 <strong>Station 4:</strong> Evaluate the expression: <strong>350 &minus; 240 &divide; 4</strong>',
         img: '/images/lop1/magic_train_0212/q04.svg',
         options: [
           { id: 'A', text: '280' },
@@ -143,10 +151,10 @@ window.PRINCESS_LESSON = {
           { id: 'D', text: '270' }
         ],
         correct: 'C',
-        explain: 'Chia trước, trừ sau: 240 : 4 = 60, rồi 350 - 60 = 290!'
+        explain: 'Divide first, subtract second: 240 ÷ 4 = 60, then 350 - 60 = 290!'
       },
       {
-        prompt: '🚂 <strong>Ga số 5:</strong> Tính giá trị biểu thức: <strong>(148 + 32) : 5</strong>',
+        prompt: '🚂 <strong>Station 5:</strong> Evaluate the expression: <strong>(148 + 32) &divide; 5</strong>',
         img: '/images/lop1/magic_train_0212/q05.svg',
         options: [
           { id: 'A', text: '35' },
@@ -155,10 +163,10 @@ window.PRINCESS_LESSON = {
           { id: 'D', text: '34' }
         ],
         correct: 'B',
-        explain: 'Trong ngoặc trước: 148 + 32 = 180, rồi 180 : 5 = 36!'
+        explain: 'Inside parentheses first: 148 + 32 = 180, then 180 ÷ 5 = 36!'
       },
       {
-        prompt: '🚂 <strong>Ga số 6:</strong> Tính giá trị biểu thức: <strong>4 &times; (215 &minus; 125)</strong>',
+        prompt: '🚂 <strong>Station 6:</strong> Evaluate the expression: <strong>4 &times; (215 &minus; 125)</strong>',
         img: '/images/lop1/magic_train_0212/q06.svg',
         options: [
           { id: 'A', text: '360' },
@@ -167,10 +175,10 @@ window.PRINCESS_LESSON = {
           { id: 'D', text: '340' }
         ],
         correct: 'A',
-        explain: 'Trong ngoặc trước: 215 - 125 = 90, rồi 4 × 90 = 360!'
+        explain: 'Inside parentheses first: 215 - 125 = 90, then 4 × 90 = 360!'
       },
       {
-        prompt: '🚂 <strong>Ga số 7:</strong> Tính giá trị biểu thức: <strong>315 : 3 + 145</strong>',
+        prompt: '🚂 <strong>Station 7:</strong> Evaluate the expression: <strong>315 &divide; 3 + 145</strong>',
         img: '/images/lop1/magic_train_0212/q07.svg',
         options: [
           { id: 'A', text: '160' },
@@ -179,10 +187,10 @@ window.PRINCESS_LESSON = {
           { id: 'D', text: '250' }
         ],
         correct: 'D',
-        explain: 'Chia trước, cộng sau: 315 : 3 = 105 (nhớ số 0 ở thương!), rồi 105 + 145 = 250!'
+        explain: 'Divide first, add second: 315 ÷ 3 = 105 (remember the 0 in the quotient!), then 105 + 145 = 250!'
       },
       {
-        prompt: '🚂 <strong>Ga số 8:</strong> Tính giá trị biểu thức: <strong>500 &minus; 115 &times; 4</strong>',
+        prompt: '🚂 <strong>Station 8:</strong> Evaluate the expression: <strong>500 &minus; 115 &times; 4</strong>',
         img: '/images/lop1/magic_train_0212/q08.svg',
         options: [
           { id: 'A', text: '50' },
@@ -191,10 +199,10 @@ window.PRINCESS_LESSON = {
           { id: 'D', text: '30' }
         ],
         correct: 'C',
-        explain: 'Nhân trước, trừ sau: 115 × 4 = 460, rồi 500 - 460 = 40!'
+        explain: 'Multiply first, subtract second: 115 × 4 = 460, then 500 - 460 = 40!'
       },
       {
-        prompt: '🚂 <strong>Ga số 9:</strong> Tính giá trị biểu thức: <strong>(462 &minus; 142) : 4</strong>',
+        prompt: '🚂 <strong>Station 9:</strong> Evaluate the expression: <strong>(462 &minus; 142) &divide; 4</strong>',
         img: '/images/lop1/magic_train_0212/q09.svg',
         options: [
           { id: 'A', text: '80' },
@@ -203,10 +211,10 @@ window.PRINCESS_LESSON = {
           { id: 'D', text: '85' }
         ],
         correct: 'A',
-        explain: 'Trong ngoặc trước: 462 - 142 = 320, rồi 320 : 4 = 80!'
+        explain: 'Inside parentheses first: 462 - 142 = 320, then 320 ÷ 4 = 80!'
       },
       {
-        prompt: '🚂 <strong>Ga số 10:</strong> Tính giá trị biểu thức: <strong>216 : 3 &times; 2</strong>',
+        prompt: '🚂 <strong>Station 10:</strong> Evaluate the expression: <strong>216 &divide; 3 &times; 2</strong>',
         img: '/images/lop1/magic_train_0212/q10.svg',
         options: [
           { id: 'A', text: '36' },
@@ -215,10 +223,10 @@ window.PRINCESS_LESSON = {
           { id: 'D', text: '144' }
         ],
         correct: 'D',
-        explain: 'Chỉ có chia và nhân nên tính từ trái sang phải: 216 : 3 = 72, rồi 72 × 2 = 144!'
+        explain: 'Only division and multiplication, so go left to right: 216 ÷ 3 = 72, then 72 × 2 = 144!'
       },
       {
-        prompt: '🚂 <strong>Ga số 11:</strong> Tính giá trị biểu thức: <strong>(108 + 112) &times; 3</strong>',
+        prompt: '🚂 <strong>Station 11:</strong> Evaluate the expression: <strong>(108 + 112) &times; 3</strong>',
         img: '/images/lop1/magic_train_0212/q11.svg',
         options: [
           { id: 'A', text: '630' },
@@ -227,10 +235,10 @@ window.PRINCESS_LESSON = {
           { id: 'D', text: '640' }
         ],
         correct: 'B',
-        explain: 'Trong ngoặc trước: 108 + 112 = 220, rồi 220 × 3 = 660!'
+        explain: 'Inside parentheses first: 108 + 112 = 220, then 220 × 3 = 660!'
       },
       {
-        prompt: '🚂 <strong>Ga số 12:</strong> Tính giá trị biểu thức: <strong>185 + 615 : 3</strong>',
+        prompt: '🚂 <strong>Station 12:</strong> Evaluate the expression: <strong>185 + 615 &divide; 3</strong>',
         img: '/images/lop1/magic_train_0212/q12.svg',
         options: [
           { id: 'A', text: '210' },
@@ -239,10 +247,10 @@ window.PRINCESS_LESSON = {
           { id: 'D', text: '400' }
         ],
         correct: 'C',
-        explain: 'Chia trước, cộng sau: 615 : 3 = 205, rồi 185 + 205 = 390!'
+        explain: 'Divide first, add second: 615 ÷ 3 = 205, then 185 + 205 = 390!'
       },
       {
-        prompt: '🚂 <strong>Ga số 13:</strong> Tính giá trị biểu thức: <strong>(525 + 105) : 6</strong>',
+        prompt: '🚂 <strong>Station 13:</strong> Evaluate the expression: <strong>(525 + 105) &divide; 6</strong>',
         img: '/images/lop1/magic_train_0212/q13.svg',
         options: [
           { id: 'A', text: '105' },
@@ -251,10 +259,10 @@ window.PRINCESS_LESSON = {
           { id: 'D', text: '106' }
         ],
         correct: 'A',
-        explain: 'Trong ngoặc trước: 525 + 105 = 630, rồi 630 : 6 = 105!'
+        explain: 'Inside parentheses first: 525 + 105 = 630, then 630 ÷ 6 = 105!'
       },
       {
-        prompt: '🚂 <strong>Ga số 14:</strong> Tính giá trị biểu thức: <strong>750 &minus; 824 : 4</strong>',
+        prompt: '🚂 <strong>Station 14:</strong> Evaluate the expression: <strong>750 &minus; 824 &divide; 4</strong>',
         img: '/images/lop1/magic_train_0212/q14.svg',
         options: [
           { id: 'A', text: '524' },
@@ -263,10 +271,10 @@ window.PRINCESS_LESSON = {
           { id: 'D', text: '544' }
         ],
         correct: 'D',
-        explain: 'Chia trước, trừ sau: 824 : 4 = 206, rồi 750 - 206 = 544!'
+        explain: 'Divide first, subtract second: 824 ÷ 4 = 206, then 750 - 206 = 544!'
       },
       {
-        prompt: '🚂 <strong>Ga số 15:</strong> Tính giá trị biểu thức: <strong>124 &times; 2 + 306 : 3</strong>',
+        prompt: '🚂 <strong>Station 15:</strong> Evaluate the expression: <strong>124 &times; 2 + 306 &divide; 3</strong>',
         img: '/images/lop1/magic_train_0212/q15.svg',
         options: [
           { id: 'A', text: '340' },
@@ -275,10 +283,10 @@ window.PRINCESS_LESSON = {
           { id: 'D', text: '330' }
         ],
         correct: 'B',
-        explain: 'Tính hai cụm nhân, chia trước: 124 × 2 = 248 và 306 : 3 = 102, rồi 248 + 102 = 350!'
+        explain: 'Do multiply and divide first: 124 × 2 = 248 and 306 ÷ 3 = 102, then 248 + 102 = 350!'
       },
       {
-        prompt: '🚂 <strong>Ga số 16:</strong> Tính giá trị biểu thức: <strong>640 : (12 &minus; 4)</strong>',
+        prompt: '🚂 <strong>Station 16:</strong> Evaluate the expression: <strong>640 &divide; (12 &minus; 4)</strong>',
         img: '/images/lop1/magic_train_0212/q16.svg',
         options: [
           { id: 'A', text: '60' },
@@ -287,10 +295,10 @@ window.PRINCESS_LESSON = {
           { id: 'D', text: '90' }
         ],
         correct: 'C',
-        explain: 'Trong ngoặc trước: 12 - 4 = 8, rồi 640 : 8 = 80!'
+        explain: 'Inside parentheses first: 12 - 4 = 8, then 640 ÷ 8 = 80!'
       },
       {
-        prompt: '🚂 <strong>Ga số 17:</strong> Tính giá trị biểu thức: <strong>3 &times; (145 + 55) &minus; 100</strong>',
+        prompt: '🚂 <strong>Station 17:</strong> Evaluate the expression: <strong>3 &times; (145 + 55) &minus; 100</strong>',
         img: '/images/lop1/magic_train_0212/q17.svg',
         options: [
           { id: 'A', text: '500' },
@@ -299,34 +307,34 @@ window.PRINCESS_LESSON = {
           { id: 'D', text: '450' }
         ],
         correct: 'A',
-        explain: 'Trong ngoặc trước: 145 + 55 = 200. Tiếp theo nhân: 3 × 200 = 600. Cuối cùng trừ: 600 - 100 = 500!'
+        explain: 'Parentheses first: 145 + 55 = 200. Next multiply: 3 × 200 = 600. Finally subtract: 600 - 100 = 500!'
       },
       {
-        prompt: '🚂 <strong>Ga số 18:</strong> Đoàn tàu có <strong>4</strong> toa, mỗi toa chở <strong>115</strong> hành khách. Đến ga Tuyết Trắng có <strong>60</strong> hành khách xuống tàu. Hỏi trên tàu còn lại bao nhiêu hành khách? <em>(115 &times; 4 &minus; 60)</em>',
+        prompt: '🚂 <strong>Station 18:</strong> A train has <strong>4</strong> cars, each carrying <strong>115</strong> passengers. At White Snow Station, <strong>60</strong> passengers get off. How many passengers remain on the train? <em>(115 &times; 4 &minus; 60)</em>',
         img: '/images/lop1/magic_train_0212/q18.svg',
         options: [
-          { id: 'A', text: '380 hành khách' },
-          { id: 'B', text: '400 hành khách' },
-          { id: 'C', text: '420 hành khách' },
-          { id: 'D', text: '390 hành khách' }
+          { id: 'A', text: '380 passengers' },
+          { id: 'B', text: '400 passengers' },
+          { id: 'C', text: '420 passengers' },
+          { id: 'D', text: '390 passengers' }
         ],
         correct: 'B',
-        explain: 'Tính số khách ban đầu: 115 × 4 = 460. Sau khi 60 khách xuống tàu, còn lại: 460 - 60 = 400 hành khách!'
+        explain: 'Find total passengers first: 115 × 4 = 460. After 60 get off: 460 - 60 = 400 passengers!'
       },
       {
-        prompt: '🚂 <strong>Ga số 19:</strong> Toa 1 có <strong>136</strong> hộp quà, toa 2 có <strong>184</strong> hộp quà. Người ta chia đều tất cả số quà đó vào <strong>4</strong> thùng lớn. Hỏi mỗi thùng có bao nhiêu hộp quà? <em>((136 + 184) : 4)</em>',
+        prompt: '🚂 <strong>Station 19:</strong> Car 1 has <strong>136</strong> gift boxes and Car 2 has <strong>184</strong> gift boxes. All gifts are packed equally into <strong>4</strong> large chests. How many gift boxes are in each chest? <em>((136 + 184) &divide; 4)</em>',
         img: '/images/lop1/magic_train_0212/q19.svg',
         options: [
-          { id: 'A', text: '70 hộp quà' },
-          { id: 'B', text: '90 hộp quà' },
-          { id: 'C', text: '75 hộp quà' },
-          { id: 'D', text: '80 hộp quà' }
+          { id: 'A', text: '70 gift boxes' },
+          { id: 'B', text: '90 gift boxes' },
+          { id: 'C', text: '75 gift boxes' },
+          { id: 'D', text: '80 gift boxes' }
         ],
         correct: 'D',
-        explain: 'Gộp tổng số quà trong ngoặc trước: 136 + 184 = 320. Chia đều vào 4 thùng: 320 : 4 = 80 hộp quà!'
+        explain: 'Add total gift boxes inside parentheses first: 136 + 184 = 320. Divide by 4 chests: 320 ÷ 4 = 80 gift boxes!'
       },
       {
-        prompt: '👑 <strong>Ga Cuối:</strong> Tính giá trị biểu thức: <strong>(936 &minus; 306) : 3 + 190</strong>',
+        prompt: '👑 <strong>Final Station:</strong> Evaluate the expression: <strong>(936 &minus; 306) &divide; 3 + 190</strong>',
         img: '/images/lop1/magic_train_0212/q20.svg',
         options: [
           { id: 'A', text: '400' },
@@ -335,16 +343,16 @@ window.PRINCESS_LESSON = {
           { id: 'D', text: '300' }
         ],
         correct: 'A',
-        explain: 'Trong ngoặc trước: 936 - 306 = 630. Chia tiếp: 630 : 3 = 210. Cuối cùng cộng: 210 + 190 = 400!'
+        explain: 'Parentheses first: 936 - 306 = 630. Divide next: 630 ÷ 3 = 210. Finally add: 210 + 190 = 400!'
       }
     ]
   },
   parents: {
-    title: '💌 Cẩm Nang Ba Mẹ Đồng Hành Cùng Bé',
+    title: '💌 Parents\' Companion Guide',
     tips: [
-      '<strong>Mục tiêu trọng tâm:</strong> Bé An làm quen với 3 quy tắc vàng của thứ tự thực hiện phép tính: (1) Cùng bậc tính từ trái sang phải; (2) Nhân/Chia trước, Cộng/Trừ sau; (3) Trong ngoặc trước, ngoài ngoặc sau.',
-      '<strong>Lỗi hay gặp nhất:</strong> Với biểu thức như <code>125 + 24 × 3</code>, bé dễ cộng <code>125 + 24</code> trước vì thói quen đọc từ trái sang phải. Ba mẹ nhắc bé: <em>"Tìm phép Nhân/Chia hoặc dấu Ngoặc làm Bước 1 trước khi tính!"</em>',
-      '<strong>Cách trình bày vở:</strong> Khuyến khích bé viết dấu <code>=</code> thẳng hàng theo từng bước và hạ nguyên những số chưa tính xuống đúng vị trí để không bị sót số.'
+      '<strong>Core Learning Goal:</strong> Princess An practices the 3 Golden Rules of Order of Operations: (1) Same-level operations go Left to Right; (2) Multiply &amp; Divide before Add &amp; Subtract; (3) Parentheses first.',
+      '<strong>Most Common Pitfall:</strong> In expressions like <code>125 + 24 × 3</code>, students often add <code>125 + 24</code> first out of reading habit. Remind her: <em>"Spot any parentheses or × / ÷ signs to do Step 1 first!"</em>',
+      '<strong>Notebook Habit:</strong> Encourage her to align <code>=</code> signs vertically and bring down untouched numbers in their exact positions.'
     ]
   }
 };

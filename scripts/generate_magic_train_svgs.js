@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Generate 21 Winter Magic Express SVGs for An Lake's 02/12/2026 lesson:
- * Order of Operations (Thứ tự thực hiện phép tính).
+ * Generate 21 Winter Magic Express SVGs (100% English) for An Lake's 02/12/2026 lesson:
+ * Order of Operations.
  * Output: frontend/public/images/lop1/magic_train_0212/
  */
 
@@ -84,72 +84,72 @@ const lectureSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380
   ${snowflake(716, 42, 11, '#60A5FA')}
   ${sparkle(380, 24, 8, '#FACC15')}
 
-  <rect x="120" y="16" width="520" height="40" rx="20" fill="#8B5CF6"/>
-  <text x="380" y="42" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#FFFFFF">3 QUY TẮC VÀNG ĐOÀN TÀU PHÉP THUẬT</text>
+  <rect x="110" y="16" width="540" height="40" rx="20" fill="#8B5CF6"/>
+  <text x="380" y="42" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#FFFFFF">3 GOLDEN RULES OF THE MAGIC EXPRESS</text>
 
   <!-- Rule 1 -->
   <rect x="22" y="74" width="226" height="282" rx="20" fill="#FFFFFF" stroke="#3B82F6" stroke-width="3"/>
-  <rect x="36" y="88" width="198" height="32" rx="14" fill="#DBEAFE"/>
-  <text x="135" y="109" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1D4ED8">1. CÙNG BẬC: TRÁI ➔ PHẢI</text>
-  <text x="135" y="142" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#334155">Chỉ có + , - HOẶC chỉ có × , :</text>
+  <rect x="34" y="88" width="202" height="32" rx="14" fill="#DBEAFE"/>
+  <text x="135" y="109" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1D4ED8">1. SAME LEVEL: LEFT ➔ RIGHT</text>
+  <text x="135" y="142" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#334155">Only + , - OR only × , ÷</text>
   <rect x="38" y="162" width="194" height="72" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/>
-  <text x="135" y="188" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#1E40AF">120 : 4 × 3</text>
+  <text x="135" y="188" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#1E40AF">120 ÷ 4 × 3</text>
   <text x="135" y="216" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#2563EB">= 30 × 3 = 90</text>
   <rect x="38" y="252" width="194" height="84" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
-  <text x="135" y="278" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#475569">Tàu chạy thẳng từ toa đầu</text>
-  <text x="135" y="298" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#475569">bên TRÁI sang bên PHẢI!</text>
-  <text x="135" y="322" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#DC2626">Không nhảy cóc nhé!</text>
+  <text x="135" y="278" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#475569">The train rolls straight from</text>
+  <text x="135" y="298" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#475569">LEFT to RIGHT step by step!</text>
+  <text x="135" y="322" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#DC2626">Never skip ahead!</text>
 
   <!-- Rule 2 -->
   <rect x="267" y="74" width="226" height="282" rx="20" fill="#FFFFFF" stroke="#EC4899" stroke-width="3"/>
-  <rect x="281" y="88" width="198" height="32" rx="14" fill="#FCE7F3"/>
-  <text x="380" y="109" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#BE185D">2. × , : TRƯỚC | + , - SAU</text>
-  <text x="380" y="142" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#334155">Biểu thức có đủ phép tính</text>
+  <rect x="279" y="88" width="202" height="32" rx="14" fill="#FCE7F3"/>
+  <text x="380" y="109" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#BE185D">2. × , ÷ FIRST | + , - LAST</text>
+  <text x="380" y="142" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#334155">Mixed operations (no brackets)</text>
   <rect x="283" y="162" width="194" height="72" rx="14" fill="#FDF2F8" stroke="#FBCFE8" stroke-width="2"/>
   <text x="380" y="188" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#9D174D">125 + 24 × 3</text>
   <text x="380" y="216" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#BE185D">= 125 + 72 = 197</text>
   <rect x="283" y="252" width="194" height="84" rx="14" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.5"/>
-  <text x="380" y="278" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#B45309">Toa NHÂN / CHIA được</text>
-  <text x="380" y="298" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#B45309">ưu tiên chạy TRƯỚC,</text>
-  <text x="380" y="322" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#059669">Cộng / Trừ tính sau!</text>
+  <text x="380" y="278" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#B45309">Multiply &amp; Divide cars go</text>
+  <text x="380" y="298" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#B45309">FIRST on the track,</text>
+  <text x="380" y="322" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#059669">Add &amp; Subtract go after!</text>
 
   <!-- Rule 3 -->
   <rect x="512" y="74" width="226" height="282" rx="20" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/>
-  <rect x="526" y="88" width="198" height="32" rx="14" fill="#FEF3C7"/>
-  <text x="625" y="109" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#B45309">3. TRONG NGOẶC ( ) TRƯỚC</text>
-  <text x="625" y="142" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#334155">Gặp ( ... ) ưu tiên số 1!</text>
+  <rect x="524" y="88" width="202" height="32" rx="14" fill="#FEF3C7"/>
+  <text x="625" y="109" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#B45309">3. PARENTHESES ( ) FIRST</text>
+  <text x="625" y="142" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#334155">See ( ... )? Priority #1!</text>
   <rect x="528" y="162" width="194" height="72" rx="14" fill="#FFFBEB" stroke="#FCD34D" stroke-width="2"/>
-  <text x="625" y="188" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#92400E">(148 + 32) : 5</text>
-  <text x="625" y="216" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#D97706">= 180 : 5 = 36</text>
+  <text x="625" y="188" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#92400E">(148 + 32) ÷ 5</text>
+  <text x="625" y="216" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#D97706">= 180 ÷ 5 = 36</text>
   <rect x="528" y="252" width="194" height="84" rx="14" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.5"/>
-  <text x="625" y="278" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#6B21A8">Toa VIP có dấu ngoặc ( )</text>
-  <text x="625" y="298" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#6B21A8">luôn được tính ĐẦU TIÊN,</text>
-  <text x="625" y="322" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#7C3AED">ngoài ngoặc tính sau!</text>
+  <text x="625" y="278" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#6B21A8">The VIP ( ) car is ALWAYS</text>
+  <text x="625" y="298" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#6B21A8">calculated FIRST,</text>
+  <text x="625" y="322" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#7C3AED">then everything outside!</text>
 </svg>`;
 
 fs.writeFileSync(path.join(OUT_DIR, 'lecture_magic_train_0212.svg'), lectureSvg);
 
 const questions = [
-  { id: 'q01', title: 'Ga số 1: Toa Tàu Cùng Bậc (+ , -)', expr: '245 - 80 + 35 = ?', hint: 'Bước 1: Trái sang phải!' },
-  { id: 'q02', title: 'Ga số 2: Toa Tàu Cùng Bậc (× , :)', expr: '120 : 4 × 3 = ?', hint: 'Bước 1: Chia trước, nhân sau!' },
-  { id: 'q03', title: 'Ga số 3: Ưu Tiên Phép Nhân', expr: '125 + 24 × 3 = ?', hint: 'Bước 1: Tính 24 × 3 trước!' },
-  { id: 'q04', title: 'Ga số 4: Ưu Tiên Phép Chia', expr: '350 - 240 : 4 = ?', hint: 'Bước 1: Tính 240 : 4 trước!' },
-  { id: 'q05', title: 'Ga số 5: Toa VIP Dấu Ngoặc ( )', expr: '(148 + 32) : 5 = ?', hint: 'Bước 1: Trong ngoặc trước!' },
-  { id: 'q06', title: 'Ga số 6: Toa VIP Dấu Ngoặc ( )', expr: '4 × (215 - 125) = ?', hint: 'Bước 1: Tính 215 - 125 trước!' },
-  { id: 'q07', title: 'Ga số 7: Chia Trước Cộng Sau', expr: '315 : 3 + 145 = ?', hint: 'Bước 1: Tính 315 : 3 trước!' },
-  { id: 'q08', title: 'Ga số 8: Nhân Trước Trừ Sau', expr: '500 - 115 × 4 = ?', hint: 'Bước 1: Tính 115 × 4 trước!' },
-  { id: 'q09', title: 'Ga số 9: Ngoặc Kép & Chia', expr: '(462 - 142) : 4 = ?', hint: 'Bước 1: Trong ngoặc trước!' },
-  { id: 'q10', title: 'Ga số 10: Tàu Chạy Trái ➔ Phải', expr: '216 : 3 × 2 = ?', hint: 'Bước 1: Tính 216 : 3 trước!' },
-  { id: 'q11', title: 'Ga số 11: Toa VIP & Phép Nhân', expr: '(108 + 112) × 3 = ?', hint: 'Bước 1: Trong ngoặc trước!' },
-  { id: 'q12', title: 'Ga số 12: Chia Có Số 0 Ở Thương', expr: '185 + 615 : 3 = ?', hint: 'Bước 1: Tính 615 : 3 trước!' },
-  { id: 'q13', title: 'Ga số 13: Ngoặc Tròn & Chia 6', expr: '(525 + 105) : 6 = ?', hint: 'Bước 1: Trong ngoặc trước!' },
-  { id: 'q14', title: 'Ga số 14: Trừ & Chia 3 Chữ Số', expr: '750 - 824 : 4 = ?', hint: 'Bước 1: Tính 824 : 4 trước!' },
-  { id: 'q15', title: 'Ga số 15: Hai Cụm Nhân & Chia', expr: '124 × 2 + 306 : 3 = ?', hint: 'Tính 2 cụm ×, : rồi cộng!' },
-  { id: 'q16', title: 'Ga số 16: Dấu Ngoặc Ở Cuối', expr: '640 : (12 - 4) = ?', hint: 'Bước 1: Tính 12 - 4 trước!' },
-  { id: 'q17', title: 'Ga số 17: Biểu Thức 3 Phép Tính', expr: '3 × (145 + 55) - 100 = ?', hint: 'Ngoặc ➔ Nhân ➔ Trừ!' },
-  { id: 'q18', title: 'Ga số 18: Hành Khách Lên Xuống Tàu', expr: '115 × 4 - 60 = ?', hint: 'Toán đố: Tính 115 × 4 trước!' },
-  { id: 'q19', title: 'Ga số 19: Chia Quà Trên Hai Toa Tàu', expr: '(136 + 184) : 4 = ?', hint: 'Toán đố: Gộp quà rồi chia 4!' },
-  { id: 'q20', title: 'Ga Cuối: Vượt Trạm Tuyết Pha Lê', expr: '(936 - 306) : 3 + 190 = ?', hint: 'Ngoặc ➔ Chia ➔ Cộng!' },
+  { id: 'q01', title: 'Station 1: Same-Level Track (+ , -)', expr: '245 - 80 + 35 = ?', hint: 'Hint: Work from Left to Right!' },
+  { id: 'q02', title: 'Station 2: Same-Level Track (× , ÷)', expr: '120 ÷ 4 × 3 = ?', hint: 'Hint: Divide first, then multiply!' },
+  { id: 'q03', title: 'Station 3: Multiplication First!', expr: '125 + 24 × 3 = ?', hint: 'Hint: Calculate 24 × 3 first!' },
+  { id: 'q04', title: 'Station 4: Division First!', expr: '350 - 240 ÷ 4 = ?', hint: 'Hint: Calculate 240 ÷ 4 first!' },
+  { id: 'q05', title: 'Station 5: VIP Parentheses Car', expr: '(148 + 32) ÷ 5 = ?', hint: 'Hint: Inside parentheses first!' },
+  { id: 'q06', title: 'Station 6: VIP Parentheses Car', expr: '4 × (215 - 125) = ?', hint: 'Hint: Calculate 215 - 125 first!' },
+  { id: 'q07', title: 'Station 7: Divide Before Add', expr: '315 ÷ 3 + 145 = ?', hint: 'Hint: Calculate 315 ÷ 3 first!' },
+  { id: 'q08', title: 'Station 8: Multiply Before Subtract', expr: '500 - 115 × 4 = ?', hint: 'Hint: Calculate 115 × 4 first!' },
+  { id: 'q09', title: 'Station 9: Brackets & Division', expr: '(462 - 142) ÷ 4 = ?', hint: 'Hint: Inside parentheses first!' },
+  { id: 'q10', title: 'Station 10: Left ➔ Right Express', expr: '216 ÷ 3 × 2 = ?', hint: 'Hint: Calculate 216 ÷ 3 first!' },
+  { id: 'q11', title: 'Station 11: VIP Car & Multiply', expr: '(108 + 112) × 3 = ?', hint: 'Hint: Inside parentheses first!' },
+  { id: 'q12', title: 'Station 12: Zero in the Quotient', expr: '185 + 615 ÷ 3 = ?', hint: 'Hint: Calculate 615 ÷ 3 first!' },
+  { id: 'q13', title: 'Station 13: Brackets & Divide by 6', expr: '(525 + 105) ÷ 6 = ?', hint: 'Hint: Inside parentheses first!' },
+  { id: 'q14', title: 'Station 14: 3-Digit Division First', expr: '750 - 824 ÷ 4 = ?', hint: 'Hint: Calculate 824 ÷ 4 first!' },
+  { id: 'q15', title: 'Station 15: Two Priority Pairs', expr: '124 × 2 + 306 ÷ 3 = ?', hint: 'Hint: Do × and ÷ first, then add!' },
+  { id: 'q16', title: 'Station 16: Brackets at the End', expr: '640 ÷ (12 - 4) = ?', hint: 'Hint: Calculate 12 - 4 first!' },
+  { id: 'q17', title: 'Station 17: Three-Step Expression', expr: '3 × (145 + 55) - 100 = ?', hint: 'Hint: Brackets ➔ Multiply ➔ Subtract!' },
+  { id: 'q18', title: 'Station 18: Winter Train Passengers', expr: '115 × 4 - 60 = ?', hint: 'Hint: Word problem — multiply first!' },
+  { id: 'q19', title: 'Station 19: Sharing Gift Boxes', expr: '(136 + 184) ÷ 4 = ?', hint: 'Hint: Add gifts first, then divide!' },
+  { id: 'q20', title: 'Final Station: Crystal Snow Peak', expr: '(936 - 306) ÷ 3 + 190 = ?', hint: 'Hint: Brackets ➔ Divide ➔ Add!' },
 ];
 
 for (const q of questions) {
@@ -183,9 +183,9 @@ for (const q of questions) {
   <text x="382" y="136" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#9D174D">${q.expr}</text>
 
   <rect x="152" y="228" width="362" height="36" rx="14" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
-  <text x="333" y="251" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#B45309">🪄 Gợi ý: ${q.hint}</text>
+  <text x="333" y="251" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#B45309">${q.hint}</text>
 </svg>`;
   fs.writeFileSync(path.join(OUT_DIR, `${q.id}.svg`), svg);
 }
 
-console.log(`✅ Generated 21 SVGs in ${OUT_DIR}`);
+console.log(`✅ Generated 21 English SVGs in ${OUT_DIR}`);

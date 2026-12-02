@@ -25,7 +25,7 @@
   <path d="M492 228 L494.24 233.76 L500 236 L494.24 238.24 L492 244 L489.76 238.24 L484 236 L489.76 233.76 Z" fill="#FACC15" opacity="0.9"/>
 
   <rect x="65" y="14" width="410" height="32" rx="16" fill="#8B5CF6"/>
-  <text x="270" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">Ga số 16: Dấu Ngoặc Ở Cuối</text>
+  <text x="270" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">Station 16: Brackets at the End</text>
 
   
   <g transform="translate(78, 150) scale(0.9)">
@@ -80,8 +80,8 @@
   <circle cx="305" cy="176" r="9" fill="#FDE047" stroke="#B45309" stroke-width="2"/>
   <circle cx="458" cy="176" r="9" fill="#FDE047" stroke="#B45309" stroke-width="2"/>
   <line x1="250" y1="162" x2="268" y2="162" stroke="#64748B" stroke-width="4"/>
-  <text x="382" y="136" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#9D174D">640 : (12 - 4) = ?</text>
+  <text x="382" y="136" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#9D174D">640 ÷ (12 - 4) = ?</text>
 
   <rect x="152" y="228" width="362" height="36" rx="14" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
-  <text x="333" y="251" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#B45309">🪄 Gợi ý: Bước 1: Tính 12 - 4 trước!</text>
+  <text x="333" y="251" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#B45309">Hint: Calculate 12 - 4 first!</text>
 </svg>

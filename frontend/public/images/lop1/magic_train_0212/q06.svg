@@ -25,7 +25,7 @@
   <path d="M492 228 L494.24 233.76 L500 236 L494.24 238.24 L492 244 L489.76 238.24 L484 236 L489.76 233.76 Z" fill="#FACC15" opacity="0.9"/>
 
   <rect x="65" y="14" width="410" height="32" rx="16" fill="#8B5CF6"/>
-  <text x="270" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">Ga số 6: Toa VIP Dấu Ngoặc ( )</text>
+  <text x="270" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">Station 6: VIP Parentheses Car</text>
 
   
   <g transform="translate(78, 150) scale(0.9)">
@@ -83,5 +83,5 @@
   <text x="382" y="136" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#9D174D">4 × (215 - 125) = ?</text>
 
   <rect x="152" y="228" width="362" height="36" rx="14" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
-  <text x="333" y="251" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#B45309">🪄 Gợi ý: Bước 1: Tính 215 - 125 trước!</text>
+  <text x="333" y="251" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#B45309">Hint: Calculate 215 - 125 first!</text>
 </svg>
