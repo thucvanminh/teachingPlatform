@@ -342,9 +342,19 @@ body {
 }
 
 /* ================= CALLOUT BOX ================= */
+.card, .callout-box, .pane-grid > * {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 4px 0;
+}
 .callout-box {
-  display: flex;
-  gap: 0.85rem;
+  display: block;
+  margin-bottom: 12px;
   padding: 1rem 1.25rem;
   background: rgba(30, 41, 59, 0.65);
   border-left: 4px solid var(--cyan-glow);
@@ -352,6 +362,10 @@ body {
   font-size: 0.95rem;
   line-height: 1.65;
   color: #e2e8f0;
+}
+.callout-box:has(> .callout-icon) {
+  display: flex;
+  gap: 0.85rem;
 }
 
 .callout-box.amber { border-left-color: var(--amber-glow); }

@@ -32,12 +32,18 @@ Thực hiện quy trình tạo bài giảng và bài tập Hóa học theo đún
    - Chỉ có bài tập (`EXERCISE_ONLY`): Bộ 25–30 câu hỏi 90 phút qua 8 Phân Khu Hành Tinh.
    - Cả bài giảng và bài tập (`BOTH`): Bài giảng Markdown tóm gọn tối đa kèm link Interactive Web Studio 5 Sector tại `frontend/public/lectures/chem9-<slug>/` (không đưa link HTML vào `lecture_attachments`) + Bộ 25–30 câu hỏi 90 phút.
    - Chỉ có bài giảng (`LECTURE_ONLY`): Flight Briefing Markdown kèm Web Studio tương tác.
-   - **Tái sử dụng Web Studio `_shared/chem9-lab/`:** Tuyệt đối **KHÔNG viết lại `style.css` và core JS** (`SpaceSoundFX`, `renderKatexIn`, `initStarfield`, `launchConfetti`, `initSectorNavigation`, `initChemQuiz`, `createOrbitalScene`). Tại `frontend/public/lectures/chem9-<slug>/`, **CHỈ tạo 2 file ngắn**:
-     + `index.html` (~120–170 dòng kế thừa từ `_shared/chem9-lab/template.html`, link `/lectures/_shared/chem9-lab/style.css` và `/lectures/_shared/chem9-lab/lab-core.js`).
-     + `lesson.js` (< 350 dòng, dùng `window.ChemLabCore` để nạp 3D molecule, simulator, và `QUIZ_QUESTIONS`).
+   - **Tái sử dụng Web Studio `_shared/chem9-lab/`:** Đọc `frontend/public/lectures/_shared/chem9-lab/template.html` và `lab-core.js` trước khi viết. Tại `frontend/public/lectures/chem9-<slug>/`, tạo đúng 2 file:
+     + `index.html` (~120–180 dòng từ `template.html`, link `/lectures/_shared/chem9-lab/style.css` và `/lectures/_shared/chem9-lab/lab-core.js`; dùng `<div class="callout-box">` dạng block hoặc `<div class="callout-icon">...</div><div>...</div>`).
+     + `lesson.js` (< 350 dòng) dùng đúng API `window.ChemLabCore`:
+       * `const sfx = new Core.SpaceSoundFX()`
+       * `Core.initStarfield()`
+       * `Core.initSectorNavigation(onSectorChange, sfx)`
+       * `Core.createOrbitalScene('molecule3dCanvasContainer')` $\to$ `{ clearGroup, addAtom, addBond, setAutoRotate, resize }`
+       * `Core.initChemQuiz(QUIZ_QUESTIONS, { containerId: 'quizContainer', scoreBadgeId: 'quizScoreBadge', soundFX: sfx })` với mỗi câu `{ q, options: [{ id, text }], correct, exp }`
+       * `Core.renderKatexIn(element)`
 3. **Biên soạn nội dung 100% Pure English (Chủ đề Vũ Trụ) & Chia Worker Song Song:**
    - Với chế độ `BOTH`, chia song song 3 `worker` qua `invoke_subagent` (`Model: 'inherit'` — dùng Gemini 4 Hydrogen Low, không dùng `3.8 flash` hay model/account khác):
-     + **Worker 1:** Tạo Web Studio `index.html` + `lesson.js` (dựa trên `_shared/chem9-lab/`).
+     + **Worker 1:** Đọc `_shared/chem9-lab/template.html` và `lab-core.js`, rồi tạo Web Studio `index.html` + `lesson.js` theo đúng `ChemLabCore` API ở Bước 2.
      + **Worker 2:** Soạn câu hỏi Q1–Q15 xuất ra `/tmp/opencode/batch_1.json` (< 350 dòng, <= 15 câu/batch).
      + **Worker 3:** Soạn câu hỏi Q16–Q30 xuất ra `/tmp/opencode/batch_2.json` (< 350 dòng, <= 15 câu/batch).
    - **Chống bẫy đáp án dài nhất:** Trong các câu hỏi trắc nghiệm lý thuyết, **không phải lúc nào đáp án dài nhất cũng là đáp án đúng** (4 phương án A, B, C, D phải có độ dài tương đương hoặc phân bổ ngẫu nhiên ngắn/vừa/dài, tỷ lệ đáp án dài nhất $\le 30\%$).
@@ -53,14 +59,10 @@ Thực hiện quy trình tạo bài giảng và bài tập Hóa học theo đún
      node backend/scripts/lib/seed_from_json.js --meta=/tmp/opencode/meta.json --profile=chem9 /tmp/opencode/batch_*.json
      ```
      *(Hoặc chạy script seed Prisma tương thích).*
-5. **Kiểm tra Giao Diện (BẮT BUỘC), Static JS, Build & Push Git:**
-   - **Kiểm tra giao diện Web Studio trước khi hoàn thành:**
-     + Đảm bảo `.callout-box` không bị `display: flex` trực tiếp lên text/KaTeX (dùng `display: block` hoặc bọc nội dung trong `<div>` riêng bên cạnh `.callout-icon`), tránh lỗi chữ/công thức bị bẻ cột xuống dòng bừa bãi.
-     + Giữ `.katex { white-space: nowrap; }` (mặc định) và `.katex-display { overflow-x: auto; max-width: 100%; }` để công thức không tràn khung.
-     + Kiểm tra hiển thị thực tế trên trình duyệt (tất cả 5 Sector) trước khi báo hoàn thành.
-   - Nếu có Web Studio, kiểm tra cú pháp JS:
+5. **Cổng Kiểm Tra Giao Diện (Red/Green Gate), Build & Push Git:**
+   - Nếu có Web Studio, chạy verifier bắt buộc (kiểm tra `node --check`, API `ChemLabCore`, và render thực tế bằng Chromium headless — phải exit `0` trước khi commit):
      ```bash
-     node --check frontend/public/lectures/chem9-<slug>/lesson.js
+     node backend/scripts/lib/verify_lecture_studio.js frontend/public/lectures/chem9-<slug>
      ```
    - Build frontend: `npm --prefix frontend run build`
    - Commit & push lên `main` để Vercel cập nhật ngay lập tức.

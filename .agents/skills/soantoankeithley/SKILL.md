@@ -28,9 +28,9 @@ Thực hiện quy trình tạo bài giảng và bài tập toán theo đúng hư
    - Vẽ hình học bằng file SVG tại `frontend/public/images/geometry/` (tuyệt đối không dùng ký tự ASCII art).
    - Nếu cần vẽ $\ge 4$ hình SVG, **viết 1 script generator** (dùng template/helper) rồi kiểm tra bằng `node scripts/verify-svg.js` + `read` ảnh PNG xuất ra thay vì viết tay rời rạc.
 3. **Web Studio (Khi bài có lecture web) — Tái sử dụng `_shared/math7-lab/`:**
-   - **KHÔNG viết lại `style.css`, KaTeX assets hay station shell engine.**
-   - Tại `frontend/public/lectures/math7-<slug>/`, **CHỈ tạo 2 file ngắn**:
-     + `index.html` (~40–50 dòng từ `frontend/public/lectures/_shared/math7-lab/template.html`, link `/lectures/_shared/math7-lab/style.css`, `/lectures/_shared/math7-lab/katex/`, `/lectures/_shared/math7-lab/lab-core.js`).
+   - Đọc `frontend/public/lectures/_shared/math7-lab/template.html` và `lab-core.js` trước khi viết.
+   - Tại `frontend/public/lectures/math7-<slug>/`, tạo đúng 2 file:
+     + `index.html` (~40–50 dòng từ `template.html`, link `/lectures/_shared/math7-lab/style.css`, `/lectures/_shared/math7-lab/katex/`, `/lectures/_shared/math7-lab/lab-core.js`).
      + `app.js` (< 300 dòng, khai báo `window.MATH7_LESSON = { ... }`).
 4. **Soạn bài 100% Pure English (Chủ đề Vũ Trụ) & Worker Song Song:**
    - Chia 2 worker song song qua `invoke_subagent` (`Model: 'inherit'` — dùng Gemini 4 Hydrogen Low, không dùng `3.8 flash` hay model/account khác) để soạn 25–30 câu theo 8 Trạm Hành Tinh trong Hệ Mặt Trời (Mercury $\to$ Neptune), thời lượng 90-120 phút:
@@ -42,11 +42,10 @@ Thực hiện quy trình tạo bài giảng và bài tập toán theo đúng hư
 5. **Quality Gate & Nạp Database Dùng Chung:**
    - Chạy `node backend/scripts/lib/quality_gate.js --profile=math7 --expected-count=<N> /tmp/opencode/batch_*.json` (kiểm tra 0 tiếng Việt, tồn tại mọi file ảnh `/images/...` trên đĩa, tỷ lệ đáp án dài nhất $\le 30\%$, không trùng liên tiếp, tổng điểm 10.00, đủ `correct_option_id` + `explanation_markdown`).
    - Nạp DB: `node backend/scripts/lib/seed_from_json.js --meta=/tmp/opencode/meta.json --profile=math7 /tmp/opencode/batch_*.json`.
-6. **Kiểm tra Giao Diện (BẮT BUỘC), Static JS, Build & Push Git:**
-   - **Kiểm tra giao diện Web Studio trước khi hoàn thành:**
-     + Đảm bảo `.callout-box` không bị `display: flex` trực tiếp lên text/KaTeX (dùng `display: block` hoặc bọc nội dung trong `<div>` riêng), tránh lỗi chữ/công thức bị bẻ cột xuống dòng bừa bãi.
-     + Giữ `.katex { white-space: nowrap; }` (mặc định) và `.katex-display { overflow-x: auto; max-width: 100%; }` để công thức và hình SVG không tràn khung.
-     + Kiểm tra hiển thị thực tế trên trình duyệt (tất cả các Sector) trước khi báo hoàn thành.
-   - Nếu có Web Studio, chạy `node --check frontend/public/lectures/math7-<slug>/app.js`.
+6. **Cổng Kiểm Tra Giao Diện (Red/Green Gate), Build & Push Git:**
+   - Nếu có Web Studio, chạy verifier bắt buộc (phải exit `0` trước khi commit):
+     ```bash
+     node backend/scripts/lib/verify_lecture_studio.js frontend/public/lectures/math7-<slug>
+     ```
    - Kiểm tra build Next.js: `npm --prefix frontend run build`.
    - Commit & push lên `main` để Vercel cập nhật file ảnh và bài học tức thì.
