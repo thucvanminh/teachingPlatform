@@ -7,40 +7,35 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!Core) return;
 
   const sfx = new Core.SpaceSoundFX();
-  sfx.bindSoundToggle();
-  Core.initStarfield();
-  Core.initSectorTabs(sfx);
+  const soundBtn = document.getElementById('soundToggleBtn');
+  const soundIcon = document.getElementById('soundIcon');
+  if (soundBtn) {
+    soundBtn.addEventListener('click', () => {
+      const enabled = sfx.toggle();
+      if (soundIcon) soundIcon.textContent = enabled ? '🔊' : '🔇';
+    });
+  }
 
+  Core.initStarfield();
+  Core.initSectorNavigation((sectorId) => {
+    if (sectorId === 'sector1' && orbital) setTimeout(() => orbital.resize(), 60);
+  }, sfx);
+
+  const orbital = Core.createOrbitalScene('molecule3dCanvasContainer');
   const MODELS = {
     glucose: {
       title: 'Glucose ($\\text{C}_6\\text{H}_{12}\\text{O}_6$)',
       desc: 'Hexagonal ring fuel molecule for cellular respiration.',
       mass: 'M = 180 g/mol',
       label: 'Glucose Ring',
-      build: (THREE) => {
-        const g = new THREE.Group();
-        const cMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.3 });
-        const oMat = new THREE.MeshStandardMaterial({ color: 0xf43f5e, roughness: 0.3 });
-        const bMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.5 });
-        const r = 1.6;
+      draw: (sceneApi) => {
         const pts = [];
         for (let i = 0; i < 6; i++) {
           const a = (i * Math.PI) / 3;
-          const x = r * Math.cos(a), z = r * Math.sin(a), y = (i % 2 === 0 ? 0.2 : -0.2);
-          pts.push(new THREE.Vector3(x, y, z));
-          const atom = new THREE.Mesh(new THREE.SphereGeometry(i === 5 ? 0.38 : 0.34, 20, 20), i === 5 ? oMat : cMat);
-          atom.position.set(x, y, z);
-          g.add(atom);
+          const x = 1.8 * Math.cos(a), z = 1.8 * Math.sin(a), y = (i % 2 === 0 ? 0.22 : -0.22);
+          pts.push(sceneApi.addAtom(x, y, z, i === 5 ? 0xf43f5e : 0x38bdf8, i === 5 ? 0.42 : 0.36));
         }
-        for (let i = 0; i < 6; i++) {
-          const p1 = pts[i], p2 = pts[(i + 1) % 6];
-          const dir = new THREE.Vector3().subVectors(p2, p1);
-          const bond = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, dir.length(), 10), bMat);
-          bond.position.copy(p1).add(p2).multiplyScalar(0.5);
-          bond.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
-          g.add(bond);
-        }
-        return g;
+        for (let i = 0; i < 6; i++) sceneApi.addBond(pts[i], pts[(i + 1) % 6], 0.09);
       }
     },
     lipid: {
@@ -48,60 +43,68 @@ document.addEventListener('DOMContentLoaded', () => {
       desc: 'Glycerol backbone linked to three long fatty acid chains.',
       mass: 'Ester Structure',
       label: 'Triglyceride',
-      build: (THREE) => {
-        const g = new THREE.Group();
-        const gMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.3 });
-        const cMat = new THREE.MeshStandardMaterial({ color: 0x34d399, roughness: 0.35 });
+      draw: (sceneApi) => {
         for (let row = -1; row <= 1; row++) {
-          const head = new THREE.Mesh(new THREE.SphereGeometry(0.32, 16, 16), gMat);
-          head.position.set(-1.6, row * 0.9, 0);
-          g.add(head);
+          let prev = sceneApi.addAtom(-2.0, row * 0.95, 0, 0xfbbf24, 0.34);
           for (let k = 1; k <= 5; k++) {
-            const tail = new THREE.Mesh(new THREE.SphereGeometry(0.22, 14, 14), cMat);
-            tail.position.set(-1.6 + k * 0.65, row * 0.9 + (k % 2 === 0 ? 0.15 : -0.15), 0);
-            g.add(tail);
+            const cur = sceneApi.addAtom(-2.0 + k * 0.8, row * 0.95 + (k % 2 === 0 ? 0.18 : -0.18), 0, 0x34d399, 0.25);
+            sceneApi.addBond(prev, cur, 0.08);
+            prev = cur;
           }
         }
-        return g;
       }
     },
     polymer: {
-      title: 'Polyethylene $( -\\text{CH}_2-\\text{CH}_2- )_n$',
+      title: 'Polyethylene $(-\\text{CH}_2-\\text{CH}_2-)_n$',
       desc: 'Long macromolecular chain formed from ethylene monomers.',
       mass: 'M = 28n g/mol',
       label: 'PE Chain',
-      build: (THREE) => {
-        const g = new THREE.Group();
-        const cMat = new THREE.MeshStandardMaterial({ color: 0xa855f7, roughness: 0.3 });
-        const bMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.5 });
+      draw: (sceneApi) => {
+        let prev = null;
         for (let i = -3; i <= 3; i++) {
-          const x = i * 0.7, y = (i % 2 === 0 ? 0.28 : -0.28);
-          const atom = new THREE.Mesh(new THREE.SphereGeometry(0.3, 18, 18), cMat);
-          atom.position.set(x, y, 0);
-          g.add(atom);
-          if (i < 3) {
-            const nx = (i + 1) * 0.7, ny = ((i + 1) % 2 === 0 ? 0.28 : -0.28);
-            const p1 = new THREE.Vector3(x, y, 0), p2 = new THREE.Vector3(nx, ny, 0);
-            const dir = new THREE.Vector3().subVectors(p2, p1);
-            const bond = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, dir.length(), 10), bMat);
-            bond.position.copy(p1).add(p2).multiplyScalar(0.5);
-            bond.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
-            g.add(bond);
-          }
+          const cur = sceneApi.addAtom(i * 0.85, i % 2 === 0 ? 0.32 : -0.32, 0, 0xa855f7, 0.34);
+          if (prev) sceneApi.addBond(prev, cur, 0.09);
+          prev = cur;
         }
-        return g;
       }
     }
   };
 
-  Core.init3DMoleculeViewer({
-    containerId: 'molecule3dCanvasContainer',
-    models: MODELS,
-    initialModel: 'glucose',
-    sfx
+  function loadModel(key) {
+    const m = MODELS[key];
+    if (!m || !orbital) return;
+    orbital.clearGroup();
+    m.draw(orbital);
+    const titleEl = document.getElementById('moleculeTitle');
+    const descEl = document.getElementById('moleculeFormulaDesc');
+    const massEl = document.getElementById('moleculeMassBadge');
+    const labelEl = document.getElementById('currentModelLabel');
+    if (titleEl) { titleEl.innerHTML = m.title; Core.renderKatexIn(titleEl); }
+    if (descEl) descEl.textContent = m.desc;
+    if (massEl) massEl.textContent = m.mass;
+    if (labelEl) labelEl.textContent = m.label;
+  }
+
+  document.querySelectorAll('#modelActionsContainer [data-model]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      sfx.playClick();
+      document.querySelectorAll('#modelActionsContainer [data-model]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      loadModel(btn.dataset.model);
+    });
   });
 
-  // Interactive Reaction Simulator
+  const rotateBtn = document.getElementById('toggle3dRotateBtn');
+  let rotating = true;
+  if (rotateBtn && orbital) {
+    rotateBtn.addEventListener('click', () => {
+      sfx.playClick();
+      rotating = orbital.setAutoRotate(!rotating);
+      rotateBtn.classList.toggle('active', rotating);
+    });
+  }
+  loadModel('glucose');
+
   const SIM_DATA = {
     silver: {
       title: 'Silver Mirror Reaction (Glucose)',
@@ -148,45 +151,68 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   renderSim('silver');
 
-  // 5-Question Flight Readiness Quiz
   const QUIZ_QUESTIONS = [
     {
-      question: '1. Heating a lipid with $\\text{NaOH}$ solution produces glycerol and:',
-      options: ['Glucose', 'Soap ($\\text{RCOONa}$)', 'Ethanol', 'Amino acid'],
-      correctIndex: 1,
-      explanation: 'Saponification of $(\\text{RCOO})_3\\text{C}_3\\text{H}_5$ with $\\text{NaOH}$ yields glycerol and soap.'
+      q: '1. Heating a lipid with $\\text{NaOH}$ solution produces glycerol and:',
+      options: [
+        { id: 'A', text: 'Glucose' },
+        { id: 'B', text: 'Soap ($\\text{RCOONa}$)' },
+        { id: 'C', text: 'Ethanol' },
+        { id: 'D', text: 'Amino acid' }
+      ],
+      correct: 'B',
+      exp: 'Saponification of $(\\text{RCOO})_3\\text{C}_3\\text{H}_5$ with $\\text{NaOH}$ yields glycerol and soap.'
     },
     {
-      question: '2. Fermentation of glucose ($\\text{C}_6\\text{H}_{12}\\text{O}_6$) with enzymes produces $\\text{CO}_2$ and:',
-      options: ['Ethanol ($\\text{C}_2\\text{H}_5\\text{OH}$)', 'Acetic acid', 'Saccharose', 'Polyethylene'],
-      correctIndex: 0,
-      explanation: '$\\text{C}_6\\text{H}_{12}\\text{O}_6 \\xrightarrow{\\text{enzyme}} 2\\text{C}_2\\text{H}_5\\text{OH} + 2\\text{CO}_2\\uparrow$.'
+      q: '2. Fermentation of glucose ($\\text{C}_6\\text{H}_{12}\\text{O}_6$) with enzymes produces $\\text{CO}_2$ and:',
+      options: [
+        { id: 'A', text: 'Ethanol ($\\text{C}_2\\text{H}_5\\text{OH}$)' },
+        { id: 'B', text: 'Acetic acid' },
+        { id: 'C', text: 'Saccharose' },
+        { id: 'D', text: 'Polyethylene' }
+      ],
+      correct: 'A',
+      exp: '$\\text{C}_6\\text{H}_{12}\\text{O}_6 \\xrightarrow{\\text{enzyme}} 2\\text{C}_2\\text{H}_5\\text{OH} + 2\\text{CO}_2\\uparrow$.'
     },
     {
-      question: '3. Which reagent distinguishes starch from cellulose?',
-      options: ['$\\text{NaOH}$', '$\\text{H}_2\\text{O}$', 'Iodine ($\\text{I}_2$)', '$\\text{NaCl}$'],
-      correctIndex: 2,
-      explanation: 'Starch turns deep blue with $\\text{I}_2$, whereas cellulose does not.'
+      q: '3. Which reagent distinguishes starch from cellulose?',
+      options: [
+        { id: 'A', text: '$\\text{NaOH}$' },
+        { id: 'B', text: '$\\text{H}_2\\text{O}$' },
+        { id: 'C', text: 'Iodine ($\\text{I}_2$)' },
+        { id: 'D', text: '$\\text{NaCl}$' }
+      ],
+      correct: 'C',
+      exp: 'Starch turns deep blue with $\\text{I}_2$, whereas cellulose does not.'
     },
     {
-      question: '4. Burning a natural protein fiber (such as wool or silk) produces:',
-      options: ['No odor', 'A sweet caramel odor', 'A burnt horn/hair odor', 'A green flame'],
-      correctIndex: 2,
-      explanation: 'Proteins contain nitrogen and sulfur, giving a distinct burnt horn/hair odor.'
+      q: '4. Burning a natural protein fiber (such as wool or silk) produces:',
+      options: [
+        { id: 'A', text: 'No odor' },
+        { id: 'B', text: 'A sweet caramel odor' },
+        { id: 'C', text: 'A burnt horn/hair odor' },
+        { id: 'D', text: 'A green flame' }
+      ],
+      correct: 'C',
+      exp: 'Proteins contain nitrogen and sulfur, giving a distinct burnt horn/hair odor.'
     },
     {
-      question: '5. Which of the following is a synthetic polymer?',
-      options: ['Polyvinyl chloride (PVC)', 'Starch', 'Cellulose', 'Protein'],
-      correctIndex: 0,
-      explanation: 'PVC is synthesized from vinyl chloride monomers; starch, cellulose, and protein are natural.'
+      q: '5. Which of the following is a synthetic polymer?',
+      options: [
+        { id: 'A', text: 'Polyvinyl chloride (PVC)' },
+        { id: 'B', text: 'Starch' },
+        { id: 'C', text: 'Cellulose' },
+        { id: 'D', text: 'Protein' }
+      ],
+      correct: 'A',
+      exp: 'PVC is synthesized from vinyl chloride monomers; starch, cellulose, and protein are natural.'
     }
   ];
 
-  Core.initQuiz({
+  Core.initChemQuiz(QUIZ_QUESTIONS, {
     containerId: 'quizContainer',
     scoreBadgeId: 'quizScoreBadge',
-    questions: QUIZ_QUESTIONS,
-    sfx
+    soundFX: sfx
   });
   Core.renderKatexIn(document.body);
 });
