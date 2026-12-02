@@ -19,10 +19,13 @@ Thực hiện quy trình tạo bài giảng và bài tập Hóa học theo đún
 
 ### Các bước thực thi tự động:
 1. **Khai thác tài liệu nguồn (KHÔNG đọc file .md hay .txt truyền vào):**
+   - **Quy ước số trang & Kiểm tra đọc thử PDF:**
+     + Các số trang người dùng mention trong prompt là **số trang của file PDF** (KHÔNG phải số trang in trên sách, không tự ý cộng/trừ bù trang).
+     + **Trước khi thực hiện:** Hãy thử đọc 1–2 trang PDF đầu tiên trong khoảng được yêu cầu xem có lấy được dữ liệu gì không (bằng `pdftotext` hoặc `pdftoppm` + `read`). Nếu không lấy được dữ liệu, **dừng lại ngay và báo cho người dùng**.
    - Đọc trực tiếp các file PDF trong thư mục `PDF_of_documents/` ở thư mục gốc của dự án:
      + `PDF_of_documents/SGK-KHTN-Lop-9.pdf`
      + `PDF_of_documents/SBT_KHTN_Lop_9.pdf`
-   - **Dùng `pdftoppm` + Vision làm đường chính:** Hai file KHTN 9 là bản scan không có text layer (`pdftotext` ra trang trắng). Xuất ảnh PNG `pdftoppm -png -r 150 -f <trang_dau> -l <trang_cuoi> PDF_of_documents/<file.pdf> /tmp/opencode/page` và đọc trực tiếp bằng `read` (lưu ý trang PDF lệch +1/+2 so với số trang in góc sách).
+   - **Dùng `pdftoppm` + Vision làm đường chính:** Hai file KHTN 9 là bản scan không có text layer (`pdftotext` ra trang trắng). Xuất ảnh PNG `pdftoppm -png -r 150 -f <trang_dau> -l <trang_cuoi> PDF_of_documents/<file.pdf> /tmp/opencode/page` và đọc trực tiếp bằng `read`.
    - Dùng **MCPs (Firecrawl, WebSearch)** để tra cứu các ứng dụng thực tế về điều chế, công nghiệp hóa chất, khai khoáng vũ trụ.
    - **Giới hạn nội dung & Term Scope Guard:** Bám sát chuẩn SGK KHTN 9, không để lọt thuật ngữ vượt cấp (*resol/resite*, *ethylic alcohol*, *copolymer*...); đối chiếu từ điển chuẩn tại `chemistry_standards.md`.
 2. **Xác định chế độ (Mode):**
@@ -33,7 +36,7 @@ Thực hiện quy trình tạo bài giảng và bài tập Hóa học theo đún
      + `index.html` (~120–170 dòng kế thừa từ `_shared/chem9-lab/template.html`, link `/lectures/_shared/chem9-lab/style.css` và `/lectures/_shared/chem9-lab/lab-core.js`).
      + `lesson.js` (< 350 dòng, dùng `window.ChemLabCore` để nạp 3D molecule, simulator, và `QUIZ_QUESTIONS`).
 3. **Biên soạn nội dung 100% Pure English (Chủ đề Vũ Trụ) & Chia Worker Song Song:**
-   - Với chế độ `BOTH`, chia song song 3 `worker`:
+   - Với chế độ `BOTH`, chia song song 3 `worker` qua `invoke_subagent` (`Model: 'inherit'` — dùng Gemini 4 Hydrogen Low, không dùng `3.8 flash` hay model/account khác):
      + **Worker 1:** Tạo Web Studio `index.html` + `lesson.js` (dựa trên `_shared/chem9-lab/`).
      + **Worker 2:** Soạn câu hỏi Q1–Q15 xuất ra `/tmp/opencode/batch_1.json` (< 350 dòng, <= 15 câu/batch).
      + **Worker 3:** Soạn câu hỏi Q16–Q30 xuất ra `/tmp/opencode/batch_2.json` (< 350 dòng, <= 15 câu/batch).
@@ -50,7 +53,11 @@ Thực hiện quy trình tạo bài giảng và bài tập Hóa học theo đún
      node backend/scripts/lib/seed_from_json.js --meta=/tmp/opencode/meta.json --profile=chem9 /tmp/opencode/batch_*.json
      ```
      *(Hoặc chạy script seed Prisma tương thích).*
-5. **Kiểm tra Static JS, Build & Push Git:**
+5. **Kiểm tra Giao Diện (BẮT BUỘC), Static JS, Build & Push Git:**
+   - **Kiểm tra giao diện Web Studio trước khi hoàn thành:**
+     + Đảm bảo `.callout-box` không bị `display: flex` trực tiếp lên text/KaTeX (dùng `display: block` hoặc bọc nội dung trong `<div>` riêng bên cạnh `.callout-icon`), tránh lỗi chữ/công thức bị bẻ cột xuống dòng bừa bãi.
+     + Giữ `.katex { white-space: nowrap; }` (mặc định) và `.katex-display { overflow-x: auto; max-width: 100%; }` để công thức không tràn khung.
+     + Kiểm tra hiển thị thực tế trên trình duyệt (tất cả 5 Sector) trước khi báo hoàn thành.
    - Nếu có Web Studio, kiểm tra cú pháp JS:
      ```bash
      node --check frontend/public/lectures/chem9-<slug>/lesson.js

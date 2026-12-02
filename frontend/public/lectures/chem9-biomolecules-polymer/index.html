@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orbital Bio-Lab: Biomolecules &amp; Polymers (Lessons 28–32)</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <link rel="stylesheet" href="/lectures/_shared/chem9-lab/style.css">
+  <style>
+    .card, .callout-box, .pane-grid > * { min-width: 0; overflow-wrap: break-word; }
+    .callout-box { display: block; margin-bottom: 12px; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: 4px 0; }
+  </style>
+  <script defer src="/lectures/_shared/chem9-lab/lab-core.js"></script>
+  <script defer src="lesson.js"></script>
+</head>
+<body>
+  <canvas id="starfieldCanvas"></canvas>
+  <canvas id="confettiCanvas" class="canvas-confetti"></canvas>
+
+  <div class="app-container">
+    <header class="station-header">
+      <div class="header-left">
+        <div class="status-badge">
+          <span class="pulse-dot"></span>
+          <span>KHTN 9 • LESSONS 28–32</span>
+        </div>
+        <h1 class="header-title">
+          <span class="gradient-text">Biomolecules &amp; Polymers</span>
+          <span class="sub-title">Lipid • Carbohydrates • Protein • Polymer</span>
+        </h1>
+      </div>
+      <div class="header-right">
+        <div class="cadet-badge">
+          <span class="badge-role">Astronaut Cadet</span>
+          <span class="badge-name">Keithley Lake &bull; Chem 9</span>
+        </div>
+        <button id="soundToggleBtn" class="control-btn" title="Toggle Sound">
+          <span id="soundIcon">🔊</span> Sound
+        </button>
+      </div>
+    </header>
+
+    <nav class="sector-nav">
+      <button class="nav-tab active" data-sector="sector1">
+        <span class="tab-icon">🧬</span>
+        <span class="tab-label">Sector 1: 3D Lab &amp; Lipid</span>
+      </button>
+      <button class="nav-tab" data-sector="sector2">
+        <span class="tab-icon">🍯</span>
+        <span class="tab-label">Sector 2: Carbohydrates</span>
+      </button>
+      <button class="nav-tab" data-sector="sector3">
+        <span class="tab-icon">🧪</span>
+        <span class="tab-label">Sector 3: Protein &amp; Reaction Sim</span>
+      </button>
+      <button class="nav-tab" data-sector="sector4">
+        <span class="tab-icon">🛰️</span>
+        <span class="tab-label">Sector 4: Polymers</span>
+      </button>
+      <button class="nav-tab" data-sector="sector5">
+        <span class="tab-icon">⚡</span>
+        <span class="tab-label">Sector 5: Flight Quiz</span>
+      </button>
+    </nav>
+
+    <main class="main-content">
+      <!-- Sector 1: 3D Viewer & Lesson 28 Lipid -->
+      <section id="sector1" class="sector-pane active">
+        <div class="pane-grid">
+          <div class="card glass-card">
+            <div class="card-header">
+              <div class="header-badge-row">
+                <span class="tag cyan">Three.js 3D Blueprint</span>
+                <span id="moleculeMassBadge" class="molar-mass-badge">M = 180 g/mol</span>
+              </div>
+              <h3 id="moleculeTitle">Glucose ($\text{C}_6\text{H}_{12}\text{O}_6$)</h3>
+            </div>
+            <p class="card-desc" id="moleculeFormulaDesc">Hexagonal ring fuel molecule for cellular respiration.</p>
+
+            <div class="molecule-3d-wrapper">
+              <div class="molecule-3d-toolbar">
+                <div class="model-badge">
+                  <span class="pulse-dot"></span>
+                  <span id="currentModelLabel">Glucose Ring</span>
+                </div>
+                <div class="model-actions" id="modelActionsContainer">
+                  <button class="tool-btn active" data-model="glucose">Glucose</button>
+                  <button class="tool-btn" data-model="lipid">Lipid</button>
+                  <button class="tool-btn" data-model="polymer">PE Polymer</button>
+                  <button id="toggle3dRotateBtn" class="tool-btn active">Auto-Rotate</button>
+                </div>
+              </div>
+              <div id="molecule3dCanvasContainer" class="molecule-3d-container">
+                <div class="canvas-hint">Drag to rotate 360&deg; &bull; Scroll to zoom</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card glass-card">
+            <div class="card-header">
+              <div class="header-badge-row">
+                <span class="tag amber">Lesson 28</span>
+                <span class="molar-mass-badge">Fats &amp; Oils</span>
+              </div>
+              <h3>Lipid (Triglyceride Fats)</h3>
+            </div>
+            <div class="callout-box">
+              <strong>Structure:</strong> Esters of glycerol $\text{C}_3\text{H}_5(\text{OH})_3$ and fatty acids $\text{RCOOH}$: $(\text{RCOO})_3\text{C}_3\text{H}_5$.
+            </div>
+            <div class="callout-box">
+              <strong>Properties:</strong>
+              <ul>
+                <li>Insoluble in water; lighter than water ($d < 1$).</li>
+                <li>Soluble in organic solvents (benzene, hexane).</li>
+                <li><strong>Acid hydrolysis:</strong> $(\text{RCOO})_3\text{C}_3\text{H}_5 + 3\text{H}_2\text{O} \xrightarrow{\text{H}^+, t^\circ} \text{C}_3\text{H}_5(\text{OH})_3 + 3\text{RCOOH}$</li>
+                <li><strong>Saponification (Soap):</strong> $(\text{RCOO})_3\text{C}_3\text{H}_5 + 3\text{NaOH} \xrightarrow{t^\circ} \text{C}_3\text{H}_5(\text{OH})_3 + 3\text{RCOONa}$</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sector 2: Lessons 29-30 Carbohydrates -->
+      <section id="sector2" class="sector-pane">
+        <div class="pane-grid">
+          <div class="card glass-card">
+            <div class="card-header">
+              <div class="header-badge-row">
+                <span class="tag cyan">Lesson 29</span>
+                <span class="molar-mass-badge">Simple &amp; Double Sugars</span>
+              </div>
+              <h3>Glucose &amp; Saccharose</h3>
+            </div>
+            <div class="callout-box">
+              <strong>Glucose ($\text{C}_6\text{H}_{12}\text{O}_6$, $M = 180$):</strong>
+              <ul>
+                <li>Sweet, water-soluble crystal; found in ripe grapes &amp; blood.</li>
+                <li><strong>Silver Mirror Test:</strong> $\text{C}_6\text{H}_{12}\text{O}_6 + \text{Ag}_2\text{O} \xrightarrow{\text{NH}_3, t^\circ} \text{C}_6\text{H}_{12}\text{O}_7 + 2\text{Ag}\downarrow$</li>
+                <li><strong>Fermentation:</strong> $\text{C}_6\text{H}_{12}\text{O}_6 \xrightarrow{\text{enzyme}} 2\text{C}_2\text{H}_5\text{OH} + 2\text{CO}_2\uparrow$ (produces <strong>ethanol</strong>).</li>
+              </ul>
+            </div>
+            <div class="callout-box">
+              <strong>Saccharose ($\text{C}_{12}\text{H}_{22}\text{O}_{11}$, $M = 342$):</strong>
+              <ul>
+                <li>Found in sugarcane &amp; sugar beet. No silver mirror reaction.</li>
+                <li><strong>Hydrolysis:</strong> $\text{C}_{12}\text{H}_{22}\text{O}_{11} + \text{H}_2\text{O} \xrightarrow{\text{H}^+, t^\circ} \text{C}_6\text{H}_{12}\text{O}_6\text{ (glucose)} + \text{C}_6\text{H}_{12}\text{O}_6\text{ (fructose)}$</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card glass-card">
+            <div class="card-header">
+              <div class="header-badge-row">
+                <span class="tag emerald">Lesson 30</span>
+                <span class="molar-mass-badge">Polysaccharides</span>
+              </div>
+              <h3>Starch &amp; Cellulose</h3>
+            </div>
+            <div class="callout-box">
+              <strong>Formula:</strong> $(-\text{C}_6\text{H}_{10}\text{O}_5-)_n$ (unit $M = 162n$).
+            </div>
+            <div class="callout-box">
+              <strong>Starch vs. Cellulose:</strong>
+              <ul>
+                <li><strong>Starch:</strong> In rice, corn, potatoes. Swells in hot water; turns <strong>deep blue</strong> with $\text{I}_2$.</li>
+                <li><strong>Cellulose:</strong> Plant cell walls, cotton, wood. Fibrous, insoluble in water; no color with $\text{I}_2$.</li>
+                <li><strong>Hydrolysis (both):</strong> $(-\text{C}_6\text{H}_{10}\text{O}_5-)_n + n\text{H}_2\text{O} \xrightarrow{\text{H}^+, t^\circ} n\text{C}_6\text{H}_{12}\text{O}_6$</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sector 3: Lesson 31 Protein & Interactive Reaction Simulator -->
+      <section id="sector3" class="sector-pane">
+        <div class="pane-grid">
+          <div class="card glass-card">
+            <div class="card-header">
+              <div class="header-badge-row">
+                <span class="tag amber">Lesson 31</span>
+                <span class="molar-mass-badge">Biopolymer</span>
+              </div>
+              <h3>Protein</h3>
+            </div>
+            <div class="callout-box">
+              <strong>Composition:</strong> Contains $\text{C, H, O, N}$ (often $\text{S, P}$). Built from <strong>amino acid</strong> units.
+            </div>
+            <div class="callout-box">
+              <strong>Key Properties:</strong>
+              <ul>
+                <li><strong>Hydrolysis:</strong> $\text{Protein} + \text{H}_2\text{O} \xrightarrow{\text{H}^+/\text{OH}^-/\text{enzyme}} \text{Amino acids}$</li>
+                <li><strong>Coagulation:</strong> Clumps when heated (e.g., boiling egg white) or treated with acid/base.</li>
+                <li><strong>Burning test:</strong> Emits a distinct <strong>burnt horn/hair odor</strong> (identifies wool/silk vs. cotton).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card glass-card">
+            <div class="card-header">
+              <div class="header-badge-row">
+                <span class="tag cyan">Interactive Reactor</span>
+                <span class="molar-mass-badge">Lab Simulator</span>
+              </div>
+              <h3>Reaction &amp; Identification Simulator</h3>
+            </div>
+            <p class="card-desc">Select a test to observe the equation and orbital lab result.</p>
+            <div class="model-actions" id="simBtnGroup" style="margin-bottom:12px;">
+              <button class="tool-btn active" data-sim="silver">Glucose + $\text{Ag}_2\text{O}$</button>
+              <button class="tool-btn" data-sim="iodine">Starch + $\text{I}_2$</button>
+              <button class="tool-btn" data-sim="saponify">Lipid + $\text{NaOH}$</button>
+              <button class="tool-btn" data-sim="protein">Protein + Heat</button>
+              <button class="tool-btn" data-sim="polymer">Ethylene $\to$ PE</button>
+            </div>
+            <div id="simOutput" class="callout-box"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sector 4: Lesson 32 Polymer -->
+      <section id="sector4" class="sector-pane">
+        <div class="pane-grid">
+          <div class="card glass-card">
+            <div class="card-header">
+              <div class="header-badge-row">
+                <span class="tag emerald">Lesson 32</span>
+                <span class="molar-mass-badge">Macromolecules</span>
+              </div>
+              <h3>Polymers: Structure &amp; Types</h3>
+            </div>
+            <div class="callout-box">
+              <strong>Definition:</strong> Very high molecular mass compounds formed by linking many small <strong>monomer</strong> units ($n$ = degree of polymerization).
+            </div>
+            <div class="callout-box">
+              <strong>Classification:</strong>
+              <ul>
+                <li><strong>Natural Polymers:</strong> Starch, cellulose, protein, natural rubber.</li>
+                <li><strong>Synthetic Polymers:</strong> Polyethylene (PE), polypropylene (PP), polyvinyl chloride (PVC).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card glass-card">
+            <div class="card-header">
+              <div class="header-badge-row">
+                <span class="tag cyan">Aerospace Materials</span>
+                <span class="molar-mass-badge">Plastics &amp; Fibers</span>
+              </div>
+              <h3>Key Synthetic Reactions</h3>
+            </div>
+            <div class="callout-box">
+              <strong>PE (Polyethylene):</strong> $n\text{CH}_2=\text{CH}_2 \xrightarrow{t^\circ, p, \text{cat}} (-\text{CH}_2-\text{CH}_2-)_n$
+            </div>
+            <div class="callout-box">
+              <strong>PVC (Polyvinyl chloride):</strong> $n\text{CH}_2=\text{CHCl} \xrightarrow{t^\circ, p, \text{cat}} (-\text{CH}_2-\text{CHCl}-)_n$
+            </div>
+            <div class="callout-box">
+              <strong>Materials:</strong> Plastics (PE, PVC), Fibers (cotton, wool, nylon), Rubber (elasticity).
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sector 5: Flight Readiness Quiz -->
+      <section id="sector5" class="sector-pane">
+        <div class="pane-grid">
+          <div class="card glass-card">
+            <div class="card-header">
+              <div class="header-badge-row">
+                <span class="tag emerald">Mission Briefing</span>
+                <span class="molar-mass-badge">Telemetry Recap</span>
+              </div>
+              <h3>Master Reference Card</h3>
+            </div>
+            <div class="callout-box">
+              <ul>
+                <li><strong>Lipid:</strong> $(\text{RCOO})_3\text{C}_3\text{H}_5 + 3\text{NaOH} \to \text{Glycerol} + \text{Soap}$</li>
+                <li><strong>Glucose:</strong> $\text{C}_6\text{H}_{12}\text{O}_6$ (silver mirror + fermentation to <strong>ethanol</strong>)</li>
+                <li><strong>Saccharose:</strong> $\text{C}_{12}\text{H}_{22}\text{O}_{11}$ (hydrolyzes to glucose + fructose)</li>
+                <li><strong>Starch vs. Cellulose:</strong> Starch turns blue with $\text{I}_2$; cellulose does not.</li>
+                <li><strong>Protein:</strong> Amino acid polymer; coagulates on heating; burnt horn odor.</li>
+                <li><strong>Polymer:</strong> Monomer $\to$ macromolecule (PE, PVC).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card glass-card">
+            <div class="card-header">
+              <div class="header-badge-row">
+                <span class="tag amber">Knowledge Verification</span>
+                <span id="quizScoreBadge" class="molar-mass-badge">Score: 0 / 5</span>
+              </div>
+              <h3>Flight Readiness Quick Quiz</h3>
+            </div>
+            <p class="card-desc">Score 100% to trigger orbital confetti clearance!</p>
+            <div id="quizContainer" class="quiz-container"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
