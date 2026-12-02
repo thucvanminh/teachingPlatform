@@ -214,5 +214,124 @@ document.addEventListener('DOMContentLoaded', () => {
     scoreBadgeId: 'quizScoreBadge',
     soundFX: sfx
   });
+
+  const HARD_QUIZ_QUESTIONS = [
+    {
+      q: '1. Complete saponification of $44.5\\text{ g}$ of pure triglyceride $(\\text{C}_{17}\\text{H}_{35}\\text{COO})_3\\text{C}_3\\text{H}_5$ ($M=890$) with excess $\\text{NaOH}$ yields what mass of soap $\\text{C}_{17}\\text{H}_{35}\\text{COONa}$ ($M=306$) and glycerol ($M=92$)?',
+      options: [
+        { id: 'A', text: '$45.9\\text{ g}$ soap and $4.6\\text{ g}$ glycerol' },
+        { id: 'B', text: '$30.6\\text{ g}$ soap and $9.2\\text{ g}$ glycerol' },
+        { id: 'C', text: '$45.9\\text{ g}$ soap and $9.2\\text{ g}$ glycerol' },
+        { id: 'D', text: '$15.3\\text{ g}$ soap and $4.6\\text{ g}$ glycerol' }
+      ],
+      correct: 'A',
+      exp: '$n_{\\text{lipid}} = 44.5 / 890 = 0.05\\text{ mol}$. $m_{\\text{soap}} = 0.15 \\times 306 = 45.9\\text{ g}$; $m_{\\text{glycerol}} = 0.05 \\times 92 = 4.6\\text{ g}$.'
+    },
+    {
+      q: '2. Saponify $17.8\\text{ g}$ of $(\\text{C}_{17}\\text{H}_{35}\\text{COO})_3\\text{C}_3\\text{H}_5$ ($M=890$) with $100\\text{ mL}$ of $1\\text{ M}$ $\\text{NaOH}$, then evaporate to dryness (removing water and glycerol). What is the mass of the remaining dry solid (soap + excess $\\text{NaOH}$)?',
+      options: [
+        { id: 'A', text: '$18.36\\text{ g}$' },
+        { id: 'B', text: '$19.96\\text{ g}$' },
+        { id: 'C', text: '$21.80\\text{ g}$' },
+        { id: 'D', text: '$20.20\\text{ g}$' }
+      ],
+      correct: 'B',
+      exp: '$n_{\\text{lipid}} = 0.02\\text{ mol} \\Rightarrow n_{\\text{NaOH reacted}} = 0.06\\text{ mol}$, $n_{\\text{NaOH excess}} = 0.04\\text{ mol}$ ($1.60\\text{ g}$). $m_{\\text{soap}} = 0.06 \\times 306 = 18.36\\text{ g}$. Total $= 18.36 + 1.60 = 19.96\\text{ g}$.'
+    },
+    {
+      q: '3. A $36\\text{ g}$ sample of impure glucose ($25\\%$ inert impurities) undergoes the silver mirror reaction with excess $\\text{AgNO}_3/\\text{NH}_3$ at $80\\%$ yield. Calculate the mass of $\\text{Ag}$ formed.',
+      options: [
+        { id: 'A', text: '$32.40\\text{ g}$' },
+        { id: 'B', text: '$21.60\\text{ g}$' },
+        { id: 'C', text: '$25.92\\text{ g}$' },
+        { id: 'D', text: '$28.80\\text{ g}$' }
+      ],
+      correct: 'C',
+      exp: '$m_{\\text{glucose}} = 36 \\times 0.75 = 27\\text{ g}$ ($0.15\\text{ mol}$). $n_{\\text{Ag}} = 2 \\times 0.15 \\times 0.80 = 0.24\\text{ mol} \\Rightarrow m_{\\text{Ag}} = 0.24 \\times 108 = 25.92\\text{ g}$.'
+    },
+    {
+      q: '4. Ferment $m\\text{ g}$ of glucose ($\\text{C}_6\\text{H}_{12}\\text{O}_6$) with $75\\%$ yield. All $\\text{CO}_2$ gas evolved is absorbed into excess $\\text{Ca(OH)}_2$, forming $30\\text{ g}$ of $\\text{CaCO}_3$ precipitate. Find $m$.',
+      options: [
+        { id: 'A', text: '$27.0\\text{ g}$' },
+        { id: 'B', text: '$45.0\\text{ g}$' },
+        { id: 'C', text: '$54.0\\text{ g}$' },
+        { id: 'D', text: '$36.0\\text{ g}$' }
+      ],
+      correct: 'D',
+      exp: '$n_{\\text{CO}_2} = n_{\\text{CaCO}_3} = 0.30\\text{ mol} \\Rightarrow n_{\\text{glucose reacted}} = 0.15\\text{ mol}$. Initial $n_{\\text{glucose}} = 0.15 / 0.75 = 0.20\\text{ mol} \\Rightarrow m = 0.20 \\times 180 = 36.0\\text{ g}$.'
+    },
+    {
+      q: '5. Hydrolyze $34.2\\text{ g}$ of saccharose ($M=342$) in acid at $90\\%$ yield, neutralize, and react the entire mixture with excess $\\text{AgNO}_3/\\text{NH}_3$ (both glucose and fructose give $2\\text{Ag}$). Find $m_{\\text{Ag}}$.',
+      options: [
+        { id: 'A', text: '$38.88\\text{ g}$' },
+        { id: 'B', text: '$19.44\\text{ g}$' },
+        { id: 'C', text: '$43.20\\text{ g}$' },
+        { id: 'D', text: '$21.60\\text{ g}$' }
+      ],
+      correct: 'A',
+      exp: '$n_{\\text{sac}} = 0.10\\text{ mol} \\Rightarrow 0.09\\text{ mol}$ hydrolyzed $\\Rightarrow 0.09\\text{ mol}$ glucose $+ 0.09\\text{ mol}$ fructose $= 0.18\\text{ mol}$ reducing sugars $\\Rightarrow n_{\\text{Ag}} = 0.36\\text{ mol} \\Rightarrow m_{\\text{Ag}} = 38.88\\text{ g}$.'
+    },
+    {
+      q: '6. From $1\\text{ ton}$ ($1000\\text{ kg}$) of rice containing $81\\%$ starch, ethanol is produced via hydrolysis ($80\\%$ yield) and fermentation ($75\\%$ yield). Calculate the mass of ethanol ($M=46$) obtained.',
+      options: [
+        { id: 'A', text: '$460\\text{ kg}$' },
+        { id: 'B', text: '$276\\text{ kg}$' },
+        { id: 'C', text: '$345\\text{ kg}$' },
+        { id: 'D', text: '$230\\text{ kg}$' }
+      ],
+      correct: 'B',
+      exp: '$m_{\\text{starch}} = 810\\text{ kg}$ ($n_{\\text{unit}} = 5\\text{ kmol}$). Overall yield $= 0.80 \\times 0.75 = 0.60$. $n_{\\text{ethanol}} = 2 \\times 5 \\times 0.60 = 6\\text{ kmol} \\Rightarrow m = 6 \\times 46 = 276\\text{ kg}$.'
+    },
+    {
+      q: '7. Using $276\\text{ kg}$ of pure ethanol (density $d = 0.8\\text{ g/mL}$), how many liters of $40^\\circ$ ($40\\%$ by volume) ethanol solution can be prepared?',
+      options: [
+        { id: 'A', text: '$345.0\\text{ L}$' },
+        { id: 'B', text: '$690.0\\text{ L}$' },
+        { id: 'C', text: '$862.5\\text{ L}$' },
+        { id: 'D', text: '$552.0\\text{ L}$' }
+      ],
+      correct: 'C',
+      exp: '$V_{\\text{pure}} = 276 / 0.8 = 345\\text{ L}$. $V_{40^\\circ} = 345 / 0.40 = 862.5\\text{ L}$.'
+    },
+    {
+      q: '8. Hydrolyze $48.6\\text{ g}$ of cellulose ($(\\text{C}_6\\text{H}_{10}\\text{O}_5)_n$) with $75\\%$ efficiency. What mass of glucose ($M=180$) is produced?',
+      options: [
+        { id: 'A', text: '$54.0\\text{ g}$' },
+        { id: 'B', text: '$36.0\\text{ g}$' },
+        { id: 'C', text: '$48.6\\text{ g}$' },
+        { id: 'D', text: '$40.5\\text{ g}$' }
+      ],
+      correct: 'D',
+      exp: '$n_{\\text{unit}} = 48.6 / 162 = 0.30\\text{ mol}$. $m_{\\text{glucose}} = 0.30 \\times 0.75 \\times 180 = 40.5\\text{ g}$.'
+    },
+    {
+      q: '9. A PE sample ($(-\\text{CH}_2-\\text{CH}_2-)_n$) has average molar mass $140{,}000\\text{ g/mol}$, and a PVC sample ($(-\\text{CH}_2-\\text{CHCl}-)_n$) has $125{,}000\\text{ g/mol}$. Find the degree of polymerization ratio $n_{\\text{PE}} : n_{\\text{PVC}}$.',
+      options: [
+        { id: 'A', text: '$5 : 2$' },
+        { id: 'B', text: '$2 : 5$' },
+        { id: 'C', text: '$7 : 5$' },
+        { id: 'D', text: '$3 : 1$' }
+      ],
+      correct: 'A',
+      exp: '$n_{\\text{PE}} = 140000 / 28 = 5000$; $n_{\\text{PVC}} = 125000 / 62.5 = 2000$. Ratio $= 5000 : 2000 = 5 : 2$.'
+    },
+    {
+      q: '10. A $52.2\\text{ g}$ mixture of glucose ($M=180$) and saccharose ($M=342$) reacts directly with excess $\\text{AgNO}_3/\\text{NH}_3$ (no acid hydrolysis), yielding $21.6\\text{ g}$ of $\\text{Ag}$. Find the mass percentage of saccharose.',
+      options: [
+        { id: 'A', text: '$34.48\\%$' },
+        { id: 'B', text: '$65.52\\%$' },
+        { id: 'C', text: '$50.00\\%$' },
+        { id: 'D', text: '$72.41\\%$' }
+      ],
+      correct: 'B',
+      exp: 'Only glucose reacts directly: $n_{\\text{Ag}} = 0.20\\text{ mol} \\Rightarrow n_{\\text{glucose}} = 0.10\\text{ mol}$ ($18.0\\text{ g}$). $m_{\\text{sac}} = 52.2 - 18.0 = 34.2\\text{ g} \\Rightarrow \\%\\text{sac} = 34.2 / 52.2 \\times 100\\% \\approx 65.52\\%$.'
+    }
+  ];
+
+  Core.initChemQuiz(HARD_QUIZ_QUESTIONS, {
+    containerId: 'hardQuizContainer',
+    scoreBadgeId: 'hardQuizScoreBadge',
+    soundFX: sfx
+  });
   Core.renderKatexIn(document.body);
 });
