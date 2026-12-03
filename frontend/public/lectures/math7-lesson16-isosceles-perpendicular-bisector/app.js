@@ -1,8 +1,8 @@
 /* Lesson 16: Isosceles Triangles & Perpendicular Bisector of a Line Segment
-   Astronaut Cadet Keithley Lake • Grade 7 Math • 03 Nov 2026 */
+   Astronaut Cadet Keithley Lake • Grade 7 Math • 03 Dec 2026 */
 window.MATH7_LESSON = {
   meta: {
-    cadet: 'CADET KEITHLEY LAKE · GRADE 7 MATH · 03 NOV 2026',
+    cadet: 'CADET KEITHLEY LAKE · GRADE 7 MATH · 03 DEC 2026',
     title: 'Lesson 16: Isosceles Triangles & Perpendicular Bisector',
     subtitle: 'Core Theorems · Special Triangles · Equidistant Property · Geometric Proofs',
     badge: '4 STATIONS · COSMIC LAB'
