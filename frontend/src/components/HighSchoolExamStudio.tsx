@@ -45,6 +45,7 @@ interface HighSchoolExamStudioProps {
   shakingFillInput: string | null;
   isNamViet: boolean;
   isThai: boolean;
+  saveStatus?: 'idle' | 'saving' | 'saved' | 'error';
   getQuestionStatus: (q: any) => string;
   handleSelectOption: (questionId: string, optionId: string) => void;
   handleFillText: (questionId: string, text: string) => void;
@@ -123,6 +124,7 @@ export function HighSchoolExamStudio({
   shakingFillInput,
   isNamViet,
   isThai,
+  saveStatus = 'idle',
   getQuestionStatus,
   handleSelectOption,
   handleFillText,
@@ -292,6 +294,36 @@ export function HighSchoolExamStudio({
 
           {/* Right: Timer, Roster, Sound, Submit */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            {saveStatus !== 'idle' && (
+              <div
+                className={`hidden sm:inline-flex items-center gap-1.5 px-2.5 min-h-[40px] rounded-xl text-xs font-bold border ${
+                  saveStatus === 'saving'
+                    ? 'bg-slate-800 border-amber-500/50 text-amber-300'
+                    : saveStatus === 'error'
+                    ? 'bg-rose-950/70 border-rose-500/50 text-rose-300'
+                    : 'bg-slate-800 border-emerald-500/50 text-emerald-300'
+                }`}
+                title="Tiến độ bài làm được tự động lưu"
+              >
+                <span
+                  className={`w-2 h-2 rounded-full ${
+                    saveStatus === 'saving'
+                      ? 'bg-amber-400 animate-pulse'
+                      : saveStatus === 'error'
+                      ? 'bg-rose-400'
+                      : 'bg-emerald-400'
+                  }`}
+                />
+                <span>
+                  {saveStatus === 'saving'
+                    ? 'Đang lưu...'
+                    : saveStatus === 'error'
+                    ? 'Lưu tạm'
+                    : 'Đã lưu'}
+                </span>
+              </div>
+            )}
+
             <div
               className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 min-h-[40px] rounded-xl font-mono tabular-nums text-xs sm:text-sm font-extrabold border ${
                 timeLeft < 600

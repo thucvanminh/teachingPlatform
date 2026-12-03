@@ -1,6 +1,7 @@
 import { Injectable, BadRequestException, NotFoundException, ForbiddenException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { SubmitAttemptDto } from './dto/submit-attempt.dto';
+import { SaveProgressDto } from './dto/save-progress.dto';
 import { attempt_status, question_type, user_role, assessment_type } from '@prisma/client';
 
 @Injectable()
@@ -82,6 +83,87 @@ export class AttemptsService {
     }
 
     return attempt;
+  }
+
+  async saveProgress(attemptId: string, dto: SaveProgressDto, studentId: string) {
+    const attempt = await this.prisma.assessment_attempts.findUnique({
+      where: { id: attemptId },
+      include: {
+        assessments: {
+          select: {
+            questions: {
+              select: { id: true },
+            },
+          },
+        },
+      },
+    });
+
+    if (!attempt) {
+      throw new NotFoundException('Không tìm thấy lượt làm bài');
+    }
+
+    if (attempt.student_id !== studentId) {
+      throw new ForbiddenException('Bạn không có quyền lưu tiến độ cho học sinh khác');
+    }
+
+    if (attempt.status === attempt_status.GRADED || attempt.status === attempt_status.SUBMITTED) {
+      throw new BadRequestException('Bài tập đã được nộp trước đó');
+    }
+
+    const validQuestionIds = new Set(attempt.assessments.questions.map((q) => q.id));
+    const validAnswers = (dto.answers || []).filter((ans) => validQuestionIds.has(ans.questionId));
+
+    const nextTimeSpent =
+      typeof dto.timeSpentSeconds === 'number'
+        ? Math.max(attempt.time_spent_seconds || 0, Math.floor(dto.timeSpentSeconds))
+        : attempt.time_spent_seconds || 0;
+
+    return this.prisma.$transaction(async (tx) => {
+      for (const ans of validAnswers) {
+        await tx.student_answers.upsert({
+          where: {
+            attempt_id_question_id: {
+              attempt_id: attemptId,
+              question_id: ans.questionId,
+            },
+          },
+          update: {
+            answer_payload: ans.answerPayload,
+            updated_at: new Date(),
+          },
+          create: {
+            attempt_id: attemptId,
+            question_id: ans.questionId,
+            answer_payload: ans.answerPayload,
+            is_correct: null,
+            awarded_points: 0,
+          },
+        });
+      }
+
+      const attemptUpdateData: any = {};
+      if (attempt.status === attempt_status.NOT_STARTED) {
+        attemptUpdateData.status = attempt_status.IN_PROGRESS;
+        attemptUpdateData.started_at = attempt.started_at || new Date();
+      }
+      if (nextTimeSpent !== attempt.time_spent_seconds) {
+        attemptUpdateData.time_spent_seconds = nextTimeSpent;
+      }
+      if (validAnswers.length > 0 || Object.keys(attemptUpdateData).length > 0) {
+        attemptUpdateData.updated_at = new Date();
+        await tx.assessment_attempts.update({
+          where: { id: attemptId },
+          data: attemptUpdateData,
+        });
+      }
+
+      return {
+        savedCount: validAnswers.length,
+        timeSpentSeconds: nextTimeSpent,
+        updatedAt: new Date(),
+      };
+    });
   }
 
   async retakeAttempt(attemptId: string, studentId: string) {

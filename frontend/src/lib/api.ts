@@ -104,10 +104,27 @@ export const api = {
     request<any>(`/attempts/${id}/start`, {
       method: 'POST',
     }),
-  retakeAttempt: (id: string) =>
-    request<any>(`/attempts/${id}/retake`, {
-      method: 'POST',
+  saveAttemptProgress: (
+    id: string,
+    data: { answers: any[]; timeSpentSeconds?: number },
+    options?: { keepalive?: boolean },
+  ) =>
+    request<any>(`/attempts/${id}/progress`, {
+      method: 'PATCH',
+      body: JSON.stringify(data),
+      keepalive: options?.keepalive,
     }),
+  retakeAttempt: async (id: string) => {
+    const res = await request<any>(`/attempts/${id}/retake`, {
+      method: 'POST',
+    });
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.removeItem(`lms_draft_${id}`);
+      } catch {}
+    }
+    return res;
+  },
   submitAttempt: (data: { attemptId: string; answers: any[]; timeSpentSeconds: number }) =>
     request<any>('/attempts/submit', {
       method: 'POST',

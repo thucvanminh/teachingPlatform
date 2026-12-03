@@ -235,6 +235,50 @@ function isFillAnswerCorrect(studentRaw: unknown, q: any): boolean {
 
 const sfx = new MissionSoundFX();
 
+type SaveStatus = 'idle' | 'saving' | 'saved' | 'error';
+
+interface LocalAttemptDraft {
+  answers: Record<string, any>;
+  hadWrongAttempt: Record<string, boolean>;
+  checkedFillState: Record<string, 'CORRECT' | 'WRONG'>;
+  currentIndex: number;
+  timeSpentSeconds: number;
+  updatedAt: number;
+}
+
+function getDraftStorageKey(attemptId: string): string {
+  return `lms_draft_${attemptId}`;
+}
+
+function readLocalDraft(attemptId: string): LocalAttemptDraft | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = localStorage.getItem(getDraftStorageKey(attemptId));
+    if (!raw) return null;
+    return JSON.parse(raw) as LocalAttemptDraft;
+  } catch {
+    return null;
+  }
+}
+
+function writeLocalDraft(attemptId: string, draft: LocalAttemptDraft): void {
+  if (typeof window === 'undefined') return;
+  try {
+    localStorage.setItem(getDraftStorageKey(attemptId), JSON.stringify(draft));
+  } catch {
+    // Ignore storage quota / private mode errors
+  }
+}
+
+function clearLocalDraft(attemptId: string): void {
+  if (typeof window === 'undefined') return;
+  try {
+    localStorage.removeItem(getDraftStorageKey(attemptId));
+  } catch {
+    // Ignore storage errors
+  }
+}
+
 export default function MissionRoomPage({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = use(params);
   const attemptId = resolvedParams.id;
@@ -254,7 +298,36 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
   const [checkedFillState, setCheckedFillState] = useState<Record<string, 'CORRECT' | 'WRONG'>>({});
   const [shakingFillInput, setShakingFillInput] = useState<string | null>(null);
   const [soundMuted, setSoundMuted] = useState<boolean>(false);
+  const [saveStatus, setSaveStatus] = useState<SaveStatus>('idle');
   const navTimestampsRef = useRef<number[]>([]);
+  const dirtyQuestionIdsRef = useRef<Set<string>>(new Set());
+  const answersRef = useRef<Record<string, any>>({});
+  const hadWrongRef = useRef<Record<string, boolean>>({});
+  const checkedFillRef = useRef<Record<string, 'CORRECT' | 'WRONG'>>({});
+  const timeLeftRef = useRef<number>(5400);
+  const attemptRef = useRef<any>(null);
+  const isHydratedRef = useRef<boolean>(false);
+  const saveTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    answersRef.current = answers;
+  }, [answers]);
+
+  useEffect(() => {
+    hadWrongRef.current = hadWrongAttempt;
+  }, [hadWrongAttempt]);
+
+  useEffect(() => {
+    checkedFillRef.current = checkedFillState;
+  }, [checkedFillState]);
+
+  useEffect(() => {
+    timeLeftRef.current = timeLeft;
+  }, [timeLeft]);
+
+  useEffect(() => {
+    attemptRef.current = attempt;
+  }, [attempt]);
 
   useEffect(() => {
     sfx.muted = soundMuted;
@@ -277,19 +350,87 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
         await api.startAttempt(attemptId).catch(() => {});
         const data = await api.getAttemptDetails(attemptId);
         setAttempt(data);
+        attemptRef.current = data;
 
-        if (data.assessments?.time_limit_minutes) {
-          const totalSecs = data.assessments.time_limit_minutes * 60;
-          setTimeLeft(totalSecs);
-        }
+        const totalSecs = (data.assessments?.time_limit_minutes || 90) * 60;
+        const isLocked = data.status === 'SUBMITTED' || data.status === 'GRADED';
+
+        const serverAnsMap: Record<string, any> = {};
+        const serverHadWrong: Record<string, boolean> = {};
+        const serverCheckedFill: Record<string, 'CORRECT' | 'WRONG'> = {};
 
         if (data.student_answers && data.student_answers.length > 0) {
-          const ansMap: Record<string, any> = {};
           data.student_answers.forEach((sa: any) => {
-            ansMap[sa.question_id] = sa.answer_payload;
+            const payload = sa.answer_payload ? { ...sa.answer_payload } : {};
+            if (payload._had_wrong) {
+              serverHadWrong[sa.question_id] = true;
+            }
+            if (payload._fill_status === 'CORRECT' || payload._fill_status === 'WRONG') {
+              serverCheckedFill[sa.question_id] = payload._fill_status;
+            }
+            delete payload._had_wrong;
+            delete payload._fill_status;
+            serverAnsMap[sa.question_id] = payload;
           });
-          setAnswers(ansMap);
         }
+
+        if (isLocked) {
+          clearLocalDraft(attemptId);
+          setAnswers(serverAnsMap);
+          setHadWrongAttempt(serverHadWrong);
+          setCheckedFillState(serverCheckedFill);
+          setTimeLeft(Math.max(0, totalSecs - (data.time_spent_seconds || 0)));
+        } else {
+          const localDraft = readLocalDraft(attemptId);
+          const mergedAnswers = { ...serverAnsMap };
+          const mergedHadWrong = { ...serverHadWrong };
+          const mergedCheckedFill = { ...serverCheckedFill };
+
+          if (localDraft) {
+            Object.entries(localDraft.answers || {}).forEach(([qId, localPayload]) => {
+              const serverPayload = serverAnsMap[qId];
+              if (!serverPayload || JSON.stringify(serverPayload) !== JSON.stringify(localPayload)) {
+                mergedAnswers[qId] = localPayload;
+                dirtyQuestionIdsRef.current.add(qId);
+              }
+            });
+            Object.entries(localDraft.hadWrongAttempt || {}).forEach(([qId, val]) => {
+              if (val && !mergedHadWrong[qId]) {
+                mergedHadWrong[qId] = true;
+                dirtyQuestionIdsRef.current.add(qId);
+              }
+            });
+            Object.entries(localDraft.checkedFillState || {}).forEach(([qId, val]) => {
+              if (val && mergedCheckedFill[qId] !== val) {
+                mergedCheckedFill[qId] = val;
+                dirtyQuestionIdsRef.current.add(qId);
+              }
+            });
+
+            const qCount = data.assessments?.questions?.length || 0;
+            if (typeof localDraft.currentIndex === 'number' && localDraft.currentIndex >= 0 && localDraft.currentIndex < qCount) {
+              setCurrentIndex(localDraft.currentIndex);
+            }
+          }
+
+          const spentSecs = Math.max(data.time_spent_seconds || 0, localDraft?.timeSpentSeconds || 0);
+          const restoredTimeLeft = Math.max(0, totalSecs - spentSecs);
+
+          answersRef.current = mergedAnswers;
+          hadWrongRef.current = mergedHadWrong;
+          checkedFillRef.current = mergedCheckedFill;
+          timeLeftRef.current = restoredTimeLeft;
+
+          setAnswers(mergedAnswers);
+          setHadWrongAttempt(mergedHadWrong);
+          setCheckedFillState(mergedCheckedFill);
+          setTimeLeft(restoredTimeLeft);
+
+          if (Object.keys(mergedAnswers).length > 0) {
+            setSaveStatus('saved');
+          }
+        }
+        isHydratedRef.current = true;
       } catch (err: any) {
         alert(err.message || (currentUser?.username === 'keithley' ? 'Failed to load mission exercises' : 'Lỗi tải bài tập'));
       } finally {
@@ -299,6 +440,119 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
 
     initAttempt();
   }, [attemptId, router]);
+
+  const flushProgress = async (options?: { keepalive?: boolean; forceTimeSync?: boolean }) => {
+    const currentAttempt = attemptRef.current;
+    if (!isHydratedRef.current || !currentAttempt) return;
+    if (currentAttempt.status === 'SUBMITTED' || currentAttempt.status === 'GRADED') return;
+
+    const dirtyIds = Array.from(dirtyQuestionIdsRef.current);
+    if (dirtyIds.length === 0 && !options?.forceTimeSync) return;
+
+    const totalSecs = (currentAttempt.assessments?.time_limit_minutes || 90) * 60;
+    const timeSpentSeconds = Math.max(0, totalSecs - timeLeftRef.current);
+
+    const payloadList = dirtyIds.map((qId) => {
+      const base = answersRef.current[qId] || {};
+      const answerPayload: Record<string, any> = { ...base };
+      if (hadWrongRef.current[qId]) answerPayload._had_wrong = true;
+      if (checkedFillRef.current[qId]) answerPayload._fill_status = checkedFillRef.current[qId];
+      return {
+        questionId: qId,
+        answerPayload,
+      };
+    });
+
+    dirtyIds.forEach((id) => dirtyQuestionIdsRef.current.delete(id));
+    if (!options?.keepalive) {
+      setSaveStatus('saving');
+    }
+
+    try {
+      await api.saveAttemptProgress(
+        attemptId,
+        {
+          answers: payloadList,
+          timeSpentSeconds,
+        },
+        { keepalive: options?.keepalive },
+      );
+      if (!options?.keepalive) {
+        setSaveStatus('saved');
+      }
+    } catch {
+      dirtyIds.forEach((id) => dirtyQuestionIdsRef.current.add(id));
+      if (!options?.keepalive) {
+        setSaveStatus('error');
+      }
+    }
+  };
+
+  const scheduleAutoSave = (questionId?: string) => {
+    if (questionId) {
+      dirtyQuestionIdsRef.current.add(questionId);
+    }
+    if (saveTimeoutRef.current) {
+      clearTimeout(saveTimeoutRef.current);
+    }
+    saveTimeoutRef.current = setTimeout(() => {
+      flushProgress();
+    }, 1500);
+  };
+
+  // Persist local draft immediately on state changes
+  useEffect(() => {
+    if (!isHydratedRef.current || !attempt) return;
+    if (attempt.status === 'SUBMITTED' || attempt.status === 'GRADED') return;
+
+    const totalSecs = (attempt.assessments?.time_limit_minutes || 90) * 60;
+    writeLocalDraft(attemptId, {
+      answers,
+      hadWrongAttempt,
+      checkedFillState,
+      currentIndex,
+      timeSpentSeconds: Math.max(0, totalSecs - timeLeftRef.current),
+      updatedAt: Date.now(),
+    });
+  }, [attemptId, attempt, answers, hadWrongAttempt, checkedFillState, currentIndex]);
+
+  // Periodic 30s heartbeat + flush on tab hide / page exit
+  useEffect(() => {
+    if (loading || !attempt) return;
+    if (attempt.status === 'SUBMITTED' || attempt.status === 'GRADED') return;
+
+    // Sync any local-only answers recovered during init
+    if (dirtyQuestionIdsRef.current.size > 0) {
+      flushProgress();
+    }
+
+    const heartbeat = setInterval(() => {
+      flushProgress({ forceTimeSync: true });
+    }, 30000);
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        flushProgress({ keepalive: true, forceTimeSync: true });
+      }
+    };
+
+    const handlePageHide = () => {
+      flushProgress({ keepalive: true, forceTimeSync: true });
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    window.addEventListener('pagehide', handlePageHide);
+
+    return () => {
+      clearInterval(heartbeat);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('pagehide', handlePageHide);
+      if (saveTimeoutRef.current) {
+        clearTimeout(saveTimeoutRef.current);
+      }
+      flushProgress({ keepalive: true, forceTimeSync: true });
+    };
+  }, [loading, attempt?.id, attempt?.status]);
 
   // Countdown Timer
   useEffect(() => {
@@ -440,6 +694,7 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
         selected_option_id: optionId,
       },
     }));
+    scheduleAutoSave(questionId);
   };
 
   const handleFillText = (questionId: string, text: string) => {
@@ -456,6 +711,7 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
         text,
       },
     }));
+    scheduleAutoSave(questionId);
   };
 
   const handleCheckFillBlank = (q: any) => {
@@ -483,6 +739,7 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
       sfx.playCorrect();
       setShakingFillInput(null);
       setCheckedFillState((prev) => ({ ...prev, [q.id]: 'CORRECT' }));
+      scheduleAutoSave(q.id);
     } else {
       sfx.playWrong();
       setHadWrongAttempt((prev) => (prev[q.id] ? prev : { ...prev, [q.id]: true }));
@@ -494,6 +751,7 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
           setShakingFillInput((curr) => (curr === q.id ? null : curr));
         }, 500);
       });
+      scheduleAutoSave(q.id);
     }
   };
 
@@ -505,6 +763,7 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
         text_response: textResponse,
       },
     }));
+    scheduleAutoSave(questionId);
   };
 
   const handleAddSampleImage = (questionId: string, imageUrl: string) => {
@@ -518,6 +777,7 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
         },
       };
     });
+    scheduleAutoSave(questionId);
   };
 
   const handleSubmit = async () => {
@@ -574,6 +834,12 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
         answers: formattedAnswers,
         timeSpentSeconds: Math.max(timeSpent, 60),
       });
+
+      if (saveTimeoutRef.current) {
+        clearTimeout(saveTimeoutRef.current);
+      }
+      dirtyQuestionIdsRef.current.clear();
+      clearLocalDraft(attemptId);
 
       alert(
         isCosmic
@@ -792,13 +1058,15 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
         shakingFillInput={shakingFillInput}
         isNamViet={isNamViet}
         isThai={isThai}
+        saveStatus={saveStatus}
         getQuestionStatus={getQuestionStatus}
         handleSelectOption={handleSelectOption}
         handleFillText={handleFillText}
         handleCheckFillBlank={handleCheckFillBlank}
         handleSubmit={handleSubmit}
-        onExit={() => {
-          if (window.confirm('Con có chắc muốn rời phòng thi không? Bài làm chưa nộp sẽ cần làm lại từ đầu.')) {
+        onExit={async () => {
+          if (window.confirm('Tiến độ làm bài của con đã được tự động lưu. Con có muốn rời phòng thi và quay lại sau không?')) {
+            await flushProgress({ forceTimeSync: true });
             router.push('/student');
           }
         }}
@@ -830,13 +1098,14 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
           {/* Left: Exit Cockpit + Current Station Badge */}
           <div className="flex items-center space-x-2 sm:space-x-3 min-w-0">
             <button
-              onClick={() => {
+              onClick={async () => {
                 const msg = isKids
-                  ? 'Bé có chắc muốn rời phòng làm bài không? Kết quả chưa nộp sẽ cần làm lại nhé!'
+                  ? 'Tiến độ làm bài của bé đã được tự động lưu. Bé có muốn về trang chủ không?'
                   : isCosmic
-                  ? 'Are you sure you want to exit the cockpit? Unsaved telemetry will need to be re-entered.'
-                  : 'Con có chắc muốn rời phòng thi không? Bài làm chưa nộp sẽ cần làm lại từ đầu.';
+                  ? 'Your mission progress is auto-saved. Exit cockpit and resume later?'
+                  : 'Tiến độ làm bài của con đã được tự động lưu. Con có muốn rời phòng thi và quay lại sau không?';
                 if (window.confirm(msg)) {
+                  await flushProgress({ forceTimeSync: true });
                   router.push('/student');
                 }
               }}
@@ -889,6 +1158,51 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
 
           {/* Center: Mission Timer & SFX & Quick Jump */}
           <div className="flex items-center space-x-2 sm:space-x-3 shrink-0">
+            {/* Auto-save status pill */}
+            {saveStatus !== 'idle' && (
+              <div
+                className={`hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[11px] font-bold border ${
+                  saveStatus === 'saving'
+                    ? isCosmic
+                      ? 'bg-slate-900 border-amber-500/40 text-amber-300'
+                      : 'bg-amber-50 border-amber-200 text-amber-700'
+                    : saveStatus === 'error'
+                    ? isCosmic
+                      ? 'bg-rose-950/70 border-rose-500/40 text-rose-300'
+                      : 'bg-rose-50 border-rose-200 text-rose-700'
+                    : isCosmic
+                    ? 'bg-emerald-950/60 border-emerald-500/40 text-emerald-300'
+                    : isKids
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                    : 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                }`}
+                title={isCosmic ? 'Auto-save status' : 'Trạng thái tự động lưu'}
+              >
+                <span
+                  className={`w-1.5 h-1.5 rounded-full ${
+                    saveStatus === 'saving'
+                      ? 'bg-amber-400 animate-pulse'
+                      : saveStatus === 'error'
+                      ? 'bg-rose-500'
+                      : 'bg-emerald-500'
+                  }`}
+                />
+                <span>
+                  {saveStatus === 'saving'
+                    ? isCosmic
+                      ? 'Saving...'
+                      : 'Đang lưu...'
+                    : saveStatus === 'error'
+                    ? isCosmic
+                      ? 'Saved locally'
+                      : 'Lưu tạm'
+                    : isCosmic
+                    ? 'Saved'
+                    : 'Đã lưu'}
+                </span>
+              </div>
+            )}
+
             {/* Total Timer Badge */}
             <div
               className={`flex items-center space-x-1.5 px-2.5 sm:px-3 py-1 rounded-xl font-mono text-xs sm:text-sm font-bold border ${

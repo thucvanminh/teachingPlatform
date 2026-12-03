@@ -1,7 +1,8 @@
-import { Controller, Get, Post, Body, Param, UseGuards } from '@nestjs/common';
+import { Controller, Get, Post, Patch, Body, Param, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import { AttemptsService } from './attempts.service';
 import { SubmitAttemptDto } from './dto/submit-attempt.dto';
+import { SaveProgressDto } from './dto/save-progress.dto';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { RolesGuard } from '../common/guards/roles.guard';
 import { Roles } from '../common/decorators/roles.decorator';
@@ -33,6 +34,17 @@ export class AttemptsController {
     @CurrentUser('id') studentId: string,
   ) {
     return this.attemptsService.retakeAttempt(attemptId, studentId);
+  }
+
+  @Patch(':id/progress')
+  @Roles(user_role.STUDENT)
+  @ApiOperation({ summary: 'Lưu nháp tiến độ làm bài (tự động lưu câu trả lời và thời gian)' })
+  async saveProgress(
+    @Param('id') attemptId: string,
+    @Body() dto: SaveProgressDto,
+    @CurrentUser('id') studentId: string,
+  ) {
+    return this.attemptsService.saveProgress(attemptId, dto, studentId);
   }
 
   @Post('submit')
