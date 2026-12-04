@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="100%" height="auto">
+  <defs>
+    <linearGradient id="bgD2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#FDF2F8"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="340" rx="28" fill="url(#bgD2)" stroke="#60A5FA" stroke-width="4"/>
+  <path d="M48 31 L50.52 37.48 L57 40 L50.52 42.52 L48 49 L45.48 42.52 L39 40 L45.48 37.48 Z" fill="#FACC15" opacity="0.92"/>
+  <path d="M712 31 L714.52 37.48 L721 40 L714.52 42.52 L712 49 L709.48 42.52 L703 40 L709.48 37.48 Z" fill="#FACC15" opacity="0.92"/>
+
+  <rect x="115" y="16" width="530" height="38" rx="19" fill="#EC4899"/>
+  <text x="380" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#FFFFFF">2-STEP SECRET LOCK: PEEL THE OUTER LAYER FIRST!</text>
+
+  <!-- Left example: (? + 25) x 3 = 300 -->
+  <rect x="24" y="72" width="346" height="244" rx="20" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="3"/>
+  <rect x="44" y="84" width="306" height="32" rx="14" fill="#F3E8FF"/>
+  <text x="197" y="105" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#6B21A8">(? + 25) × 3 = 300</text>
+  <text x="197" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#475569">Step 1: Treat (? + 25) as ONE big box!</text>
+  <rect x="44" y="152" width="306" height="34" rx="10" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.8"/>
+  <text x="197" y="174" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#B45309">? + 25 = 300 ÷ 3 = 100</text>
+  <text x="197" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#475569">Step 2: Now unlock ? inside the box!</text>
+  <rect x="44" y="222" width="306" height="34" rx="10" fill="#D1FAE5" stroke="#10B981" stroke-width="1.8"/>
+  <text x="197" y="244" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#047857">? = 100 - 25 = 75</text>
+  <text x="197" y="288" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#0284C7">Check: (75 + 25) × 3 = 100 × 3 = 300 ✓</text>
+
+  <!-- Right example: ? x 4 + 12 = 132 -->
+  <rect x="390" y="72" width="346" height="244" rx="20" fill="#FFFFFF" stroke="#EC4899" stroke-width="3"/>
+  <rect x="410" y="84" width="306" height="32" rx="14" fill="#FCE7F3"/>
+  <text x="563" y="105" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#BE185D">? × 4 + 12 = 132</text>
+  <text x="563" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#475569">Step 1: Treat (? × 4) as ONE big box!</text>
+  <rect x="410" y="152" width="306" height="34" rx="10" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.8"/>
+  <text x="563" y="174" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#B45309">? × 4 = 132 - 12 = 120</text>
+  <text x="563" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#475569">Step 2: Divide to unlock ?!</text>
+  <rect x="410" y="222" width="306" height="34" rx="10" fill="#D1FAE5" stroke="#10B981" stroke-width="1.8"/>
+  <text x="563" y="244" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#047857">? = 120 ÷ 4 = 30</text>
+  <text x="563" y="288" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#0284C7">Check: 30 × 4 + 12 = 120 + 12 = 132 ✓</text>
+</svg>

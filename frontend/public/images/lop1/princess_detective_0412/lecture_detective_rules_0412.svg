@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="100%" height="auto">
+  <defs>
+    <linearGradient id="bgD1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDF4FF"/>
+      <stop offset="50%" stop-color="#FFF1F2"/>
+      <stop offset="100%" stop-color="#FEFCE8"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="420" rx="28" fill="url(#bgD1)" stroke="#F472B6" stroke-width="4"/>
+  
+  <g transform="translate(42,40)" stroke="#93C5FD" stroke-width="2" stroke-linecap="round">
+    <line x1="0" y1="-11" x2="0" y2="11"/>
+    <line x1="-9.459999999999999" y1="-5.5" x2="9.459999999999999" y2="5.5"/>
+    <line x1="-9.459999999999999" y1="5.5" x2="9.459999999999999" y2="-5.5"/>
+    <circle cx="0" cy="0" r="2.2" fill="#FFFFFF"/>
+  </g>
+
+  
+  <g transform="translate(718,40)" stroke="#93C5FD" stroke-width="2" stroke-linecap="round">
+    <line x1="0" y1="-11" x2="0" y2="11"/>
+    <line x1="-9.459999999999999" y1="-5.5" x2="9.459999999999999" y2="5.5"/>
+    <line x1="-9.459999999999999" y1="5.5" x2="9.459999999999999" y2="-5.5"/>
+    <circle cx="0" cy="0" r="2.2" fill="#FFFFFF"/>
+  </g>
+
+  <path d="M380 14 L382.24 19.759999999999998 L388 22 L382.24 24.240000000000002 L380 30 L377.76 24.240000000000002 L372 22 L377.76 19.759999999999998 Z" fill="#FACC15" opacity="0.92"/>
+
+  <rect x="105" y="14" width="550" height="40" rx="20" fill="#9333EA"/>
+  <text x="380" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#FFFFFF">4 GOLDEN DETECTIVE KEYS TO UNLOCK (?)</text>
+
+  <!-- Key 1: Unknown Factor -->
+  <rect x="24" y="70" width="346" height="156" rx="20" fill="#FFFFFF" stroke="#EC4899" stroke-width="3"/>
+  <rect x="40" y="82" width="314" height="28" rx="12" fill="#FCE7F3"/>
+  <text x="197" y="101" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#BE185D">KEY 1: UNKNOWN FACTOR (? × b = c)</text>
+  <text x="197" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#1E293B">? = Product ÷ Known Factor</text>
+  <rect x="44" y="146" width="306" height="64" rx="14" fill="#FDF2F8" stroke="#FBCFE8" stroke-width="1.8"/>
+  <text x="197" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#9D174D">Example: ? × 5 = 625</text>
+  <text x="197" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#059669">➔ ? = 625 ÷ 5 = 125</text>
+
+  <!-- Key 2: Unknown Dividend (Exact) -->
+  <rect x="390" y="70" width="346" height="156" rx="20" fill="#FFFFFF" stroke="#3B82F6" stroke-width="3"/>
+  <rect x="406" y="82" width="314" height="28" rx="12" fill="#DBEAFE"/>
+  <text x="563" y="101" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1D4ED8">KEY 2: UNKNOWN DIVIDEND (? ÷ b = q)</text>
+  <text x="563" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#1E293B">? = Quotient × Divisor</text>
+  <rect x="410" y="146" width="306" height="64" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.8"/>
+  <text x="563" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1E40AF">Example: ? ÷ 6 = 105</text>
+  <text x="563" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#059669">➔ ? = 105 × 6 = 630</text>
+
+  <!-- Key 3: Unknown Dividend (Remainder) -->
+  <rect x="24" y="244" width="346" height="156" rx="20" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/>
+  <rect x="40" y="256" width="314" height="28" rx="12" fill="#FEF3C7"/>
+  <text x="197" y="275" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#B45309">KEY 3: WITH REMAINDER (? ÷ b = q, R r)</text>
+  <text x="197" y="306" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#1E293B">? = (Quotient × Divisor) + Remainder</text>
+  <rect x="44" y="320" width="306" height="64" rx="14" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.8"/>
+  <text x="197" y="344" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#92400E">Example: ? ÷ 5 = 124 (R 3)</text>
+  <text x="197" y="370" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#059669">➔ ? = 124 × 5 + 3 = 623 (Rule: r &lt; b)</text>
+
+  <!-- Key 4: Unknown Divisor -->
+  <rect x="390" y="244" width="346" height="156" rx="20" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="3"/>
+  <rect x="406" y="256" width="314" height="28" rx="12" fill="#F3E8FF"/>
+  <text x="563" y="275" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#6B21A8">KEY 4: UNKNOWN DIVISOR (a ÷ ? = q)</text>
+  <text x="563" y="306" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#1E293B">? = Dividend ÷ Quotient</text>
+  <rect x="410" y="320" width="306" height="64" rx="14" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.8"/>
+  <text x="563" y="344" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#5B21B6">Example: 840 ÷ ? = 4</text>
+  <text x="563" y="370" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#DC2626">➔ ? = 840 ÷ 4 = 210 (Never multiply!)</text>
+</svg>
