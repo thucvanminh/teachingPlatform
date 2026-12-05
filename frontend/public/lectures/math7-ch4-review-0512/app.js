@@ -15,10 +15,17 @@ window.MATH7_LESSON = {
   },
   stations: [
     {
-      title: 'Master Summary (Lessons 12–16)',
-      badge: 'CHEAT SHEET',
-      subtitle: 'All core theorems, congruence cases, and formulas of Chapter 4 condensed onto one flight deck.',
+      title: 'Master Summary & Mind Map',
+      badge: 'MIND MAP',
+      subtitle: 'Visual Chapter 4 mind map and condensed formula sheet covering Lessons 12–16.',
       html: `
+        <div class="cosmic-card" style="margin-bottom:1.1rem;padding:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:12px;flex-wrap:wrap;">
+            <span class="cosmic-badge badge-cyan">CHAPTER 4 MIND MAP · LESSONS 12–16</span>
+            <a href="/images/geometry/math7_ch4_mindmap.svg" target="_blank" rel="noopener" style="color:#67e8f9;font-size:13px;font-weight:700;text-decoration:none;border:1px solid #29435c;padding:4px 10px;border-radius:8px;background:#172b44;">Open Full Screen &nearr;</a>
+          </div>
+          <img src="/images/geometry/math7_ch4_mindmap.svg" alt="Chapter 4 Mind Map (Lessons 12 to 16)" style="width:100%;max-width:100%;height:auto;border-radius:12px;border:1px solid rgba(56,189,248,0.35);display:block;">
+        </div>
         <table class="proof-table">
           <thead>
             <tr>
