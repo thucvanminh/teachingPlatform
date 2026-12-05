@@ -127,6 +127,13 @@ export function Navbar() {
           <div className="flex items-center space-x-4">
             {user ? (
               <div className="flex items-center space-x-3">
+                {isKids && (
+                  <img
+                    src="/images/kids/an_lake_princess_avatar.svg"
+                    alt="Công chúa An Lake"
+                    className="w-9 h-9 rounded-full border-2 border-pink-400 shadow-sm object-cover bg-pink-50"
+                  />
+                )}
                 <div className="text-right">
                   <p className="text-sm font-medium leading-none">{user.fullName || user.username}</p>
                   <span

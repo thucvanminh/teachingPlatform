@@ -910,9 +910,9 @@ export default function StudentDashboard() {
           {/* Banner Công Chúa & Rồng Xanh */}
           <div className="rounded-3xl p-6 bg-pink-100 border-2 border-pink-300 shadow-xl flex flex-col sm:flex-row items-center gap-6 mb-8">
             <img
-              src="/images/kids/princess_math.png"
-              alt="Toán lớp 1"
-              className="w-32 h-32 object-cover rounded-2xl shadow-md border-2 border-pink-400"
+              src="/images/kids/an_lake_princess_avatar.svg"
+              alt="Công chúa An Lake"
+              className="w-32 h-32 object-cover rounded-2xl shadow-md border-2 border-pink-400 bg-pink-50"
             />
             <div>
               <h1 className="text-2xl sm:text-3xl font-extrabold text-pink-700 font-serif">
