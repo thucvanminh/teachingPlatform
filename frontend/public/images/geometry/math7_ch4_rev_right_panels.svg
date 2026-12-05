@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 320" width="100%" height="auto">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080D1A"/>
+      <stop offset="100%" stop-color="#0F1B33"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="2" y="2" width="536" height="316" rx="16" fill="url(#bg)" stroke="#06B6D4" stroke-width="2"/>
+  <text x="20" y="28" fill="#67E8F9" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">ORBITAL SECTOR 5 · RIGHT TRIANGLE SCAN (4 PANELS)</text>
+  
+    <!-- Panel (a) LA -->
+    <line x1="35" y1="150" x2="235" y2="150" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="135" y1="58" x2="135" y2="150" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="135" y1="58" x2="35" y2="150" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="135" y1="58" x2="235" y2="150" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+    <polyline points="135.0,140.0 125.0,140.0 125.0,150.0" fill="none" stroke="#F59E0B" stroke-width="2"/>
+    <path d="M 118 74 A 22 22 0 0 0 135 80 A 22 22 0 0 0 152 74" fill="none" stroke="#34D399" stroke-width="2"/>
+    <circle cx="135" cy="58" r="4.2" fill="#22D3EE" stroke="#080D1A" stroke-width="1.5"/>
+  <text x="135" y="49" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" text-anchor="middle">A</text>
+    <circle cx="35" cy="150" r="4.2" fill="#22D3EE" stroke="#080D1A" stroke-width="1.5"/>
+  <text x="25" y="166" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" text-anchor="middle">B</text>
+    <circle cx="135" cy="150" r="4.2" fill="#22D3EE" stroke="#080D1A" stroke-width="1.5"/>
+  <text x="135" y="168" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" text-anchor="middle">H</text>
+    <circle cx="235" cy="150" r="4.2" fill="#22D3EE" stroke="#080D1A" stroke-width="1.5"/>
+  <text x="245" y="166" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" text-anchor="middle">C</text>
+    <text x="135" y="182" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" text-anchor="middle">(a) Common Leg + Acute Angle</text>
+    <!-- Panel (b) HL -->
+    <line x1="300" y1="150" x2="500" y2="150" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="335" y1="72" x2="465" y2="72" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="300" y1="150" x2="335" y2="72" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="500" y1="150" x2="465" y2="72" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="300" y1="150" x2="465" y2="72" stroke="#A78BFA" stroke-width="2" stroke-linecap="round"/>
+    <line x1="500" y1="150" x2="335" y2="72" stroke="#A78BFA" stroke-width="2" stroke-linecap="round"/>
+    <line x1="312.0" y1="108.5" x2="323.0" y2="113.5" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="477.0" y1="113.5" x2="488.0" y2="108.5" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"/>
+    <polyline points="331.3,80.2 339.5,84.1 343.1,75.8" fill="none" stroke="#F59E0B" stroke-width="2"/>
+    <polyline points="468.7,80.2 460.5,84.1 456.9,75.8" fill="none" stroke="#F59E0B" stroke-width="2"/>
+    <circle cx="335" cy="72" r="4.2" fill="#22D3EE" stroke="#080D1A" stroke-width="1.5"/>
+  <text x="323" y="66" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" text-anchor="middle">E</text>
+    <circle cx="465" cy="72" r="4.2" fill="#22D3EE" stroke="#080D1A" stroke-width="1.5"/>
+  <text x="477" y="66" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" text-anchor="middle">F</text>
+    <circle cx="300" cy="150" r="4.2" fill="#22D3EE" stroke="#080D1A" stroke-width="1.5"/>
+  <text x="288" y="164" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" text-anchor="middle">H</text>
+    <circle cx="500" cy="150" r="4.2" fill="#22D3EE" stroke="#080D1A" stroke-width="1.5"/>
+  <text x="512" y="164" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" text-anchor="middle">G</text>
+    <text x="400" y="182" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" text-anchor="middle">(b) Common Hypotenuse + Leg</text>
+    <!-- Panel (c) HL -->
+    <line x1="35" y1="278" x2="235" y2="278" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="95" y1="198" x2="95" y2="278" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="35" y1="278" x2="95" y2="198" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="95" y1="232" x2="235" y2="278" stroke="#A78BFA" stroke-width="2.2" stroke-linecap="round"/>
+    <polyline points="95.0,268.0 105.0,268.0 105.0,278.0" fill="none" stroke="#F59E0B" stroke-width="2"/>
+    <line x1="60.2" y1="234.4" x2="69.8" y2="241.6" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="166.9" y1="249.3" x2="163.1" y2="260.7" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="61.0" y1="272.0" x2="61.0" y2="284.0" stroke="#34D399" stroke-width="2.2" stroke-linecap="round"/><line x1="69.0" y1="272.0" x2="69.0" y2="284.0" stroke="#34D399" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="101.0" y1="251.0" x2="89.0" y2="251.0" stroke="#34D399" stroke-width="2.2" stroke-linecap="round"/><line x1="101.0" y1="259.0" x2="89.0" y2="259.0" stroke="#34D399" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="95" cy="198" r="4.2" fill="#22D3EE" stroke="#080D1A" stroke-width="1.5"/>
+  <text x="107" y="200" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" text-anchor="middle">Q</text>
+    <circle cx="95" cy="232" r="4.2" fill="#22D3EE" stroke="#080D1A" stroke-width="1.5"/>
+  <text x="107" y="228" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" text-anchor="middle">P</text>
+    <circle cx="35" cy="278" r="4.2" fill="#22D3EE" stroke="#080D1A" stroke-width="1.5"/>
+  <text x="23" y="283" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" text-anchor="middle">K</text>
+    <circle cx="95" cy="278" r="4.2" fill="#22D3EE" stroke="#080D1A" stroke-width="1.5"/>
+  <text x="95" y="294" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" text-anchor="middle">M</text>
+    <circle cx="235" cy="278" r="4.2" fill="#22D3EE" stroke="#080D1A" stroke-width="1.5"/>
+  <text x="247" y="283" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" text-anchor="middle">N</text>
+    <text x="135" y="312" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" text-anchor="middle">(c) Hypotenuse + Leg</text>
+    <!-- Panel (d) Rectangle LL -->
+    <line x1="340" y1="198" x2="460" y2="198" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="340" y1="278" x2="460" y2="278" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="340" y1="198" x2="340" y2="278" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="460" y1="198" x2="460" y2="278" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="340" y1="198" x2="460" y2="278" stroke="#A78BFA" stroke-width="1.9" stroke-linecap="round"/>
+    <line x1="460" y1="198" x2="340" y2="278" stroke="#A78BFA" stroke-width="1.9" stroke-linecap="round"/>
+    <polyline points="340.0,268.0 350.0,268.0 350.0,278.0" fill="none" stroke="#F59E0B" stroke-width="2"/>
+    <polyline points="460.0,268.0 450.0,268.0 450.0,278.0" fill="none" stroke="#F59E0B" stroke-width="2"/>
+    <line x1="346.0" y1="238.0" x2="334.0" y2="238.0" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="466.0" y1="238.0" x2="454.0" y2="238.0" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="340" cy="198" r="4.2" fill="#22D3EE" stroke="#080D1A" stroke-width="1.5"/>
+  <text x="328" y="202" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" text-anchor="middle">V</text>
+    <circle cx="460" cy="198" r="4.2" fill="#22D3EE" stroke="#080D1A" stroke-width="1.5"/>
+  <text x="472" y="202" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" text-anchor="middle">U</text>
+    <circle cx="340" cy="278" r="4.2" fill="#22D3EE" stroke="#080D1A" stroke-width="1.5"/>
+  <text x="328" y="284" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" text-anchor="middle">S</text>
+    <circle cx="460" cy="278" r="4.2" fill="#22D3EE" stroke="#080D1A" stroke-width="1.5"/>
+  <text x="472" y="284" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" text-anchor="middle">T</text>
+    <text x="400" y="312" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" text-anchor="middle">(d) Two Legs (LL)</text>
+  
+</svg>
