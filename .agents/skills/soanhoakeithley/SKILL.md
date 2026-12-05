@@ -41,7 +41,8 @@ Thực hiện quy trình tạo bài giảng và bài tập Hóa học theo đún
        * `Core.createOrbitalScene('molecule3dCanvasContainer')` $\to$ `{ clearGroup, addAtom, addBond, setAutoRotate, resize }`
        * `Core.initChemQuiz(QUIZ_QUESTIONS, { containerId: 'quizContainer', scoreBadgeId: 'quizScoreBadge', soundFX: sfx })` với mỗi câu `{ q, options: [{ id, text }], correct, exp }`
        * `Core.renderKatexIn(element)`
-3. **Biên soạn nội dung 100% Pure English (Chủ đề Vũ Trụ) & Chia Worker Song Song:**
+3. **Biên soạn nội dung 100% Pure English (Đi thẳng vào trọng tâm câu hỏi) & Chia Worker Song Song:**
+   - **QUY TẮC VIẾT CÂU HỎI (BẮT BUỘC):** Giao diện và tiêu đề trạm giữ phong cách vũ trụ, **nhưng nội dung từng câu hỏi PHẢI nhảy thẳng vào trọng tâm bài Hóa** (ví dụ: *"Calculate the volume of $\text{H}_2$ gas (at $25^\circ\text{C}, 1\text{ bar}$) produced when $5.6\text{ g}$ of $\text{Fe}$ reacts with excess dilute $\text{HCl}$."*). **TUYỆT ĐỐI KHÔNG** viết lời dẫn truyện/nhập vai vũ trụ rườm rà trong đề câu hỏi (cấm kiểu *"Astronaut Keithley collects a meteorite sample..."*, *"On Mars Outpost, a rover analyzes..."*).
    - Với chế độ `BOTH`, chia song song 3 `worker` qua `invoke_subagent` (`Model: 'inherit'` — dùng Gemini 4 Hydrogen Low, không dùng `3.8 flash` hay model/account khác):
      + **Worker 1:** Đọc `_shared/chem9-lab/template.html` và `lab-core.js`, rồi tạo Web Studio `index.html` + `lesson.js` theo đúng `ChemLabCore` API ở Bước 2.
      + **Worker 2:** Soạn câu hỏi Q1–Q15 xuất ra `/tmp/opencode/batch_1.json` (< 350 dòng, <= 15 câu/batch).

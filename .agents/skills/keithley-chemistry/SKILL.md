@@ -77,8 +77,8 @@ Tùy theo yêu cầu của Thầy trong prompt, hệ thống tự động nhận
 - **Không đính kèm tiếng Việt trong ngoặc đơn** ở đề bài, các phương án A, B, C, D hay lời giải (ví dụ: dùng `mass percentage`, `insoluble residue`, `excess dilute hydrochloric acid`, `bromine water`, không dùng `(phần trăm khối lượng)` hay `(chất rắn không tan)`).
 - Tham khảo từ điển đối chiếu tại [chemistry_standards.md](./references/chemistry_standards.md).
 
-### Trụ cột 2: Cosmic Space Theme & Storytelling (Chủ đề Vũ Trụ)
-- Đề bài và bài giảng đặt trong bối cảnh **Trạm Không Gian Nghiên Cứu Hóa Học (Orbital Chemical Laboratory)**.
+### Trụ cột 2: Cấu Trúc 8 Phân Khu & Câu Hỏi Đi Thẳng Vào Trọng Tâm (Direct-to-Core Phrasing)
+- **QUY TẮC BẮT BUỘC VỀ CÂU HỎI:** Giữ giao diện vũ trụ ở HUD/Web Studio/tiêu đề phân khu, **nhưng nội dung từng câu hỏi PHẢI nhảy thẳng vào trọng tâm bài Hóa** (ví dụ: *"When $11.2\text{ g}$ of $\text{Fe}$ reacts with excess dilute $\text{HCl}$, calculate the mass of $\text{FeCl}_2$ formed."*). **TUYỆT ĐỐI KHÔNG** mở đầu câu hỏi bằng lời dẫn truyện/nhập vai vũ trụ rườm rà (cấm kiểu *"Astronaut Keithley discovers an asteroid alloy..."*, *"On Venus Base, telemetry analyzes..."*).
 - Đề thi 90 phút (25 - 30 câu) chia đều qua **8 Phân Khu Hành Tinh (Planetary Sectors)**:
   - *Sector 1: Mercury Orbit* • Phản ứng hóa học cơ bản & Khái niệm % khối lượng.
   - *Sector 2: Venus Base* • Đo lường cặn lắng kim loại & Khối lượng bình hấp thụ khí tăng.

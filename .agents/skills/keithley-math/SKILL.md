@@ -45,8 +45,9 @@ Kỹ năng này hướng dẫn thực hiện trọn gói quy trình tạo bài g
 - **Tuyệt đối không đính kèm từ tiếng Việt** trong ngoặc đơn ở đề bài, các phương án hay lời giải (ví dụ: dùng `adjacent angles`, `linear pair`, `vertical opposite angles`, `angle bisector` thay vì `(kề nhau)`, `(kề bù)`, `(đối đỉnh)`).
 - Toàn bộ giao diện học sinh từ Trang Đăng nhập, Thanh Điều Hướng, Bảng điều khiển, Phòng làm bài, Đồng hồ đếm giờ, Hộp thoại xác nhận đến Bảng kết quả đều hiển thị 100% Tiếng Anh.
 
-### Trụ cột 2: Cosmic Space Theme & Storytelling (Chủ đề Vũ Trụ)
-- Đề bài được cấu trúc theo hành trình thám hiểm vũ trụ qua **8 Trạm Hành Tinh trong Hệ Mặt Trời (Planetary Stations)**:
+### Trụ cột 2: Cấu Trúc 8 Trạm & Câu Hỏi Đi Thẳng Vào Trọng Tâm (Direct-to-Core Phrasing)
+- **QUY TẮC BẮT BUỘC VỀ CÂU HỎI:** Giữ giao diện vũ trụ ở HUD/tiêu đề trạm/đồ họa SVG, **nhưng nội dung từng câu hỏi PHẢI nhảy thẳng vào trọng tâm toán học** (ví dụ: *"In $\triangle ABC$, $\widehat{A} = 112^\circ$ and $\widehat{B} = 34^\circ$. Calculate $\widehat{C}$."*). **TUYỆT ĐỐI KHÔNG** mở đầu câu hỏi bằng lời dẫn truyện/nhập vai vũ trụ rườm rà (cấm kiểu *"Astronaut Keithley finds triangle ABC..."*, *"A solar probe scans..."*, *"Mars Outpost sensors detect..."*).
+- Đề bài được phân nhóm theo **8 Trạm Hành Tinh trong Hệ Mặt Trời (Planetary Stations)**:
   - *Sector 1: Mercury Orbit* • Nền tảng định nghĩa góc.
   - *Sector 2: Venus Base* • Nhận diện hình học và góc kề bù.
   - *Sector 3: Earth Mission Control* • Tính toán số đo góc và góc đối đỉnh.

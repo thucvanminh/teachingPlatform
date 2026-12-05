@@ -32,7 +32,8 @@ Thực hiện quy trình tạo bài giảng và bài tập toán theo đúng hư
    - Tại `frontend/public/lectures/math7-<slug>/`, tạo đúng 2 file:
      + `index.html` (~40–50 dòng từ `template.html`, link `/lectures/_shared/math7-lab/style.css`, `/lectures/_shared/math7-lab/katex/`, `/lectures/_shared/math7-lab/lab-core.js`).
      + `app.js` (< 300 dòng, khai báo `window.MATH7_LESSON = { ... }`).
-4. **Soạn bài 100% Pure English (Chủ đề Vũ Trụ) & Worker Song Song:**
+4. **Soạn bài 100% Pure English (Đi thẳng vào trọng tâm câu hỏi) & Worker Song Song:**
+   - **QUY TẮC VIẾT CÂU HỎI (BẮT BUỘC):** Giao diện và tiêu đề trạm giữ phong cách vũ trụ, **nhưng nội dung từng câu hỏi PHẢI nhảy thẳng vào trọng tâm bài toán** (ví dụ: *"In $\triangle ABC$, $\widehat{A} = 112^\circ$..."*, *"Given $\triangle PQR = \triangle STU$..."*). **TUYỆT ĐỐI KHÔNG** viết lời dẫn truyện/nhập vai vũ trụ rườm rà trong đề câu hỏi (cấm kiểu *"Astronaut Keithley finds triangle ABC..."*, *"A solar probe near Mercury plots..."*, *"Mars Outpost sensors scan..."*).
    - Chia 2 worker song song qua `invoke_subagent` (`Model: 'inherit'` — dùng Gemini 4 Hydrogen Low, không dùng `3.8 flash` hay model/account khác) để soạn 25–30 câu theo 8 Trạm Hành Tinh trong Hệ Mặt Trời (Mercury $\to$ Neptune), thời lượng 90-120 phút:
      + Worker 1: Q1–Q15 ra `/tmp/opencode/batch_1.json` (< 350 dòng).
      + Worker 2: Q16–Q30 ra `/tmp/opencode/batch_2.json` (< 350 dòng).
