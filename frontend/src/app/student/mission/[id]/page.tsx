@@ -340,6 +340,7 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
   const [streak, setStreak] = useState<number>(0);
   const [breakModal, setBreakModal] = useState<{ milestone: number; secondsLeft: number } | null>(null);
   const shownBreaksRef = useRef<Set<number>>(new Set());
+  const isKeithleyRef = useRef<boolean>(false);
 
   useEffect(() => {
     const currentUser = getUser();
@@ -656,11 +657,12 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (breakModal) return;
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
 
       if (e.key === 'ArrowRight' || e.key === 'Enter') {
         if (currentIndex < totalQuestions - 1 && canNavigateByKey()) {
-          setCurrentIndex((prev) => prev + 1);
+          handleNextQuestion(isKeithleyRef.current);
         }
       } else if (e.key === 'ArrowLeft') {
         if (currentIndex > 0 && canNavigateByKey()) {
@@ -682,7 +684,7 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [currentIndex, totalQuestions, currentQ]);
+  }, [currentIndex, totalQuestions, currentQ, breakModal]);
 
   const handleSelectOption = (questionId: string, optionId: string) => {
     const targetQ = questions.find((q: any) => q.id === questionId) || currentQ;
@@ -923,6 +925,7 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
       attempt?.assessments?.title?.toLowerCase().includes('acid') ||
       attempt?.assessments?.title?.toLowerCase().includes('angle') ||
       attempt?.assessments?.title?.toLowerCase().includes('geometry'));
+  isKeithleyRef.current = isKeithley;
 
   // Cosmic dark theme is permanently retired for Keithley in favor of Ultra-Minimalist Warm Paper Focus UI
   const isCosmic = false;
