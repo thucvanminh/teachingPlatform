@@ -1,9 +1,10 @@
 /**
- * ORBITAL CHEMISTRY LAB - SHARED CORE ENGINE (Grade 9 / CHEM_9)
- * Exposes window.ChemLabCore for Keithley Lake's interactive chemistry lecture studios.
+ * MINIMALIST CHEMISTRY 9 LAB - SHARED CORE ENGINE (Grade 9 / CHEM_9)
+ * Exposes window.ChemLabCore for Keithley Lake's distraction-free chemistry lecture studios.
+ * Zero starfield motion, zero confetti fireworks, calm chime/buzzer feedback.
  */
 
-// 1. WEB AUDIO API SYNTHESIZER
+// 1. GENTLE WEB AUDIO API SYNTHESIZER
 class SpaceSoundFX {
   constructor() {
     this.ctx = null;
@@ -16,19 +17,23 @@ class SpaceSoundFX {
     }
     if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
   }
+  toggle() {
+    this.muted = !this.muted;
+    return !this.muted;
+  }
   playChime() {
     if (this.muted) return;
     this.init();
     if (!this.ctx) return;
     const now = this.ctx.currentTime;
-    [1046.5, 1567.98].forEach((freq, idx) => {
+    [880, 1174.66].forEach((freq, idx) => {
       const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
       osc.type = 'sine';
       osc.frequency.setValueAtTime(freq, now + idx * 0.08);
-      gain.gain.setValueAtTime(0.18, now + idx * 0.08);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.45);
+      gain.gain.setValueAtTime(0.12, now + idx * 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.35);
       osc.connect(gain); gain.connect(this.ctx.destination);
-      osc.start(now + idx * 0.08); osc.stop(now + idx * 0.08 + 0.45);
+      osc.start(now + idx * 0.08); osc.stop(now + idx * 0.08 + 0.35);
     });
   }
   playBuzzer() {
@@ -36,13 +41,13 @@ class SpaceSoundFX {
     this.init();
     if (!this.ctx) return;
     const now = this.ctx.currentTime, osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
-    osc.type = 'sawtooth';
-    osc.frequency.setValueAtTime(180, now);
-    osc.frequency.exponentialRampToValueAtTime(110, now + 0.25);
-    gain.gain.setValueAtTime(0.2, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(165, now);
+    osc.frequency.exponentialRampToValueAtTime(115, now + 0.2);
+    gain.gain.setValueAtTime(0.13, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
     osc.connect(gain); gain.connect(this.ctx.destination);
-    osc.start(now); osc.stop(now + 0.25);
+    osc.start(now); osc.stop(now + 0.2);
   }
   playClick() {
     if (this.muted) return;
@@ -50,12 +55,12 @@ class SpaceSoundFX {
     if (!this.ctx) return;
     const now = this.ctx.currentTime, osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(760, now);
-    osc.frequency.exponentialRampToValueAtTime(380, now + 0.045);
-    gain.gain.setValueAtTime(0.08, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+    osc.frequency.setValueAtTime(640, now);
+    osc.frequency.exponentialRampToValueAtTime(360, now + 0.04);
+    gain.gain.setValueAtTime(0.06, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
     osc.connect(gain); gain.connect(this.ctx.destination);
-    osc.start(now); osc.stop(now + 0.045);
+    osc.start(now); osc.stop(now + 0.04);
   }
   bindSoundToggle(btnId = 'soundToggleBtn', iconId = 'soundIcon') {
     const btn = document.getElementById(btnId), icon = document.getElementById(iconId);
@@ -72,66 +77,19 @@ function renderKatexIn(element) {
   if (element && typeof renderMathInElement !== 'undefined') {
     renderMathInElement(element, {
       delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }],
-      throwOnError: false
+      throwOnError: false,
+      output: 'html'
     });
   }
 }
 
-// 3. STARFIELD BACKGROUND
-function initStarfield(canvasId = 'starfieldCanvas') {
-  const canvas = document.getElementById(canvasId);
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  let width = (canvas.width = window.innerWidth), height = (canvas.height = window.innerHeight);
-  window.addEventListener('resize', () => {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-  });
-  const stars = Array.from({ length: 140 }, () => ({
-    x: Math.random() * width, y: Math.random() * height,
-    size: Math.random() * 1.8 + 0.3, alpha: Math.random() * 0.8 + 0.2, speed: Math.random() * 0.22 + 0.05
-  }));
-  function animateStars() {
-    ctx.clearRect(0, 0, width, height);
-    stars.forEach((s) => {
-      s.y -= s.speed;
-      if (s.y < 0) s.y = height;
-      ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
-      ctx.fill();
-    });
-    requestAnimationFrame(animateStars);
-  }
-  animateStars();
-}
+// 3. STARFIELD BACKGROUND (Disabled in Minimalist Focus Mode; kept as no-op for backward compatibility)
+function initStarfield() {}
 
-// 4. CONFETTI CELEBRATION
-function launchConfetti(canvasId = 'confettiCanvas') {
-  const canvas = document.getElementById(canvasId);
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
-  const pieces = Array.from({ length: 120 }, () => ({
-    x: Math.random() * canvas.width, y: Math.random() * -canvas.height,
-    w: 7 + Math.random() * 6, h: 7 + Math.random() * 6,
-    c: ['#38bdf8', '#34d399', '#fbbf24', '#a855f7', '#f43f5e'][Math.floor(Math.random() * 5)],
-    vy: 2.5 + Math.random() * 4, vx: (Math.random() - 0.5) * 2
-  }));
-  let frames = 0;
-  function tick() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    pieces.forEach((p) => {
-      p.y += p.vy; p.x += p.vx;
-      ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.w, p.h);
-    });
-    if (++frames < 180) requestAnimationFrame(tick);
-    else ctx.clearRect(0, 0, canvas.width, canvas.height);
-  }
-  tick();
-}
+// 4. CONFETTI CELEBRATION (Disabled in Minimalist Focus Mode; kept as no-op for backward compatibility)
+function launchConfetti() {}
 
-// 5. SECTOR NAVIGATION
+// 5. SECTION NAVIGATION
 function initSectorNavigation(onSectorChange, soundFX) {
   const tabs = document.querySelectorAll('.nav-tab');
   const panes = document.querySelectorAll('.sector-pane');
@@ -149,7 +107,7 @@ function initSectorNavigation(onSectorChange, soundFX) {
   });
 }
 
-// 6. INTERACTIVE FLIGHT CHECK QUIZ
+// 6. INTERACTIVE QUICK CHECK QUIZ
 function initChemQuiz(questions, { containerId = 'quizContainer', scoreBadgeId = 'quizScoreBadge', soundFX } = {}) {
   const container = document.getElementById(containerId);
   const scoreBadge = document.getElementById(scoreBadgeId);
@@ -164,8 +122,8 @@ function initChemQuiz(questions, { containerId = 'quizContainer', scoreBadgeId =
       `<button class="option-btn" data-id="${opt.id}"><span class="option-letter">${opt.id}</span><span>${opt.text}</span></button>`
     ).join('');
     card.innerHTML = `
-      <div class="quiz-header"><span class="quiz-badge">Flight Check ${idx + 1} / ${questions.length}</span></div>
-      <div style="font-weight:600; color:#f8fafc; font-size:0.95rem;">${item.q}</div>
+      <div class="quiz-header"><span class="quiz-badge">Question ${idx + 1} / ${questions.length}</span></div>
+      <div class="quiz-question-text">${item.q}</div>
       <div class="quiz-options">${opts}</div>
       <div class="quiz-explanation">${item.exp || ''}</div>`;
     const btns = card.querySelectorAll('.option-btn'), expBox = card.querySelector('.quiz-explanation');
@@ -187,7 +145,6 @@ function initChemQuiz(questions, { containerId = 'quizContainer', scoreBadgeId =
         }
         if (scoreBadge) scoreBadge.textContent = `Score: ${score} / ${questions.length}`;
         if (expBox) { expBox.classList.add('show'); renderKatexIn(expBox); }
-        if (score === questions.length) launchConfetti();
       });
     });
     container.appendChild(card);
@@ -195,7 +152,13 @@ function initChemQuiz(questions, { containerId = 'quizContainer', scoreBadgeId =
   });
 }
 
-// 7. THREE.JS ORBITAL SCENE BOILERPLATE
+// 6B. INLINE SINGLE-QUESTION MICRO-CHECK (For 45-60s Micro-Loop inside any Part)
+function initInlineMicroQuiz(containerId, item, { soundFX } = {}) {
+  if (!item) return;
+  initChemQuiz([item], { containerId, scoreBadgeId: null, soundFX });
+}
+
+// 7. THREE.JS 3D MOLECULE VIEWER (Calm Light Canvas, Auto-Rotate OFF by default)
 function createOrbitalScene(containerId, { cameraPos = [0, 2.2, 8.5] } = {}) {
   const container = typeof containerId === 'string' ? document.getElementById(containerId) : containerId;
   if (!container || typeof THREE === 'undefined') return null;
@@ -211,16 +174,16 @@ function createOrbitalScene(containerId, { cameraPos = [0, 2.2, 8.5] } = {}) {
   if (typeof THREE.OrbitControls !== 'undefined') {
     controls = new THREE.OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
-    controls.dampingFactor = 0.05;
+    controls.dampingFactor = 0.06;
   }
-  scene.add(new THREE.AmbientLight(0xffffff, 0.75));
-  const dir1 = new THREE.DirectionalLight(0x38bdf8, 1.2);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+  const dir1 = new THREE.DirectionalLight(0xffffff, 0.9);
   dir1.position.set(10, 14, 10); scene.add(dir1);
-  const dir2 = new THREE.DirectionalLight(0xa855f7, 0.85);
+  const dir2 = new THREE.DirectionalLight(0x94a3b8, 0.5);
   dir2.position.set(-10, -8, -10); scene.add(dir2);
   const group = new THREE.Group();
   scene.add(group);
-  let autoRotate = true;
+  let autoRotate = false;
   function setAutoRotate(val) { autoRotate = !!val; return autoRotate; }
   function resize() {
     const w = container.clientWidth, h = container.clientHeight;
@@ -243,7 +206,7 @@ function createOrbitalScene(containerId, { cameraPos = [0, 2.2, 8.5] } = {}) {
   function addAtom(x, y, z, matOrColor, radius = 0.45) {
     const mat = (matOrColor instanceof THREE.Material)
       ? matOrColor
-      : new THREE.MeshPhongMaterial({ color: matOrColor || 0x38bdf8, shininess: 80 });
+      : new THREE.MeshPhongMaterial({ color: matOrColor || 0x2563eb, shininess: 60 });
     const mesh = new THREE.Mesh(new THREE.SphereGeometry(radius, 20, 20), mat);
     mesh.position.set(x, y, z);
     group.add(mesh);
@@ -257,7 +220,7 @@ function createOrbitalScene(containerId, { cameraPos = [0, 2.2, 8.5] } = {}) {
     if (len < 0.001) return null;
     const mat = (matOrColor instanceof THREE.Material)
       ? matOrColor
-      : new THREE.MeshPhongMaterial({ color: matOrColor || 0x64748b, shininess: 50 });
+      : new THREE.MeshPhongMaterial({ color: matOrColor || 0x64748b, shininess: 40 });
     const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, len, 12), mat);
     mesh.position.copy(new THREE.Vector3().addVectors(a, b).multiplyScalar(0.5));
     mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
@@ -268,8 +231,7 @@ function createOrbitalScene(containerId, { cameraPos = [0, 2.2, 8.5] } = {}) {
     requestAnimationFrame(renderLoop);
     if (controls) controls.update();
     if (autoRotate && group) {
-      group.rotation.y += 0.008;
-      group.rotation.x = Math.sin(Date.now() * 0.0007) * 0.15;
+      group.rotation.y += 0.006;
     }
     renderer.render(scene, camera);
   }
@@ -280,7 +242,7 @@ function createOrbitalScene(containerId, { cameraPos = [0, 2.2, 8.5] } = {}) {
 // 8. GLOBAL EXPORT
 const ChemLabCore = {
   SpaceSoundFX, renderKatexIn, initStarfield, launchConfetti,
-  initSectorNavigation, initChemQuiz, createOrbitalScene
+  initSectorNavigation, initChemQuiz, initInlineMicroQuiz, createOrbitalScene
 };
 if (typeof window !== 'undefined') window.ChemLabCore = ChemLabCore;
 if (typeof module !== 'undefined' && module.exports) module.exports = ChemLabCore;

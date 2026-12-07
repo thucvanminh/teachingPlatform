@@ -2,8 +2,9 @@
 name: soantoankeithley
 description: >-
   Lệnh nhanh (/soantoan hoặc /soantoankeithley) tạo trọn gói bài giảng và bộ bài tập Toán lớp 7
-  cho bạn Keithley Lake theo quy chuẩn Thầy Thức (100% tiếng Anh, chủ đề vũ trụ, đọc PDF_of_documents,
-  vẽ vector SVG, KaTeX chuẩn, chống bẫy đáp án dài nhất, quality gate, nạp database và push Vercel).
+  cho bạn Keithley Lake theo chuẩn Ultra-Minimalist Focus (100% tiếng Anh, không chủ đề vũ trụ,
+  nhịp ADHD 45-60s Micro-Step, buổi học 2 giờ chia chặng 5 câu, SVG nền sáng, KaTeX chuẩn,
+  chống bẫy đáp án dài nhất, quality gate, nạp database và push Vercel).
 ---
 
 # Lệnh Nhanh Soạn Bài Toán Keithley Lake (/soantoan, /soantoankeithley)
@@ -32,9 +33,9 @@ Thực hiện quy trình tạo bài giảng và bài tập toán theo đúng hư
    - Tại `frontend/public/lectures/math7-<slug>/`, tạo đúng 2 file:
      + `index.html` (~40–50 dòng từ `template.html`, link `/lectures/_shared/math7-lab/style.css`, `/lectures/_shared/math7-lab/katex/`, `/lectures/_shared/math7-lab/lab-core.js`).
      + `app.js` (< 300 dòng, khai báo `window.MATH7_LESSON = { ... }`).
-4. **Soạn bài 100% Pure English (Đi thẳng vào trọng tâm câu hỏi) & Worker Song Song:**
-   - **QUY TẮC VIẾT CÂU HỎI (BẮT BUỘC):** Giao diện và tiêu đề trạm giữ phong cách vũ trụ, **nhưng nội dung từng câu hỏi PHẢI nhảy thẳng vào trọng tâm bài toán** (ví dụ: *"In $\triangle ABC$, $\widehat{A} = 112^\circ$..."*, *"Given $\triangle PQR = \triangle STU$..."*). **TUYỆT ĐỐI KHÔNG** viết lời dẫn truyện/nhập vai vũ trụ rườm rà trong đề câu hỏi (cấm kiểu *"Astronaut Keithley finds triangle ABC..."*, *"A solar probe near Mercury plots..."*, *"Mars Outpost sensors scan..."*).
-   - Chia 2 worker song song qua `invoke_subagent` (`Model: 'inherit'` — dùng Gemini 4 Hydrogen Low, không dùng `3.8 flash` hay model/account khác) để soạn 25–30 câu theo 8 Trạm Hành Tinh trong Hệ Mặt Trời (Mercury $\to$ Neptune), thời lượng 90-120 phút:
+4. **Soạn bài 100% Pure English (Tối giản, không chủ đề vũ trụ) & Worker Song Song:**
+   - **QUY TẮC VIẾT CÂU HỎI (BẮT BUỘC):** Tuyệt đối không dùng thuật ngữ vũ trụ/phi hành gia/hành tinh. Đề bài ngắn gọn $\le 2$ dòng, đi thẳng vào trọng tâm bài toán (ví dụ: *"In $\triangle ABC$, $\widehat{A} = 112^\circ$..."*).
+   - Chia 2 worker song song qua `invoke_subagent` để soạn 25–30 câu cho buổi học **2 giờ (120 phút)** chia theo chặng **5 câu (`Part 1` $\to$ `Part 5/6`)**:
      + Worker 1: Q1–Q15 ra `/tmp/opencode/batch_1.json` (< 350 dòng).
      + Worker 2: Q16–Q30 ra `/tmp/opencode/batch_2.json` (< 350 dòng).
      + Metadata bài học ra `/tmp/opencode/meta.json`.

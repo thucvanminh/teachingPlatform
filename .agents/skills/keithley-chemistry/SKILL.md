@@ -1,10 +1,11 @@
 ---
 name: keithley-chemistry
 description: >-
-  End-to-end chemistry curriculum, lecture, and exercise mission generator for student Keithley Lake
-  (Astronaut Cadet Thiện, Grade 9 Chemistry / CHEM_9) under Thầy Thức. Supports 3 operational modes
-  from PDF_of_documents. Generates 100% English cosmic space-themed missions, KaTeX formulas,
-  anti-longest-option balance, _shared/chem9-lab/ studios, real-time audio & shake animation (correct_option_id),
+  End-to-end chemistry curriculum, lecture, and practice generator for student Keithley Lake
+  (Grade 9 Chemistry / CHEM_9) under Thầy Thức. Supports 3 operational modes from PDF_of_documents.
+  Generates 100% English ultra-minimalist distraction-free lessons (ADHD-friendly 45-60s micro-loop,
+  2-hour sessions split into 5-question sprints), KaTeX formulas, anti-longest-option balance,
+  _shared/chem9-lab/ studios, real-time gentle audio & shake feedback (correct_option_id),
   quality gate, automated database seeding, and Vercel git sync.
   Use when the user requests chemistry lessons, missions, or exercises for Keithley,
   e.g., "tạo bài tập hóa cho keithley", "soạn bài giảng hóa học cho keithley", "tạo mission hóa học keithley".
@@ -20,8 +21,8 @@ Kỹ năng này hướng dẫn thực hiện trọn gói quy trình tạo bài g
 
 | Thực thể | Tên / Mã | ID trong Hệ thống | Vai trò & Đặc điểm |
 | :--- | :--- | :--- | :--- |
-| **Học sinh** | **Keithley Lake** (`keithley`) | `4745136c-bd25-4f45-a488-9f00f2121b70` | Astronaut Cadet • Grade 7 Math & Chem 9 • 100% English |
-| **Giáo viên** | **Thầy Thức** (`teacher`) | `dc62e5df-2344-4785-b058-b95f5dbe0983` | Flight Commander • Soạn bài, kiểm duyệt, phân công |
+| **Học sinh** | **Keithley Lake** (`keithley`) | `4745136c-bd25-4f45-a488-9f00f2121b70` | Grade 7 Math & Chem 9 • 100% English • Ultra-Minimalist ADHD Focus UI |
+| **Giáo viên** | **Thầy Thức** (`teacher`) | `dc62e5df-2344-4785-b058-b95f5dbe0983` | Tutor • Soạn bài, dạy kèm 2 giờ, chấm bài |
 | **Môn học** | **Hóa học 9** (`CHEM_9`) | `6fc7387b-13b8-4e27-8240-a60c03dc1d51` | Hóa học THCS / KHTN 9 chuẩn quốc tế |
 | **File PDF SGK & SBT chuẩn** | `PDF_of_documents/SGK-KHTN-Lop-9.pdf`<br>`PDF_of_documents/SBT_KHTN_Lop_9.pdf` | Thư mục `PDF_of_documents/` ở gốc dự án | Sách giáo khoa & Sách bài tập KHTN 9 (Phần Hóa học) |
 
@@ -77,18 +78,12 @@ Tùy theo yêu cầu của Thầy trong prompt, hệ thống tự động nhận
 - **Không đính kèm tiếng Việt trong ngoặc đơn** ở đề bài, các phương án A, B, C, D hay lời giải (ví dụ: dùng `mass percentage`, `insoluble residue`, `excess dilute hydrochloric acid`, `bromine water`, không dùng `(phần trăm khối lượng)` hay `(chất rắn không tan)`).
 - Tham khảo từ điển đối chiếu tại [chemistry_standards.md](./references/chemistry_standards.md).
 
-### Trụ cột 2: Cấu Trúc 8 Phân Khu & Câu Hỏi Đi Thẳng Vào Trọng Tâm (Direct-to-Core Phrasing)
-- **QUY TẮC BẮT BUỘC VỀ CÂU HỎI:** Giữ giao diện vũ trụ ở HUD/Web Studio/tiêu đề phân khu, **nhưng nội dung từng câu hỏi PHẢI nhảy thẳng vào trọng tâm bài Hóa** (ví dụ: *"When $11.2\text{ g}$ of $\text{Fe}$ reacts with excess dilute $\text{HCl}$, calculate the mass of $\text{FeCl}_2$ formed."*). **TUYỆT ĐỐI KHÔNG** mở đầu câu hỏi bằng lời dẫn truyện/nhập vai vũ trụ rườm rà (cấm kiểu *"Astronaut Keithley discovers an asteroid alloy..."*, *"On Venus Base, telemetry analyzes..."*).
-- Đề thi 90 phút (25 - 30 câu) chia đều qua **8 Phân Khu Hành Tinh (Planetary Sectors)**:
-  - *Sector 1: Mercury Orbit* • Phản ứng hóa học cơ bản & Khái niệm % khối lượng.
-  - *Sector 2: Venus Base* • Đo lường cặn lắng kim loại & Khối lượng bình hấp thụ khí tăng.
-  - *Sector 3: Earth Mission Control* • Tính toán số mol và khối lượng từng kim loại.
-  - *Sector 4: Mars Outpost* • Tách và thu hồi hỗn hợp khí (Ankan và Anken qua nước brom).
-  - *Sector 5: Jupiter Station* • Hệ hợp kim đa thành phần.
-  - *Sector 6: Saturn Rings* • Đốt cháy và phản ứng oxi hóa thu khí $\text{CO}_2$.
-  - *Sector 7: Uranus Deep Space* • Bài toán định lượng đa bước.
-  - *Sector 8: Neptune Frontier* • Trích xuất kim loại từ thiên thạch thực tế.
-- Tích hợp đồng hồ bấm giờ câu hỏi **2 phút (Question Chronometer)** kèm các nút `+30s`, `-30s`, `+1m`, `Pause`.
+### Trụ cột 2: Giao Diện Tối Giản (Ultra-Minimalist Focus) & Chia Chặng 5 Câu (Buổi Học 2 Giờ)
+- **QUY TẮC BẮT BUỘC (KHÔNG CHỦ ĐỀ VŨ TRỤ):** Tuyệt đối **KHÔNG** dùng chủ đề vũ trụ, phi hành gia, hành tinh (*Mercury Orbit*, *Astronaut*, *Telemetry*, *Orbital*). Toàn bộ giao diện dùng nền Warm Paper `#FAF9F6` tối giản, không sao bay, không confetti.
+- **Câu hỏi Direct-to-Core ngắn gọn ($\le 2$ dòng):** Nhảy thẳng vào trọng tâm bài Hóa (ví dụ: *"When $11.2\text{ g}$ of $\text{Fe}$ reacts with excess dilute $\text{HCl}$, calculate the mass of $\text{FeCl}_2$ formed."*).
+- **Chia chặng 5 câu (`Part 1` $\to$ `Part 5/6`):** Bộ đề cho buổi dạy **2 giờ (120 phút)** gồm **25–30 câu** chia theo chặng **5 câu** (`sectionName`: `Part 1: Core Concepts`, `Part 2: Chemical Equations`, `Part 3: Stoichiometry`, `Part 4: Properties & Tests`, `Part 5: Calculations`, `Part 6: Synthesis`). Sau mỗi 5 câu, hệ thống tự động hiện màn hình nghỉ vươn vai 30 giây.
+- **Bài giảng Web Studio (`_shared/chem9-lab/`):** Mỗi Part ngắn gọn ($\le 35$ từ cho mỗi ý) + 1 tương tác (3D molecule / Reaction Sim) + 1 câu `initInlineMicroQuiz` ngay trong Part đó để giữ nhịp chú ý 45–60 giây.
+- Tích hợp đồng hồ **60 giây mặc định (1-Minute Sprint Timer)** kèm nút `+30s`, `Pause`, `Reset`.
 
 ### Trụ cột 3: Cân Bằng Phương Án Trắc Nghiệm & Chống Bẫy Đáp Án Dài Nhất (Anti-Longest-Option Bias)
 > [!CAUTION]

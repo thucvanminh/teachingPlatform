@@ -14,23 +14,28 @@
 <body>
   <header class="mission-header">
     <div>
-      <p class="eyebrow" id="missionCadet">CADET KEITHLEY LAKE · GRADE 7 MATH</p>
+      <p class="eyebrow" id="missionCadet">GRADE 7 MATH · KEITHLEY LAKE</p>
       <h1 id="missionTitle">Lesson Title</h1>
-      <p class="subtitle" id="missionSubtitle">Lesson Subtitle &amp; Key Focus Areas</p>
+      <p class="subtitle" id="missionSubtitle">Key Concepts &amp; Step-by-Step Practice</p>
     </div>
-    <span class="badge" id="missionBadge">COSMIC LAB</span>
+    <div class="header-controls">
+      <span class="streak-pill" id="streakPill">Streak: 0</span>
+      <button type="button" class="focus-btn" id="focusToggleBtn">Focus</button>
+      <button type="button" class="focus-btn" id="soundToggleBtn">Sound: ON</button>
+      <span class="badge" id="missionBadge">MATH 7</span>
+    </div>
   </header>
 
   <div class="shell">
-    <nav aria-label="Flight Stations" id="stations"></nav>
+    <nav aria-label="Lesson Parts" id="stations"></nav>
     <main id="lesson" tabindex="-1"></main>
   </div>
 
   <footer>
-    <span id="location">Station 1 of 4</span>
+    <span id="location">Part 1 of 4</span>
     <div>
       <button id="previous" disabled>&larr; Previous</button>
-      <button id="next">Next station &rarr;</button>
+      <button id="next">Next &rarr;</button>
     </div>
   </footer>
 </body>

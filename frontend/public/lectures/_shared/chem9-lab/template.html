@@ -14,7 +14,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 
-  <!-- Shared Chem9 Cosmic Lab Styles & Core Engine -->
+  <!-- Shared Minimalist Chem9 Lab Styles & Core Engine -->
   <link rel="stylesheet" href="/lectures/_shared/chem9-lab/style.css">
   <script defer src="/lectures/_shared/chem9-lab/lab-core.js"></script>
   <script defer src="lesson.js"></script>
@@ -24,12 +24,12 @@
   <canvas id="confettiCanvas" class="canvas-confetti"></canvas>
 
   <div class="app-container">
-    <!-- Orbital Sci-Fi Header -->
+    <!-- Minimalist Header -->
     <header class="station-header">
       <div class="header-left">
         <div class="status-badge">
           <span class="pulse-dot"></span>
-          <span><!-- REPLACE: TELEMETRY BADGE --></span>
+          <span><!-- REPLACE: LESSON SUB-LABEL --></span>
         </div>
         <h1 class="header-title">
           <span class="gradient-text"><!-- REPLACE: MAIN TITLE --></span>
@@ -38,8 +38,8 @@
       </div>
       <div class="header-right">
         <div class="cadet-badge">
-          <span class="badge-role">Astronaut Cadet</span>
-          <span class="badge-name">Keithley Lake &bull; Chem 9</span>
+          <span class="badge-role">Grade 9 Chemistry</span>
+          <span class="badge-name">Keithley Lake</span>
         </div>
         <button id="soundToggleBtn" class="control-btn" title="Toggle Sound">
           <span id="soundIcon">🔊</span> Sound
@@ -47,39 +47,34 @@
       </div>
     </header>
 
-    <!-- 5-Sector Navigation Bar -->
+    <!-- Part Navigation Bar -->
     <nav class="sector-nav">
       <button class="nav-tab active" data-sector="sector1">
-        <span class="tab-icon">🧬</span>
-        <span class="tab-label"><!-- REPLACE: SECTOR 1 TAB LABEL --></span>
+        <span class="tab-label"><!-- REPLACE: PART 1 LABEL --></span>
       </button>
       <button class="nav-tab" data-sector="sector2">
-        <span class="tab-icon">⚗️</span>
-        <span class="tab-label"><!-- REPLACE: SECTOR 2 TAB LABEL --></span>
+        <span class="tab-label"><!-- REPLACE: PART 2 LABEL --></span>
       </button>
       <button class="nav-tab" data-sector="sector3">
-        <span class="tab-icon">🔬</span>
-        <span class="tab-label"><!-- REPLACE: SECTOR 3 TAB LABEL --></span>
+        <span class="tab-label"><!-- REPLACE: PART 3 LABEL --></span>
       </button>
       <button class="nav-tab" data-sector="sector4">
-        <span class="tab-icon">🌍</span>
-        <span class="tab-label"><!-- REPLACE: SECTOR 4 TAB LABEL --></span>
+        <span class="tab-label"><!-- REPLACE: PART 4 LABEL --></span>
       </button>
       <button class="nav-tab" data-sector="sector5">
-        <span class="tab-icon">⚡</span>
-        <span class="tab-label">Sector 5: Flight Readiness Quiz</span>
+        <span class="tab-label">Part 5: Quick Check</span>
       </button>
     </nav>
 
-    <!-- Main Content: 5 Sectors -->
+    <!-- Main Content -->
     <main class="main-content">
-      <!-- Sector 1: 3D Molecular Simulation & Concept -->
+      <!-- Part 1: 3D Molecular Model & Core Concept -->
       <section id="sector1" class="sector-pane active">
         <div class="pane-grid">
           <div class="card glass-card">
             <div class="card-header">
               <div class="header-badge-row">
-                <span class="tag cyan">Three.js 3D Blueprint</span>
+                <span class="tag cyan">3D Molecular Model</span>
                 <span id="moleculeMassBadge" class="molar-mass-badge"><!-- REPLACE: MASS BADGE --></span>
               </div>
               <h3 id="moleculeTitle"><!-- REPLACE: 3D VIEWER TITLE --></h3>
@@ -94,69 +89,67 @@
                 </div>
                 <div class="model-actions" id="modelActionsContainer">
                   <!-- REPLACE: MODEL SELECTION BUTTONS (e.g. data-model="...") -->
-                  <button id="toggle3dRotateBtn" class="tool-btn active">Auto-Rotate</button>
+                  <button id="toggle3dRotateBtn" class="tool-btn">Auto-Rotate</button>
                 </div>
               </div>
               <div id="molecule3dCanvasContainer" class="molecule-3d-container">
-                <div class="canvas-hint">Drag to rotate 360&deg; &bull; Scroll to zoom</div>
+                <div class="canvas-hint">Drag to rotate &bull; Scroll to zoom</div>
               </div>
             </div>
-            <!-- REPLACE: SECTOR 1 LEFT CALLOUT -->
+            <!-- REPLACE: PART 1 LEFT CALLOUT -->
           </div>
 
           <div class="card glass-card">
-            <!-- REPLACE: SECTOR 1 RIGHT CARD (Concept / Theory / Tables) -->
+            <!-- REPLACE: PART 1 RIGHT CARD (Short Concept + Inline Micro-Check) -->
           </div>
         </div>
       </section>
 
-      <!-- Sector 2: Reactor / Properties / Laboratory -->
+      <!-- Part 2 -->
       <section id="sector2" class="sector-pane">
         <div class="pane-grid">
-          <!-- REPLACE: SECTOR 2 PANE GRID CONTENT -->
+          <!-- REPLACE: PART 2 CONTENT -->
         </div>
       </section>
 
-      <!-- Sector 3: Interactive Exploration / Applications -->
+      <!-- Part 3 -->
       <section id="sector3" class="sector-pane">
         <div class="pane-grid">
-          <!-- REPLACE: SECTOR 3 PANE GRID CONTENT -->
+          <!-- REPLACE: PART 3 CONTENT -->
         </div>
       </section>
 
-      <!-- Sector 4: Real-world / Environment / Aerospace Context -->
+      <!-- Part 4 -->
       <section id="sector4" class="sector-pane">
         <div class="pane-grid">
-          <!-- REPLACE: SECTOR 4 PANE GRID CONTENT -->
+          <!-- REPLACE: PART 4 CONTENT -->
         </div>
       </section>
 
-      <!-- Sector 5: Flight Readiness Quiz & Master Summary -->
+      <!-- Part 5: Summary & Quick Check -->
       <section id="sector5" class="sector-pane">
         <div class="pane-grid">
-          <!-- Left: Master Reference Briefing -->
           <div class="card glass-card">
             <div class="card-header">
               <div class="header-badge-row">
-                <span class="tag emerald">Mission Briefing</span>
-                <span class="molar-mass-badge">Telemetry Recap</span>
+                <span class="tag emerald">Summary</span>
+                <span class="molar-mass-badge">Key Formulas</span>
               </div>
-              <h3>Master Reference Card</h3>
+              <h3>Key Takeaways</h3>
             </div>
-            <p class="card-desc">Review key core facts before launching flight check verification.</p>
-            <!-- REPLACE: SECTOR 5 REFERENCE NOTES / SUMMARY CALLOUTS -->
+            <p class="card-desc">Review the key formulas before completing the quick check.</p>
+            <!-- REPLACE: PART 5 SUMMARY CALLOUTS -->
           </div>
 
-          <!-- Right: Interactive Flight Check Quiz -->
           <div class="card glass-card">
             <div class="card-header">
               <div class="header-badge-row">
-                <span class="tag amber">Knowledge Verification</span>
+                <span class="tag amber">Quick Check</span>
                 <span id="quizScoreBadge" class="molar-mass-badge">Score: 0 / 6</span>
               </div>
-              <h3>Flight Readiness Quick Quiz</h3>
+              <h3>Check Your Understanding</h3>
             </div>
-            <p class="card-desc">Score 100% to trigger orbital confetti clearance!</p>
+            <p class="card-desc">Select an answer for instant feedback.</p>
             <div id="quizContainer" class="quiz-container"></div>
           </div>
         </div>

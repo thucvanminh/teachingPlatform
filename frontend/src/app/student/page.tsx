@@ -66,10 +66,10 @@ export default function StudentDashboard() {
   const [lectureViewMode, setLectureViewMode] = useState<'interactive' | 'briefing'>('interactive');
   const [retakingAttemptId, setRetakingAttemptId] = useState<string | null>(null);
 
-  const handleRetakeAttempt = async (attemptId: string, isCosmicUi = false) => {
+  const handleRetakeAttempt = async (attemptId: string, isEnglishUi = false) => {
     if (retakingAttemptId) return;
-    const msg = isCosmicUi
-      ? 'Restart this mission from scratch? Your previous score and answers will be cleared.'
+    const msg = isEnglishUi
+      ? 'Restart this practice from scratch? Your previous score and answers will be cleared.'
       : 'Bạn có chắc muốn làm lại bài này từ đầu? Điểm và câu trả lời cũ của lượt trước sẽ được đặt lại.';
     if (!window.confirm(msg)) return;
     setRetakingAttemptId(attemptId);
@@ -77,7 +77,7 @@ export default function StudentDashboard() {
       await api.retakeAttempt(attemptId);
       router.push(`/student/mission/${attemptId}`);
     } catch (e: any) {
-      alert(e.message || (isCosmicUi ? 'Failed to restart mission' : 'Không thể đặt lại lượt làm bài'));
+      alert(e.message || (isEnglishUi ? 'Failed to restart practice' : 'Không thể đặt lại lượt làm bài'));
       setRetakingAttemptId(null);
     }
   };
@@ -147,7 +147,7 @@ export default function StudentDashboard() {
     setActiveLectureAssignment(assignment);
   };
 
-  const isCosmic =
+  const isKeithley =
     user?.username === 'keithley' ||
     user?.full_name?.includes('Keithley') ||
     user?.fullName?.includes('Keithley');
@@ -158,88 +158,63 @@ export default function StudentDashboard() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-950 text-white flex items-center justify-center">
-        <div className="flex flex-col items-center space-y-4">
-          <Rocket className="w-10 h-10 text-cyan-400 animate-bounce" />
-          <p className="text-cyan-400 font-semibold tracking-wider text-sm">Đang tải không gian học tập...</p>
-        </div>
+      <div className="min-h-screen bg-[#FAF9F6] text-slate-700 flex items-center justify-center">
+        <p className="text-sm font-medium text-slate-500">Loading study hub...</p>
       </div>
     );
   }
 
   // ==========================================
-  // 1. GIAO DIỆN VŨ TRỤ (COSMIC SPACE THEME - KEITHLEY LAKE LỚP 7 & 9)
+  // 1. ULTRA-MINIMALIST FOCUS THEME (KEITHLEY LAKE - MATH 7 & CHEM 9)
   // ==========================================
-  if (isCosmic) {
+  if (isKeithley) {
     return (
-      <SpaceBackground>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          {/* Header Bảng Điều Khiển Vũ Trụ */}
-          <div className="relative rounded-3xl p-6 sm:p-8 bg-slate-900/80 border border-cyan-500/30 backdrop-blur-xl shadow-[0_0_30px_rgba(6,182,212,0.15)] mb-8 overflow-hidden">
-            <div
-              className="absolute right-0 top-0 bottom-0 w-1/3 bg-cover bg-center opacity-20 pointer-events-none"
-              style={{ backgroundImage: `url('/images/cosmic/bg_nebula.jpg')` }}
-            />
-            <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-              <div>
-                <div className="flex items-center space-x-2 text-xs font-bold text-cyan-400 tracking-widest uppercase mb-1">
-                  <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
-                  <span>SPACE COMMAND CONTROL • KEITHLEY LAKE MISSION CONTROL</span>
-                </div>
-                <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight flex items-center space-x-3">
-                  <span>Welcome aboard, Astronaut Keithley Lake!</span>
-                  <Rocket className="w-7 h-7 text-cyan-400 hidden sm:inline-block animate-pulse" />
-                </h1>
-                <p className="text-sm text-slate-300 mt-2 max-w-xl">
-                  {todayAssignment?.teacher_daily_note ? (
-                    <span className="text-amber-300 italic">
-                      "Tutor Note: {todayAssignment.teacher_daily_note}"
-                    </span>
-                  ) : (
-                    'Orbital coordinates and daily flight missions are ready. Click any mission card below to begin!'
-                  )}
+      <div className="min-h-screen bg-[#FAF9F6] text-slate-900">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          {/* Minimalist Header */}
+          <header className="mb-8 pb-6 border-b border-slate-200/80 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">
+                Grade 7 Math &amp; Grade 9 Chemistry
+              </p>
+              <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+                Hi, Keithley
+              </h1>
+              {todayAssignment?.teacher_daily_note && (
+                <p className="text-sm text-slate-600 mt-2 bg-white border border-slate-200 rounded-xl px-3.5 py-2 inline-block">
+                  Note: {todayAssignment.teacher_daily_note}
                 </p>
-              </div>
-
-              {/* Status Badges */}
-              <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-                <div className="px-4 py-3 rounded-2xl bg-slate-800/80 border border-cyan-500/20 text-center">
-                  <span className="text-xs text-slate-400 block">Cadet Rank</span>
-                  <span className="text-base font-bold text-cyan-400 flex items-center justify-center space-x-1">
-                    <Star className="w-4 h-4 text-amber-400 fill-amber-400" />
-                    <span>Grade 7 Math & Chem 9</span>
-                  </span>
-                </div>
-                <div className="px-4 py-3 rounded-2xl bg-slate-800/80 border border-purple-500/20 text-center">
-                  <span className="text-xs text-slate-400 block">Flight Streak</span>
-                  <span className="text-base font-bold text-purple-400 flex items-center justify-center space-x-1">
-                    <Flame className="w-4 h-4 text-orange-500 fill-orange-500" />
-                    <span>5 Days</span>
-                  </span>
-                </div>
-              </div>
+              )}
             </div>
-          </div>
+            <div className="text-xs text-slate-500 font-medium">
+              Select a lesson below to begin.
+            </div>
+          </header>
 
-          {/* DANH SÁCH BÀI HỌC THEO NGÀY */}
-          <div className="mb-12">
-            <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between mb-6">
-              <h2 className="text-xl font-bold text-cyan-300 flex items-center space-x-2 tracking-wide">
-                <Calendar className="w-5 h-5 text-cyan-400" />
-                <span>DAILY MISSIONS & FLIGHT SCHEDULE</span>
+          {/* Daily Lessons List */}
+          <section className="mb-12">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-500">
+                Lessons &amp; Practice
               </h2>
               <span className="text-xs text-slate-400">
-                Click each flight date to access Briefing, In-Session Practice, and Homework
+                {allAssignments.length} {allAssignments.length === 1 ? 'lesson' : 'lessons'}
               </span>
             </div>
 
             {allAssignments.length > 0 ? (
-              <div className="space-y-6">
+              <div className="space-y-3">
                 {allAssignments.map((assignment: any) => {
                   const isExpanded = expandedAssignmentId === assignment.id;
                   const dateLabel = formatAssignmentDate(assignment.assigned_date);
-                  const title = assignment.learning_units?.title || 'Flight Objective';
-                  const subjectName = assignment.learning_units?.subjects?.name || 'Subject';
+                  const title = assignment.learning_units?.title || 'Lesson';
+                  const subjectCode = assignment.learning_units?.subjects?.code;
+                  const subjectLabel =
+                    subjectCode === 'CHEM_9'
+                      ? 'Chemistry 9'
+                      : subjectCode === 'MATH_7'
+                      ? 'Math 7'
+                      : assignment.learning_units?.subjects?.name || 'Subject';
                   const inSessionAttempt = assignment.assessment_attempts?.find(
                     (a: any) => a.assessments?.type === 'IN_SESSION_90M',
                   );
@@ -254,88 +229,47 @@ export default function StudentDashboard() {
                   return (
                     <div
                       key={assignment.id}
-                      className={`rounded-3xl border transition-all duration-300 backdrop-blur-xl overflow-hidden ${
+                      className={`rounded-2xl border bg-white transition-colors ${
                         isExpanded
-                          ? 'bg-slate-900/95 border-cyan-400 shadow-[0_0_35px_rgba(6,182,212,0.25)] ring-1 ring-cyan-500/40'
-                          : 'bg-slate-900/80 border-cyan-500/30 hover:border-cyan-400 hover:shadow-[0_0_20px_rgba(6,182,212,0.15)]'
+                          ? 'border-blue-600/50 shadow-xs'
+                          : 'border-slate-200 hover:border-slate-300'
                       }`}
                     >
-                      {/* CARD HEADER GHI NGÀY VÀ TÊN BÀI GIẢNG */}
                       <button
+                        type="button"
                         onClick={() => toggleExpand(assignment.id)}
-                        className="w-full p-6 text-left flex flex-col md:flex-row md:items-center justify-between gap-4 transition hover:bg-slate-800/40"
+                        className="w-full px-5 py-4 text-left flex items-center justify-between gap-4"
                       >
-                        <div className="flex min-w-0 items-start space-x-4">
-                          <div
-                            className={`w-12 h-12 rounded-2xl flex-shrink-0 flex items-center justify-center transition-transform ${
-                              isExpanded
-                                ? 'bg-gradient-to-tr from-cyan-500 to-purple-600 text-white shadow-[0_0_15px_rgba(6,182,212,0.5)] scale-105'
-                                : 'bg-slate-800 border border-cyan-500/30 text-cyan-400'
-                            }`}
-                          >
-                            <Calendar className="w-6 h-6" />
-                          </div>
-
-                          <div className="min-w-0">
-                            <div className="flex flex-wrap items-center gap-2 mb-1">
-                              <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-cyan-950 border border-cyan-500/40 text-cyan-300">
-                                {isCosmic
-                                  ? (assignment.learning_units?.subjects?.code === 'CHEM_9'
-                                      ? 'Chemistry 9'
-                                      : assignment.learning_units?.subjects?.code === 'MATH_7'
-                                      ? 'Grade 7 Math'
-                                      : subjectName)
-                                  : subjectName}
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-2 mb-1">
+                            <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">
+                              {subjectLabel}
+                            </span>
+                            {assignment.assigned_date && (
+                              <span className="text-xs text-slate-500 font-medium">
+                                {dateLabel}
                               </span>
-                              {assignment.assigned_date && (
-                                <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-purple-950/80 border border-purple-500/40 text-purple-300">
-                                  Flight Date: {dateLabel}
-                                </span>
-                              )}
-                              {totalAttempts > 0 ? (
-                                <span className="text-xs text-slate-400">
-                                  Progress: {gradedCount}/{totalAttempts} completed
-                                </span>
-                              ) : (
-                                <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-300">
-                                  3D Virtual Lab & Theory
-                                </span>
-                              )}
-                            </div>
-
-                            {/* Format rõ ràng */}
-                            <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight break-words">
-                              <span>{title}</span>
-                            </h3>
-
-                            {assignment.teacher_daily_note && (
-                              <p className="text-xs text-amber-300/90 mt-1.5 italic line-clamp-1">
-                                💬 Note: "{assignment.teacher_daily_note}"
-                              </p>
+                            )}
+                            {totalAttempts > 0 && (
+                              <span className="text-xs text-slate-400">
+                                · {gradedCount}/{totalAttempts} completed
+                              </span>
                             )}
                           </div>
+                          <h3 className="text-base sm:text-lg font-semibold text-slate-900 break-words">
+                            {title}
+                          </h3>
                         </div>
 
-                        {/* Nút Toggle mở/đóng */}
-                        <div className="flex items-center space-x-3 self-end md:self-center">
-                          <div
-                            className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center space-x-2 transition ${
-                              isExpanded
-                                ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
-                                : 'bg-slate-800 text-slate-300 hover:text-white border border-slate-700'
-                            }`}
-                          >
-                            <span>{isExpanded ? 'Active Sector' : 'Open Mission'}</span>
-                            {isExpanded ? (
-                              <ChevronUp className="w-4 h-4 text-cyan-400" />
-                            ) : (
-                              <ChevronDown className="w-4 h-4 text-slate-400" />
-                            )}
-                          </div>
+                        <div className="shrink-0 text-slate-400">
+                          {isExpanded ? (
+                            <ChevronUp className="w-5 h-5 text-slate-700" />
+                          ) : (
+                            <ChevronDown className="w-5 h-5" />
+                          )}
                         </div>
                       </button>
 
-                      {/* NỘI DUNG CHI TIẾT KHI NHẤN VÀO CARD */}
                       {isExpanded && (() => {
                         const appMatch = assignment.learning_units?.lecture_content_markdown?.match(/\/lectures\/[a-zA-Z0-9_\-\/]+\.html/);
                         const interactiveUrl = appMatch ? appMatch[0] : null;
@@ -343,395 +277,239 @@ export default function StudentDashboard() {
                         const hasExercises = !!inSessionAttempt || !!homeworkAttempt;
 
                         return (
-                          <div className="p-6 pt-2 border-t border-slate-800/80 bg-slate-950/40">
-                            {/* Thông báo nếu buổi học là thuần lý thuyết (Lecture Only) */}
-                            {!hasExercises && (
-                              <div className="mt-4 px-4 py-3 rounded-2xl bg-cyan-950/60 border border-cyan-500/40 text-cyan-200 text-xs flex flex-wrap items-center justify-between gap-2 shadow-[0_0_15px_rgba(6,182,212,0.15)]">
-                                <span className="font-semibold flex items-center space-x-2">
-                                  <span>🚀</span>
-                                  <span>Core Theory &amp; Virtual Lab Simulation</span>
-                                </span>
-                                <span className="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-cyan-900 text-cyan-300 border border-cyan-500/50">
-                                  Lab &amp; Theory
-                                </span>
-                              </div>
-                            )}
-
-                            <div className={`grid grid-cols-1 ${hasExercises ? 'lg:grid-cols-3' : 'lg:grid-cols-1'} gap-6 mt-4`}>
-                              {/* 1. KHỐI BÀI GIẢNG */}
-                              <div className={`rounded-2xl p-6 bg-slate-900/90 border border-cyan-500/30 flex flex-col justify-between shadow-lg ${
-                                !hasExercises ? 'lg:col-span-1 ring-1 ring-cyan-500/20' : ''
-                              }`}>
+                          <div className="px-5 pb-5 pt-3 border-t border-slate-100 bg-[#FAF9F6]/60 rounded-b-2xl">
+                            <div className={`grid grid-cols-1 ${hasExercises ? 'md:grid-cols-2 lg:grid-cols-3' : ''} gap-4`}>
+                              {/* 1. Lesson Card */}
+                              <div className="rounded-xl p-4 bg-white border border-slate-200 flex flex-col justify-between">
                                 <div>
-                                  <div className="flex items-center justify-between mb-3">
-                                    <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-cyan-950 border border-cyan-500/40 text-cyan-400 flex items-center space-x-1.5">
-                                      <BookOpen className="w-3.5 h-3.5" />
-                                      <span>{hasInteractive ? 'Station 1: 3D Virtual Lab' : 'Station 1: Core Briefing'}</span>
+                                  <div className="flex items-center justify-between mb-2">
+                                    <span className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+                                      1. Lesson
                                     </span>
-                                    <div className="flex items-center space-x-2">
-                                      {hasInteractive && interactiveUrl && (
-                                        <a
-                                          href={interactiveUrl}
-                                          target="_blank"
-                                          rel="noopener noreferrer"
-                                          className="text-xs text-cyan-400 hover:text-cyan-200 font-semibold flex items-center space-x-1 px-2 py-0.5 rounded-md bg-cyan-950/80 border border-cyan-500/30 transition"
-                                          title="Open Full Screen in New Tab"
-                                        >
-                                          <span>Full Screen</span>
-                                          <ExternalLink className="w-3 h-3" />
-                                        </a>
-                                      )}
-                                      <span
-                                        className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${
-                                          assignment.lecture_viewed_at
-                                            ? 'bg-emerald-950 text-emerald-400 border border-emerald-500/30'
-                                            : 'bg-amber-950 text-amber-400 border border-amber-500/30'
-                                        }`}
-                                      >
-                                        {assignment.lecture_viewed_at ? '✓ Reviewed' : 'Pending'}
-                                      </span>
-                                    </div>
+                                    <span
+                                      className={`text-xs font-medium ${
+                                        assignment.lecture_viewed_at ? 'text-emerald-700' : 'text-slate-400'
+                                      }`}
+                                    >
+                                      {assignment.lecture_viewed_at ? 'Reviewed' : 'Not started'}
+                                    </span>
                                   </div>
-
-                                  <h4 className="text-base font-bold text-white mt-2 leading-snug">
+                                  <h4 className="text-sm font-semibold text-slate-900">
                                     {assignment.learning_units?.title}
                                   </h4>
-                                  <p className="text-xs text-slate-400 mt-2 line-clamp-3 leading-relaxed">
-                                    {assignment.learning_units?.description ||
-                                      'Review geometric properties and computational formulas.'}
-                                  </p>
+                                  {assignment.learning_units?.description && (
+                                    <p className="text-xs text-slate-500 mt-1.5 line-clamp-2">
+                                      {assignment.learning_units.description}
+                                    </p>
+                                  )}
                                 </div>
 
-                                <div className="mt-6 pt-4 border-t border-slate-800 flex flex-wrap gap-3">
+                                <div className="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-2">
                                   {hasInteractive ? (
                                     <>
                                       <button
-                                        onClick={() => {
-                                          handleOpenLecture(assignment, 'interactive');
-                                        }}
-                                        className="flex-1 min-w-[180px] py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white text-sm font-semibold flex items-center justify-center space-x-2 transition shadow-[0_0_15px_rgba(6,182,212,0.3)]"
+                                        type="button"
+                                        onClick={() => handleOpenLecture(assignment, 'interactive')}
+                                        className="flex-1 py-2 px-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition"
                                       >
-                                        <Sparkles className="w-4 h-4 text-cyan-200" />
-                                        <span>Launch Virtual Lab</span>
+                                        Open Lesson
                                       </button>
                                       <button
-                                        onClick={() => {
-                                          handleOpenLecture(assignment, 'briefing');
-                                        }}
-                                        className="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-cyan-500/40 text-cyan-300 text-sm font-semibold flex items-center justify-center space-x-2 transition shadow"
+                                        type="button"
+                                        onClick={() => handleOpenLecture(assignment, 'briefing')}
+                                        className="py-2 px-3 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold transition"
                                       >
-                                        <BookOpen className="w-4 h-4 text-cyan-400" />
-                                        <span>Core Briefing</span>
+                                        Notes
                                       </button>
                                     </>
                                   ) : (
                                     <button
+                                      type="button"
                                       onClick={() => handleOpenLecture(assignment, 'briefing')}
-                                      className="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-cyan-500/40 text-cyan-300 text-sm font-semibold flex items-center justify-center space-x-2 transition shadow"
+                                      className="w-full py-2 px-3 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs font-semibold transition"
                                     >
-                                      <BookOpen className="w-4 h-4 text-cyan-400" />
-                                      <span>
-                                        {assignment.lecture_viewed_at
-                                          ? 'Core Briefing'
-                                          : 'Read Core Briefing'}
-                                      </span>
+                                      Read Notes
                                     </button>
                                   )}
                                 </div>
                               </div>
 
-                              {/* 2. KHỐI BÀI TẬP TẠI LỚP (90 PHÚT) */}
+                              {/* 2. In-Session Practice */}
                               {hasExercises && (
                                 inSessionAttempt ? (
-                                  <div
-                                    className={`rounded-2xl p-6 flex flex-col justify-between border backdrop-blur-xl transition duration-300 ${
-                                      inSessionAttempt.status === 'GRADED'
-                                        ? 'bg-slate-900/90 border-emerald-500/40 shadow-[0_0_20px_rgba(168,85,247,0.15)]'
-                                        : inSessionAttempt.status === 'SUBMITTED'
-                                        ? 'bg-slate-900/90 border-amber-500/40 shadow-[0_0_20px_rgba(245,158,11,0.15)]'
-                                        : 'bg-slate-900/90 border-cyan-500/40 hover:border-cyan-300 shadow-[0_0_20px_rgba(6,182,212,0.1)]'
-                                    }`}
-                                  >
+                                  <div className="rounded-xl p-4 bg-white border border-slate-200 flex flex-col justify-between">
                                     <div>
-                                      <div className="flex items-center justify-between mb-3">
-                                        <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-cyan-950 text-cyan-400 border border-cyan-500/30 flex items-center space-x-1.5">
-                                          <Clock className="w-3.5 h-3.5" />
-                                          <span>Station 2: In-Session Practice</span>
+                                      <div className="flex items-center justify-between mb-2">
+                                        <span className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+                                          2. Practice
                                         </span>
                                         <span
-                                          className={`text-[11px] font-semibold ${
+                                          className={`text-xs font-medium ${
                                             inSessionAttempt.status === 'GRADED'
-                                              ? 'text-emerald-400'
+                                              ? 'text-emerald-700'
                                               : inSessionAttempt.status === 'SUBMITTED'
-                                              ? 'text-amber-400'
+                                              ? 'text-amber-700'
                                               : inSessionAttempt.status === 'IN_PROGRESS'
-                                              ? 'text-cyan-400'
+                                              ? 'text-blue-700'
                                               : 'text-slate-400'
                                           }`}
                                         >
                                           {inSessionAttempt.status === 'GRADED'
-                                            ? 'Graded & Reviewed'
+                                            ? 'Graded'
                                             : inSessionAttempt.status === 'SUBMITTED'
-                                            ? 'Submitted (Pending Review)'
+                                            ? 'Submitted'
                                             : inSessionAttempt.status === 'IN_PROGRESS'
                                             ? 'In Progress'
                                             : 'Not Started'}
                                         </span>
                                       </div>
 
-                                      <h4 className="text-base font-bold text-white leading-tight">
-                                        {inSessionAttempt.assessments?.title || 'In-Session Assessment'}
+                                      <h4 className="text-sm font-semibold text-slate-900">
+                                        {inSessionAttempt.assessments?.title || 'In-Session Practice'}
                                       </h4>
 
-                                      <div className="mt-4 flex items-center space-x-4 text-xs text-slate-400">
-                                        <div className="flex items-center space-x-1">
-                                          <Clock className="w-3.5 h-3.5 text-cyan-400" />
-                                          <span>
-                                            {inSessionAttempt.assessments?.time_limit_minutes || 90} mins
-                                          </span>
-                                        </div>
-                                        <div className="flex items-center space-x-1">
-                                          <Star className="w-3.5 h-3.5 text-amber-400" />
-                                          <span>Max Score: {inSessionAttempt.assessments?.max_score || 10}</span>
-                                        </div>
-                                      </div>
-
-                                      {inSessionAttempt.status === 'SUBMITTED' && (
-                                        <div className="mt-4 p-3 rounded-xl bg-amber-950/40 border border-amber-500/30 text-amber-300 text-xs">
-                                          <p className="font-bold text-sm">
-                                            Completed: {inSessionAttempt._count?.student_answers ?? inSessionAttempt.student_answers?.length ?? 0} / {inSessionAttempt.assessments?._count?.questions ?? inSessionAttempt.assessments?.questions?.length ?? 0} problems
-                                          </p>
-                                          <p className="mt-1 text-[11px] text-amber-200/80">
-                                            Telemetry transmitted • Pending flight review from Command
-                                          </p>
-                                        </div>
-                                      )}
+                                      <p className="text-xs text-slate-500 mt-1.5">
+                                        {inSessionAttempt.assessments?.time_limit_minutes || 120} mins · Max {inSessionAttempt.assessments?.max_score || 10} pts
+                                      </p>
 
                                       {inSessionAttempt.status === 'GRADED' && (
-                                        <div className="mt-4 p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-emerald-300 text-xs">
-                                          <div className="flex items-center justify-between">
-                                            <p className="font-bold text-sm">
-                                              Score: {inSessionAttempt.total_score} / {inSessionAttempt.assessments?.max_score}
-                                            </p>
-                                            <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-900/60 text-emerald-300">
-                                              {inSessionAttempt._count?.student_answers ?? inSessionAttempt.student_answers?.length ?? 0} / {inSessionAttempt.assessments?._count?.questions ?? inSessionAttempt.assessments?.questions?.length ?? 0} completed
-                                            </span>
-                                          </div>
+                                        <div className="mt-3 p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs">
+                                          <p className="font-semibold">
+                                            Score: {inSessionAttempt.total_score} / {inSessionAttempt.assessments?.max_score}
+                                          </p>
                                           {inSessionAttempt.overall_feedback && (
-                                            <p className="mt-1.5 italic opacity-90">
-                                              Tutor Flight Log: "{inSessionAttempt.overall_feedback}"
-                                            </p>
+                                            <p className="mt-1 text-emerald-800">{inSessionAttempt.overall_feedback}</p>
                                           )}
                                         </div>
                                       )}
                                     </div>
 
-                                    <div className="mt-6 pt-4 border-t border-slate-800">
-                                      {inSessionAttempt.status === 'GRADED' ? (
+                                    <div className="mt-4 pt-3 border-t border-slate-100">
+                                      {inSessionAttempt.status === 'GRADED' || inSessionAttempt.status === 'SUBMITTED' ? (
                                         <div className="flex gap-2">
                                           <Link
                                             href={`/student/results/${inSessionAttempt.id}`}
-                                            className="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600/30 hover:bg-emerald-600/40 border border-emerald-500/50 text-emerald-300 text-sm font-semibold flex items-center justify-center space-x-2 transition"
+                                            className="flex-1 py-2 px-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold text-center transition"
                                           >
-                                            <span>View Review</span>
-                                            <ExternalLink className="w-4 h-4" />
+                                            View Results
                                           </Link>
                                           <button
                                             type="button"
                                             onClick={() => handleRetakeAttempt(inSessionAttempt.id, true)}
                                             disabled={retakingAttemptId === inSessionAttempt.id}
-                                            className="py-2.5 px-3.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 text-sm font-semibold flex items-center justify-center space-x-1.5 transition disabled:opacity-50"
-                                            title="Retake Mission"
+                                            className="py-2 px-3 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold transition disabled:opacity-50"
                                           >
-                                            <RotateCcw className={`w-4 h-4 ${retakingAttemptId === inSessionAttempt.id ? 'animate-spin' : ''}`} />
-                                            <span>{retakingAttemptId === inSessionAttempt.id ? 'Reset...' : 'Retake'}</span>
-                                          </button>
-                                        </div>
-                                      ) : inSessionAttempt.status === 'SUBMITTED' ? (
-                                        <div className="flex gap-2">
-                                          <Link
-                                            href={`/student/results/${inSessionAttempt.id}`}
-                                            className="flex-1 py-2.5 px-3 rounded-xl bg-amber-600/20 hover:bg-amber-600/30 border border-amber-500/40 text-amber-300 text-sm font-semibold flex items-center justify-center space-x-2 transition"
-                                          >
-                                            <span>Debrief ({inSessionAttempt._count?.student_answers ?? inSessionAttempt.student_answers?.length ?? 0}/{inSessionAttempt.assessments?._count?.questions ?? 0})</span>
-                                            <ExternalLink className="w-4 h-4" />
-                                          </Link>
-                                          <button
-                                            type="button"
-                                            onClick={() => handleRetakeAttempt(inSessionAttempt.id, true)}
-                                            disabled={retakingAttemptId === inSessionAttempt.id}
-                                            className="py-2.5 px-3.5 rounded-xl bg-cyan-600/25 hover:bg-cyan-600/35 border border-cyan-400/50 text-cyan-200 text-sm font-semibold flex items-center justify-center space-x-1.5 transition disabled:opacity-50"
-                                            title="Retake Mission"
-                                          >
-                                            <RotateCcw className={`w-4 h-4 ${retakingAttemptId === inSessionAttempt.id ? 'animate-spin' : ''}`} />
-                                            <span>{retakingAttemptId === inSessionAttempt.id ? 'Reset...' : 'Retake'}</span>
+                                            {retakingAttemptId === inSessionAttempt.id ? 'Reset...' : 'Retake'}
                                           </button>
                                         </div>
                                       ) : (
                                         <Link
                                           href={`/student/mission/${inSessionAttempt.id}`}
-                                          className="w-full py-2.5 px-4 rounded-xl text-white text-sm font-semibold flex items-center justify-center space-x-2 transition shadow-lg bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 shadow-[0_0_15px_rgba(6,182,212,0.4)]"
+                                          className="w-full py-2 px-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition"
                                         >
                                           <span>
                                             {inSessionAttempt.status === 'IN_PROGRESS'
-                                              ? 'Resume In-Session Flight'
-                                              : 'Launch In-Session Mission (90-120m)'}
+                                              ? 'Continue Practice'
+                                              : 'Start Practice'}
                                           </span>
-                                          <ArrowRight className="w-4 h-4" />
+                                          <ArrowRight className="w-3.5 h-3.5" />
                                         </Link>
                                       )}
                                     </div>
                                   </div>
                                 ) : (
-                                  <div className="rounded-2xl p-6 bg-slate-900/60 border border-slate-800 flex items-center justify-center text-center text-xs text-slate-500">
-                                    No in-session mission for this date
+                                  <div className="rounded-xl p-4 bg-white/60 border border-slate-200/70 flex items-center justify-center text-xs text-slate-400">
+                                    No in-session practice
                                   </div>
                                 )
                               )}
 
-                              {/* 3. KHỐI BÀI TẬP VỀ NHÀ */}
+                              {/* 3. Homework */}
                               {hasExercises && (
                                 homeworkAttempt ? (
-                                  <div
-                                    className={`rounded-2xl p-6 flex flex-col justify-between border backdrop-blur-xl transition duration-300 ${
-                                      homeworkAttempt.status === 'GRADED'
-                                        ? 'bg-slate-900/90 border-emerald-500/40 shadow-[0_0_20px_rgba(168,85,247,0.15)]'
-                                        : homeworkAttempt.status === 'SUBMITTED'
-                                        ? 'bg-slate-900/90 border-amber-500/40 shadow-[0_0_20px_rgba(245,158,11,0.15)]'
-                                        : 'bg-slate-900/90 border-purple-500/40 hover:border-purple-300 shadow-[0_0_20px_rgba(168,85,247,0.1)]'
-                                    }`}
-                                  >
+                                  <div className="rounded-xl p-4 bg-white border border-slate-200 flex flex-col justify-between">
                                     <div>
-                                      <div className="flex items-center justify-between mb-3">
-                                        <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-purple-950 text-purple-400 border border-purple-500/30 flex items-center space-x-1.5">
-                                          <FileText className="w-3.5 h-3.5" />
-                                          <span>Station 3: Orbital Homework</span>
+                                      <div className="flex items-center justify-between mb-2">
+                                        <span className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+                                          3. Homework
                                         </span>
                                         <span
-                                          className={`text-[11px] font-semibold ${
+                                          className={`text-xs font-medium ${
                                             homeworkAttempt.status === 'GRADED'
-                                              ? 'text-emerald-400'
+                                              ? 'text-emerald-700'
                                               : homeworkAttempt.status === 'SUBMITTED'
-                                              ? 'text-amber-400'
+                                              ? 'text-amber-700'
                                               : homeworkAttempt.status === 'IN_PROGRESS'
-                                              ? 'text-purple-400'
+                                              ? 'text-blue-700'
                                               : 'text-slate-400'
                                           }`}
                                         >
                                           {homeworkAttempt.status === 'GRADED'
-                                            ? 'Graded & Reviewed'
+                                            ? 'Graded'
                                             : homeworkAttempt.status === 'SUBMITTED'
-                                            ? 'Submitted (Pending Review)'
+                                            ? 'Submitted'
                                             : homeworkAttempt.status === 'IN_PROGRESS'
                                             ? 'In Progress'
                                             : 'Not Started'}
                                         </span>
                                       </div>
 
-                                      <h4 className="text-base font-bold text-white leading-tight">
-                                        {homeworkAttempt.assessments?.title || 'Orbital Homework'}
+                                      <h4 className="text-sm font-semibold text-slate-900">
+                                        {homeworkAttempt.assessments?.title || 'Homework'}
                                       </h4>
 
-                                      <div className="mt-4 flex items-center space-x-4 text-xs text-slate-400">
-                                        <div className="flex items-center space-x-1">
-                                          <Sparkles className="w-3.5 h-3.5 text-purple-400" />
-                                          <span>Self-paced orbital consolidation</span>
-                                        </div>
-                                        <div className="flex items-center space-x-1">
-                                          <Star className="w-3.5 h-3.5 text-amber-400" />
-                                          <span>Max Score: {homeworkAttempt.assessments?.max_score || 10}</span>
-                                        </div>
-                                      </div>
-
-                                      {homeworkAttempt.status === 'SUBMITTED' && (
-                                        <div className="mt-4 p-3 rounded-xl bg-amber-950/40 border border-amber-500/30 text-amber-300 text-xs">
-                                          <p className="font-bold text-sm">
-                                            Completed: {homeworkAttempt._count?.student_answers ?? homeworkAttempt.student_answers?.length ?? 0} / {homeworkAttempt.assessments?._count?.questions ?? homeworkAttempt.assessments?.questions?.length ?? 0} problems
-                                          </p>
-                                          <p className="mt-1 text-[11px] text-amber-200/80">
-                                            Telemetry transmitted • Pending flight review from Command
-                                          </p>
-                                        </div>
-                                      )}
+                                      <p className="text-xs text-slate-500 mt-1.5">
+                                        Self-paced · Max {homeworkAttempt.assessments?.max_score || 10} pts
+                                      </p>
 
                                       {homeworkAttempt.status === 'GRADED' && (
-                                        <div className="mt-4 p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-emerald-300 text-xs">
-                                          <div className="flex items-center justify-between">
-                                            <p className="font-bold text-sm">
-                                              Score: {homeworkAttempt.total_score} / {homeworkAttempt.assessments?.max_score}
-                                            </p>
-                                            <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-900/60 text-emerald-300">
-                                              {homeworkAttempt._count?.student_answers ?? homeworkAttempt.student_answers?.length ?? 0} / {homeworkAttempt.assessments?._count?.questions ?? homeworkAttempt.assessments?.questions?.length ?? 0} completed
-                                            </span>
-                                          </div>
+                                        <div className="mt-3 p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs">
+                                          <p className="font-semibold">
+                                            Score: {homeworkAttempt.total_score} / {homeworkAttempt.assessments?.max_score}
+                                          </p>
                                           {homeworkAttempt.overall_feedback && (
-                                            <p className="mt-1.5 italic opacity-90">
-                                              Tutor Flight Log: "{homeworkAttempt.overall_feedback}"
-                                            </p>
+                                            <p className="mt-1 text-emerald-800">{homeworkAttempt.overall_feedback}</p>
                                           )}
                                         </div>
                                       )}
                                     </div>
 
-                                    <div className="mt-6 pt-4 border-t border-slate-800">
-                                      {homeworkAttempt.status === 'GRADED' ? (
+                                    <div className="mt-4 pt-3 border-t border-slate-100">
+                                      {homeworkAttempt.status === 'GRADED' || homeworkAttempt.status === 'SUBMITTED' ? (
                                         <div className="flex gap-2">
                                           <Link
                                             href={`/student/results/${homeworkAttempt.id}`}
-                                            className="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600/30 hover:bg-emerald-600/40 border border-emerald-500/50 text-emerald-300 text-sm font-semibold flex items-center justify-center space-x-2 transition"
+                                            className="flex-1 py-2 px-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold text-center transition"
                                           >
-                                            <span>View Review</span>
-                                            <ExternalLink className="w-4 h-4" />
+                                            View Results
                                           </Link>
                                           <button
                                             type="button"
                                             onClick={() => handleRetakeAttempt(homeworkAttempt.id, true)}
                                             disabled={retakingAttemptId === homeworkAttempt.id}
-                                            className="py-2.5 px-3.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 text-sm font-semibold flex items-center justify-center space-x-1.5 transition disabled:opacity-50"
-                                            title="Retake Homework"
+                                            className="py-2 px-3 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold transition disabled:opacity-50"
                                           >
-                                            <RotateCcw className={`w-4 h-4 ${retakingAttemptId === homeworkAttempt.id ? 'animate-spin' : ''}`} />
-                                            <span>{retakingAttemptId === homeworkAttempt.id ? 'Reset...' : 'Retake'}</span>
-                                          </button>
-                                        </div>
-                                      ) : homeworkAttempt.status === 'SUBMITTED' ? (
-                                        <div className="flex gap-2">
-                                          <Link
-                                            href={`/student/results/${homeworkAttempt.id}`}
-                                            className="flex-1 py-2.5 px-3 rounded-xl bg-amber-600/20 hover:bg-amber-600/30 border border-amber-500/40 text-amber-300 text-sm font-semibold flex items-center justify-center space-x-2 transition"
-                                          >
-                                            <span>Debrief ({homeworkAttempt._count?.student_answers ?? homeworkAttempt.student_answers?.length ?? 0}/{homeworkAttempt.assessments?._count?.questions ?? 0})</span>
-                                            <ExternalLink className="w-4 h-4" />
-                                          </Link>
-                                          <button
-                                            type="button"
-                                            onClick={() => handleRetakeAttempt(homeworkAttempt.id, true)}
-                                            disabled={retakingAttemptId === homeworkAttempt.id}
-                                            className="py-2.5 px-3.5 rounded-xl bg-purple-600/30 hover:bg-purple-600/40 border border-purple-400/50 text-purple-200 text-sm font-semibold flex items-center justify-center space-x-1.5 transition disabled:opacity-50"
-                                            title="Retake Homework"
-                                          >
-                                            <RotateCcw className={`w-4 h-4 ${retakingAttemptId === homeworkAttempt.id ? 'animate-spin' : ''}`} />
-                                            <span>{retakingAttemptId === homeworkAttempt.id ? 'Reset...' : 'Retake'}</span>
+                                            {retakingAttemptId === homeworkAttempt.id ? 'Reset...' : 'Retake'}
                                           </button>
                                         </div>
                                       ) : (
                                         <Link
                                           href={`/student/mission/${homeworkAttempt.id}`}
-                                          className="w-full py-2.5 px-4 rounded-xl text-white text-sm font-semibold flex items-center justify-center space-x-2 transition shadow-lg bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 shadow-[0_0_15px_rgba(168,85,247,0.4)]"
+                                          className="w-full py-2 px-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition"
                                         >
                                           <span>
                                             {homeworkAttempt.status === 'IN_PROGRESS'
-                                              ? 'Resume Homework'
-                                              : 'Launch Orbital Homework'}
+                                              ? 'Continue Homework'
+                                              : 'Start Homework'}
                                           </span>
-                                          <ArrowRight className="w-4 h-4" />
+                                          <ArrowRight className="w-3.5 h-3.5" />
                                         </Link>
                                       )}
                                     </div>
                                   </div>
                                 ) : (
-                                  <div className="rounded-2xl p-6 bg-slate-900/60 border border-slate-800 flex items-center justify-center text-center text-xs text-slate-500">
-                                    No orbital homework assigned for this date
+                                  <div className="rounded-xl p-4 bg-white/60 border border-slate-200/70 flex items-center justify-center text-xs text-slate-400">
+                                    No homework assigned
                                   </div>
                                 )
                               )}
@@ -744,78 +522,59 @@ export default function StudentDashboard() {
                 })}
               </div>
             ) : (
-              <div className="rounded-3xl p-8 bg-slate-900/60 border border-slate-800 text-center">
-                <Rocket className="w-12 h-12 text-slate-600 mx-auto mb-3" />
-                <h3 className="text-lg font-bold text-slate-300">No missions currently assigned</h3>
-                <p className="text-xs text-slate-400 mt-1">
-                  Tutor Thức will schedule your next celestial flight missions soon!
+              <div className="rounded-2xl p-8 bg-white border border-slate-200 text-center">
+                <h3 className="text-base font-semibold text-slate-800">No lessons assigned yet</h3>
+                <p className="text-xs text-slate-500 mt-1">
+                  Your next lesson will appear here once scheduled.
                 </p>
               </div>
             )}
-          </div>
+          </section>
 
-          {/* Modal Xem Lý Thuyết Bài Giảng KaTeX */}
+          {/* Minimalist Lesson Modal */}
           {activeLectureAssignment && (() => {
             const appMatch = activeLectureAssignment.learning_units?.lecture_content_markdown?.match(/\/lectures\/[a-zA-Z0-9_\-\/]+\.html/);
-            const interactiveUrl = appMatch ? appMatch[0] : (
-              activeLectureAssignment.learning_units?.title?.toLowerCase().includes('ôn tập thi giữa kì') ||
-              activeLectureAssignment.learning_units?.lecture_content_markdown?.includes('/lectures/eng11-midterm')
-                ? '/lectures/eng11-midterm/index.html'
-                : null
-            );
+            const interactiveUrl = appMatch ? appMatch[0] : null;
             const hasInteractive = !!interactiveUrl;
             const showInteractive = hasInteractive && lectureViewMode === 'interactive';
 
             return (
-              <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-2 sm:p-4">
-                <div
-                  className={`w-full ${
-                    hasInteractive ? 'max-w-6xl h-[92vh] max-h-[92vh]' : 'max-w-5xl h-[90vh] max-h-[90vh]'
-                  } bg-slate-900 border border-cyan-500/40 rounded-3xl p-4 sm:p-8 flex flex-col overflow-hidden shadow-2xl transition-all`}
-                >
-                  <div className="flex items-center justify-between border-b border-slate-800 pb-4 flex-shrink-0 flex-wrap gap-3">
+              <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-2 sm:p-4">
+                <div className="w-full max-w-5xl h-[92vh] max-h-[92vh] bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 flex flex-col overflow-hidden shadow-xl">
+                  <div className="flex items-center justify-between border-b border-slate-200 pb-3 flex-shrink-0 flex-wrap gap-3">
                     <div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold text-cyan-400 uppercase tracking-widest">
-                          {isCosmic
-                            ? (hasInteractive ? 'ORBITAL LIVE STUDIO & TELEMETRY' : 'FLIGHT BRIEFING STATION')
-                            : (hasInteractive ? 'PHÒNG HỌC TƯƠNG TÁC' : 'Nạp Nhiên Liệu Tri Thức')} •{' '}
-                          {formatAssignmentDate(activeLectureAssignment.assigned_date)}
-                        </span>
-                        {hasInteractive && (
-                          <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-500/50">
-                            Live Studio
-                          </span>
-                        )}
-                      </div>
-                      <h3 className="text-xl font-bold text-white mt-1">
+                      <p className="text-xs font-medium text-slate-500">
+                        {formatAssignmentDate(activeLectureAssignment.assigned_date)}
+                      </p>
+                      <h3 className="text-lg font-bold text-slate-900">
                         {activeLectureAssignment.learning_units?.title}
                       </h3>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                      {/* Tab Switcher for Interactive Studio vs KaTeX Notes */}
+                    <div className="flex flex-wrap items-center gap-2">
                       {hasInteractive && (
-                        <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-slate-800/90 border border-slate-700">
+                        <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-100 border border-slate-200">
                           <button
+                            type="button"
                             onClick={() => setLectureViewMode('interactive')}
-                            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${
+                            className={`px-3 py-1 rounded-md text-xs font-semibold transition ${
                               lectureViewMode === 'interactive'
-                                ? 'bg-cyan-500 text-slate-950 shadow-md'
-                                : 'text-slate-300 hover:text-white'
+                                ? 'bg-white text-slate-900 shadow-2xs'
+                                : 'text-slate-600 hover:text-slate-900'
                             }`}
                           >
-                            <span>🔬 Interactive Lab</span>
+                            Interactive Lesson
                           </button>
                           <button
+                            type="button"
                             onClick={() => setLectureViewMode('briefing')}
-                            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${
+                            className={`px-3 py-1 rounded-md text-xs font-semibold transition ${
                               lectureViewMode === 'briefing'
-                                ? 'bg-cyan-500 text-slate-950 shadow-md'
-                                : 'text-slate-300 hover:text-white'
+                                ? 'bg-white text-slate-900 shadow-2xs'
+                                : 'text-slate-600 hover:text-slate-900'
                             }`}
                           >
-                            <span>📖 Flight Briefing (KaTeX)</span>
+                            Summary Notes
                           </button>
                         </div>
                       )}
@@ -825,15 +584,17 @@ export default function StudentDashboard() {
                           href={interactiveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="hidden sm:flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-cyan-950/80 text-cyan-300 hover:bg-cyan-900 text-xs font-bold border border-cyan-500/40 transition"
+                          className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold border border-slate-200 transition"
                         >
-                          <span>{isCosmic ? 'Full Screen' : 'Toàn Màn Hình'}</span>
+                          <span>Full Screen</span>
                           <ExternalLink className="w-3.5 h-3.5" />
                         </a>
                       )}
                       <button
+                        type="button"
                         onClick={() => setActiveLectureAssignment(null)}
-                        className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition"
+                        className="px-2.5 py-1.5 text-slate-500 hover:text-slate-900 rounded-lg hover:bg-slate-100 text-sm font-semibold transition"
+                        aria-label="Close"
                       >
                         ✕
                       </button>
@@ -844,48 +605,37 @@ export default function StudentDashboard() {
                     <div className="flex-1 w-full h-full min-h-0 py-3">
                       <iframe
                         src={interactiveUrl}
-                        className="w-full h-full border border-slate-700 rounded-2xl shadow-inner bg-slate-900"
-                        title={isCosmic ? 'Interactive Live Studio' : 'Bài Giảng Tương Tác'}
+                        className="w-full h-full border border-slate-200 rounded-xl bg-[#FAF9F6]"
+                        title="Interactive Lesson"
                       />
                     </div>
                   ) : (
-                    <div className="flex-1 overflow-y-auto py-6 pr-2 sm:pr-4 mission-scroll">
+                    <div className="flex-1 overflow-y-auto py-5 pr-2">
                       <FormattedContent
+                        variant="light"
                         text={activeLectureAssignment.learning_units?.lecture_content_markdown || ''}
-                        className="text-slate-100 text-base sm:text-lg leading-relaxed space-y-4"
+                        className="text-slate-800 text-base leading-relaxed space-y-4"
                       />
 
-                      {/* Sơ đồ đính kèm */}
                       {activeLectureAssignment.learning_units?.lecture_attachments?.map((att: any, idx: number) => (
-                        <div key={idx} className="mt-6 p-4 rounded-2xl bg-slate-800/80 border border-cyan-500/20">
-                          <p className="text-xs font-semibold text-cyan-300 mb-2">
-                            {isCosmic ? '📌 Concept Mind Map / Schematics:' : '📌 Sơ đồ tư duy / Tài liệu học tập:'}
-                          </p>
+                        <div key={idx} className="mt-5 p-4 rounded-xl bg-[#FAF9F6] border border-slate-200">
                           <img
                             src={att.url}
-                            alt={att.name || (isCosmic ? 'Study Resource' : 'Tài liệu')}
-                            className="max-h-72 w-auto mx-auto rounded-xl shadow-md border border-slate-700 object-contain"
+                            alt={att.name || 'Study Resource'}
+                            className="max-h-72 w-auto mx-auto rounded-lg border border-slate-200 object-contain"
                           />
                         </div>
                       ))}
                     </div>
                   )}
 
-                  <div className="border-t border-slate-800 pt-4 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between flex-shrink-0">
-                    <div className="text-xs text-slate-400">
-                      {hasInteractive ? (
-                        <span className="hidden sm:inline">
-                          {isCosmic
-                            ? '💡 Switch between the Interactive Lab Simulation and the deep space Flight Briefing notes above.'
-                            : '🚀 Live Studio tự động chấm điểm phản xạ, phát hiện bẫy ngữ pháp và hỗ trợ phát âm bản xứ.'}
-                        </span>
-                      ) : null}
-                    </div>
+                  <div className="border-t border-slate-200 pt-3 flex justify-end flex-shrink-0">
                     <button
+                      type="button"
                       onClick={() => setActiveLectureAssignment(null)}
-                      className="w-full sm:w-auto px-6 py-2 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white text-sm font-semibold rounded-xl transition shadow"
+                      className="px-5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold rounded-lg transition"
                     >
-                      {isCosmic ? 'Briefing Acknowledged, Telemetry Logged!' : 'Đã Hiểu Bài, Sẵn Sàng Làm Bài!'}
+                      Done
                     </button>
                   </div>
                 </div>
@@ -893,7 +643,7 @@ export default function StudentDashboard() {
             );
           })()}
         </div>
-      </SpaceBackground>
+      </div>
     );
   }
 

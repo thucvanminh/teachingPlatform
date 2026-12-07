@@ -59,7 +59,7 @@ export default function StudentResultPage({ params }: { params: Promise<{ id: st
   }, [attemptId, router]);
 
   const user = getUser();
-  const isCosmic =
+  const isKeithley =
     user?.username === 'keithley' ||
     user?.full_name?.toLowerCase().includes('keithley') ||
     user?.fullName?.toLowerCase().includes('keithley') ||
@@ -70,9 +70,10 @@ export default function StudentResultPage({ params }: { params: Promise<{ id: st
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-950 flex items-center justify-center text-cyan-400">
-        <Rocket className="w-8 h-8 animate-bounce mr-3" />
-        <span>{isCosmic ? 'Loading mission debrief...' : 'Đang tải kết quả bài làm...'}</span>
+      <div className="min-h-screen bg-[#FAF9F6] flex items-center justify-center text-slate-600">
+        <span className="text-sm font-medium">
+          {isKeithley ? 'Loading results...' : 'Đang tải kết quả bài làm...'}
+        </span>
       </div>
     );
   }
@@ -103,8 +104,8 @@ export default function StudentResultPage({ params }: { params: Promise<{ id: st
 
   const handleRetake = async () => {
     if (retaking) return;
-    const msg = isCosmic
-      ? 'Restart this mission from scratch? Your previous score and answers for this mission will be cleared.'
+    const msg = isKeithley
+      ? 'Restart this practice from scratch? Your previous score and answers will be cleared.'
       : 'Bạn có chắc muốn làm lại bài này từ đầu? Điểm và câu trả lời cũ của lượt trước sẽ được đặt lại.';
     if (!window.confirm(msg)) return;
     setRetaking(true);
@@ -112,7 +113,7 @@ export default function StudentResultPage({ params }: { params: Promise<{ id: st
       await api.retakeAttempt(attemptId);
       router.push(`/student/mission/${attemptId}`);
     } catch (e: any) {
-      alert(e.message || (isCosmic ? 'Failed to restart mission' : 'Không thể đặt lại lượt làm bài'));
+      alert(e.message || (isKeithley ? 'Failed to restart practice' : 'Không thể đặt lại lượt làm bài'));
       setRetaking(false);
     }
   };
@@ -126,91 +127,118 @@ export default function StudentResultPage({ params }: { params: Promise<{ id: st
   });
 
   // ==========================================
-  // 1. GIAO DIỆN VŨ TRỤ CHO KEITHLEY (COSMIC)
+  // 1. ULTRA-MINIMALIST RESULTS VIEW FOR KEITHLEY (WARM PAPER LIGHT THEME)
   // ==========================================
-  if (isCosmic) {
+  if (isKeithley) {
     return (
-      <SpaceBackground>
-        <div className="max-w-4xl mx-auto px-4 py-10">
+      <div className="min-h-screen bg-[#FAF9F6] text-slate-900">
+        <div className="max-w-4xl mx-auto px-4 py-8">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <button
+              type="button"
               onClick={() => router.push('/student')}
-              className="flex items-center space-x-2 text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition"
+              className="flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 transition"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>Back to Mission Control</span>
+              <span>Back to Dashboard</span>
             </button>
 
             {canRetake && (
               <button
+                type="button"
                 onClick={handleRetake}
                 disabled={retaking}
-                className="flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 shadow-[0_0_18px_rgba(245,158,11,0.35)] transition disabled:opacity-60"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 transition disabled:opacity-50"
               >
                 <RotateCcw className={`w-3.5 h-3.5 ${retaking ? 'animate-spin' : ''}`} />
-                <span>{retaking ? 'Resetting Flight...' : 'Retake Mission'}</span>
+                <span>{retaking ? 'Resetting...' : 'Retake Practice'}</span>
               </button>
             )}
           </div>
 
-          {/* Score Banner */}
-          <div className="p-8 rounded-3xl bg-gradient-to-r from-slate-900/90 via-slate-900/95 to-slate-900/90 border border-cyan-500/40 backdrop-blur-xl shadow-[0_0_35px_rgba(6,182,212,0.2)] mb-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+          {/* Minimalist Score Summary */}
+          <div className="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div>
-              <span className="text-xs font-bold text-cyan-400 tracking-widest uppercase">
-                MISSION DEBRIEF & SUMMARY
-              </span>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Practice Results
+              </p>
+              <h1 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
                 {attempt.assessments?.title}
               </h1>
-              <p className="text-xs text-slate-400 mt-2">
-                Astronaut: {attempt.users_assessment_attempts_student_idTousers?.full_name}
-              </p>
-              <div className="mt-3 flex flex-wrap items-center gap-2">
-                <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-cyan-950 text-cyan-300 border border-cyan-500/40">
-                  Completed: {answeredCount}/{totalQuestions} problems
+              <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-600">
+                <span className="px-2.5 py-1 rounded-md bg-slate-100 font-medium">
+                  Completed: {answeredCount}/{totalQuestions}
                 </span>
-                <span className="px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">
-                  Time: {Math.floor((attempt.time_spent_seconds || 0) / 60)} mins
+                <span className="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 font-medium">
+                  Correct: {correctCount}
+                </span>
+                <span className="px-2.5 py-1 rounded-md bg-rose-50 text-rose-800 font-medium">
+                  Incorrect: {wrongCount}
+                </span>
+                <span className="px-2.5 py-1 rounded-md bg-slate-100">
+                  Time: {Math.max(1, Math.floor((attempt.time_spent_seconds || 0) / 60))} mins
                 </span>
               </div>
             </div>
 
-            <div className="flex items-center space-x-3 p-4 rounded-2xl bg-slate-800/80 border border-cyan-500/30">
-              <Award className="w-10 h-10 text-amber-400" />
-              <div className="text-right">
-                <span className="text-xs text-slate-400 block font-semibold">
-                  TOTAL SCORE
-                </span>
-                <span className="text-3xl font-black text-cyan-400">
-                  {attempt.total_score}{' '}
-                  <span className="text-sm text-slate-400 font-normal">/ {maxScore}</span>
-                </span>
-              </div>
+            <div className="px-5 py-3.5 rounded-xl bg-[#FAF9F6] border border-slate-200 text-right shrink-0">
+              <span className="text-xs text-slate-500 block font-medium">Total Score</span>
+              <span className="text-3xl font-bold text-slate-900">
+                {attempt.total_score}{' '}
+                <span className="text-sm text-slate-400 font-normal">/ {maxScore}</span>
+              </span>
             </div>
           </div>
 
-          {/* Teacher Feedback Message */}
+          {/* Teacher Feedback */}
           {attempt.overall_feedback && (
-            <div className="p-6 rounded-3xl bg-purple-950/40 border border-purple-500/40 backdrop-blur-xl mb-10 flex items-start space-x-4">
-              <MessageSquare className="w-6 h-6 text-purple-400 flex-shrink-0 mt-1" />
+            <div className="p-5 rounded-2xl bg-white border border-slate-200 mb-6 flex items-start gap-3">
+              <MessageSquare className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
               <div>
-                <h3 className="text-sm font-bold text-purple-300">
-                  Mission Evaluation & Feedback from Command (Tutor Thức)
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  Tutor Feedback
                 </h3>
-                <p className="text-slate-200 text-sm mt-1 italic leading-relaxed">
-                  "{attempt.overall_feedback}"
+                <p className="text-slate-800 text-sm mt-1 leading-relaxed">
+                  {attempt.overall_feedback}
                 </p>
               </div>
             </div>
           )}
 
-          {/* Question by Question Review */}
-          <div className="space-y-6">
-            <h2 className="text-lg font-bold text-slate-200">
-              Question-by-Question Flight Review & Solutions:
+          {/* Filter Tabs */}
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-500">
+              Question Review
             </h2>
+            <div className="flex flex-wrap gap-1.5">
+              {(
+                [
+                  { id: 'ALL', label: `All (${totalQuestions})` },
+                  { id: 'WRONG', label: `Incorrect (${wrongCount})` },
+                  { id: 'CORRECT', label: `Correct (${correctCount})` },
+                  { id: 'UNANSWERED', label: `Skipped (${unansweredCount})` },
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setFilter(tab.id)}
+                  className={`px-3 py-1 rounded-lg text-xs font-semibold border transition ${
+                    filter === tab.id
+                      ? 'bg-slate-900 text-white border-slate-900'
+                      : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          </div>
 
-            {questions.map((q: any, idx: number) => {
+          {/* Question List */}
+          <div className="space-y-4">
+            {displayedQuestions.map((q: any) => {
+              const idx = questions.findIndex((item: any) => item.id === q.id);
               const studentAns = answersMap.get(q.id) as any;
               const hasAnswered = !!studentAns;
               const isCorrect = studentAns?.is_correct;
@@ -219,52 +247,47 @@ export default function StudentResultPage({ params }: { params: Promise<{ id: st
               return (
                 <div
                   key={q.id}
-                  className={`p-6 rounded-3xl border backdrop-blur-xl ${
-                    !hasAnswered
-                      ? 'bg-slate-900/40 border-slate-800/60'
-                      : 'bg-slate-900/80 border-slate-800'
-                  }`}
+                  className="p-5 rounded-2xl border border-slate-200 bg-white"
                 >
-                  <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
-                    <span className="text-sm font-bold text-white flex items-center space-x-2">
+                  <div className="flex items-center justify-between border-b border-slate-100 pb-2.5 mb-3">
+                    <span className="text-sm font-semibold text-slate-900 flex items-center gap-2">
                       {!hasAnswered ? (
-                        <span className="w-4 h-4 rounded-full border border-slate-600 flex items-center justify-center text-[10px] text-slate-400 font-mono">
+                        <span className="w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center text-[10px] text-slate-400">
                           -
                         </span>
                       ) : isCorrect === true ? (
-                        <CheckCircle className="w-4 h-4 text-emerald-400" />
+                        <CheckCircle className="w-4 h-4 text-emerald-600" />
                       ) : isCorrect === false ? (
-                        <XCircle className="w-4 h-4 text-red-400" />
+                        <XCircle className="w-4 h-4 text-rose-600" />
                       ) : (
-                        <Star className="w-4 h-4 text-amber-400" />
+                        <CheckCircle className="w-4 h-4 text-amber-500" />
                       )}
                       <span>Question {idx + 1}</span>
                       {!hasAnswered && (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700">
-                          Skipped / Unanswered
+                        <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-500">
+                          Skipped
                         </span>
                       )}
                     </span>
-                    <span className={`text-xs font-bold ${hasAnswered ? 'text-cyan-400' : 'text-slate-500'}`}>
-                      Score: {pointsEarned} / {q.points} pts
+                    <span className="text-xs font-semibold text-slate-500">
+                      {pointsEarned} / {q.points} pts
                     </span>
                   </div>
 
-                  <div className="text-slate-200 text-sm mb-4">
-                    <FormattedContent text={q.question_payload?.content_markdown || q.question_payload?.prompt_markdown || ''} />
+                  <div className="text-slate-800 text-sm mb-3">
+                    <FormattedContent
+                      variant="light"
+                      text={q.question_payload?.content_markdown || q.question_payload?.prompt_markdown || ''}
+                    />
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-300 mb-3">
-                    <span className="font-bold text-slate-400 block mb-1">
-                      Cadet Submission:
-                    </span>
+                  <div className="p-3 rounded-xl bg-[#FAF9F6] border border-slate-200 text-xs text-slate-700 mb-3">
+                    <span className="font-semibold text-slate-500 block mb-1">Your Answer:</span>
                     {!hasAnswered ? (
-                      <span className="italic text-slate-500 block">
-                        No answer submitted for this question (skipped during mission).
-                      </span>
+                      <span className="text-slate-400">No answer submitted.</span>
                     ) : studentAns?.answer_payload?.selected_option_id ? (
-                      <span className="font-bold text-cyan-400 text-sm">
-                        Selected Option: {studentAns.answer_payload.selected_option_id}
+                      <span className="font-semibold text-slate-900 text-sm">
+                        Option {studentAns.answer_payload.selected_option_id}
                       </span>
                     ) : (
                       <span>{studentAns?.answer_payload?.text || studentAns?.answer_payload?.text_response || 'Written response'}</span>
@@ -272,18 +295,19 @@ export default function StudentResultPage({ params }: { params: Promise<{ id: st
                   </div>
 
                   {studentAns?.teacher_comment && (
-                    <div className="p-3.5 rounded-xl bg-cyan-950/40 border border-cyan-500/30 text-xs text-cyan-300 mb-3">
-                      <span className="font-bold block mb-1">Instructor Feedback:</span>
-                      <p className="italic">"{studentAns.teacher_comment}"</p>
+                    <div className="p-3 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900 mb-3">
+                      <span className="font-semibold block mb-0.5">Tutor Comment:</span>
+                      <p>{studentAns.teacher_comment}</p>
                     </div>
                   )}
 
                   {q.grading_key_payload?.explanation_markdown && (
-                    <div className="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700 text-xs text-slate-300">
-                      <span className="font-bold text-amber-400 block mb-1">
-                        Step-by-Step Solution & Key:
-                      </span>
-                      <FormattedContent text={q.grading_key_payload.explanation_markdown} />
+                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700">
+                      <span className="font-semibold text-slate-900 block mb-1">Solution:</span>
+                      <FormattedContent
+                        variant="light"
+                        text={q.grading_key_payload.explanation_markdown}
+                      />
                     </div>
                   )}
                 </div>
@@ -291,7 +315,7 @@ export default function StudentResultPage({ params }: { params: Promise<{ id: st
             })}
           </div>
         </div>
-      </SpaceBackground>
+      </div>
     );
   }
 

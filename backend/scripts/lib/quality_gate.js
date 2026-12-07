@@ -128,6 +128,11 @@ function validateQuestions(questions, options = {}) {
           break;
         }
       }
+      // ADHD Conciseness Warning: avoid wall-of-text stems (> 350 plain chars excluding image markdown & LaTeX)
+      const plainStem = (q.content || '').replace(/!\[[^\]]*\]\([^)]+\)/g, '').replace(/\$\$?[^$]+\$\$?/g, '').trim();
+      if (plainStem.length > 350) {
+        warnings.push(`${profile.toUpperCase()} ADHD Conciseness warning at Q${q.index}: stem has ${plainStem.length} plain chars (> 350). Keep questions short and scannable.`);
+      }
     });
   }
 

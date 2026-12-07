@@ -54,7 +54,7 @@ The project is structured as a two-tier monorepo:
 ### 3. Student Personalization & UI Themes
 Defined in `student_profiles.ui_theme`:
 - **`KIDS_ELEMENTARY`** (Grade 1 / An Lake): Fantasy gamified theme, colorful 3D buttons, 45-minute sessions.
-- **`STANDARD_SECONDARY`** (Grades 7 & 9 / Keithley Lake): Sci-Fi space mission control cockpit HUD, 90-minute countdown mission, KaTeX Math/Chem formulas, handwritten essay image uploads (`ESSAY_UPLOAD`).
+- **`STANDARD_SECONDARY`** (Grades 7 & 9 / Keithley Lake): **Ultra-Minimalist Distraction-Free Focus UI** (Warm Paper `#FAF9F6` + `#FFFFFF` cards, 100% English, zero space/cosmic animations, 120-minute 2-hour sessions split into 5-question sprints with automatic 30s stretch breaks, 60s per-question sprint timer, KaTeX light rendering, handwritten essay uploads `ESSAY_UPLOAD`).
 - **`HIGH_SCHOOL_EXAM`** (Grades 11 & 12 / Thái & Nam Việt): Advanced English reading & vocabulary studios, timed exam practice.
 
 ### 4. Interactive Lecture Studios (`frontend/public/lectures/`)
@@ -103,23 +103,23 @@ OpenCode commands are configured in `.opencode/commands/` and can be invoked dir
 
 ### 2. `/soanhoakeithley` hoặc `/soanhoa [ngày / tên bài học] [mode: EXERCISE_ONLY | BOTH | LECTURE_ONLY]`
 - **Mục đích:** Tạo bài giảng và bài tập Hóa học lớp 9 cho Keithley Lake (`4745136c-bd25-4f45-a488-9f00f2121b70`), môn `CHEM_9` (`6fc7387b-13b8-4e27-8240-a60c03dc1d51`).
-- **Nguồn tài liệu:** TUYỆT ĐỐI KHÔNG đọc file `.md` hay `.txt` truyền vào. Đọc trực tiếp từ `PDF_of_documents/SGK-KHTN-Lop-9.pdf` và `PDF_of_documents/SBT_KHTN_Lop_9.pdf` bằng `pdftotext`, kết hợp MCPs tra cứu ứng dụng thực tế. Giới hạn nội dung đúng với bài học, không quá khó.
+- **Nguồn tài liệu:** TUYỆT ĐỐI KHÔNG đọc file `.md` hay `.txt` truyền vào. Đọc trực tiếp từ `PDF_of_documents/SGK-KHTN-Lop-9.pdf` và `PDF_of_documents/SBT_KHTN_Lop_9.pdf` bằng `pdftoppm` + Vision. Giới hạn nội dung đúng với bài học, không quá khó.
 - **Thực thi:**
   1. Nhận diện mode (`EXERCISE_ONLY`, `BOTH`, `LECTURE_ONLY`).
-  2. Soạn 100% tiếng Anh, theme Vũ Trụ 8 Trạm Hành Tinh (Mercury $\to$ Neptune), thời lượng 90 phút.
+  2. Soạn 100% tiếng Anh, phong cách **Tối giản tối đa (Ultra-Minimalist Focus, không chủ đề vũ trụ)**, buổi học **2 giờ (120 phút)** chia chặng 5 câu (`Part 1` $\to$ `Part 5/6`).
   3. **Chống bẫy đáp án dài nhất:** Trong các câu trắc nghiệm lý thuyết, **không phải lúc nào đáp án dài nhất cũng là đáp án đúng** (4 phương án phải có độ dài tương đương hoặc đáp án đúng phân bổ ngẫu nhiên ngắn/vừa/dài).
-  4. **BẮT BUỘC:** Thêm `"correct_option_id"` vào `question_payload` để kích hoạt còi lỗi (Buzzer), chuông (Chime), và animation rung lắc.
-  5. Seed DB (`seed_keithley_chemistry.js`), test build và push `main`.
+  4. **BẮT BUỘC:** Thêm `"correct_option_id"` vào `question_payload` để kích hoạt âm thanh Chime/Buzzer dịu và animation rung nhẹ.
+  5. Seed DB (`seed_from_json.js`), test build và push `main`.
 
 ### 3. `/soantoankeithley` hoặc `/soantoan [ngày] [chủ đề / bài học]`
-- **Mục đích:** Tạo bài giảng và bài tập Toán lớp 7 cho Keithley Lake, môn `MATH_7` (`b1cfb82f-fa75-47eb-ba05-7281f6d3fdf2`).
-- **Nguồn tài liệu:** TUYỆT ĐỐI KHÔNG đọc file `.md` truyền vào. Đọc trực tiếp từ `PDF_of_documents/sach-giao-khoa-toan-7-tap-1-ket-noi-tri-thuc-voi-cuoc-song.pdf` bằng `pdftotext`, kết hợp MCPs tra cứu bài toán thực tế không gian. Giới hạn nội dung đúng với bài học, không quá khó.
+- **Mục đích:** Tạo bài giảng và bài tập Toán lớp 7 cho Keithley Lake, môn `MATH_7` (`e89cc834-99d0-40b7-ab5e-0a0838d273c4`).
+- **Nguồn tài liệu:** TUYỆT ĐỐI KHÔNG đọc file `.md` truyền vào. Đọc trực tiếp từ `PDF_of_documents/sach-giao-khoa-toan-7-tap-1-ket-noi-tri-thuc-voi-cuoc-song.pdf` bằng `pdftotext`. Giới hạn nội dung đúng với bài học, không quá khó.
 - **Thực thi:**
-  1. 100% Pure English (không kẹp chữ tiếng Việt trong ngoặc).
-  2. Vẽ hình học Vector SVG chuẩn tại `frontend/public/images/geometry/` (tuyệt đối không dùng ASCII art).
-  3. 25-30 câu hỏi theo 8 Trạm Hành Tinh, 90-120 phút.
+  1. 100% Pure English (không kẹp chữ tiếng Việt trong ngoặc), phong cách **Tối giản tối đa (không chủ đề vũ trụ)**.
+  2. Vẽ hình học Vector SVG nền sáng tối giản (Academic Light) tại `frontend/public/images/geometry/` (tuyệt đối không dùng ASCII art).
+  3. 25-30 câu hỏi chia chặng 5 câu (`Part 1` $\to$ `Part 5/6`) cho buổi học 2 giờ (120 phút), bài giảng Web Studio dùng Micro-Step Cards (`steps[]`).
   4. **Chống bẫy đáp án dài nhất:** Không để phương án dài nhất luôn luôn là đáp án đúng, phân bổ đều độ dài giữa các phương án.
-  5. Seed DB (`seed_keithley_math.js`), test build và push `main`.
+  5. Seed DB (`seed_from_json.js`), test build và push `main`.
 
 ---
 

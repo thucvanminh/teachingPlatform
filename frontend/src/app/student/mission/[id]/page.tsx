@@ -333,9 +333,13 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
     sfx.muted = soundMuted;
   }, [soundMuted]);
 
-  // Per-Question Chronometer (Default: 2 minutes = 120s with +/- controls)
-  const [questionTimeLeft, setQuestionTimeLeft] = useState<number>(120);
+  // Per-Question Chronometer (60s sprint for Keithley, 120s default otherwise)
+  const [questionTimeLeft, setQuestionTimeLeft] = useState<number>(60);
   const [isQuestionTimerRunning, setIsQuestionTimerRunning] = useState<boolean>(true);
+  const [focusMode, setFocusMode] = useState<boolean>(false);
+  const [streak, setStreak] = useState<number>(0);
+  const [breakModal, setBreakModal] = useState<{ milestone: number; secondsLeft: number } | null>(null);
+  const shownBreaksRef = useRef<Set<number>>(new Set());
 
   useEffect(() => {
     const currentUser = getUser();
@@ -570,32 +574,57 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
     return () => clearInterval(timer);
   }, [loading, attempt]);
 
-  // Reset per-question chronometer when question changes (default 2 minutes = 120s)
+  // Reset per-question chronometer when question changes (60s sprint for Keithley)
   useEffect(() => {
-    setQuestionTimeLeft(120);
+    setQuestionTimeLeft(60);
     setIsQuestionTimerRunning(true);
   }, [currentIndex]);
 
-  // Per-Question countdown timer
+  // Per-Question countdown timer (pauses during stretch break)
   useEffect(() => {
-    if (!isQuestionTimerRunning) return;
+    if (!isQuestionTimerRunning || breakModal) return;
     const qInterval = setInterval(() => {
       setQuestionTimeLeft((prev) => (prev > 0 ? prev - 1 : 0));
     }, 1000);
     return () => clearInterval(qInterval);
-  }, [isQuestionTimerRunning]);
+  }, [isQuestionTimerRunning, breakModal]);
+
+  // 30-second Stretch Break countdown
+  useEffect(() => {
+    if (!breakModal || breakModal.secondsLeft <= 0) return;
+    const t = setInterval(() => {
+      setBreakModal((prev) => (prev ? { ...prev, secondsLeft: Math.max(0, prev.secondsLeft - 1) } : null));
+    }, 1000);
+    return () => clearInterval(t);
+  }, [breakModal]);
 
   const adjustQuestionTimer = (deltaSecs: number) => {
     setQuestionTimeLeft((prev) => Math.max(5, prev + deltaSecs));
   };
 
   const resetQuestionTimer = () => {
-    setQuestionTimeLeft(120);
+    setQuestionTimeLeft(60);
     setIsQuestionTimerRunning(true);
   };
 
   const toggleQuestionTimer = () => {
     setIsQuestionTimerRunning((prev) => !prev);
+  };
+
+  const handleNextQuestion = (isKeithleyStudent: boolean) => {
+    const nextIdx = Math.min(totalQuestions - 1, currentIndex + 1);
+    const completedNumber = currentIndex + 1;
+    if (
+      isKeithleyStudent &&
+      completedNumber >= 5 &&
+      completedNumber % 5 === 0 &&
+      nextIdx > currentIndex &&
+      !shownBreaksRef.current.has(completedNumber)
+    ) {
+      shownBreaksRef.current.add(completedNumber);
+      setBreakModal({ milestone: completedNumber, secondsLeft: 30 });
+    }
+    setCurrentIndex(nextIdx);
   };
 
   const SOLAR_STATIONS = [
@@ -667,8 +696,9 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
 
     if (correctOpt) {
       if (normalizedChosen !== correctOpt) {
-        // Wrong answer: play alarm buzzer, record wrong attempt for UI color, and trigger shake animation
+        // Wrong answer: play soft buzzer, record wrong attempt, reset streak, trigger subtle shake
         sfx.playWrong();
+        setStreak(0);
         setHadWrongAttempt((prev) => (prev[questionId] ? prev : { ...prev, [questionId]: true }));
         setShakingOption(null);
         requestAnimationFrame(() => {
@@ -678,8 +708,11 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
           }, 500);
         });
       } else {
-        // Correct answer: play harmonic victory chime
+        // Correct answer: play gentle chime & increment quiet streak on first-try correct
         sfx.playCorrect();
+        if (!hadWrongAttempt[questionId] && answers[questionId]?.selected_option_id !== optionId) {
+          setStreak((s) => s + 1);
+        }
         setShakingOption(null);
       }
     } else {
@@ -872,8 +905,8 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
     user?.student_profiles?.grade_level === 1 ||
     attempt?.assessments?.learning_units?.subjects?.code === 'MATH_1';
 
-  // Cosmic theme for Keithley and Secondary (Grades 7, 8, 9)
-  const isCosmic =
+  // Ultra-Minimalist Focus theme for Keithley (Grades 7 Math & Grade 9 Chemistry)
+  const isKeithley =
     !isKids &&
     (user?.username?.toLowerCase() === 'keithley' ||
       user?.full_name?.toLowerCase().includes('keithley') ||
@@ -891,6 +924,9 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
       attempt?.assessments?.title?.toLowerCase().includes('angle') ||
       attempt?.assessments?.title?.toLowerCase().includes('geometry'));
 
+  // Cosmic dark theme is permanently retired for Keithley in favor of Ultra-Minimalist Warm Paper Focus UI
+  const isCosmic = false;
+
   const isNamViet =
     user?.username?.toLowerCase() === 'nam_viet' ||
     user?.full_name?.toLowerCase().includes('nam việt') ||
@@ -907,7 +943,7 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
 
   const isHighSchool =
     !isKids &&
-    !isCosmic &&
+    !isKeithley &&
     (isNamViet ||
       isThai ||
       user?.studentProfile?.ui_theme === 'HIGH_SCHOOL_EXAM' ||
@@ -915,34 +951,21 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
       attempt?.assessments?.learning_units?.subjects?.code?.startsWith('ENG_11') ||
       attempt?.assessments?.learning_units?.subjects?.code?.startsWith('ENG_12'));
 
-  const isEnglish = isCosmic;
+  const isEnglish = isKeithley;
 
   const questionMarkdown =
     currentQ?.question_payload?.content_markdown ||
     currentQ?.question_payload?.prompt_markdown ||
     '';
   const kidsQuestionVisual = isKids ? splitEmbeddedImage(questionMarkdown) : null;
-  const isParallelWorkbook = isCosmic && currentQ?.question_payload?.practice_layout === 'parallel-workbook';
-
-  const stationIndex = Math.min(
-    SOLAR_STATIONS.length - 1,
-    Math.floor((currentIndex / Math.max(1, totalQuestions)) * SOLAR_STATIONS.length)
-  );
-  const currentStation = SOLAR_STATIONS[stationIndex] || SOLAR_STATIONS[0];
+  const isParallelWorkbook = isKeithley && currentQ?.question_payload?.practice_layout === 'parallel-workbook';
 
   if (loading) {
     return (
-      <div
-        className={`min-h-screen flex items-center justify-center ${
-          isCosmic ? 'bg-[#05070E] text-cyan-400' : 'bg-slate-50 text-slate-600'
-        }`}
-      >
-        <div className="flex flex-col items-center space-y-3">
-          <div className="w-8 h-8 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin" />
-          <span className="text-xs font-semibold tracking-wider uppercase text-cyan-300">
-            {isEnglish ? 'Charging Orbital Telemetry & Problems...' : 'Đang nạp đề bài luyện tập...'}
-          </span>
-        </div>
+      <div className="min-h-screen flex items-center justify-center bg-[#FAF9F6] text-slate-600">
+        <span className="text-sm font-medium">
+          {isEnglish ? 'Loading practice...' : 'Đang nạp đề bài luyện tập...'}
+        </span>
       </div>
     );
   }
@@ -1077,32 +1100,32 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
   const content = (
     <div
       className={`h-screen max-h-screen min-h-0 w-full overflow-hidden flex flex-col ${
-        isCosmic
-          ? 'text-slate-100 bg-[#05070E]'
+        isKeithley
+          ? 'bg-[#FAF9F6] text-slate-900'
           : isKids
           ? 'bg-gradient-to-b from-amber-50/80 via-pink-50/60 to-purple-50/60 text-slate-900'
           : 'bg-slate-50 text-slate-900'
       }`}
     >
-      {/* 1. TOP COCKPIT HEADER */}
+      {/* 1. TOP HEADER */}
       <header
-        className={`z-30 shrink-0 px-3 sm:px-6 py-2 sm:py-2.5 border-b backdrop-blur-md transition-colors ${
-          isCosmic
-            ? 'bg-[#05070E]/95 border-cyan-500/30 text-white'
+        className={`z-30 shrink-0 px-3 sm:px-6 py-2 sm:py-2.5 border-b transition-colors ${
+          isKeithley
+            ? 'bg-white border-slate-200 text-slate-900'
             : isKids
-            ? 'bg-white/95 border-pink-200 text-pink-900 shadow-sm'
-            : 'bg-white/95 border-slate-200 text-slate-900 shadow-xs'
+            ? 'bg-white/95 border-pink-200 text-pink-900 shadow-sm backdrop-blur-md'
+            : 'bg-white/95 border-slate-200 text-slate-900 shadow-xs backdrop-blur-md'
         }`}
       >
         <div className="max-w-[1600px] w-full mx-auto flex items-center justify-between gap-2 sm:gap-4">
-          {/* Left: Exit Cockpit + Current Station Badge */}
+          {/* Left: Back + Title */}
           <div className="flex items-center space-x-2 sm:space-x-3 min-w-0">
             <button
               onClick={async () => {
                 const msg = isKids
                   ? 'Tiến độ làm bài của bé đã được tự động lưu. Bé có muốn về trang chủ không?'
-                  : isCosmic
-                  ? 'Your mission progress is auto-saved. Exit cockpit and resume later?'
+                  : isEnglish
+                  ? 'Your progress is auto-saved. Leave this practice and resume later?'
                   : 'Tiến độ làm bài của con đã được tự động lưu. Con có muốn rời phòng thi và quay lại sau không?';
                 if (window.confirm(msg)) {
                   await flushProgress({ forceTimeSync: true });
@@ -1110,31 +1133,26 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
                 }
               }}
               className={`flex shrink-0 items-center space-x-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-xl transition ${
-                isCosmic
-                  ? 'text-slate-300 hover:bg-slate-800/90 border border-slate-700/60 hover:border-cyan-500/50'
-                  : isKids
+                isKids
                   ? 'text-pink-700 hover:bg-pink-100 border border-pink-200 font-bold'
                   : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200'
               }`}
             >
               <ArrowLeft className="w-4 h-4" />
-              <span className="hidden sm:inline">{isKids ? 'Về trang chủ' : isCosmic ? 'Exit Cockpit' : 'Rời phòng thi'}</span>
+              <span className="hidden sm:inline">{isKids ? 'Về trang chủ' : isEnglish ? 'Back' : 'Rời phòng thi'}</span>
             </button>
 
-            {/* Station indicator (Cosmic) */}
-            {isCosmic && (
-              <div className="hidden md:flex items-center space-x-2 px-2.5 py-1 rounded-xl bg-slate-900/90 border border-cyan-500/30">
-                <span className={`w-6 h-6 rounded-lg bg-gradient-to-tr ${currentStation.color} flex items-center justify-center font-bold text-white text-xs shadow-xs`}>
-                  {currentStation.symbol}
+            {/* Minimalist Lesson Title (Keithley) */}
+            {isKeithley && (
+              <div className="hidden md:flex items-center gap-2 min-w-0">
+                <span className="font-semibold text-slate-900 text-sm truncate max-w-[260px] xl:max-w-[380px]">
+                  {attempt?.assessments?.title || 'Practice Session'}
                 </span>
-                <div className="leading-tight">
-                  <span className="font-bold text-cyan-300 text-xs block truncate max-w-[180px] xl:max-w-[240px]">
-                    {currentStation.name}
+                {streak > 0 && (
+                  <span className="shrink-0 px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+                    Streak: {streak}
                   </span>
-                  <span className="text-[10px] text-slate-400 block truncate max-w-[180px] xl:max-w-[240px]">
-                    {currentStation.desc}
-                  </span>
-                </div>
+                )}
               </div>
             )}
 
@@ -1189,52 +1207,68 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
                 />
                 <span>
                   {saveStatus === 'saving'
-                    ? isCosmic
+                    ? isEnglish
                       ? 'Saving...'
                       : 'Đang lưu...'
                     : saveStatus === 'error'
-                    ? isCosmic
+                    ? isEnglish
                       ? 'Saved locally'
                       : 'Lưu tạm'
-                    : isCosmic
+                    : isEnglish
                     ? 'Saved'
                     : 'Đã lưu'}
                 </span>
               </div>
             )}
 
-            {/* Total Timer Badge */}
-            <div
-              className={`flex items-center space-x-1.5 px-2.5 sm:px-3 py-1 rounded-xl font-mono text-xs sm:text-sm font-bold border ${
-                timeLeft < 600
-                  ? 'bg-red-500/20 border-red-400 text-red-500 animate-pulse'
-                  : isCosmic
-                  ? 'bg-cyan-950/80 border-cyan-500/50 text-cyan-400 shadow-[0_0_10px_rgba(6,182,212,0.2)]'
-                  : isKids
-                  ? 'bg-pink-50 border-pink-300 text-pink-700 shadow-2xs font-sans font-bold'
-                  : 'bg-slate-900 border-slate-800 text-white shadow-2xs'
-              }`}
-              title={isCosmic ? 'Mission time remaining' : 'Thời gian làm bài còn lại'}
-            >
-              <Clock className={`w-3.5 h-3.5 ${isCosmic ? 'text-cyan-400' : isKids ? 'text-pink-600' : 'text-slate-400'}`} />
-              <span>{formatTimer(timeLeft)}</span>
-            </div>
+            {/* Total Timer Badge (hidden when Focus Mode is on for Keithley) */}
+            {!(isKeithley && focusMode) && (
+              <div
+                className={`flex items-center space-x-1.5 px-2.5 sm:px-3 py-1 rounded-xl font-mono text-xs sm:text-sm font-bold border ${
+                  timeLeft < 600
+                    ? 'bg-rose-50 border-rose-300 text-rose-700'
+                    : isKids
+                    ? 'bg-pink-50 border-pink-300 text-pink-700 shadow-2xs font-sans font-bold'
+                    : isKeithley
+                    ? 'bg-slate-100 border-slate-200 text-slate-800'
+                    : 'bg-slate-900 border-slate-800 text-white shadow-2xs'
+                }`}
+                title={isEnglish ? 'Session time remaining' : 'Thời gian làm bài còn lại'}
+              >
+                <Clock className={`w-3.5 h-3.5 ${isKids ? 'text-pink-600' : 'text-slate-500'}`} />
+                <span>{formatTimer(timeLeft)}</span>
+              </div>
+            )}
+
+            {/* Focus Mode Toggle for Keithley */}
+            {isKeithley && (
+              <button
+                type="button"
+                onClick={() => setFocusMode((prev) => !prev)}
+                className={`px-2.5 py-1 rounded-xl text-xs font-semibold border transition ${
+                  focusMode
+                    ? 'bg-slate-900 text-white border-slate-900'
+                    : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                }`}
+                title="Hide extra bars to focus on one question"
+              >
+                {focusMode ? 'Focus: ON' : 'Focus'}
+              </button>
+            )}
 
             {/* Question count toggle drawer */}
             <button
               onClick={() => setShowGridDrawer(true)}
               className={`flex items-center space-x-1 px-2.5 sm:px-3 py-1 rounded-xl text-xs font-semibold border transition ${
-                isCosmic
-                  ? 'bg-slate-900 border-cyan-500/40 text-cyan-300 hover:bg-slate-800 shadow-[0_0_10px_rgba(6,182,212,0.15)]'
-                  : isKids
+                isKids
                   ? 'bg-pink-100 border-pink-300 text-pink-800 hover:bg-pink-200 font-bold'
                   : 'bg-slate-100 border-slate-200 text-slate-800 hover:bg-slate-200'
               }`}
-              title={isCosmic ? 'Open question roster' : 'Xem danh sách câu hỏi'}
+              title={isEnglish ? 'Open question list' : 'Xem danh sách câu hỏi'}
             >
               <Grid className="w-3.5 h-3.5" />
               <span>
-                <span className="hidden sm:inline">{isKids ? 'Câu' : isCosmic ? 'Sector' : 'Câu'} </span>
+                <span className="hidden sm:inline">{isEnglish ? 'Q' : 'Câu'} </span>
                 <strong>{currentIndex + 1}</strong>/{totalQuestions}
               </span>
             </button>
@@ -1244,40 +1278,31 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
               onClick={() => setSoundMuted((prev) => !prev)}
               className={`p-1.5 sm:px-2.5 sm:py-1 rounded-xl text-xs font-semibold border transition flex items-center space-x-1.5 active:scale-95 ${
                 soundMuted
-                  ? 'bg-slate-800 text-slate-400 border-slate-700 hover:text-slate-200'
-                  : isCosmic
-                  ? 'bg-cyan-950/90 text-cyan-300 border-cyan-500/40 hover:bg-cyan-900/60 shadow-[0_0_10px_rgba(6,182,212,0.2)]'
+                  ? 'bg-slate-100 text-slate-400 border-slate-200 hover:text-slate-700'
                   : isKids
                   ? 'bg-pink-100 text-pink-700 border-pink-300 hover:bg-pink-200'
                   : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
               }`}
-              title={soundMuted ? (isCosmic ? 'Unmute Sound FX' : 'Bật âm thanh') : (isCosmic ? 'Mute Sound FX' : 'Tắt âm thanh')}
+              title={soundMuted ? (isEnglish ? 'Unmute Sound' : 'Bật âm thanh') : (isEnglish ? 'Mute Sound' : 'Tắt âm thanh')}
             >
               {soundMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className={`w-3.5 h-3.5 ${isHighSchool ? 'text-indigo-600' : ''}`} />}
-              <span className="hidden md:inline text-[11px] font-bold">
-                {soundMuted ? (isCosmic ? 'Muted' : 'Tắt tiếng') : (isCosmic ? 'SFX ON' : 'Âm thanh')}
+              <span className="hidden md:inline text-[11px] font-semibold">
+                {soundMuted ? (isEnglish ? 'Muted' : 'Tắt tiếng') : (isEnglish ? 'Sound' : 'Âm thanh')}
               </span>
             </button>
           </div>
 
-          {/* Right: Cadet info & Quick Submit */}
+          {/* Right: Quick Submit */}
           <div className="flex items-center space-x-2 sm:space-x-3 shrink-0">
-            {isCosmic && (
-              <div className="hidden lg:flex items-center space-x-1.5 text-slate-300 text-[11px] font-mono bg-slate-900/90 px-2.5 py-1.5 rounded-xl border border-cyan-500/30">
-                <Rocket className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
-                <span className="truncate">{isEnglish ? 'Cadet Keithley Lake' : 'Keithley Lake'}</span>
-              </div>
-            )}
-
             <button
               onClick={handleSubmit}
               disabled={submitting}
-              title={isCosmic ? 'Submit your telemetry anytime' : 'Nộp bài thi'}
-              className={`p-2 sm:px-3.5 sm:py-1.5 rounded-xl text-xs font-bold flex items-center space-x-1.5 transition shadow-xs disabled:opacity-40 active:scale-95 ${
-                isCosmic
-                  ? 'bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 text-white shadow-[0_0_15px_rgba(6,182,212,0.3)]'
-                  : isKids
+              title={isEnglish ? 'Submit your answers' : 'Nộp bài thi'}
+              className={`p-2 sm:px-3.5 sm:py-1.5 rounded-xl text-xs font-bold flex items-center space-x-1.5 transition disabled:opacity-40 ${
+                isKids
                   ? 'bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 text-white shadow-sm font-bold'
+                  : isKeithley
+                  ? 'bg-slate-900 hover:bg-slate-800 text-white'
                   : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-2xs'
               }`}
             >
@@ -1285,9 +1310,7 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
               <span className="hidden sm:inline">
                 {submitting
                   ? '...'
-                  : isKids
-                  ? `Nộp bài (${answeredCount}/${totalQuestions})`
-                  : isCosmic
+                  : isEnglish
                   ? `Submit (${answeredCount}/${totalQuestions})`
                   : `Nộp bài (${answeredCount}/${totalQuestions})`}
               </span>
@@ -1296,30 +1319,29 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
         </div>
 
         {/* Progress Bar Line */}
-        <div className="w-full bg-slate-200 dark:bg-slate-800/80 h-1 sm:h-1.5 mt-2 rounded-full overflow-hidden relative">
+        <div className="w-full bg-slate-200 h-1 sm:h-1.5 mt-2 rounded-full overflow-hidden relative">
           <div
             className={`h-full transition-all duration-300 ${
-              isCosmic
-                ? 'bg-gradient-to-r from-cyan-500 via-purple-500 to-amber-400 shadow-[0_0_10px_rgba(6,182,212,0.8)]'
+              isKeithley
+                ? 'bg-blue-600'
                 : isKids
-                ? 'bg-gradient-to-r from-pink-400 via-rose-400 to-amber-400 shadow-[0_0_10px_rgba(244,63,94,0.5)]'
+                ? 'bg-gradient-to-r from-pink-400 via-rose-400 to-amber-400'
                 : isNamViet
-                ? 'bg-gradient-to-r from-blue-600 via-indigo-600 to-amber-500 shadow-2xs'
-                : 'bg-gradient-to-r from-indigo-600 to-emerald-500 shadow-2xs'
+                ? 'bg-gradient-to-r from-blue-600 via-indigo-600 to-amber-500'
+                : 'bg-gradient-to-r from-indigo-600 to-emerald-500'
             }`}
             style={{ width: `${progressPercent}%` }}
           />
         </div>
       </header>
 
-      {/* 2. QUESTION QUICK-JUMP TRACK (Fixed Sub-Bar) */}
+      {/* 2. QUESTION QUICK-JUMP TRACK (Hidden in Keithley Focus Mode) */}
+      {!(isKeithley && focusMode) && (
       <div
-        className={`z-20 shrink-0 px-3 sm:px-6 py-1.5 border-b backdrop-blur-md flex items-center justify-between gap-2 overflow-x-auto scrollbar-none ${
-          isCosmic
-            ? 'bg-[#070B16]/90 border-cyan-500/20'
-            : isKids
+        className={`z-20 shrink-0 px-3 sm:px-6 py-1.5 border-b flex items-center justify-between gap-2 overflow-x-auto scrollbar-none ${
+          isKids
             ? 'bg-pink-50/90 border-pink-200'
-            : 'bg-white/95 border-slate-200/90 shadow-2xs'
+            : 'bg-white border-slate-200/80'
         }`}
       >
         <div className="max-w-[1600px] w-full mx-auto flex items-center justify-between gap-2">
@@ -1361,10 +1383,11 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
             title={isCosmic ? 'View full roster by sector' : 'Xem toàn bộ danh sách câu hỏi'}
           >
             <Grid className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline text-[11px] font-semibold">{isCosmic ? 'Sectors' : 'Tất cả câu'}</span>
+            <span className="hidden sm:inline text-[11px] font-semibold">{isEnglish ? 'All Questions' : 'Tất cả câu'}</span>
           </button>
         </div>
       </div>
+      )}
 
       {/* 3. MAIN COCKPIT VIEW */}
       <main className="mission-main flex-1 min-h-0 w-full max-w-[1600px] mx-auto p-3 sm:p-4 lg:p-5 overflow-hidden flex flex-col">
@@ -1396,23 +1419,17 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
                   >
                     {currentQ.question_payload?.sectionName ||
                       (currentQ.type === 'MULTIPLE_CHOICE'
-                        ? (isCosmic ? 'Multiple Choice' : 'Trắc nghiệm')
+                        ? (isEnglish ? 'Multiple Choice' : 'Trắc nghiệm')
                         : currentQ.type === 'FILL_IN_BLANK'
-                        ? (isCosmic ? 'Numerical Fill-in' : 'Điền số')
-                        : (isCosmic ? 'Geometric Proof / Essay' : 'Tự luận'))}
+                        ? (isEnglish ? 'Fill in the Blank' : 'Điền số')
+                        : (isEnglish ? 'Written Solution' : 'Tự luận'))}
                   </span>
-                  <span className={`text-xs font-semibold ${isCosmic ? 'text-slate-400' : 'text-slate-600'}`}>
-                    {isCosmic ? 'Question' : 'Câu'} {currentIndex + 1} / {totalQuestions}
+                  <span className="text-xs font-semibold text-slate-600">
+                    {isEnglish ? 'Question' : 'Câu'} {currentIndex + 1} / {totalQuestions}
                   </span>
                 </div>
-                <span
-                  className={`text-xs font-bold px-2.5 py-1 rounded-lg font-mono ${
-                    isCosmic
-                      ? 'text-amber-300 bg-amber-950/70 border border-amber-500/40'
-                      : 'text-amber-800 bg-amber-50 border border-amber-200'
-                  }`}
-                >
-                  {currentQ.points} {isCosmic ? 'pts' : 'điểm'}
+                <span className="text-xs font-semibold px-2.5 py-1 rounded-lg font-mono text-slate-700 bg-slate-100 border border-slate-200">
+                  {currentQ.points} {isEnglish ? 'pts' : 'điểm'}
                 </span>
               </div>
 
@@ -1501,11 +1518,8 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
                 }`}
               >
                 <FormattedContent
-                  className={
-                    isCosmic
-                      ? 'text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]'
-                      : 'text-slate-900 font-bold'
-                  }
+                  variant="light"
+                  className="text-slate-900 font-medium"
                   text={isKids ? kidsQuestionVisual?.text || questionMarkdown : questionMarkdown}
                 />
               </div>
@@ -1548,7 +1562,7 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
                     </div>
                     <div>
                       <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 leading-tight">
-                        {isCosmic ? 'Question Timer' : 'Thời gian câu hỏi'}
+                        {isEnglish ? '1-Min Sprint Timer' : 'Thời gian câu hỏi'}
                       </div>
                       <div
                         className={`text-base font-mono font-extrabold leading-tight ${
@@ -1712,18 +1726,13 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
                               }`}
                             >
                               <FormattedContent
+                                variant="light"
                                 text={opt.text}
                                 className={
                                   isWrong
-                                    ? isCosmic
-                                      ? 'text-rose-100'
-                                      : 'text-rose-950 font-bold'
+                                    ? 'text-rose-950 font-semibold'
                                     : isCorrect
-                                    ? isCosmic
-                                      ? 'text-emerald-100'
-                                      : 'text-emerald-950 font-bold'
-                                    : isCosmic
-                                    ? 'text-white'
+                                    ? 'text-emerald-950 font-semibold'
                                     : 'text-slate-900'
                                 }
                               />
@@ -1767,25 +1776,21 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
                       <span>
                         {isKids
                           ? 'Chưa đúng rồi! Bé chọn lại đáp án khác nhé 🌸'
-                          : isCosmic
-                          ? 'Incorrect telemetry! Re-evaluate and select another option.'
+                          : isEnglish
+                          ? 'Not quite. Take another look and try again.'
                           : 'Chưa chính xác! Con hãy suy nghĩ kỹ và chọn lại đáp án khác nhé.'}
                       </span>
                     </div>
                   ) : (
                     <div
-                      className={`mt-2 p-2.5 rounded-xl border text-xs font-bold flex items-center space-x-2 animate-in fade-in slide-in-from-top-1 ${
-                        isCosmic
-                          ? 'bg-emerald-950/60 border-emerald-500/50 text-emerald-200 shadow-[0_0_12px_rgba(16,185,129,0.25)]'
-                          : 'bg-emerald-50 border-emerald-200 text-emerald-900'
-                      }`}
+                      className="mt-2 p-2.5 rounded-xl border text-xs font-semibold flex items-center space-x-2 bg-emerald-50 border-emerald-200 text-emerald-900"
                     >
                       <Check className="w-4 h-4 text-emerald-600 flex-shrink-0 stroke-[2.5]" />
                       <span>
                         {isKids
                           ? 'Chính xác rồi! Bé thông minh quá! ⭐'
-                          : isCosmic
-                          ? 'Correct telemetry locked on target! 🎯 Proceed to next sector.'
+                          : isEnglish
+                          ? 'Correct! Click Next to continue.'
                           : 'Chính xác! Con làm rất tốt! 🎯 Bấm "Tiếp theo" để tiếp tục.'}
                       </span>
                     </div>
@@ -1804,7 +1809,7 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
                       <div className={`flex items-center gap-2 ${isFillShaking ? 'animate-shake' : ''}`}>
                         <input
                           type="text"
-                          placeholder={isCosmic ? "Enter numerical value (e.g. 45 or 80)..." : "Gõ đáp số của con vào đây..."}
+                          placeholder={isEnglish ? "Enter your answer..." : "Gõ đáp số của con vào đây..."}
                           value={currentAnswer.text || ''}
                           onChange={(e) => handleFillText(currentQ.id, e.target.value)}
                           onKeyDown={(e) => {
@@ -1857,27 +1862,21 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
                           <span>
                             {isKids
                               ? 'Chưa đúng rồi! Bé kiểm tra và nhập lại nhé 🌸'
-                              : isCosmic
-                              ? 'Incorrect telemetry! Re-evaluate and try again.'
+                              : isEnglish
+                              ? 'Not quite. Double-check your calculation and try again.'
                               : 'Chưa chính xác! Con hãy tính lại và bấm Check nhé.'}
                           </span>
                         </div>
                       )}
 
                       {isFillCorrect && (
-                        <div
-                          className={`p-2.5 rounded-xl border text-xs font-bold flex items-center space-x-2 animate-in fade-in slide-in-from-top-1 ${
-                            isCosmic
-                              ? 'bg-emerald-950/60 border-emerald-500/50 text-emerald-200 shadow-[0_0_12px_rgba(16,185,129,0.25)]'
-                              : 'bg-emerald-50 border-emerald-200 text-emerald-900'
-                          }`}
-                        >
+                        <div className="p-2.5 rounded-xl border text-xs font-semibold flex items-center space-x-2 bg-emerald-50 border-emerald-200 text-emerald-900">
                           <Check className="w-4 h-4 text-emerald-600 flex-shrink-0 stroke-[2.5]" />
                           <span>
                             {isKids
                               ? 'Chính xác rồi! Bé thông minh quá! ⭐'
-                              : isCosmic
-                              ? 'Correct telemetry locked on target! 🎯 Proceed to next sector.'
+                              : isEnglish
+                              ? 'Correct! Click Next to continue.'
                               : 'Chính xác! Con làm rất tốt! 🎯 Bấm "Tiếp theo" để tiếp tục.'}
                           </span>
                         </div>
@@ -1891,29 +1890,21 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
                   <div className="space-y-2">
                     <textarea
                       rows={3}
-                      aria-label={isCosmic ? 'Written solution' : 'Lời giải'}
-                      placeholder={isCosmic ? "Write your solution and steps here..." : "Gõ lời giải từng bước tại đây..."}
+                      aria-label={isEnglish ? 'Written solution' : 'Lời giải'}
+                      placeholder={isEnglish ? "Write your steps here..." : "Gõ lời giải từng bước tại đây..."}
                       value={currentAnswer.text_response || ''}
                       onChange={(e) => handleEssayText(currentQ.id, e.target.value)}
-                      className={`w-full p-2.5 rounded-xl text-xs sm:text-sm focus:outline-none leading-relaxed font-mono resize-none transition ${
-                        isCosmic
-                          ? 'bg-slate-900 border border-cyan-500/40 text-white focus:border-cyan-400'
-                          : 'bg-slate-50 border border-slate-300 text-slate-900 font-semibold focus:bg-white focus:border-indigo-500'
-                      }`}
+                      className="w-full p-2.5 rounded-xl text-xs sm:text-sm focus:outline-none leading-relaxed font-mono resize-none transition bg-slate-50 border border-slate-300 text-slate-900 font-medium focus:bg-white focus:border-blue-600"
                     />
                     <div className="flex items-center justify-between text-xs text-slate-500">
-                      <span>{isCosmic ? "Tip: Include units and steps" : "Gợi ý: Gõ đơn vị và các bước"}</span>
+                      <span>{isEnglish ? "Tip: Include units and steps" : "Gợi ý: Gõ đơn vị và các bước"}</span>
                       <button
                         type="button"
                         onClick={() => handleAddSampleImage(currentQ.id, '/images/kids/princess_math.png')}
-                        className={`px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center space-x-1 border transition ${
-                          isCosmic
-                            ? 'bg-cyan-950 text-cyan-300 border-cyan-500/40 hover:bg-cyan-900'
-                            : 'bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100'
-                        }`}
+                        className="px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center space-x-1 border transition bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
                       >
                         <Upload className="w-3.5 h-3.5" />
-                        <span>{isCosmic ? "Attach Work" : "Đính kèm ảnh"}</span>
+                        <span>{isEnglish ? "Attach Work" : "Đính kèm ảnh"}</span>
                       </button>
                     </div>
                   </div>
@@ -1937,25 +1928,25 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
                   }`}
                 >
                   <ChevronLeft className="w-4 h-4" />
-                  <span className="hidden sm:inline">{isCosmic ? 'Previous' : 'Câu trước'}</span>
+                  <span className="hidden sm:inline">{isEnglish ? 'Previous' : 'Câu trước'}</span>
                 </button>
 
-                <div className={`text-center text-[11px] ${isCosmic ? 'text-slate-400' : 'text-slate-600'}`}>
-                  <span>{isCosmic ? 'Solved: ' : 'Đã làm: '}</span>
-                  <strong className={`font-bold ${isCosmic ? 'text-cyan-300' : 'text-indigo-600'}`}>{answeredCount}</strong>/{totalQuestions}
+                <div className="text-center text-[11px] text-slate-600">
+                  <span>{isEnglish ? 'Solved: ' : 'Đã làm: '}</span>
+                  <strong className="font-bold text-slate-900">{answeredCount}</strong>/{totalQuestions}
                 </div>
 
                 {currentIndex < totalQuestions - 1 ? (
                   <button
                     type="button"
-                    onClick={() => setCurrentIndex((prev) => Math.min(totalQuestions - 1, prev + 1))}
-                    className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center space-x-1.5 transition shadow-sm active:scale-95 ${
-                      isCosmic
-                        ? 'bg-cyan-500 hover:bg-cyan-400 text-slate-950 shadow-[0_0_12px_rgba(6,182,212,0.4)]'
+                    onClick={() => handleNextQuestion(isKeithley)}
+                    className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center space-x-1.5 transition ${
+                      isKeithley
+                        ? 'bg-blue-600 hover:bg-blue-700 text-white'
                         : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs'
                     }`}
                   >
-                    <span>{isCosmic ? 'Next Sector' : 'Tiếp theo'}</span>
+                    <span>{isEnglish ? 'Next' : 'Tiếp theo'}</span>
                     <ChevronRight className="w-4 h-4" />
                   </button>
                 ) : (
@@ -1963,13 +1954,9 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
                     type="button"
                     onClick={handleSubmit}
                     disabled={submitting}
-                    className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center space-x-1.5 transition shadow-sm active:scale-95 disabled:opacity-50 ${
-                      isCosmic
-                        ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-[0_0_15px_rgba(16,185,129,0.5)]'
-                        : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs'
-                    }`}
+                    className="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center space-x-1.5 transition bg-slate-900 hover:bg-slate-800 text-white disabled:opacity-50"
                   >
-                    <span>{submitting ? 'Đang nộp...' : (isCosmic ? 'Submit Telemetry' : 'Nộp bài thi')}</span>
+                    <span>{submitting ? (isEnglish ? 'Submitting...' : 'Đang nộp...') : (isEnglish ? 'Submit' : 'Nộp bài thi')}</span>
                     <Send className="w-4 h-4" />
                   </button>
                 )}
@@ -1977,51 +1964,68 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
             </div>
           </div>
         ) : (
-          <div className="text-center py-12 text-slate-400">
-            {isCosmic ? 'Loading orbital mission...' : 'Đang nạp câu hỏi...'}
+          <div className="text-center py-12 text-slate-500">
+            {isEnglish ? 'Loading questions...' : 'Đang nạp câu hỏi...'}
           </div>
         )}
       </main>
 
+      {/* 3B. 30-SECOND STRETCH BREAK MODAL (Every 5 Questions for Keithley) */}
+      {breakModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
+          <div className="w-full max-w-md rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 text-center shadow-xl">
+            <p className="text-xs font-semibold uppercase tracking-wider text-blue-600 mb-2">
+              {breakModal.milestone} Questions Done
+            </p>
+            <h3 className="text-xl font-bold text-slate-900 mb-2">
+              Take a 30-Second Stretch Break
+            </h3>
+            <p className="text-sm text-slate-600 mb-6">
+              Stand up, stretch your shoulders, or take a sip of water before the next 5 questions.
+            </p>
+            <div className="text-4xl font-mono font-bold text-slate-900 mb-6">
+              0:{String(breakModal.secondsLeft).padStart(2, '0')}
+            </div>
+            <button
+              type="button"
+              onClick={() => setBreakModal(null)}
+              className="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition"
+            >
+              {breakModal.secondsLeft > 0 ? 'Continue Now' : 'Start Next 5 Questions'}
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* 4. QUESTION DRAWER MODAL */}
       {showGridDrawer && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/70 backdrop-blur-xs p-0 sm:p-4 animate-in fade-in duration-150">
-          <div
-            className={`w-full max-w-lg rounded-t-3xl sm:rounded-3xl border p-5 sm:p-6 shadow-2xl max-h-[80vh] flex flex-col ${
-              isCosmic
-                ? 'bg-[#0A0E1A] border-cyan-500/40 text-white shadow-[0_0_35px_rgba(6,182,212,0.25)]'
-                : 'bg-white border-slate-200 text-slate-900 shadow-2xl'
-            }`}
-          >
-            <div className={`flex items-center justify-between border-b pb-3 mb-4 ${isCosmic ? 'border-slate-800' : 'border-slate-200'}`}>
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/40 p-0 sm:p-4">
+          <div className="w-full max-w-lg rounded-t-3xl sm:rounded-2xl border p-5 sm:p-6 shadow-2xl max-h-[80vh] flex flex-col bg-white border-slate-200 text-slate-900">
+            <div className="flex items-center justify-between border-b pb-3 mb-4 border-slate-200">
               <div>
-                <h3 className={`font-bold text-sm ${isCosmic ? 'text-cyan-300' : 'text-slate-900'}`}>
-                  {isCosmic ? 'Cosmic Flight Question Roster' : 'Bảng Trạng Thái Câu Hỏi'}
+                <h3 className="font-bold text-sm text-slate-900">
+                  {isEnglish ? 'Question List' : 'Bảng Trạng Thái Câu Hỏi'}
                 </h3>
-                <p className={`text-xs mt-0.5 ${isCosmic ? 'text-slate-400' : 'text-slate-500'}`}>
-                  {isCosmic
-                    ? `Solved ${answeredCount} of ${totalQuestions} celestial problems`
+                <p className="text-xs mt-0.5 text-slate-500">
+                  {isEnglish
+                    ? `Solved ${answeredCount} of ${totalQuestions} questions`
                     : `Đã làm ${answeredCount} trên tổng số ${totalQuestions} câu hỏi`}
                 </p>
               </div>
               <button
                 onClick={() => setShowGridDrawer(false)}
-                className={`p-1.5 rounded-lg transition ${
-                  isCosmic
-                    ? 'text-slate-400 hover:text-white hover:bg-slate-800'
-                    : 'text-slate-400 hover:text-slate-700 hover:bg-slate-100'
-                }`}
+                className="p-1.5 rounded-lg transition text-slate-400 hover:text-slate-700 hover:bg-slate-100"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            {/* Grid of numbers grouped by sector */}
+            {/* Grid of numbers grouped by part */}
             <div className="overflow-y-auto p-1 flex-1 space-y-3.5 pr-1.5 scrollbar-thin">
               {(() => {
                 const sections: { title: string; items: { q: any; index: number }[] }[] = [];
                 questions.forEach((q: any, i: number) => {
-                  const sName = q.question_payload?.sectionName || (isCosmic ? `Sector ${Math.floor(i / 5) + 1}` : `Phần ${Math.floor(i / 10) + 1}`);
+                  const sName = q.question_payload?.sectionName || (isEnglish ? `Part ${Math.floor(i / 5) + 1}` : `Phần ${Math.floor(i / 10) + 1}`);
                   let sec = sections.find((s) => s.title === sName);
                   if (!sec) {
                     sec = { title: sName, items: [] };
@@ -2031,13 +2035,10 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
                 });
 
                 return sections.map((sec, secIdx) => (
-                  <div key={secIdx} className={`space-y-1.5 p-2.5 rounded-2xl border ${isCosmic ? 'bg-slate-900/40 border-slate-800/80' : 'bg-slate-50 border-slate-200'}`}>
-                    <div className={`text-[11px] font-bold tracking-wide flex items-center justify-between ${isCosmic ? 'text-cyan-300' : 'text-slate-800'}`}>
-                      <span className="flex items-center space-x-1.5">
-                        <span className={`w-2 h-2 rounded-full ${isCosmic ? 'bg-cyan-400 shadow-[0_0_8px_rgba(6,182,212,0.8)]' : 'bg-indigo-600'}`} />
-                        <span>{sec.title}</span>
-                      </span>
-                      <span className={`text-[10px] ${isCosmic ? 'text-slate-400' : 'text-slate-500'}`}>
+                  <div key={secIdx} className="space-y-1.5 p-2.5 rounded-xl border bg-[#FAF9F6] border-slate-200">
+                    <div className="text-[11px] font-bold tracking-wide flex items-center justify-between text-slate-800">
+                      <span>{sec.title}</span>
+                      <span className="text-[10px] text-slate-500">
                         {sec.items.filter(({ q }) => getQuestionStatus(q) !== 'UNANSWERED').length}/{sec.items.length}
                       </span>
                     </div>
@@ -2064,29 +2065,23 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
               })()}
             </div>
 
-            <div className={`mt-4 pt-3 border-t flex flex-wrap items-center justify-between gap-3 text-xs ${isCosmic ? 'border-slate-800' : 'border-slate-200'}`}>
-              <div className={`flex flex-wrap items-center gap-3 ${isCosmic ? 'text-slate-400' : 'text-slate-600'}`}>
+            <div className="mt-4 pt-3 border-t flex flex-wrap items-center justify-between gap-3 text-xs border-slate-200">
+              <div className="flex flex-wrap items-center gap-3 text-slate-600">
                 <div className="flex items-center space-x-1.5">
-                  <span className={`w-3.5 h-3.5 rounded-md border-2 border-emerald-500 ${isCosmic ? 'bg-emerald-950/70' : 'bg-emerald-50'}`} />
-                  <span className="text-emerald-600 font-bold">{isCosmic ? 'Correct' : 'Đúng'}</span>
+                  <span className="w-3.5 h-3.5 rounded-md border-2 border-emerald-500 bg-emerald-50" />
+                  <span className="text-emerald-700 font-semibold">{isEnglish ? 'Correct' : 'Đúng'}</span>
                 </div>
                 <div className="flex items-center space-x-1.5">
-                  <span className={`w-3.5 h-3.5 rounded-md border-2 border-yellow-400 ${isCosmic ? 'bg-yellow-500/25' : 'bg-yellow-100'}`} />
-                  <span className="text-yellow-400 font-bold">{isCosmic ? 'Corrected' : 'Đúng (sau khi sai)'}</span>
+                  <span className="w-3.5 h-3.5 rounded-md border-2 border-amber-400 bg-amber-50" />
+                  <span className="text-amber-700 font-semibold">{isEnglish ? 'Corrected' : 'Đúng (sau khi sai)'}</span>
                 </div>
                 <div className="flex items-center space-x-1.5">
-                  <span className={`w-3.5 h-3.5 rounded-md border-2 border-rose-500 ${isCosmic ? 'bg-rose-950/70' : 'bg-rose-50'}`} />
-                  <span className="text-rose-600 font-bold">{isCosmic ? 'Incorrect' : 'Sai'}</span>
+                  <span className="w-3.5 h-3.5 rounded-md border-2 border-rose-500 bg-rose-50" />
+                  <span className="text-rose-700 font-semibold">{isEnglish ? 'Incorrect' : 'Sai'}</span>
                 </div>
                 <div className="flex items-center space-x-1.5">
-                  <span className={`w-3.5 h-3.5 rounded-md border-2 ${isCosmic ? 'bg-cyan-950/70 border-cyan-400' : 'bg-indigo-50 border-indigo-600'}`} />
-                  <span className={isCosmic ? 'text-cyan-300 font-bold' : 'text-indigo-600 font-bold'}>
-                    {isCosmic ? 'Answered' : 'Đã làm'}
-                  </span>
-                </div>
-                <div className="flex items-center space-x-1.5">
-                  <span className={`w-3.5 h-3.5 rounded-md border ${isCosmic ? 'border-slate-700 bg-slate-800' : 'border-slate-200 bg-white'}`} />
-                  <span>{isCosmic ? 'Unanswered' : 'Chưa làm'}</span>
+                  <span className="w-3.5 h-3.5 rounded-md border border-slate-300 bg-white" />
+                  <span>{isEnglish ? 'Unanswered' : 'Chưa làm'}</span>
                 </div>
               </div>
 
@@ -2097,33 +2092,21 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
                     setShowGridDrawer(false);
                     handleSubmit();
                   }}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center space-x-1.5 transition ${
-                    isCosmic
-                      ? 'bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black'
-                      : isKids
-                      ? 'bg-emerald-500 hover:bg-emerald-600 text-white'
-                      : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-2xs'
-                  }`}
+                  className="px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center space-x-1.5 transition bg-slate-900 hover:bg-slate-800 text-white"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>
-                    {isKids
-                      ? `Nộp bài ngay (${answeredCount}/${totalQuestions})`
-                      : isCosmic
-                      ? `Transmit (${answeredCount}/${totalQuestions})`
+                    {isEnglish
+                      ? `Submit (${answeredCount}/${totalQuestions})`
                       : `Nộp bài ngay (${answeredCount}/${totalQuestions})`}
                   </span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setShowGridDrawer(false)}
-                  className={`px-3 py-1.5 rounded-xl font-medium text-xs border transition ${
-                    isCosmic
-                      ? 'bg-slate-800 hover:bg-slate-700 text-white border-slate-700'
-                      : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200'
-                  }`}
+                  className="px-3 py-1.5 rounded-xl font-medium text-xs border transition bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200"
                 >
-                  {isCosmic ? 'Close' : 'Đóng'}
+                  {isEnglish ? 'Close' : 'Đóng'}
                 </button>
               </div>
             </div>
@@ -2133,5 +2116,5 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
     </div>
   );
 
-  return isCosmic ? <SpaceBackground fitViewport={true}>{content}</SpaceBackground> : content;
+  return content;
 }

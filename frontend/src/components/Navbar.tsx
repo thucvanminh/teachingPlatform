@@ -38,18 +38,18 @@ export function Navbar() {
     router.push('/login');
   };
 
-  const isCosmic = user?.username === 'keithley' || user?.studentProfile?.grade_level === 7 || user?.studentProfile?.grade_level === 9;
+  const isKeithley = user?.username === 'keithley' || user?.studentProfile?.grade_level === 7 || user?.studentProfile?.grade_level === 9;
   const isKids = user?.username === 'an_lake' || user?.studentProfile?.grade_level === 1 || user?.studentProfile?.ui_theme === 'KIDS_ELEMENTARY';
   const logoHref = user?.role === 'TEACHER' ? '/teacher' : user?.role === 'STUDENT' ? '/student' : user?.role === 'PARENT' ? '/parent' : '/login';
 
   return (
     <nav
-      className={`border-b transition-all duration-300 sticky top-0 z-50 backdrop-blur-md ${
-        isCosmic
-          ? 'bg-[#05070E]/90 border-cyan-500/20 text-slate-100 shadow-md'
+      className={`border-b transition-colors duration-200 sticky top-0 z-50 ${
+        isKeithley
+          ? 'bg-white border-slate-200 text-slate-900'
           : isKids
-          ? 'bg-amber-50/95 border-amber-200 text-slate-800 shadow-sm'
-          : 'bg-white/95 border-slate-200/80 text-slate-900 shadow-sm'
+          ? 'bg-amber-50/95 border-amber-200 text-slate-800 shadow-sm backdrop-blur-md'
+          : 'bg-white/95 border-slate-200/80 text-slate-900 shadow-sm backdrop-blur-md'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -57,30 +57,28 @@ export function Navbar() {
           {/* Logo */}
           <Link href={logoHref} className="flex items-center space-x-3 group">
             <div
-              className={`w-10 h-10 rounded-xl flex items-center justify-center transition-transform group-hover:scale-105 ${
-                isCosmic
-                  ? 'bg-gradient-to-tr from-cyan-600 to-purple-600 text-white shadow-[0_0_15px_rgba(6,182,212,0.5)]'
+              className={`w-10 h-10 rounded-xl flex items-center justify-center ${
+                isKeithley
+                  ? 'bg-slate-900 text-white'
                   : isKids
-                  ? 'bg-pink-500 text-white shadow-md'
-                  : 'bg-blue-600 text-white'
+                  ? 'bg-pink-500 text-white shadow-md transition-transform group-hover:scale-105'
+                  : 'bg-blue-600 text-white transition-transform group-hover:scale-105'
               }`}
             >
-              {isCosmic ? <Rocket className="w-5 h-5 animate-pulse" /> : <GraduationCap className="w-5 h-5" />}
+              <GraduationCap className="w-5 h-5" />
             </div>
             <div>
               <span className="font-bold text-lg tracking-tight">
-                {isCosmic ? (
-                  <span className="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
-                    Keithley Cosmic Academy
-                  </span>
+                {isKeithley ? (
+                  <span className="text-slate-900">Keithley Study Hub</span>
                 ) : isKids ? (
                   <span className="text-pink-600 font-extrabold font-serif">Vương Quốc Toán Học</span>
                 ) : (
                   'LMS 1-on-1 Tutoring'
                 )}
               </span>
-              <p className="text-xs opacity-60">
-                {isCosmic ? 'Personalized Space Academy' : 'Gia Sư Cá Nhân Hóa'}
+              <p className="text-xs text-slate-500">
+                {isKeithley ? 'Math 7 & Chemistry 9' : 'Gia Sư Cá Nhân Hóa'}
               </p>
             </div>
           </Link>
@@ -108,9 +106,9 @@ export function Navbar() {
             <div className="hidden md:flex items-center space-x-6 text-sm font-medium">
               <Link
                 href="/student"
-                className={`transition ${isCosmic ? 'text-cyan-400 hover:text-cyan-300 font-semibold' : 'text-blue-600'}`}
+                className={`transition ${isKeithley ? 'text-slate-700 hover:text-slate-950 font-semibold' : 'text-blue-600'}`}
               >
-                {isCosmic ? '🛸 Flight Command Center' : 'Trang học tập'}
+                {isKeithley ? 'Dashboard' : 'Trang học tập'}
               </Link>
             </div>
           )}
@@ -141,19 +139,19 @@ export function Navbar() {
                       user.role === 'TEACHER'
                         ? 'bg-blue-100 text-blue-800'
                         : user.role === 'STUDENT'
-                        ? isCosmic
-                          ? 'bg-cyan-950 text-cyan-300 border border-cyan-500/40'
+                        ? isKeithley
+                          ? 'bg-slate-100 text-slate-700 border border-slate-200'
                           : 'bg-pink-100 text-pink-700'
                         : 'bg-emerald-100 text-emerald-800'
                     }`}
                   >
-                    {user.role === 'TEACHER' ? 'Teacher' : user.role === 'STUDENT' ? (isCosmic ? 'Astronaut Cadet' : 'Học sinh') : 'Parent'}
+                    {user.role === 'TEACHER' ? 'Teacher' : user.role === 'STUDENT' ? (isKeithley ? 'Student' : 'Học sinh') : 'Parent'}
                   </span>
                 </div>
                 <button
                   onClick={handleLogout}
-                  className="p-2 rounded-lg hover:bg-slate-200/50 dark:hover:bg-slate-800 text-slate-500 hover:text-red-500 transition"
-                  title={isCosmic ? "Log Out" : "Đăng xuất"}
+                  className="p-2 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-red-600 transition"
+                  title={isKeithley ? "Log Out" : "Đăng xuất"}
                 >
                   <LogOut className="w-5 h-5" />
                 </button>

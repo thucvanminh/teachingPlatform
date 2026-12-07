@@ -2,9 +2,9 @@
 name: soanhoakeithley
 description: >-
   Lệnh nhanh (/soanhoa hoặc /soanhoakeithley) tạo trọn gói bài giảng và bộ bài tập Hóa học lớp 9
-  cho bạn Keithley Lake theo quy chuẩn Thầy Thức (100% tiếng Anh, chủ đề vũ trụ, đọc PDF_of_documents,
-  KaTeX hóa học chuẩn, chống bẫy đáp án dài nhất, _shared/chem9-lab/ studios, tương thích buzzer/chime,
-  quality gate, nạp database và push Vercel).
+  cho bạn Keithley Lake theo chuẩn Ultra-Minimalist Focus (100% tiếng Anh, không chủ đề vũ trụ,
+  nhịp ADHD 45-60s Micro-Loop, buổi học 2 giờ chia chặng 5 câu, KaTeX hóa học chuẩn, chống bẫy
+  đáp án dài nhất, _shared/chem9-lab/ studios, tương thích buzzer/chime, quality gate, nạp database và push Vercel).
 ---
 
 # Lệnh Nhanh Soạn Bài Hóa Học Keithley Lake (/soanhoa, /soanhoakeithley)
@@ -41,9 +41,9 @@ Thực hiện quy trình tạo bài giảng và bài tập Hóa học theo đún
        * `Core.createOrbitalScene('molecule3dCanvasContainer')` $\to$ `{ clearGroup, addAtom, addBond, setAutoRotate, resize }`
        * `Core.initChemQuiz(QUIZ_QUESTIONS, { containerId: 'quizContainer', scoreBadgeId: 'quizScoreBadge', soundFX: sfx })` với mỗi câu `{ q, options: [{ id, text }], correct, exp }`
        * `Core.renderKatexIn(element)`
-3. **Biên soạn nội dung 100% Pure English (Đi thẳng vào trọng tâm câu hỏi) & Chia Worker Song Song:**
-   - **QUY TẮC VIẾT CÂU HỎI (BẮT BUỘC):** Giao diện và tiêu đề trạm giữ phong cách vũ trụ, **nhưng nội dung từng câu hỏi PHẢI nhảy thẳng vào trọng tâm bài Hóa** (ví dụ: *"Calculate the volume of $\text{H}_2$ gas (at $25^\circ\text{C}, 1\text{ bar}$) produced when $5.6\text{ g}$ of $\text{Fe}$ reacts with excess dilute $\text{HCl}$."*). **TUYỆT ĐỐI KHÔNG** viết lời dẫn truyện/nhập vai vũ trụ rườm rà trong đề câu hỏi (cấm kiểu *"Astronaut Keithley collects a meteorite sample..."*, *"On Mars Outpost, a rover analyzes..."*).
-   - Với chế độ `BOTH`, chia song song 3 `worker` qua `invoke_subagent` (`Model: 'inherit'` — dùng Gemini 4 Hydrogen Low, không dùng `3.8 flash` hay model/account khác):
+3. **Biên soạn nội dung 100% Pure English (Tối giản, không chủ đề vũ trụ) & Chia Worker Song Song:**
+   - **QUY TẮC VIẾT CÂU HỎI (BẮT BUỘC):** Tuyệt đối không dùng thuật ngữ vũ trụ/phi hành gia/hành tinh. Câu hỏi ngắn gọn $\le 2$ dòng, đi thẳng vào trọng tâm bài Hóa (ví dụ: *"Calculate the volume of $\text{H}_2$ gas (at $25^\circ\text{C}, 1\text{ bar}$) produced when $5.6\text{ g}$ of $\text{Fe}$ reacts with excess dilute $\text{HCl}$."*), chia theo chặng **5 câu (`Part 1` $\to$ `Part 5/6`)** cho buổi học **2 giờ (120 phút)**.
+   - Với chế độ `BOTH`, chia song song 3 `worker` qua `invoke_subagent`:
      + **Worker 1:** Đọc `_shared/chem9-lab/template.html` và `lab-core.js`, rồi tạo Web Studio `index.html` + `lesson.js` theo đúng `ChemLabCore` API ở Bước 2.
      + **Worker 2:** Soạn câu hỏi Q1–Q15 xuất ra `/tmp/opencode/batch_1.json` (< 350 dòng, <= 15 câu/batch).
      + **Worker 3:** Soạn câu hỏi Q16–Q30 xuất ra `/tmp/opencode/batch_2.json` (< 350 dòng, <= 15 câu/batch).
