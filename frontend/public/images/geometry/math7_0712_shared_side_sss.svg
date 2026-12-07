@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 320" width="100%" height="auto">
+  <rect x="2" y="2" width="536" height="316" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="270" y="26" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#475569">Hidden Fact #1: Unmarked Shared Side</text>
+  
+    <line x1="130" y1="165" x2="290" y2="65" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="290" y1="65" x2="420" y2="165" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="420" y1="165" x2="290" y2="265" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="290" y1="265" x2="130" y2="165" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="130" y1="165" x2="420" y2="165" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="206.3" y1="109.1" x2="213.7" y2="120.9" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="213.7" y1="209.1" x2="206.3" y2="220.9" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="357.3" y1="107.9" x2="348.8" y2="119.0" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/><line x1="361.2" y1="111.0" x2="352.7" y2="122.1" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="348.8" y1="211.0" x2="357.3" y2="222.1" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/><line x1="352.7" y1="207.9" x2="361.2" y2="219.0" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="130" cy="165" r="4" fill="#0F172A"/><circle cx="290" cy="65" r="4" fill="#0F172A"/><circle cx="420" cy="165" r="4" fill="#0F172A"/><circle cx="290" cy="265" r="4" fill="#0F172A"/>
+    <text x="112" y="165" text-anchor="end" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">A</text>
+    <text x="290" y="48" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">B</text>
+    <text x="438" y="165" text-anchor="start" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">C</text>
+    <text x="290" y="284" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">D</text>
+    <text x="270" y="303" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#475569">Given: AB = AD and CB = CD (Find the 3rd equal side!)</text>
+  
+</svg>

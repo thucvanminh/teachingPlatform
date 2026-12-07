@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 320" width="100%" height="auto">
+  <rect x="2" y="2" width="536" height="316" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="270" y="26" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#475569">Lesson 15: Right Triangles with Shared Leg (LA)</text>
+  
+    <line x1="270" y1="65" x2="135" y2="245" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="270" y1="65" x2="405" y2="245" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="135" y1="245" x2="405" y2="245" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="270" y1="65" x2="270" y2="245" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 270.0 232.0 L 283.0 232.0 L 283.0 245.0" fill="none" stroke="#2563EB" stroke-width="2"/>
+    <path d="M 270 65 L 252.0 89.0 A 30 30 0 0 0 270.0 95.0 Z" fill="rgba(37, 99, 235, 0.12)" stroke="none"/><path d="M 252.0 89.0 A 30 30 0 0 0 270.0 95.0" fill="none" stroke="#2563EB" stroke-width="2"/>
+    <path d="M 270 65 L 270.0 95.0 A 30 30 0 0 0 288.0 89.0 Z" fill="rgba(37, 99, 235, 0.12)" stroke="none"/><path d="M 270.0 95.0 A 30 30 0 0 0 288.0 89.0" fill="none" stroke="#2563EB" stroke-width="2"/>
+    <circle cx="270" cy="65" r="4" fill="#0F172A"/><circle cx="135" cy="245" r="4" fill="#0F172A"/><circle cx="405" cy="245" r="4" fill="#0F172A"/><circle cx="270" cy="245" r="4" fill="#0F172A"/>
+    <text x="270" y="47" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">A</text>
+    <text x="120" y="250" text-anchor="end" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">B</text>
+    <text x="420" y="250" text-anchor="start" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">C</text>
+    <text x="270" y="266" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">H</text>
+    <text x="270" y="294" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#475569">Given: AH ⊥ BC and ∠BAH = ∠CAH (AH is the unmarked shared leg!)</text>
+  
+</svg>

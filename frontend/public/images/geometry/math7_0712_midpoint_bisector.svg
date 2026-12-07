@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 320" width="100%" height="auto">
+  <rect x="2" y="2" width="536" height="316" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="270" y="26" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#475569">Hidden Fact #4: Equalities Hidden in Words</text>
+  
+    <line x1="270" y1="62" x2="130" y2="255" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="270" y1="62" x2="410" y2="255" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="130" y1="255" x2="410" y2="255" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="270" y1="62" x2="270" y2="255" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="205.7" y1="162.6" x2="194.3" y2="154.4" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="345.7" y1="154.4" x2="334.3" y2="162.6" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="270" cy="62" r="4" fill="#0F172A"/><circle cx="130" cy="255" r="4" fill="#0F172A"/><circle cx="410" cy="255" r="4" fill="#0F172A"/><circle cx="270" cy="255" r="4" fill="#0F172A"/>
+    <text x="270" y="44" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">A</text>
+    <text x="114" y="260" text-anchor="end" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">B</text>
+    <text x="426" y="260" text-anchor="start" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">C</text>
+    <text x="270" y="274" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">M</text>
+    <text x="270" y="298" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#475569">Text says: "M is the midpoint of BC" (No ticks drawn on MB, MC!)</text>
+  
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 320" width="100%" height="auto">
+  <rect x="2" y="2" width="536" height="316" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="270" y="26" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#475569">Hidden Fact #2: Unmarked Vertical Angles (X-Shape)</text>
+  
+    <line x1="120" y1="80" x2="420" y2="245" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="120" y1="245" x2="420" y2="80" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="120" y1="80" x2="120" y2="245" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="420" y1="80" x2="420" y2="245" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="198.4" y1="115.1" x2="191.6" y2="127.4" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="348.4" y1="197.6" x2="341.6" y2="209.9" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="189.4" y1="198.8" x2="196.2" y2="211.1" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/><line x1="193.8" y1="196.4" x2="200.6" y2="208.7" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="339.4" y1="116.3" x2="346.2" y2="128.6" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/><line x1="343.8" y1="113.9" x2="350.6" y2="126.2" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="120" cy="80" r="4" fill="#0F172A"/><circle cx="120" cy="245" r="4" fill="#0F172A"/><circle cx="270" cy="162.5" r="4" fill="#0F172A"/><circle cx="420" cy="80" r="4" fill="#0F172A"/><circle cx="420" cy="245" r="4" fill="#0F172A"/>
+    <text x="106" y="76" text-anchor="end" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">A</text>
+    <text x="106" y="250" text-anchor="end" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">B</text>
+    <text x="270" y="134" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">O</text>
+    <text x="434" y="76" text-anchor="start" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">C</text>
+    <text x="434" y="250" text-anchor="start" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">D</text>
+    <text x="270" y="294" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#475569">Given: OA = OD and OB = OC (Angles at O are NOT marked)</text>
+  
+</svg>
