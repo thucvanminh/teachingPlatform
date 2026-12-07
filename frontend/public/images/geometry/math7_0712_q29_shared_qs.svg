@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 320" width="100%" height="auto">
+  <rect x="2" y="2" width="536" height="316" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="270" y="26" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#475569">Hidden Fact: Unmarked Shared Side QS</text>
+  
+    <line x1="130" y1="165" x2="290" y2="68" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><line x1="290" y1="68" x2="415" y2="165" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><line x1="415" y1="165" x2="290" y2="262" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><line x1="290" y1="262" x2="130" y2="165" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="130" y1="165" x2="415" y2="165" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="206.4" y1="110.5" x2="213.6" y2="122.5" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/><line x1="213.6" y1="207.5" x2="206.4" y2="219.5" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M 130 165 L 162.0 165.0 A 32 32 0 0 0 157.4 148.4 Z" fill="rgba(37, 99, 235, 0.12)" stroke="none"/><path d="M 162.0 165.0 A 32 32 0 0 0 157.4 148.4" fill="none" stroke="#2563EB" stroke-width="2"/>
+    <path d="M 130 165 L 157.4 181.6 A 32 32 0 0 0 162.0 165.0 Z" fill="rgba(37, 99, 235, 0.12)" stroke="none"/><path d="M 157.4 181.6 A 32 32 0 0 0 162.0 165.0" fill="none" stroke="#2563EB" stroke-width="2"/>
+    <circle cx="130" cy="165" r="4" fill="#0F172A"/><circle cx="290" cy="68" r="4" fill="#0F172A"/><circle cx="415" cy="165" r="4" fill="#0F172A"/><circle cx="290" cy="262" r="4" fill="#0F172A"/>
+    <text x="112" y="165" text-anchor="end" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Q</text><text x="290" y="50" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">P</text><text x="433" y="165" text-anchor="start" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">S</text><text x="290" y="280" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">R</text>
+    <text x="270" y="302" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#475569">Given: PQ = RQ and ∠PQS = ∠RQS (Look for the unmarked shared side!)</text>
+  
+</svg>

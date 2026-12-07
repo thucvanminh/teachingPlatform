@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 320" width="100%" height="auto">
+  <rect x="2" y="2" width="536" height="316" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="270" y="26" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#475569">Lesson 15: Right Triangle Congruence</text>
+  
+    <line x1="65" y1="92" x2="65" y2="242" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><line x1="65" y1="242" x2="225" y2="242" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><line x1="65" y1="92" x2="225" y2="242" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 65.0 228.0 L 79.0 228.0 L 79.0 242.0" fill="none" stroke="#2563EB" stroke-width="2"/>
+    <line x1="149.8" y1="161.9" x2="140.2" y2="172.1" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M 65 92 L 65.0 120.0 A 28 28 0 0 0 85.4 111.2 Z" fill="rgba(37, 99, 235, 0.12)" stroke="none"/><path d="M 65.0 120.0 A 28 28 0 0 0 85.4 111.2" fill="none" stroke="#2563EB" stroke-width="2"/>
+    <circle cx="65" cy="92" r="4" fill="#0F172A"/><circle cx="65" cy="242" r="4" fill="#0F172A"/><circle cx="225" cy="242" r="4" fill="#0F172A"/>
+    <text x="51" y="86" text-anchor="end" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">B</text><text x="51" y="246" text-anchor="end" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">A</text><text x="239" y="246" text-anchor="start" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">C</text>
+
+    <line x1="315" y1="92" x2="315" y2="242" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><line x1="315" y1="242" x2="475" y2="242" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><line x1="315" y1="92" x2="475" y2="242" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 315.0 228.0 L 329.0 228.0 L 329.0 242.0" fill="none" stroke="#2563EB" stroke-width="2"/>
+    <line x1="399.8" y1="161.9" x2="390.2" y2="172.1" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M 315 92 L 315.0 120.0 A 28 28 0 0 0 335.4 111.2 Z" fill="rgba(37, 99, 235, 0.12)" stroke="none"/><path d="M 315.0 120.0 A 28 28 0 0 0 335.4 111.2" fill="none" stroke="#2563EB" stroke-width="2"/>
+    <circle cx="315" cy="92" r="4" fill="#0F172A"/><circle cx="315" cy="242" r="4" fill="#0F172A"/><circle cx="475" cy="242" r="4" fill="#0F172A"/>
+    <text x="301" y="86" text-anchor="end" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">E</text><text x="301" y="246" text-anchor="end" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">D</text><text x="489" y="246" text-anchor="start" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">F</text>
+    <text x="270" y="288" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#475569">Given: ∠A = ∠D = 90°, hypotenuse BC = EF, and acute ∠B = ∠E</text>
+  
+</svg>

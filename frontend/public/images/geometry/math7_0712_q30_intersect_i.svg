@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 320" width="100%" height="auto">
+  <rect x="2" y="2" width="536" height="316" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="270" y="26" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#475569">Double Hidden Clue: Midpoint + Vertical Angles</text>
+  
+    <line x1="125" y1="82" x2="415" y2="245" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><line x1="125" y1="245" x2="415" y2="82" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="125" y1="82" x2="125" y2="245" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><line x1="415" y1="82" x2="415" y2="245" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="125" cy="82" r="4" fill="#0F172A"/><circle cx="125" cy="245" r="4" fill="#0F172A"/><circle cx="270" cy="163.5" r="4" fill="#0F172A"/><circle cx="415" cy="82" r="4" fill="#0F172A"/><circle cx="415" cy="245" r="4" fill="#0F172A"/>
+    <text x="110" y="78" text-anchor="end" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">E</text><text x="110" y="250" text-anchor="end" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">G</text>
+    <text x="270" y="134" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">I</text>
+    <text x="430" y="78" text-anchor="start" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">H</text><text x="430" y="250" text-anchor="start" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">F</text>
+    <text x="270" y="292" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#475569">Text says: "I is the midpoint of both EF and GH" (No markers drawn!)</text>
+  
+</svg>

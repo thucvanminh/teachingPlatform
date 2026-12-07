@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 320" width="100%" height="auto">
+  <rect x="2" y="2" width="536" height="316" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="270" y="26" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#475569">Vertex Order: Corresponding Parts of △ABC = △MNP</text>
+  
+    <line x1="55" y1="238" x2="225" y2="238" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><line x1="55" y1="238" x2="120" y2="94" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><line x1="120" y1="94" x2="225" y2="238" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 225 238 L 208.5 215.4 A 28 28 0 0 0 197.0 238.0 Z" fill="rgba(37, 99, 235, 0.12)" stroke="none"/><path d="M 208.5 215.4 A 28 28 0 0 0 197.0 238.0" fill="none" stroke="#2563EB" stroke-width="2"/>
+    <circle cx="120" cy="94" r="4" fill="#0F172A"/><circle cx="55" cy="238" r="4" fill="#0F172A"/><circle cx="225" cy="238" r="4" fill="#0F172A"/>
+    <text x="120" y="76" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">A</text><text x="41" y="243" text-anchor="end" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">B</text><text x="239" y="243" text-anchor="start" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">C</text>
+    <text x="68" y="158" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#2563EB">5 cm</text>
+    <text x="140" y="258" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#2563EB">7 cm</text>
+    <text x="184" y="222" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#2563EB">42°</text>
+
+    <line x1="315" y1="238" x2="485" y2="238" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><line x1="315" y1="238" x2="380" y2="94" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><line x1="380" y1="94" x2="485" y2="238" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="380" cy="94" r="4" fill="#0F172A"/><circle cx="315" cy="238" r="4" fill="#0F172A"/><circle cx="485" cy="238" r="4" fill="#0F172A"/>
+    <text x="380" y="76" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">M</text><text x="301" y="243" text-anchor="end" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">N</text><text x="499" y="243" text-anchor="start" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">P</text>
+    <text x="400" y="260" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#475569">△ABC = △MNP</text>
+    <text x="270" y="294" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#475569">Match vertices strictly: A ↔ M, B ↔ N, C ↔ P</text>
+  
+</svg>

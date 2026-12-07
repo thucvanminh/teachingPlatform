@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 320" width="100%" height="auto">
+  <rect x="2" y="2" width="536" height="316" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="270" y="26" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#475569">Lesson 12: Exterior Angle at Vertex P</text>
+  
+    <line x1="110" y1="240" x2="455" y2="240" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="110" y1="240" x2="215" y2="82" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="215" y1="82" x2="345" y2="240" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 215 82 L 199.5 105.3 A 28 28 0 0 0 232.8 103.6 Z" fill="rgba(37, 99, 235, 0.12)" stroke="none"/><path d="M 199.5 105.3 A 28 28 0 0 0 232.8 103.6" fill="none" stroke="#2563EB" stroke-width="2"/>
+    <path d="M 110 240 L 140.0 240.0 A 30 30 0 0 0 126.6 215.0 Z" fill="rgba(37, 99, 235, 0.12)" stroke="none"/><path d="M 140.0 240.0 A 30 30 0 0 0 126.6 215.0" fill="none" stroke="#2563EB" stroke-width="2"/><path d="M 145.0 240.0 A 35 35 0 0 0 129.4 210.8" fill="none" stroke="#2563EB" stroke-width="1.8"/>
+    <path d="M 345 240 L 377.0 240.0 A 32 32 0 0 0 324.7 215.3 Z" fill="rgba(234, 88, 12, 0.12)" stroke="none"/><path d="M 377.0 240.0 A 32 32 0 0 0 324.7 215.3" fill="none" stroke="#EA580C" stroke-width="2"/>
+    <circle cx="215" cy="82" r="4" fill="#0F172A"/><circle cx="110" cy="240" r="4" fill="#0F172A"/><circle cx="345" cy="240" r="4" fill="#0F172A"/>
+    <text x="215" y="64" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">M</text>
+    <text x="94" y="245" text-anchor="end" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">N</text>
+    <text x="345" y="260" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">P</text>
+    <text x="468" y="245" text-anchor="start" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#475569">x</text>
+    <text x="208" y="128" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#2563EB">46°</text>
+    <text x="158" y="224" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#2563EB">79°</text>
+    <text x="392" y="220" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#EA580C">?</text>
+    <text x="270" y="294" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#475569">Exterior Angle = Sum of the two non-adjacent interior angles</text>
+  
+</svg>

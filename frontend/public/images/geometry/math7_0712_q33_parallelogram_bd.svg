@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 320" width="100%" height="auto">
+  <rect x="2" y="2" width="536" height="316" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="270" y="26" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#475569">Hidden Facts: Two Parallel Pairs &amp; Shared Diagonal BD</text>
+  
+    <line x1="165" y1="82" x2="415" y2="82" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><line x1="125" y1="238" x2="375" y2="238" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="165" y1="82" x2="125" y2="238" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><line x1="415" y1="82" x2="375" y2="238" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="415" y1="82" x2="125" y2="238" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 284.0 88.0 L 295.0 82.0 L 284.0 76.0" fill="none" stroke="#EA580C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 244.0 244.0 L 255.0 238.0 L 244.0 232.0" fill="none" stroke="#EA580C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 149.3 167.3 L 146.2 155.2 L 137.7 164.3" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 399.3 167.3 L 396.2 155.2 L 387.7 164.3" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="165" cy="82" r="4" fill="#0F172A"/><circle cx="415" cy="82" r="4" fill="#0F172A"/><circle cx="375" cy="238" r="4" fill="#0F172A"/><circle cx="125" cy="238" r="4" fill="#0F172A"/>
+    <text x="152" y="72" text-anchor="end" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">A</text><text x="429" y="72" text-anchor="start" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">B</text>
+    <text x="389" y="246" text-anchor="start" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">C</text><text x="111" y="246" text-anchor="end" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">D</text>
+    <text x="270" y="288" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#475569">Given: AB ∥ CD and AD ∥ BC (Find Z-angles + shared diagonal BD!)</text>
+  
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 320" width="100%" height="auto">
+  <rect x="2" y="2" width="536" height="316" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="270" y="26" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#475569">Lesson 16: Right Triangle with a 45° Angle</text>
+  
+    <line x1="180" y1="78" x2="180" y2="248" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><line x1="180" y1="248" x2="350" y2="248" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><line x1="180" y1="78" x2="350" y2="248" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 180.0 233.0 L 195.0 233.0 L 195.0 248.0" fill="none" stroke="#2563EB" stroke-width="2"/>
+    <path d="M 350 248 L 327.4 225.4 A 32 32 0 0 0 318.0 248.0 Z" fill="rgba(37, 99, 235, 0.12)" stroke="none"/><path d="M 327.4 225.4 A 32 32 0 0 0 318.0 248.0" fill="none" stroke="#2563EB" stroke-width="2"/>
+    <circle cx="180" cy="78" r="4" fill="#0F172A"/><circle cx="180" cy="248" r="4" fill="#0F172A"/><circle cx="350" cy="248" r="4" fill="#0F172A"/>
+    <text x="166" y="72" text-anchor="end" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">C</text><text x="164" y="254" text-anchor="end" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">A</text><text x="366" y="254" text-anchor="start" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">B</text>
+    <text x="304" y="228" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#2563EB">45°</text>
+    <text x="270" y="290" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#475569">Find the other acute angle — what hidden side equality follows?</text>
+  
+</svg>

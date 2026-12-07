@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 320" width="100%" height="auto">
+  <rect x="2" y="2" width="536" height="316" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="270" y="26" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#475569">Missing Fact: Complete SAS or SSS</text>
+  
+    <line x1="55" y1="238" x2="225" y2="238" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><line x1="55" y1="238" x2="125" y2="92" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><line x1="125" y1="92" x2="225" y2="238" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="83.7" y1="162.0" x2="96.3" y2="168.0" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/><line x1="137.5" y1="231.0" x2="137.5" y2="245.0" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/><line x1="142.5" y1="231.0" x2="142.5" y2="245.0" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="125" cy="92" r="4" fill="#0F172A"/><circle cx="55" cy="238" r="4" fill="#0F172A"/><circle cx="225" cy="238" r="4" fill="#0F172A"/>
+    <text x="125" y="74" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">A</text><text x="41" y="244" text-anchor="end" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">B</text><text x="239" y="244" text-anchor="start" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">C</text>
+
+    <line x1="315" y1="238" x2="485" y2="238" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><line x1="315" y1="238" x2="385" y2="92" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><line x1="385" y1="92" x2="485" y2="238" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="343.7" y1="162.0" x2="356.3" y2="168.0" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/><line x1="397.5" y1="231.0" x2="397.5" y2="245.0" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/><line x1="402.5" y1="231.0" x2="402.5" y2="245.0" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="385" cy="92" r="4" fill="#0F172A"/><circle cx="315" cy="238" r="4" fill="#0F172A"/><circle cx="485" cy="238" r="4" fill="#0F172A"/>
+    <text x="385" y="74" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">D</text><text x="301" y="244" text-anchor="end" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">E</text><text x="499" y="244" text-anchor="start" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">F</text>
+    <text x="270" y="288" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#475569">Given: AB = DE and BC = EF. Which 3rd fact completes SAS or SSS?</text>
+  
+</svg>

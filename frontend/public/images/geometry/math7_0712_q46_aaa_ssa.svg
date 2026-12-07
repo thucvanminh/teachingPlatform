@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 320" width="100%" height="auto">
+  <rect x="2" y="2" width="536" height="316" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="270" y="26" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#475569">Congruence Rules: Spot the Two Invalid Tests</text>
+  
+    <rect x="22" y="44" width="238" height="226" rx="10" fill="#FAF9F6" stroke="#FECDD3" stroke-width="1.5"/>
+    <text x="141" y="62" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#E11D48">INVALID: AAA (Same Angles)</text>
+    <line x1="52" y1="222" x2="135" y2="222" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><line x1="52" y1="222" x2="85" y2="145" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><line x1="85" y1="145" x2="135" y2="222" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="148" y1="222" x2="244" y2="222" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><line x1="148" y1="222" x2="186" y2="108" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><line x1="186" y1="108" x2="244" y2="222" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="141" y="250" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#E11D48">Same shape, DIFFERENT sizes!</text>
+
+    <rect x="280" y="44" width="238" height="226" rx="10" fill="#FAF9F6" stroke="#FECDD3" stroke-width="1.5"/>
+    <text x="399" y="62" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#E11D48">INVALID: SSA (Not Included)</text>
+    <line x1="315" y1="222" x2="480" y2="222" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><line x1="315" y1="222" x2="375" y2="108" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><line x1="375" y1="108" x2="480" y2="222" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="338.8" y1="161.7" x2="351.2" y2="168.3" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/><line x1="431.0" y1="158.4" x2="420.7" y2="167.9" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/><line x1="434.3" y1="162.1" x2="424.0" y2="171.6" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M 315 222 L 341.0 222.0 A 26 26 0 0 0 327.1 199.0 Z" fill="rgba(225,29,72,0.14)" stroke="none"/><path d="M 341.0 222.0 A 26 26 0 0 0 327.1 199.0" fill="none" stroke="#E11D48" stroke-width="2"/>
+    <text x="399" y="250" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#E11D48">Angle is NOT between the 2 sides!</text>
+    <text x="270" y="294" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#475569">Only SSS, SAS, ASA (and LL, LA, HA, HL) prove congruence!</text>
+  
+</svg>

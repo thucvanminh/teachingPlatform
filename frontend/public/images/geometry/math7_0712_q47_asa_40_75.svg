@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 320" width="100%" height="auto">
+  <rect x="2" y="2" width="536" height="316" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="270" y="26" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#475569">Lesson 12 + ASA: Find Hidden ∠E First</text>
+  
+    <line x1="55" y1="240" x2="225" y2="240" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><line x1="55" y1="240" x2="125" y2="94" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><line x1="125" y1="94" x2="225" y2="240" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 125 94 L 113.8 117.4 A 26 26 0 0 0 139.7 115.5 Z" fill="rgba(37, 99, 235, 0.12)" stroke="none"/><path d="M 113.8 117.4 A 26 26 0 0 0 139.7 115.5" fill="none" stroke="#2563EB" stroke-width="2"/>
+    <path d="M 55 240 L 83.0 240.0 A 28 28 0 0 0 67.1 214.8 Z" fill="rgba(37, 99, 235, 0.12)" stroke="none"/><path d="M 83.0 240.0 A 28 28 0 0 0 67.1 214.8" fill="none" stroke="#2563EB" stroke-width="2"/><path d="M 88.0 240.0 A 33 33 0 0 0 69.3 210.2" fill="none" stroke="#2563EB" stroke-width="1.8"/>
+    <circle cx="125" cy="94" r="4" fill="#0F172A"/><circle cx="55" cy="240" r="4" fill="#0F172A"/><circle cx="225" cy="240" r="4" fill="#0F172A"/>
+    <text x="125" y="76" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">A</text><text x="41" y="245" text-anchor="end" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">B</text><text x="239" y="245" text-anchor="start" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">C</text>
+    <text x="125" y="134" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#2563EB">40°</text>
+    <text x="98" y="222" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#2563EB">75°</text>
+    <text x="72" y="158" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0F172A">5 cm</text>
+
+    <line x1="315" y1="240" x2="485" y2="240" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><line x1="315" y1="240" x2="385" y2="94" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><line x1="385" y1="94" x2="485" y2="240" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 385 94 L 373.8 117.4 A 26 26 0 0 0 399.7 115.5 Z" fill="rgba(37, 99, 235, 0.12)" stroke="none"/><path d="M 373.8 117.4 A 26 26 0 0 0 399.7 115.5" fill="none" stroke="#2563EB" stroke-width="2"/>
+    <path d="M 485 240 L 469.2 216.9 A 28 28 0 0 0 457.0 240.0 Z" fill="rgba(5,150,105,0.12)" stroke="none"/><path d="M 469.2 216.9 A 28 28 0 0 0 457.0 240.0" fill="none" stroke="#059669" stroke-width="2"/>
+    <circle cx="385" cy="94" r="4" fill="#0F172A"/><circle cx="315" cy="240" r="4" fill="#0F172A"/><circle cx="485" cy="240" r="4" fill="#0F172A"/>
+    <text x="385" y="76" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">D</text><text x="301" y="245" text-anchor="end" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">E</text><text x="499" y="245" text-anchor="start" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">F</text>
+    <text x="385" y="134" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#2563EB">40°</text>
+    <text x="355" y="222" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#EA580C">?</text>
+    <text x="440" y="222" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#059669">65°</text>
+    <text x="332" y="158" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0F172A">5 cm</text>
+    <text x="270" y="290" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#475569">Uncover the hidden angle ∠E using 180° sum, then check ASA!</text>
+  
+</svg>

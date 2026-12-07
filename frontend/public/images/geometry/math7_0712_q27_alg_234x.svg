@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 320" width="100%" height="auto">
+  <rect x="2" y="2" width="536" height="316" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="270" y="26" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#475569">Lesson 12: Triangle Angle Sum Equation</text>
+  
+    <line x1="130" y1="245" x2="410" y2="245" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><line x1="130" y1="245" x2="295" y2="75" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><line x1="295" y1="75" x2="410" y2="245" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 295 75 L 275.5 95.1 A 28 28 0 0 0 310.7 98.2 Z" fill="rgba(37, 99, 235, 0.12)" stroke="none"/><path d="M 275.5 95.1 A 28 28 0 0 0 310.7 98.2" fill="none" stroke="#2563EB" stroke-width="2"/>
+    <path d="M 130 245 L 162.0 245.0 A 32 32 0 0 0 152.3 222.0 Z" fill="rgba(37, 99, 235, 0.12)" stroke="none"/><path d="M 162.0 245.0 A 32 32 0 0 0 152.3 222.0" fill="none" stroke="#2563EB" stroke-width="2"/>
+    <path d="M 410 245 L 394.3 221.8 A 28 28 0 0 0 382.0 245.0 Z" fill="rgba(37, 99, 235, 0.12)" stroke="none"/><path d="M 394.3 221.8 A 28 28 0 0 0 382.0 245.0" fill="none" stroke="#2563EB" stroke-width="2"/>
+    <circle cx="295" cy="75" r="4" fill="#0F172A"/><circle cx="130" cy="245" r="4" fill="#0F172A"/><circle cx="410" cy="245" r="4" fill="#0F172A"/>
+    <text x="295" y="57" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">A</text><text x="114" y="250" text-anchor="end" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">B</text><text x="426" y="250" text-anchor="start" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">C</text>
+    <text x="292" y="118" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#2563EB">2x</text>
+    <text x="182" y="228" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#2563EB">3x</text>
+    <text x="372" y="228" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#2563EB">4x</text>
+    <text x="270" y="290" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#475569">Set ∠A + ∠B + ∠C = 180° to solve for x</text>
+  
+</svg>

@@ -21,20 +21,20 @@ const ORANGE_SOFT = 'rgba(234, 88, 12, 0.12)';
 const EMERALD = '#059669';
 const ROSE = '#E11D48';
 
+function escapeXml(str) {
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
 function wrapSvg(body, subtitle = '') {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 320" width="100%" height="auto">
   <rect x="2" y="2" width="536" height="316" rx="14" fill="${BG}" stroke="${BORDER}" stroke-width="2"/>
-  ${subtitle ? `<text x="270" y="26" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="${MUTED}">${subtitle}</text>` : ''}
+  ${subtitle ? `<text x="270" y="26" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="${MUTED}">${escapeXml(subtitle)}</text>` : ''}
   ${body}
 </svg>\n`;
 }
 
 function dot(x, y, fill = INK) {
   return `<circle cx="${x}" cy="${y}" r="4" fill="${fill}"/>`;
-}
-
-function escapeXml(str) {
-  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
 function label(x, y, text, { anchor = 'middle', fill = INK, size = 16, weight = 700 } = {}) {
@@ -362,7 +362,331 @@ const diagrams = {
     ${label(406, 78, 'C', { anchor: 'start' })}
     ${label(406, 244, 'D', { anchor: 'start' })}
     ${label(270, 286, 'M is the midpoint of both AD and BC. Prove △AMB = △DMC.', { size: 12, fill: MUTED, weight: 600 })}
-  `, 'Chapter 4 Guided Proof: Midpoint + Vertical Angles')
+  `, 'Chapter 4 Guided Proof: Midpoint + Vertical Angles'),
+
+  // 13. Q08 & Q09: Angle bisector AD of angle BAC (NO angle arcs drawn at A!)
+  'math7_0712_q08_bisector.svg': wrapSvg(`
+    ${line(270, 62, 130, 252)}
+    ${line(270, 62, 410, 252)}
+    ${line(130, 252, 410, 252)}
+    ${line(270, 62, 270, 252)}
+    ${tickMarks(270, 62, 130, 252, 1)}
+    ${tickMarks(270, 62, 410, 252, 1)}
+    ${dot(270, 62)}${dot(130, 252)}${dot(410, 252)}${dot(270, 252)}
+    ${label(270, 44, 'A')}
+    ${label(114, 256, 'B', { anchor: 'end' })}
+    ${label(426, 256, 'C', { anchor: 'start' })}
+    ${label(270, 272, 'D')}
+    ${label(270, 297, 'Text says: "AD is the angle bisector of ∠BAC" (Angles at A unmarked!)', { size: 12, fill: MUTED, weight: 600 })}
+  `, 'Hidden in Words: Angle Bisector AD'),
+
+  // 14. Q10: AH perp BC at H and HB = HC (NO right-angle box drawn!)
+  'math7_0712_q10_perp_leg.svg': wrapSvg(`
+    ${line(270, 62, 130, 250)}
+    ${line(270, 62, 410, 250)}
+    ${line(130, 250, 410, 250)}
+    ${line(270, 62, 270, 250)}
+    ${tickMarks(130, 250, 270, 250, 1)}
+    ${tickMarks(270, 250, 410, 250, 1)}
+    ${dot(270, 62)}${dot(130, 250)}${dot(410, 250)}${dot(270, 250)}
+    ${label(270, 44, 'A')}
+    ${label(114, 255, 'B', { anchor: 'end' })}
+    ${label(426, 255, 'C', { anchor: 'start' })}
+    ${label(270, 270, 'H')}
+    ${label(270, 296, 'Text says: "AH ⊥ BC at H" and HB = HC (90° box unmarked!)', { size: 12, fill: MUTED, weight: 600 })}
+  `, 'Hidden in Words: Perpendicularity (AH ⊥ BC)'),
+
+  // 15. Q15: Exterior angle of MNP at P
+  'math7_0712_q15_exterior_mnp.svg': wrapSvg(`
+    ${line(110, 240, 455, 240)}
+    ${line(110, 240, 215, 82)}
+    ${line(215, 82, 345, 240)}
+    ${angleArc(215, 82, 110, 240, 345, 240, 28)}
+    ${angleArc(110, 240, 345, 240, 215, 82, 30, { double: true })}
+    ${angleArc(345, 240, 455, 240, 215, 82, 32, { stroke: ORANGE, fill: ORANGE_SOFT })}
+    ${dot(215, 82)}${dot(110, 240)}${dot(345, 240)}
+    ${label(215, 64, 'M')}
+    ${label(94, 245, 'N', { anchor: 'end' })}
+    ${label(345, 260, 'P')}
+    ${label(468, 245, 'x', { anchor: 'start', fill: MUTED })}
+    ${label(208, 128, '46°', { size: 13, fill: BLUE })}
+    ${label(158, 224, '79°', { size: 13, fill: BLUE })}
+    ${label(392, 220, '?', { size: 16, fill: ORANGE })}
+    ${label(270, 294, 'Exterior Angle = Sum of the two non-adjacent interior angles', { size: 12, fill: MUTED, weight: 600 })}
+  `, 'Lesson 12: Exterior Angle at Vertex P'),
+
+  // 16. Q17: SSA Trap PQR vs XYZ
+  'math7_0712_q17_ssa_pqr_xyz.svg': wrapSvg(`
+    ${line(55, 240, 230, 240)}${line(55, 240, 125, 92)}${line(125, 92, 230, 240)}
+    ${tickMarks(55, 240, 125, 92, 1)}${tickMarks(125, 92, 230, 240, 2)}
+    ${angleArc(55, 240, 230, 240, 125, 92, 28, { stroke: ROSE, fill: 'rgba(225,29,72,0.14)' })}
+    ${dot(125, 92)}${dot(55, 240)}${dot(230, 240)}
+    ${label(125, 74, 'P')}${label(41, 246, 'Q', { anchor: 'end' })}${label(244, 246, 'R', { anchor: 'start' })}
+
+    ${line(310, 240, 485, 240)}${line(310, 240, 380, 92)}${line(380, 92, 485, 240)}
+    ${tickMarks(310, 240, 380, 92, 1)}${tickMarks(380, 92, 485, 240, 2)}
+    ${angleArc(310, 240, 485, 240, 380, 92, 28, { stroke: ROSE, fill: 'rgba(225,29,72,0.14)' })}
+    ${dot(380, 92)}${dot(310, 240)}${dot(485, 240)}
+    ${label(380, 74, 'X')}${label(296, 246, 'Y', { anchor: 'end' })}${label(499, 246, 'Z', { anchor: 'start' })}
+    ${label(270, 288, 'Given: PQ = XY, PR = XZ, and ∠Q = ∠Y (Check if angle is included!)', { size: 12, fill: MUTED, weight: 600 })}
+  `, 'Watch Out: Check Included Angle Position'),
+
+  // 17. Q18: ASA pair ABC and DEF (angles A=D and B=E marked)
+  'math7_0712_q18_asa_pair.svg': wrapSvg(`
+    ${line(55, 240, 225, 240)}${line(55, 240, 130, 92)}${line(130, 92, 225, 240)}
+    ${angleArc(130, 92, 55, 240, 225, 240, 26)}
+    ${angleArc(55, 240, 225, 240, 130, 92, 28, { double: true })}
+    ${dot(130, 92)}${dot(55, 240)}${dot(225, 240)}
+    ${label(130, 74, 'A')}${label(41, 245, 'B', { anchor: 'end' })}${label(239, 245, 'C', { anchor: 'start' })}
+
+    ${line(315, 240, 485, 240)}${line(315, 240, 390, 92)}${line(390, 92, 485, 240)}
+    ${angleArc(390, 92, 315, 240, 485, 240, 26)}
+    ${angleArc(315, 240, 485, 240, 390, 92, 28, { double: true })}
+    ${dot(390, 92)}${dot(315, 240)}${dot(485, 240)}
+    ${label(390, 74, 'D')}${label(301, 245, 'E', { anchor: 'end' })}${label(499, 245, 'F', { anchor: 'start' })}
+    ${label(270, 288, 'Given ∠A = ∠D and ∠B = ∠E. Which side sits BETWEEN them for ASA?', { size: 12, fill: MUTED, weight: 600 })}
+  `, 'ASA Condition: Find the Included Side'),
+
+  // 18. Q19: Congruent ABC = MNP with measurements
+  'math7_0712_q19_congruent_mnp.svg': wrapSvg(`
+    ${line(55, 238, 225, 238)}${line(55, 238, 120, 94)}${line(120, 94, 225, 238)}
+    ${angleArc(225, 238, 120, 94, 55, 238, 28)}
+    ${dot(120, 94)}${dot(55, 238)}${dot(225, 238)}
+    ${label(120, 76, 'A')}${label(41, 243, 'B', { anchor: 'end' })}${label(239, 243, 'C', { anchor: 'start' })}
+    ${label(68, 158, '5 cm', { size: 13, fill: BLUE })}
+    ${label(140, 258, '7 cm', { size: 13, fill: BLUE })}
+    ${label(184, 222, '42°', { size: 13, fill: BLUE })}
+
+    ${line(315, 238, 485, 238)}${line(315, 238, 380, 94)}${line(380, 94, 485, 238)}
+    ${dot(380, 94)}${dot(315, 238)}${dot(485, 238)}
+    ${label(380, 76, 'M')}${label(301, 243, 'N', { anchor: 'end' })}${label(499, 243, 'P', { anchor: 'start' })}
+    ${label(400, 260, '△ABC = △MNP', { size: 13, fill: MUTED })}
+    ${label(270, 294, 'Match vertices strictly: A ↔ M, B ↔ N, C ↔ P', { size: 12, fill: MUTED, weight: 600 })}
+  `, 'Vertex Order: Corresponding Parts of △ABC = △MNP'),
+
+  // 19. Q25: Isosceles ABC with vertex A = 36°
+  'math7_0712_q25_isosceles_36.svg': wrapSvg(`
+    ${line(270, 62, 165, 255)}${line(270, 62, 375, 255)}${line(165, 255, 375, 255)}
+    ${tickMarks(270, 62, 165, 255, 1)}${tickMarks(270, 62, 375, 255, 1)}
+    ${angleArc(270, 62, 165, 255, 375, 255, 28)}
+    ${angleArc(165, 255, 375, 255, 270, 62, 26, { stroke: ORANGE, fill: ORANGE_SOFT })}
+    ${dot(270, 62)}${dot(165, 255)}${dot(375, 255)}
+    ${label(270, 44, 'A')}${label(149, 258, 'B', { anchor: 'end' })}${label(391, 258, 'C', { anchor: 'start' })}
+    ${label(270, 110, '36°', { size: 14, fill: BLUE })}
+    ${label(205, 238, '?', { size: 15, fill: ORANGE })}
+    ${label(270, 294, 'Isosceles △ABC (AB = AC): Base angles ∠B and ∠C are equal', { size: 12, fill: MUTED, weight: 600 })}
+  `, 'Lesson 16: Calculate Base Angle from Vertex Angle'),
+
+  // 20. Q26: Isosceles with 60° angle and side 7 cm
+  'math7_0712_q26_equilateral_60.svg': wrapSvg(`
+    ${line(270, 72, 165, 252)}${line(270, 72, 375, 252)}${line(165, 252, 375, 252)}
+    ${tickMarks(270, 72, 165, 252, 1)}${tickMarks(270, 72, 375, 252, 1)}
+    ${angleArc(165, 252, 375, 252, 270, 72, 28)}
+    ${dot(270, 72)}${dot(165, 252)}${dot(375, 252)}
+    ${label(270, 54, 'A')}${label(149, 256, 'B', { anchor: 'end' })}${label(391, 256, 'C', { anchor: 'start' })}
+    ${label(206, 236, '60°', { size: 13, fill: BLUE })}
+    ${label(270, 272, '7 cm', { size: 14, fill: INK })}
+    ${label(270, 298, 'An isosceles triangle with a 60° angle is always equilateral!', { size: 12, fill: MUTED, weight: 600 })}
+  `, 'Lesson 16: Special Equilateral Triangle'),
+
+  // 21. Q27: Algebraic angles 2x, 3x, 4x
+  'math7_0712_q27_alg_234x.svg': wrapSvg(`
+    ${line(130, 245, 410, 245)}${line(130, 245, 295, 75)}${line(295, 75, 410, 245)}
+    ${angleArc(295, 75, 130, 245, 410, 245, 28)}
+    ${angleArc(130, 245, 410, 245, 295, 75, 32)}
+    ${angleArc(410, 245, 295, 75, 130, 245, 28)}
+    ${dot(295, 75)}${dot(130, 245)}${dot(410, 245)}
+    ${label(295, 57, 'A')}${label(114, 250, 'B', { anchor: 'end' })}${label(426, 250, 'C', { anchor: 'start' })}
+    ${label(292, 118, '2x', { size: 14, fill: BLUE })}
+    ${label(182, 228, '3x', { size: 14, fill: BLUE })}
+    ${label(372, 228, '4x', { size: 14, fill: BLUE })}
+    ${label(270, 290, 'Set ∠A + ∠B + ∠C = 180° to solve for x', { size: 12, fill: MUTED, weight: 600 })}
+  `, 'Lesson 12: Triangle Angle Sum Equation'),
+
+  // 22. Q29: Shared side QS unmarked, PQ = RQ, angle PQS = RQS
+  'math7_0712_q29_shared_qs.svg': wrapSvg(`
+    ${line(130, 165, 290, 68)}${line(290, 68, 415, 165)}${line(415, 165, 290, 262)}${line(290, 262, 130, 165)}
+    ${line(130, 165, 415, 165)}
+    ${tickMarks(130, 165, 290, 68, 1)}${tickMarks(130, 165, 290, 262, 1)}
+    ${angleArc(130, 165, 415, 165, 290, 68, 32)}
+    ${angleArc(130, 165, 290, 262, 415, 165, 32)}
+    ${dot(130, 165)}${dot(290, 68)}${dot(415, 165)}${dot(290, 262)}
+    ${label(112, 165, 'Q', { anchor: 'end' })}${label(290, 50, 'P')}${label(433, 165, 'S', { anchor: 'start' })}${label(290, 280, 'R')}
+    ${label(270, 302, 'Given: PQ = RQ and ∠PQS = ∠RQS (Look for the unmarked shared side!)', { size: 12, fill: MUTED, weight: 600 })}
+  `, 'Hidden Fact: Unmarked Shared Side QS'),
+
+  // 23. Q30: Segments EF and GH cross at midpoint I (NO ticks or arcs!)
+  'math7_0712_q30_intersect_i.svg': wrapSvg(`
+    ${line(125, 82, 415, 245)}${line(125, 245, 415, 82)}
+    ${line(125, 82, 125, 245)}${line(415, 82, 415, 245)}
+    ${dot(125, 82)}${dot(125, 245)}${dot(270, 163.5)}${dot(415, 82)}${dot(415, 245)}
+    ${label(110, 78, 'E', { anchor: 'end' })}${label(110, 250, 'G', { anchor: 'end' })}
+    ${label(270, 134, 'I')}
+    ${label(430, 78, 'H', { anchor: 'start' })}${label(430, 250, 'F', { anchor: 'start' })}
+    ${label(270, 292, 'Text says: "I is the midpoint of both EF and GH" (No markers drawn!)', { size: 12, fill: MUTED, weight: 600 })}
+  `, 'Double Hidden Clue: Midpoint + Vertical Angles'),
+
+  // 24. Q31 & Q32: Two sides AB=DE and BC=EF marked
+  'math7_0712_q31_two_sides.svg': wrapSvg(`
+    ${line(55, 238, 225, 238)}${line(55, 238, 125, 92)}${line(125, 92, 225, 238)}
+    ${tickMarks(55, 238, 125, 92, 1)}${tickMarks(55, 238, 225, 238, 2)}
+    ${dot(125, 92)}${dot(55, 238)}${dot(225, 238)}
+    ${label(125, 74, 'A')}${label(41, 244, 'B', { anchor: 'end' })}${label(239, 244, 'C', { anchor: 'start' })}
+
+    ${line(315, 238, 485, 238)}${line(315, 238, 385, 92)}${line(385, 92, 485, 238)}
+    ${tickMarks(315, 238, 385, 92, 1)}${tickMarks(315, 238, 485, 238, 2)}
+    ${dot(385, 92)}${dot(315, 238)}${dot(485, 238)}
+    ${label(385, 74, 'D')}${label(301, 244, 'E', { anchor: 'end' })}${label(499, 244, 'F', { anchor: 'start' })}
+    ${label(270, 288, 'Given: AB = DE and BC = EF. Which 3rd fact completes SAS or SSS?', { size: 12, fill: MUTED, weight: 600 })}
+  `, 'Missing Fact: Complete SAS or SSS'),
+
+  // 25. Q33: Parallelogram ABCD with AB || CD and AD || BC, diagonal BD unmarked
+  'math7_0712_q33_parallelogram_bd.svg': wrapSvg(`
+    ${line(165, 82, 415, 82)}${line(125, 238, 375, 238)}
+    ${line(165, 82, 125, 238)}${line(415, 82, 375, 238)}
+    ${line(415, 82, 125, 238)}
+    ${parallelArrow(165, 82, 415, 82, ORANGE)}${parallelArrow(125, 238, 375, 238, ORANGE)}
+    ${parallelArrow(125, 238, 165, 82, BLUE)}${parallelArrow(375, 238, 415, 82, BLUE)}
+    ${dot(165, 82)}${dot(415, 82)}${dot(375, 238)}${dot(125, 238)}
+    ${label(152, 72, 'A', { anchor: 'end' })}${label(429, 72, 'B', { anchor: 'start' })}
+    ${label(389, 246, 'C', { anchor: 'start' })}${label(111, 246, 'D', { anchor: 'end' })}
+    ${label(270, 288, 'Given: AB ∥ CD and AD ∥ BC (Find Z-angles + shared diagonal BD!)', { size: 12, fill: MUTED, weight: 600 })}
+  `, 'Hidden Facts: Two Parallel Pairs & Shared Diagonal BD'),
+
+  // 26. Q36: Right triangle ABC, A=90°, B=37°
+  'math7_0712_q36_right_37.svg': wrapSvg(`
+    ${line(150, 78, 150, 248)}${line(150, 248, 400, 248)}${line(150, 78, 400, 248)}
+    ${rightAngle(150, 248, 150, 78, 400, 248, 15, BLUE)}
+    ${angleArc(150, 78, 150, 248, 400, 248, 32)}
+    ${angleArc(400, 248, 150, 78, 150, 248, 34, { stroke: ORANGE, fill: ORANGE_SOFT })}
+    ${dot(150, 78)}${dot(150, 248)}${dot(400, 248)}
+    ${label(136, 72, 'B', { anchor: 'end' })}${label(134, 254, 'A', { anchor: 'end' })}${label(416, 254, 'C', { anchor: 'start' })}
+    ${label(176, 128, '37°', { size: 13, fill: BLUE })}
+    ${label(346, 230, '?', { size: 15, fill: ORANGE })}
+    ${label(270, 290, 'Right triangle (∠A = 90°): Acute angles sum to 90°', { size: 12, fill: MUTED, weight: 600 })}
+  `, 'Lesson 12: Acute Angles in a Right Triangle'),
+
+  // 27. Q37: Obtuse triangle DEF, D=40°, E=100°
+  'math7_0712_q37_obtuse_100.svg': wrapSvg(`
+    ${line(95, 242, 230, 242)}${line(230, 242, 445, 118)}${line(95, 242, 445, 118)}
+    ${angleArc(95, 242, 230, 242, 445, 118, 34)}
+    ${angleArc(230, 242, 445, 118, 95, 242, 26)}
+    ${dot(95, 242)}${dot(230, 242)}${dot(445, 118)}
+    ${label(80, 246, 'D', { anchor: 'end' })}${label(230, 262, 'E')}${label(459, 112, 'F', { anchor: 'start' })}
+    ${label(148, 226, '40°', { size: 13, fill: BLUE })}
+    ${label(238, 210, '100°', { size: 13, fill: BLUE })}
+    ${label(392, 148, '?', { size: 15, fill: ORANGE })}
+    ${label(270, 294, 'Find ∠F first, then classify by angles and equal sides', { size: 12, fill: MUTED, weight: 600 })}
+  `, 'Lesson 12 & 16: Classify Triangle DEF'),
+
+  // 28. Q38: Right triangle with 45° angle
+  'math7_0712_q38_right_45.svg': wrapSvg(`
+    ${line(180, 78, 180, 248)}${line(180, 248, 350, 248)}${line(180, 78, 350, 248)}
+    ${rightAngle(180, 248, 180, 78, 350, 248, 15, BLUE)}
+    ${angleArc(350, 248, 180, 78, 180, 248, 32)}
+    ${dot(180, 78)}${dot(180, 248)}${dot(350, 248)}
+    ${label(166, 72, 'C', { anchor: 'end' })}${label(164, 254, 'A', { anchor: 'end' })}${label(366, 254, 'B', { anchor: 'start' })}
+    ${label(304, 228, '45°', { size: 13, fill: BLUE })}
+    ${label(270, 290, 'Find the other acute angle — what hidden side equality follows?', { size: 12, fill: MUTED, weight: 600 })}
+  `, 'Lesson 16: Right Triangle with a 45° Angle'),
+
+  // 29. Q39: Isosceles PQR (PQ = PR), base angle Q = 67°
+  'math7_0712_q39_isosceles_67.svg': wrapSvg(`
+    ${line(270, 62, 165, 252)}${line(270, 62, 375, 252)}${line(165, 252, 375, 252)}
+    ${tickMarks(270, 62, 165, 252, 1)}${tickMarks(270, 62, 375, 252, 1)}
+    ${angleArc(165, 252, 375, 252, 270, 62, 26)}
+    ${angleArc(270, 62, 165, 252, 375, 252, 28, { stroke: ORANGE, fill: ORANGE_SOFT })}
+    ${dot(270, 62)}${dot(165, 252)}${dot(375, 252)}
+    ${label(270, 44, 'P')}${label(149, 256, 'Q', { anchor: 'end' })}${label(391, 256, 'R', { anchor: 'start' })}
+    ${label(208, 236, '67°', { size: 13, fill: BLUE })}
+    ${label(270, 110, '?', { size: 15, fill: ORANGE })}
+    ${label(270, 294, 'Isosceles △PQR (PQ = PR): Find vertex angle ∠P', { size: 12, fill: MUTED, weight: 600 })}
+  `, 'Lesson 16: Calculate Vertex Angle from Base Angle'),
+
+  // 30. Q40: Algebraic angles x, x+15°, x+15°
+  'math7_0712_q40_alg_x15.svg': wrapSvg(`
+    ${line(270, 65, 145, 248)}${line(270, 65, 395, 248)}${line(145, 248, 395, 248)}
+    ${angleArc(270, 65, 145, 248, 395, 248, 28)}
+    ${angleArc(145, 248, 395, 248, 270, 65, 26)}
+    ${angleArc(395, 248, 270, 65, 145, 248, 26)}
+    ${dot(270, 65)}${dot(145, 248)}${dot(395, 248)}
+    ${label(270, 47, 'A')}${label(129, 252, 'B', { anchor: 'end' })}${label(411, 252, 'C', { anchor: 'start' })}
+    ${label(270, 112, 'x', { size: 14, fill: BLUE })}
+    ${label(198, 232, 'x+15°', { size: 12, fill: BLUE })}
+    ${label(342, 232, 'x+15°', { size: 12, fill: BLUE })}
+    ${label(270, 292, 'Sum of interior angles = 180°', { size: 12, fill: MUTED, weight: 600 })}
+  `, 'Lesson 12: Solve for x Using Angle Sum'),
+
+  // 31. Q41: Two right triangles ABC and DEF (HA)
+  'math7_0712_q41_right_ha.svg': wrapSvg(`
+    ${line(65, 92, 65, 242)}${line(65, 242, 225, 242)}${line(65, 92, 225, 242)}
+    ${rightAngle(65, 242, 65, 92, 225, 242, 14, BLUE)}
+    ${tickMarks(65, 92, 225, 242, 1)}
+    ${angleArc(65, 92, 65, 242, 225, 242, 28)}
+    ${dot(65, 92)}${dot(65, 242)}${dot(225, 242)}
+    ${label(51, 86, 'B', { anchor: 'end' })}${label(51, 246, 'A', { anchor: 'end' })}${label(239, 246, 'C', { anchor: 'start' })}
+
+    ${line(315, 92, 315, 242)}${line(315, 242, 475, 242)}${line(315, 92, 475, 242)}
+    ${rightAngle(315, 242, 315, 92, 475, 242, 14, BLUE)}
+    ${tickMarks(315, 92, 475, 242, 1)}
+    ${angleArc(315, 92, 315, 242, 475, 242, 28)}
+    ${dot(315, 92)}${dot(315, 242)}${dot(475, 242)}
+    ${label(301, 86, 'E', { anchor: 'end' })}${label(301, 246, 'D', { anchor: 'end' })}${label(489, 246, 'F', { anchor: 'start' })}
+    ${label(270, 288, 'Given: ∠A = ∠D = 90°, hypotenuse BC = EF, and acute ∠B = ∠E', { size: 12, fill: MUTED, weight: 600 })}
+  `, 'Lesson 15: Right Triangle Congruence'),
+
+  // 32. Q44: Point K equidistant from A and B (KA = KB = 6 cm)
+  'math7_0712_q44_equidistant_k.svg': wrapSvg(`
+    ${line(130, 232, 410, 232)}
+    ${line(270, 88, 130, 232)}${line(270, 88, 410, 232)}
+    ${tickMarks(270, 88, 130, 232, 1)}${tickMarks(270, 88, 410, 232, 1)}
+    ${dot(270, 88)}${dot(130, 232)}${dot(410, 232)}
+    ${label(270, 70, 'K')}
+    ${label(114, 238, 'A', { anchor: 'end' })}${label(426, 238, 'B', { anchor: 'start' })}
+    ${label(182, 148, '6 cm', { size: 13, fill: BLUE })}
+    ${label(358, 148, '6 cm', { size: 13, fill: BLUE })}
+    ${label(270, 284, 'Given: KA = KB = 6 cm. What hidden line must pass through K?', { size: 12, fill: MUTED, weight: 600 })}
+  `, 'Lesson 16: Converse of Perpendicular Bisector'),
+
+  // 33. Q46: Invalid AAA vs SSA reminder
+  'math7_0712_q46_aaa_ssa.svg': wrapSvg(`
+    <rect x="22" y="44" width="238" height="226" rx="10" fill="#FAF9F6" stroke="#FECDD3" stroke-width="1.5"/>
+    ${label(141, 62, 'INVALID: AAA (Same Angles)', { size: 13, fill: ROSE, weight: 700 })}
+    ${line(52, 222, 135, 222)}${line(52, 222, 85, 145)}${line(85, 145, 135, 222)}
+    ${line(148, 222, 244, 222)}${line(148, 222, 186, 108)}${line(186, 108, 244, 222)}
+    ${label(141, 250, 'Same shape, DIFFERENT sizes!', { size: 11, fill: ROSE, weight: 600 })}
+
+    <rect x="280" y="44" width="238" height="226" rx="10" fill="#FAF9F6" stroke="#FECDD3" stroke-width="1.5"/>
+    ${label(399, 62, 'INVALID: SSA (Not Included)', { size: 13, fill: ROSE, weight: 700 })}
+    ${line(315, 222, 480, 222)}${line(315, 222, 375, 108)}${line(375, 108, 480, 222)}
+    ${tickMarks(315, 222, 375, 108, 1)}${tickMarks(375, 108, 480, 222, 2)}
+    ${angleArc(315, 222, 480, 222, 375, 108, 26, { stroke: ROSE, fill: 'rgba(225,29,72,0.14)' })}
+    ${label(399, 250, 'Angle is NOT between the 2 sides!', { size: 11, fill: ROSE, weight: 600 })}
+    ${label(270, 294, 'Only SSS, SAS, ASA (and LL, LA, HA, HL) prove congruence!', { size: 12, fill: MUTED, weight: 600 })}
+  `, 'Congruence Rules: Spot the Two Invalid Tests'),
+
+  // 34. Q47: ABC and DEF with 40°, 75°, 65°, 5 cm
+  'math7_0712_q47_asa_40_75.svg': wrapSvg(`
+    ${line(55, 240, 225, 240)}${line(55, 240, 125, 94)}${line(125, 94, 225, 240)}
+    ${angleArc(125, 94, 55, 240, 225, 240, 26)}
+    ${angleArc(55, 240, 225, 240, 125, 94, 28, { double: true })}
+    ${dot(125, 94)}${dot(55, 240)}${dot(225, 240)}
+    ${label(125, 76, 'A')}${label(41, 245, 'B', { anchor: 'end' })}${label(239, 245, 'C', { anchor: 'start' })}
+    ${label(125, 134, '40°', { size: 13, fill: BLUE })}
+    ${label(98, 222, '75°', { size: 13, fill: BLUE })}
+    ${label(72, 158, '5 cm', { size: 13, fill: INK })}
+
+    ${line(315, 240, 485, 240)}${line(315, 240, 385, 94)}${line(385, 94, 485, 240)}
+    ${angleArc(385, 94, 315, 240, 485, 240, 26)}
+    ${angleArc(485, 240, 385, 94, 315, 240, 28, { stroke: EMERALD, fill: 'rgba(5,150,105,0.12)' })}
+    ${dot(385, 94)}${dot(315, 240)}${dot(485, 240)}
+    ${label(385, 76, 'D')}${label(301, 245, 'E', { anchor: 'end' })}${label(499, 245, 'F', { anchor: 'start' })}
+    ${label(385, 134, '40°', { size: 13, fill: BLUE })}
+    ${label(355, 222, '?', { size: 15, fill: ORANGE })}
+    ${label(440, 222, '65°', { size: 13, fill: EMERALD })}
+    ${label(332, 158, '5 cm', { size: 13, fill: INK })}
+    ${label(270, 290, 'Uncover the hidden angle ∠E using 180° sum, then check ASA!', { size: 12, fill: MUTED, weight: 600 })}
+  `, 'Lesson 12 + ASA: Find Hidden ∠E First')
 };
 
 let count = 0;
