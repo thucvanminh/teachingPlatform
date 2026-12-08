@@ -1,39 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 280" width="100%" height="auto">
   <defs>
-    <linearGradient id="pbg_q16" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FDF4FF"/>
+    <linearGradient id="ebg_q16" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF1F2"/>
       <stop offset="100%" stop-color="#EFF6FF"/>
     </linearGradient>
   </defs>
-  <rect width="540" height="280" rx="24" fill="url(#pbg_q16)" stroke="#A855F7" stroke-width="3.5"/>
+  <rect width="540" height="280" rx="24" fill="url(#ebg_q16)" stroke="#F472B6" stroke-width="3.5"/>
   <path d="M36 27 L38.52 33.48 L45 36 L38.52 38.52 L36 45 L33.48 38.52 L27 36 L33.48 33.48 Z" fill="#FACC15" opacity="0.92"/>
   <path d="M504 31 L506.52 37.48 L513 40 L506.52 42.52 L504 49 L501.48 42.52 L495 40 L501.48 37.48 Z" fill="#FACC15" opacity="0.92"/>
 
-  <rect x="65" y="14" width="410" height="32" rx="16" fill="#7C3AED"/>
-  <text x="270" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">Floor 16: Group Matching x!</text>
+  <rect x="65" y="14" width="410" height="32" rx="16" fill="#EC4899"/>
+  <text x="270" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">Quest #16: 5 Bags of 30 Gems</text>
 
-  <!-- Crystal Tower on left -->
-  <rect x="24" y="62" width="142" height="156" rx="18" fill="#FFFFFF" stroke="#E9D5FF" stroke-width="2.5"/>
+  <!-- Candy Jar on left -->
+  <rect x="24" y="62" width="136" height="156" rx="18" fill="#FFFFFF" stroke="#FBCFE8" stroke-width="2.5"/>
   
-  <g transform="translate(95, 148) scale(1)">
-    <ellipse cx="0" cy="48" rx="44" ry="12" fill="#E9D5FF" opacity="0.65"/>
-    <!-- Tower Base -->
-    <rect x="-32" y="-4" width="64" height="50" rx="8" fill="#F3E8FF" stroke="#9333EA" stroke-width="2.4"/>
-    <!-- Tower Roof -->
-    <polygon points="0,-54 -38,-4 38,-4" fill="#EC4899" stroke="#BE185D" stroke-width="2.4" stroke-linejoin="round"/>
-    <circle cx="0" cy="-58" r="6" fill="#FACC15" stroke="#B45309" stroke-width="1.6"/>
-    <!-- Glowing Window -->
-    <path d="M-16 42 L-16 14 A16 16 0 0 1 16 14 L16 42 Z" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
-    <text x="0" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#B45309">PRO</text>
+  <g transform="translate(92, 146)">
+    <rect x="-28" y="-22" width="56" height="58" rx="14" fill="#FCE7F3" stroke="#EC4899" stroke-width="2.6"/>
+    <rect x="-22" y="-32" width="44" height="12" rx="5" fill="#FACC15" stroke="#B45309" stroke-width="2"/>
+    <circle cx="-10" cy="18" r="7" fill="#FB7185"/>
+    <circle cx="8" cy="20" r="7" fill="#38BDF8"/>
+    <circle cx="0" cy="6" r="7" fill="#A855F7"/>
+    <text x="0" y="-4" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#9D174D">÷</text>
   </g>
 
 
   <!-- Equation Card on right -->
-  <rect x="180" y="62" width="336" height="156" rx="18" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
-  <rect x="198" y="96" width="300" height="72" rx="14" fill="#FDF2F8" stroke="#EC4899" stroke-width="2.4"/>
-  <text x="348" y="139" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="bold" fill="#9D174D">x × 3 + x × 2 = 625</text>
-  <text x="348" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#64748B">Exact division only — no remainders!</text>
+  <rect x="174" y="62" width="342" height="156" rx="18" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
+  <rect x="194" y="94" width="302" height="74" rx="14" fill="#FDF2F8" stroke="#EC4899" stroke-width="2.4"/>
+  <text x="345" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#9D174D">x ÷ 5 = 30</text>
+  <text x="345" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#64748B">Plug your x back in to check!</text>
 
   <rect x="24" y="228" width="492" height="36" rx="14" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
-  <text x="270" y="251" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#B45309">3 boxes + 2 boxes = 5 boxes of x!</text>
+  <text x="270" y="251" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#B45309">x is the BIG total ➔ 30 × 5!</text>
 </svg>

@@ -1,160 +1,160 @@
 window.PRINCESS_LESSON = {
   i18n: {
-    questionWord: 'Floor',
-    correctPrefix: '🎉 FLOOR CLEARED, PRINCESS AN!',
-    wrongMsg: 'Oops! Try peeling one layer at a time and check your arithmetic! 🏰💖',
-    nextBtn: '➡️ Climb Next Floor',
-    finishBtn: '👑 Claim Crystal Tower Crown!',
-    playAgainBtn: '🔄 Climb Again'
+    questionWord: 'Quest',
+    correctPrefix: '🎉 GREAT JOB, PRINCESS AN!',
+    wrongMsg: 'Almost! Think of the Candy Jar or Equal Bags story and try again! 🍬💖',
+    nextBtn: '➡️ Next Quest',
+    finishBtn: '👑 Claim Candy Star Crown!',
+    playAgainBtn: '🔄 Play Again'
   },
   meta: {
-    title: '🏰 Crystal Tower: Find-x Level Up! (Exact Division Edition)',
-    dateBadge: '💎 Royal Crystal Tower • 08/12/2026',
-    subtitleHtml: 'Level-Up Challenge for <strong>an_lake</strong> • Master <strong>2-Step, Parentheses &amp; Grouped-x Equations</strong> (Zero Remainders!)',
-    storyTabLabel: '📖 1. 4 Pro Strategies',
-    simTabLabel: '🪄 2. Layer-Peeling Wand',
-    quizTabLabel: '👑 3. 20 Tower Floors',
+    title: '🍬 Princess An\'s Easy Guide to Finding x (+ , - , × , ÷)',
+    dateBadge: '✨ Candy Jar Math • 08/12/2026',
+    subtitleHtml: 'Super Easy &amp; Clear Guide for <strong>an_lake</strong> • Understand <strong>x</strong> with Candy Jars &amp; Equal Bags!',
+    storyTabLabel: '📖 1. Easy Picture Guide',
+    simTabLabel: '🪄 2. Step-by-Step Wand',
+    quizTabLabel: '👑 3. 20 Fun Quests',
     parentsTabLabel: '💌 4. Parents\' Guide',
     footerHtml: '👑 Princess Math Academy • <strong>An Lake</strong> • 08/12/2026'
   },
   story: {
-    emoji: '👸🏰💎✨',
+    emoji: '👸🍬✨💎',
     html: `
-      <p>Welcome to the <strong>20-Floor Crystal Tower</strong>, Princess <strong>An Lake</strong>! 🏰</p>
-      <p style="margin-top:8px;">You already mastered basic Find-<strong>x</strong> equations! Today we <strong>level up</strong> to multi-step locks, hidden divisors, parentheses, and grouped-<strong>x</strong> boxes — and every single division is <strong>100% exact (no remainders!)</strong>.</p>
+      <p>Hello Princess <strong>An Lake</strong>! Finding <strong>x</strong> is super easy when you picture a <strong>Mystery Candy Jar (x)</strong>! 🍬</p>
+      <p style="margin-top:8px;">You never have to guess — just ask one simple question: <strong>"Is x the BIG total, or is x one of the SMALLER pieces?"</strong> Then plug your answer back in to check!</p>
     `,
     imgSrc: '/images/lop1/find_x_pro_0812/lecture_find_x_pro_0812.svg',
-    imgAlt: '4 Pro Strategies to Solve Harder Find-x Equations',
-    stepsTitle: '🗝️ The 4 Pro Strategies for Climbing the Crystal Tower',
+    imgAlt: 'Easy Picture Guide: How to Find x (+, -, ×, ÷)',
+    stepsTitle: '🍬 4 Super-Easy Rules Anyone Can Remember',
     steps: [
       {
-        badge: 'Strategy 1: Simplify Right',
-        color: '#3B82F6',
-        html: 'Whenever the right side has a calculation (like <code>145 + 215</code> or <code>420 ÷ 3</code>), <strong>compute it first</strong> to turn the problem into a simple 1-step lock!'
-      },
-      {
-        badge: 'Strategy 2: Peel Outer Layer',
+        badge: 'Rule 1: Addition (+)',
         color: '#EC4899',
-        html: 'In <code>800 - x × 5 = 275</code>, treat <code>(x × 5)</code> as ONE mystery box! Peel the subtraction first: <code>x × 5 = 800 - 275 = 525</code>, then divide by 5.'
+        html: 'In <strong>x + 15 = 40</strong>, 40 is the total! Take away 15 to see what was in the jar: <strong>x = 40 &minus; 15 = 25</strong>.'
       },
       {
-        badge: 'Strategy 3: Parentheses Box',
+        badge: 'Rule 2: Subtraction (-)',
         color: '#F59E0B',
-        html: 'In <code>840 ÷ (x - 14) = 7</code>, treat <code>(x - 14)</code> as the Divisor! So <code>x - 14 = 840 ÷ 7 = 120</code>, then <code>x = 120 + 14 = 134</code>.'
+        html: 'In <strong>x &minus; 12 = 30</strong>, x is the BIG start &rarr; put 12 back: <strong>x = 30 + 12 = 42</strong>. In <strong>50 &minus; x = 18</strong>, 50 is the BIG start &rarr; <strong>x = 50 &minus; 18 = 32</strong>!'
       },
       {
-        badge: 'Strategy 4: Group x Boxes!',
-        color: '#8B5CF6',
-        html: 'See <code>x × 3 + x × 2 = 625</code>? Think: <strong>3 boxes of x + 2 boxes of x = 5 boxes of x</strong>! So <code>x × 5 = 625</code> &rarr; <code>x = 125</code>!'
+        badge: 'Rule 3: Multiplication (×)',
+        color: '#3B82F6',
+        html: 'In <strong>x &times; 4 = 36</strong>, 4 equal bags hold 36 stars! Share 36 into 4 bags: <strong>x = 36 &divide; 4 = 9</strong>.'
+      },
+      {
+        badge: 'Rule 4: Division (÷)',
+        color: '#10B981',
+        html: 'In <strong>x &divide; 5 = 12</strong>, x is the BIG total &rarr; put 5 bags together: <strong>x = 12 &times; 5 = 60</strong>. In <strong>48 &divide; x = 6</strong>, 48 is the BIG total &rarr; <strong>x = 48 &divide; 6 = 8</strong>!'
       }
     ],
-    examplesTitle: '✨ 4 Worked Boss Examples (Always Check Your Answer!)',
+    examplesTitle: '✨ 4 Friendly Examples (Always Plug Back In to Check!)',
     examples: [
       {
-        title: '🔹 Level 1: Simplify Right (x ÷ 5 = 420 ÷ 3)',
-        titleColor: '#1D4ED8',
-        html: 'Step 1: 420 &divide; 3 = 140. Step 2: x &divide; 5 = 140 &rarr; x = 140 &times; 5 = 700. <strong>Check:</strong> 700 &divide; 5 = 140 &check;',
-        formula: 'x ÷ 5 = 140 ➔ x = 700'
-      },
-      {
-        title: '💖 Level 2: Subtraction Trap (640 - x ÷ 4 = 515)',
+        title: '🍬 Example 1: x + 15 = 40',
         titleColor: '#BE185D',
-        html: 'Step 1: x &divide; 4 = 640 &minus; 515 = 125. Step 2: x = 125 &times; 4 = 500. <strong>Check:</strong> 640 &minus; 125 = 515 &check;',
-        formula: 'x ÷ 4 = 125 ➔ x = 500'
+        html: 'Take away 15 from 40 &rarr; x = 25. <strong>Check:</strong> 25 + 15 = 40 &check;',
+        formula: 'x = 40 - 15 = 25'
       },
       {
-        title: '⭐ Level 3: Parentheses Divisor (960 ÷ (x + 28) = 8)',
-        titleColor: '#B45309',
-        html: 'Step 1: x + 28 = 960 &divide; 8 = 120. Step 2: x = 120 &minus; 28 = 92. <strong>Check:</strong> 960 &divide; 120 = 8 &check;',
-        formula: 'x + 28 = 120 ➔ x = 92'
-      },
-      {
-        title: '👑 Level 4: Grouped x (x × 7 - x × 3 = 432)',
+        title: '🍭 Example 2: 50 - x = 18',
         titleColor: '#6B21A8',
-        html: 'Step 1: 7 boxes &minus; 3 boxes = 4 boxes &rarr; x &times; 4 = 432. Step 2: x = 432 &divide; 4 = 108 &check;',
-        formula: 'x × 4 = 432 ➔ x = 108'
+        html: '50 is the BIG start! Subtract 18 from 50 &rarr; x = 32. <strong>Check:</strong> 50 - 32 = 18 &check;',
+        formula: 'x = 50 - 18 = 32'
+      },
+      {
+        title: '⭐ Example 3: x × 4 = 36',
+        titleColor: '#1D4ED8',
+        html: 'Share 36 stars into 4 equal bags &rarr; x = 9. <strong>Check:</strong> 9 &times; 4 = 36 &check;',
+        formula: 'x = 36 ÷ 4 = 9'
+      },
+      {
+        title: '💎 Example 4: x ÷ 5 = 12',
+        titleColor: '#047857',
+        html: 'Put 5 bags of 12 stars together &rarr; x = 60. <strong>Check:</strong> 60 &divide; 5 = 12 &check;',
+        formula: 'x = 12 × 5 = 60'
       }
     ]
   },
   sim: {
-    title: '🪄 Layer-Peeling Wand: Solve Multi-Step Locks',
-    subtitle: 'Pick a Crystal Tower lock and click "Next Step" to peel each layer one by one!',
+    title: '🪄 Magic Wand: Watch How Easy Finding x Is!',
+    subtitle: 'Pick any equation below and click "Next Step" to see the Candy Jar / Equal Bags story!',
     cases: [
       {
-        label: '💖 800 - x × 5 = 275',
-        dividend: '800 - x × 5 = 275',
-        divisor: 'Level 2',
+        label: '🍬 x + 15 = 40',
+        dividend: 'x + 15 = 40',
+        divisor: 'Add (+)',
         steps: [
-          { rows: [], q: '?', msg: 'Treat <strong>(x × 5)</strong> as one box being subtracted from 800!' },
-          { rows: ['x × 5 = 800 - 275', 'x × 5 = 525'], q: 'Step 1', msg: 'Step 1: <strong>x × 5 = 800 - 275 = 525</strong>.' },
-          { rows: ['x = 525 ÷ 5', 'x = 105'], q: '105', msg: 'Step 2: <strong>x = 525 ÷ 5 = 105</strong>! Check: 800 - 105 × 5 = 275 ✓' }
+          { rows: [], q: '?', msg: 'You had <strong>x</strong> candies, got <strong>15</strong> more, and now have <strong>40</strong>!' },
+          { rows: ['x = 40 - 15'], q: 'Step 1', msg: 'Take away the 15 new candies: <strong>x = 40 - 15</strong>.' },
+          { rows: ['x = 40 - 15', 'x = 25'], q: '25', msg: '<strong>x = 25</strong>! Check: 25 + 15 = 40 ✓ Super easy!' }
         ]
       },
       {
-        label: '⭐ 840 ÷ (x - 14) = 7',
-        dividend: '840 ÷ (x - 14) = 7',
-        divisor: 'Level 3',
+        label: '🍭 x - 12 = 30',
+        dividend: 'x - 12 = 30',
+        divisor: 'Sub (-)',
         steps: [
-          { rows: [], q: '?', msg: 'Treat <strong>(x - 14)</strong> as the Divisor! Use Divisor = Dividend ÷ Quotient.' },
-          { rows: ['x - 14 = 840 ÷ 7', 'x - 14 = 120'], q: 'Step 1', msg: 'Step 1: <strong>x - 14 = 840 ÷ 7 = 120</strong>.' },
-          { rows: ['x = 120 + 14', 'x = 134'], q: '134', msg: 'Step 2: <strong>x = 120 + 14 = 134</strong>! Check: 840 ÷ (134 - 14) = 7 ✓' }
+          { rows: [], q: '?', msg: 'You started with <strong>x</strong> candies, ate <strong>12</strong>, and have <strong>30</strong> left!' },
+          { rows: ['x = 30 + 12'], q: 'Step 1', msg: 'Put the 12 candies back to find the BIG start: <strong>x = 30 + 12</strong>.' },
+          { rows: ['x = 30 + 12', 'x = 42'], q: '42', msg: '<strong>x = 42</strong>! Check: 42 - 12 = 30 ✓ Awesome!' }
         ]
       },
       {
-        label: '💎 x × 3 + x × 2 = 625',
-        dividend: 'x × 3 + x × 2 = 625',
-        divisor: 'Pro',
+        label: '⭐ x × 4 = 36',
+        dividend: 'x × 4 = 36',
+        divisor: 'Mul (×)',
         steps: [
-          { rows: [], q: '?', msg: 'Group matching <strong>x</strong> boxes: 3 boxes + 2 boxes = 5 boxes!' },
-          { rows: ['x × (3 + 2) = 625', 'x × 5 = 625'], q: 'Step 1', msg: 'Step 1: <strong>x × 5 = 625</strong>.' },
-          { rows: ['x = 625 ÷ 5', 'x = 125'], q: '125', msg: 'Step 2: <strong>x = 625 ÷ 5 = 125</strong>! Check: 375 + 250 = 625 ✓' }
+          { rows: [], q: '?', msg: '<strong>4</strong> equal bags hold <strong>36</strong> stars in total. How many in 1 bag?' },
+          { rows: ['x = 36 ÷ 4'], q: 'Step 1', msg: 'Share 36 equally into 4 bags: <strong>x = 36 ÷ 4</strong>.' },
+          { rows: ['x = 36 ÷ 4', 'x = 9'], q: '9', msg: '<strong>x = 9</strong>! Check: 9 × 4 = 36 ✓ Brilliant!' }
         ]
       },
       {
-        label: '👑 (x × 4 + 80) ÷ 5 = 120',
-        dividend: '(x × 4 + 80) ÷ 5 = 120',
-        divisor: 'Boss',
+        label: '💎 x ÷ 5 = 12',
+        dividend: 'x ÷ 5 = 12',
+        divisor: 'Div (÷)',
         steps: [
-          { rows: [], q: '?', msg: '3-Step Boss! Peel the outermost <strong>÷ 5</strong> first!' },
-          { rows: ['x × 4 + 80 = 120 × 5', 'x × 4 + 80 = 600'], q: 'Step 1', msg: 'Step 1: <strong>x × 4 + 80 = 600</strong>.' },
-          { rows: ['x × 4 = 600 - 80 = 520', 'x = 520 ÷ 4 = 130'], q: '130', msg: 'Step 2 & 3: <strong>x × 4 = 520 ➔ x = 130</strong>! Grand Crown unlocked! ✓' }
+          { rows: [], q: '?', msg: 'You shared <strong>x</strong> stars into <strong>5</strong> bags, and each bag got <strong>12</strong>!' },
+          { rows: ['x = 12 × 5'], q: 'Step 1', msg: 'Put all 5 bags of 12 back together: <strong>x = 12 × 5</strong>.' },
+          { rows: ['x = 12 × 5', 'x = 60'], q: '60', msg: '<strong>x = 60</strong>! Check: 60 ÷ 5 = 12 ✓ Yay!' }
         ]
       }
     ]
   },
   quiz: {
-    title: '👑 20-Floor Crystal Tower',
-    winTitle: 'CONGRATULATIONS GRAND MASTER AN LAKE!',
-    winSummaryHtml: 'You climbed all <strong>20/20 floors</strong> of the Crystal Tower and mastered advanced Find-x equations! 🏰💎👑',
+    title: '👑 20 Easy & Fun Find-x Quests',
+    winTitle: 'CONGRATULATIONS PRINCESS AN LAKE!',
+    winSummaryHtml: 'You solved all <strong>20/20 Find-x Quests</strong> like a true Math Princess! 🍬✨👑',
     questions: [
-      { prompt: '🔹 <strong>Floor 1:</strong> Find <strong>x</strong> in: <strong>x &times; 6 = 145 + 215</strong>', img: '/images/lop1/find_x_pro_0812/q01.svg', options: [{ id: 'A', text: '50' }, { id: 'B', text: '60' }, { id: 'C', text: '70' }, { id: 'D', text: '65' }], correct: 'B', explain: 'Step 1: 145 + 215 = 360. Step 2: x = 360 ÷ 6 = 60!' },
-      { prompt: '🔹 <strong>Floor 2:</strong> Find <strong>x</strong> in: <strong>x &divide; 5 = 420 &divide; 3</strong>', img: '/images/lop1/find_x_pro_0812/q02.svg', options: [{ id: 'A', text: '600' }, { id: 'B', text: '650' }, { id: 'C', text: '750' }, { id: 'D', text: '700' }], correct: 'D', explain: 'Step 1: 420 ÷ 3 = 140. Step 2: x = 140 × 5 = 700!' },
-      { prompt: '🔹 <strong>Floor 3:</strong> Find <strong>x</strong> in: <strong>960 &divide; x = 32 &minus; 24</strong>', img: '/images/lop1/find_x_pro_0812/q03.svg', options: [{ id: 'A', text: '120' }, { id: 'B', text: '110' }, { id: 'C', text: '130' }, { id: 'D', text: '12' }], correct: 'A', explain: 'Step 1: 32 - 24 = 8. Step 2: x = 960 ÷ 8 = 120!' },
-      { prompt: '🔹 <strong>Floor 4:</strong> Find <strong>x</strong> in: <strong>4 &times; x = 156 &times; 2</strong>', img: '/images/lop1/find_x_pro_0812/q04.svg', options: [{ id: 'A', text: '74' }, { id: 'B', text: '82' }, { id: 'C', text: '78' }, { id: 'D', text: '76' }], correct: 'C', explain: 'Step 1: 156 × 2 = 312. Step 2: x = 312 ÷ 4 = 78!' },
-      { prompt: '💖 <strong>Floor 5:</strong> Find <strong>x</strong> in: <strong>x &times; 4 + 135 = 555</strong>', img: '/images/lop1/find_x_pro_0812/q05.svg', options: [{ id: 'A', text: '15' }, { id: 'B', text: '105' }, { id: 'C', text: '115' }, { id: 'D', text: '104' }], correct: 'B', explain: 'Step 1: x × 4 = 555 - 135 = 420. Step 2: x = 420 ÷ 4 = 105!' },
-      { prompt: '💖 <strong>Floor 6:</strong> Find <strong>x</strong> in: <strong>x &divide; 3 &minus; 45 = 115</strong>', img: '/images/lop1/find_x_pro_0812/q06.svg', options: [{ id: 'A', text: '480' }, { id: 'B', text: '210' }, { id: 'C', text: '450' }, { id: 'D', text: '460' }], correct: 'A', explain: 'Step 1: x ÷ 3 = 115 + 45 = 160. Step 2: x = 160 × 3 = 480!' },
-      { prompt: '⚠️ <strong>Floor 7:</strong> Subtraction Trap! Find <strong>x</strong> in: <strong>800 &minus; x &times; 5 = 275</strong>', img: '/images/lop1/find_x_pro_0812/q07.svg', options: [{ id: 'A', text: '115' }, { id: 'B', text: '95' }, { id: 'C', text: '100' }, { id: 'D', text: '105' }], correct: 'D', explain: 'Step 1: x × 5 = 800 - 275 = 525. Step 2: x = 525 ÷ 5 = 105!' },
-      { prompt: '⚠️ <strong>Floor 8:</strong> Find <strong>x</strong> in: <strong>640 &minus; x &divide; 4 = 515</strong>', img: '/images/lop1/find_x_pro_0812/q08.svg', options: [{ id: 'A', text: '480' }, { id: 'B', text: '520' }, { id: 'C', text: '500' }, { id: 'D', text: '125' }], correct: 'C', explain: 'Step 1: x ÷ 4 = 640 - 515 = 125. Step 2: x = 125 × 4 = 500!' },
-      { prompt: '💖 <strong>Floor 9:</strong> Find <strong>x</strong> in: <strong>325 + 630 &divide; x = 430</strong>', img: '/images/lop1/find_x_pro_0812/q09.svg', options: [{ id: 'A', text: '6' }, { id: 'B', text: '5' }, { id: 'C', text: '7' }, { id: 'D', text: '8' }], correct: 'A', explain: 'Step 1: 630 ÷ x = 430 - 325 = 105. Step 2: x = 630 ÷ 105 = 6!' },
-      { prompt: '⚠️ <strong>Floor 10:</strong> Find <strong>x</strong> in: <strong>900 &minus; 720 &divide; x = 810</strong>', img: '/images/lop1/find_x_pro_0812/q10.svg', options: [{ id: 'A', text: '6' }, { id: 'B', text: '9' }, { id: 'C', text: '7' }, { id: 'D', text: '8' }], correct: 'D', explain: 'Step 1: 720 ÷ x = 900 - 810 = 90. Step 2: x = 720 ÷ 90 = 8!' },
-      { prompt: '⭐ <strong>Floor 11:</strong> Find <strong>x</strong> in: <strong>(x + 145) &times; 3 = 975</strong>', img: '/images/lop1/find_x_pro_0812/q11.svg', options: [{ id: 'A', text: '170' }, { id: 'B', text: '180' }, { id: 'C', text: '190' }, { id: 'D', text: '325' }], correct: 'B', explain: 'Step 1: x + 145 = 975 ÷ 3 = 325. Step 2: x = 325 - 145 = 180!' },
-      { prompt: '⭐ <strong>Floor 12:</strong> Find <strong>x</strong> in: <strong>(x &minus; 86) &divide; 4 = 125</strong>', img: '/images/lop1/find_x_pro_0812/q12.svg', options: [{ id: 'A', text: '414' }, { id: 'B', text: '500' }, { id: 'C', text: '586' }, { id: 'D', text: '576' }], correct: 'C', explain: 'Step 1: x - 86 = 125 × 4 = 500. Step 2: x = 500 + 86 = 586!' },
-      { prompt: '⭐ <strong>Floor 13:</strong> Find <strong>x</strong> in: <strong>(750 &minus; x) &times; 2 = 640</strong>', img: '/images/lop1/find_x_pro_0812/q13.svg', options: [{ id: 'A', text: '430' }, { id: 'B', text: '320' }, { id: 'C', text: '420' }, { id: 'D', text: '440' }], correct: 'A', explain: 'Step 1: 750 - x = 640 ÷ 2 = 320. Step 2: x = 750 - 320 = 430!' },
-      { prompt: '⭐ <strong>Floor 14:</strong> Brackets as Divisor! Find <strong>x</strong> in: <strong>840 &divide; (x &minus; 14) = 7</strong>', img: '/images/lop1/find_x_pro_0812/q14.svg', options: [{ id: 'A', text: '106' }, { id: 'B', text: '120' }, { id: 'C', text: '144' }, { id: 'D', text: '134' }], correct: 'D', explain: 'Step 1: x - 14 = 840 ÷ 7 = 120. Step 2: x = 120 + 14 = 134!' },
-      { prompt: '⭐ <strong>Floor 15:</strong> Brackets as Divisor! Find <strong>x</strong> in: <strong>960 &divide; (x + 28) = 8</strong>', img: '/images/lop1/find_x_pro_0812/q15.svg', options: [{ id: 'A', text: '148' }, { id: 'B', text: '92' }, { id: 'C', text: '120' }, { id: 'D', text: '82' }], correct: 'B', explain: 'Step 1: x + 28 = 960 ÷ 8 = 120. Step 2: x = 120 - 28 = 92!' },
-      { prompt: '💎 <strong>Floor 16 (Pro Trick):</strong> Group matching x! Find <strong>x</strong> in: <strong>x &times; 3 + x &times; 2 = 625</strong>', img: '/images/lop1/find_x_pro_0812/q16.svg', options: [{ id: 'A', text: '115' }, { id: 'B', text: '135' }, { id: 'C', text: '125' }, { id: 'D', text: '120' }], correct: 'C', explain: '3 boxes + 2 boxes = 5 boxes ➔ x × 5 = 625 ➔ x = 625 ÷ 5 = 125!' },
-      { prompt: '💎 <strong>Floor 17 (Pro Trick):</strong> Group matching x! Find <strong>x</strong> in: <strong>x &times; 7 &minus; x &times; 3 = 432</strong>', img: '/images/lop1/find_x_pro_0812/q17.svg', options: [{ id: 'A', text: '108' }, { id: 'B', text: '18' }, { id: 'C', text: '118' }, { id: 'D', text: '104' }], correct: 'A', explain: '7 boxes - 3 boxes = 4 boxes ➔ x × 4 = 432 ➔ x = 432 ÷ 4 = 108!' },
-      { prompt: '👑 <strong>Floor 18 (3-Step Boss):</strong> Find <strong>x</strong> in: <strong>5 &times; (x + 35) &minus; 120 = 630</strong>', img: '/images/lop1/find_x_pro_0812/q18.svg', options: [{ id: 'A', text: '150' }, { id: 'B', text: '105' }, { id: 'C', text: '125' }, { id: 'D', text: '115' }], correct: 'D', explain: 'Step 1: 5 × (x + 35) = 630 + 120 = 750. Step 2: x + 35 = 750 ÷ 5 = 150. Step 3: x = 150 - 35 = 115!' },
-      { prompt: '🔮 <strong>Floor 19 (Word Riddle):</strong> Princess An thinks of a secret number <strong>x</strong>. She subtracts <strong>45</strong> from it, then multiplies the result by <strong>6</strong> to get <strong>750</strong>. What is <strong>x</strong>?', img: '/images/lop1/find_x_pro_0812/q19.svg', options: [{ id: 'A', text: '125' }, { id: 'B', text: '170' }, { id: 'C', text: '160' }, { id: 'D', text: '180' }], correct: 'B', explain: '(x - 45) × 6 = 750 ➔ x - 45 = 750 ÷ 6 = 125 ➔ x = 125 + 45 = 170!' },
-      { prompt: '👑 <strong>Grand Crown Floor #20:</strong> Find <strong>x</strong> in: <strong>(x &times; 4 + 80) &divide; 5 = 120</strong>', img: '/images/lop1/find_x_pro_0812/q20.svg', options: [{ id: 'A', text: '130' }, { id: 'B', text: '120' }, { id: 'C', text: '140' }, { id: 'D', text: '150' }], correct: 'A', explain: 'Step 1: x × 4 + 80 = 120 × 5 = 600. Step 2: x × 4 = 600 - 80 = 520. Step 3: x = 520 ÷ 4 = 130!' }
+      { prompt: '🍬 <strong>Quest #1:</strong> Find <strong>x</strong> in: <strong>x + 15 = 40</strong>', img: '/images/lop1/find_x_pro_0812/q01.svg', options: [{ id: 'A', text: '55' }, { id: 'B', text: '25' }, { id: 'C', text: '35' }, { id: 'D', text: '20' }], correct: 'B', explain: 'x = 40 - 15 = 25. Check: 25 + 15 = 40 ✓' },
+      { prompt: '🍬 <strong>Quest #2:</strong> Find <strong>x</strong> in: <strong>24 + x = 60</strong>', img: '/images/lop1/find_x_pro_0812/q02.svg', options: [{ id: 'A', text: '84' }, { id: 'B', text: '46' }, { id: 'C', text: '34' }, { id: 'D', text: '36' }], correct: 'D', explain: 'x = 60 - 24 = 36. Check: 24 + 36 = 60 ✓' },
+      { prompt: '🍭 <strong>Quest #3:</strong> Find <strong>x</strong> in: <strong>x &minus; 12 = 30</strong>', img: '/images/lop1/find_x_pro_0812/q03.svg', options: [{ id: 'A', text: '42' }, { id: 'B', text: '18' }, { id: 'C', text: '40' }, { id: 'D', text: '32' }], correct: 'A', explain: 'x is the BIG start ➔ x = 30 + 12 = 42. Check: 42 - 12 = 30 ✓' },
+      { prompt: '🍭 <strong>Quest #4:</strong> Find <strong>x</strong> in: <strong>50 &minus; x = 18</strong>', img: '/images/lop1/find_x_pro_0812/q04.svg', options: [{ id: 'A', text: '68' }, { id: 'B', text: '42' }, { id: 'C', text: '32' }, { id: 'D', text: '22' }], correct: 'C', explain: '50 is the BIG start ➔ x = 50 - 18 = 32. Check: 50 - 32 = 18 ✓' },
+      { prompt: '⭐ <strong>Quest #5:</strong> Find <strong>x</strong> in: <strong>x &times; 4 = 36</strong>', img: '/images/lop1/find_x_pro_0812/q05.svg', options: [{ id: 'A', text: '8' }, { id: 'B', text: '9' }, { id: 'C', text: '7' }, { id: 'D', text: '10' }], correct: 'B', explain: 'Share 36 into 4 bags ➔ x = 36 ÷ 4 = 9. Check: 9 × 4 = 36 ✓' },
+      { prompt: '⭐ <strong>Quest #6:</strong> Find <strong>x</strong> in: <strong>5 &times; x = 45</strong>', img: '/images/lop1/find_x_pro_0812/q06.svg', options: [{ id: 'A', text: '9' }, { id: 'B', text: '8' }, { id: 'C', text: '7' }, { id: 'D', text: '10' }], correct: 'A', explain: 'Share 45 into 5 bags ➔ x = 45 ÷ 5 = 9. Check: 5 × 9 = 45 ✓' },
+      { prompt: '💎 <strong>Quest #7:</strong> Find <strong>x</strong> in: <strong>x &divide; 3 = 12</strong>', img: '/images/lop1/find_x_pro_0812/q07.svg', options: [{ id: 'A', text: '4' }, { id: 'B', text: '24' }, { id: 'C', text: '30' }, { id: 'D', text: '36' }], correct: 'D', explain: 'x is the BIG total ➔ x = 12 × 3 = 36. Check: 36 ÷ 3 = 12 ✓' },
+      { prompt: '💎 <strong>Quest #8:</strong> Find <strong>x</strong> in: <strong>48 &divide; x = 6</strong>', img: '/images/lop1/find_x_pro_0812/q08.svg', options: [{ id: 'A', text: '7' }, { id: 'B', text: '9' }, { id: 'C', text: '8' }, { id: 'D', text: '6' }], correct: 'C', explain: '48 is the BIG total ➔ x = 48 ÷ 6 = 8. Check: 48 ÷ 8 = 6 ✓' },
+      { prompt: '🍬 <strong>Quest #9:</strong> Find <strong>x</strong> in: <strong>x + 35 = 100</strong>', img: '/images/lop1/find_x_pro_0812/q09.svg', options: [{ id: 'A', text: '65' }, { id: 'B', text: '75' }, { id: 'C', text: '55' }, { id: 'D', text: '135' }], correct: 'A', explain: 'x = 100 - 35 = 65. Check: 65 + 35 = 100 ✓' },
+      { prompt: '🍭 <strong>Quest #10:</strong> Find <strong>x</strong> in: <strong>x &minus; 28 = 52</strong>', img: '/images/lop1/find_x_pro_0812/q10.svg', options: [{ id: 'A', text: '24' }, { id: 'B', text: '70' }, { id: 'C', text: '90' }, { id: 'D', text: '80' }], correct: 'D', explain: 'x is the BIG start ➔ x = 52 + 28 = 80. Check: 80 - 28 = 52 ✓' },
+      { prompt: '🍭 <strong>Quest #11:</strong> Find <strong>x</strong> in: <strong>90 &minus; x = 35</strong>', img: '/images/lop1/find_x_pro_0812/q11.svg', options: [{ id: 'A', text: '65' }, { id: 'B', text: '55' }, { id: 'C', text: '45' }, { id: 'D', text: '125' }], correct: 'B', explain: '90 is the BIG start ➔ x = 90 - 35 = 55. Check: 90 - 55 = 35 ✓' },
+      { prompt: '⭐ <strong>Quest #12:</strong> Find <strong>x</strong> in: <strong>x &times; 6 = 72</strong>', img: '/images/lop1/find_x_pro_0812/q12.svg', options: [{ id: 'A', text: '11' }, { id: 'B', text: '13' }, { id: 'C', text: '12' }, { id: 'D', text: '14' }], correct: 'C', explain: 'Share 72 into 6 bags ➔ x = 72 ÷ 6 = 12. Check: 12 × 6 = 72 ✓' },
+      { prompt: '💎 <strong>Quest #13:</strong> Find <strong>x</strong> in: <strong>x &divide; 4 = 25</strong>', img: '/images/lop1/find_x_pro_0812/q13.svg', options: [{ id: 'A', text: '100' }, { id: 'B', text: '80' }, { id: 'C', text: '90' }, { id: 'D', text: '120' }], correct: 'A', explain: 'x is the BIG total ➔ x = 25 × 4 = 100. Check: 100 ÷ 4 = 25 ✓' },
+      { prompt: '💎 <strong>Quest #14:</strong> Find <strong>x</strong> in: <strong>84 &divide; x = 4</strong>', img: '/images/lop1/find_x_pro_0812/q14.svg', options: [{ id: 'A', text: '20' }, { id: 'B', text: '22' }, { id: 'C', text: '24' }, { id: 'D', text: '21' }], correct: 'D', explain: '84 is the BIG total ➔ x = 84 ÷ 4 = 21. Check: 84 ÷ 21 = 4 ✓' },
+      { prompt: '⭐ <strong>Quest #15:</strong> Find <strong>x</strong> in: <strong>7 &times; x = 140</strong>', img: '/images/lop1/find_x_pro_0812/q15.svg', options: [{ id: 'A', text: '2' }, { id: 'B', text: '20' }, { id: 'C', text: '30' }, { id: 'D', text: '14' }], correct: 'B', explain: 'Share 140 into 7 boxes ➔ x = 140 ÷ 7 = 20. Check: 7 × 20 = 140 ✓' },
+      { prompt: '💎 <strong>Quest #16:</strong> Find <strong>x</strong> in: <strong>x &divide; 5 = 30</strong>', img: '/images/lop1/find_x_pro_0812/q16.svg', options: [{ id: 'A', text: '6' }, { id: 'B', text: '120' }, { id: 'C', text: '150' }, { id: 'D', text: '130' }], correct: 'C', explain: 'x is the BIG total ➔ x = 30 × 5 = 150. Check: 150 ÷ 5 = 30 ✓' },
+      { prompt: '💎 <strong>Quest #17:</strong> Find <strong>x</strong> in: <strong>120 &divide; x = 6</strong>', img: '/images/lop1/find_x_pro_0812/q17.svg', options: [{ id: 'A', text: '20' }, { id: 'B', text: '30' }, { id: 'C', text: '15' }, { id: 'D', text: '25' }], correct: 'A', explain: '120 is the BIG total ➔ x = 120 ÷ 6 = 20. Check: 120 ÷ 20 = 6 ✓' },
+      { prompt: '🌟 <strong>Quest #18:</strong> Add the right side first! Find <strong>x</strong> in: <strong>x + 20 = 35 + 25</strong>', img: '/images/lop1/find_x_pro_0812/q18.svg', options: [{ id: 'A', text: '60' }, { id: 'B', text: '30' }, { id: 'C', text: '50' }, { id: 'D', text: '40' }], correct: 'D', explain: 'Step 1: 35 + 25 = 60. Step 2: x + 20 = 60 ➔ x = 60 - 20 = 40!' },
+      { prompt: '🌟 <strong>Quest #19:</strong> Add the right side first! Find <strong>x</strong> in: <strong>x &times; 3 = 40 + 20</strong>', img: '/images/lop1/find_x_pro_0812/q19.svg', options: [{ id: 'A', text: '30' }, { id: 'B', text: '20' }, { id: 'C', text: '15' }, { id: 'D', text: '60' }], correct: 'B', explain: 'Step 1: 40 + 20 = 60. Step 2: x × 3 = 60 ➔ x = 60 ÷ 3 = 20!' },
+      { prompt: '👑 <strong>Final Quest #20:</strong> Subtract the right side first! Find <strong>x</strong> in: <strong>x &divide; 4 = 50 &minus; 20</strong>', img: '/images/lop1/find_x_pro_0812/q20.svg', options: [{ id: 'A', text: '30' }, { id: 'B', text: '100' }, { id: 'C', text: '120' }, { id: 'D', text: '140' }], correct: 'C', explain: 'Step 1: 50 - 20 = 30. Step 2: x ÷ 4 = 30 ➔ x = 30 × 4 = 120!' }
     ]
   },
   parents: {
     title: '💌 Parents\' Companion Guide',
     tips: [
-      '<strong>Level-Up Focus (No Remainders):</strong> Every division today is 100% exact, so Princess An can focus purely on <strong>multi-step logic</strong>: simplifying the right side, peeling outer layers, parentheses, and grouping like terms (<code>x × 3 + x × 2 = x × 5</code>).',
-      '<strong>Help with Subtraction Traps:</strong> For equations like <code>800 - x × 5 = 275</code>, remind her: <em>"800 is the big total; subtract 275 from 800 to find the missing piece (x × 5)!"</em>',
-      '<strong>Encourage Vertical Steps:</strong> Writing one clean equation per line makes 3-step Boss questions super easy and error-free.'
+      '<strong>Super-Easy Core Idea:</strong> Always ask Princess An one simple question: <em>"Is x the BIG total/start, or is x a smaller piece?"</em> That single question solves all 4 operations (+, -, ×, ÷)!',
+      '<strong>Use Real Stories:</strong> Use the Candy Jar story for + and -, and the Equal Bags story for × and ÷. Avoid heavy math terms!',
+      '<strong>Always Plug Back In:</strong> Have her read the equation aloud with her answer inside (e.g., <code>25 + 15 = 40</code>) — she will hear right away if it makes sense!'
     ]
   }
 };

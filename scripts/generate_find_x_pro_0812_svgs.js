@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Generate 21 Crystal Tower "Find x — Level Up!" SVGs (100% English, NO remainders)
+ * Generate 21 Super Easy & Visual "Find x" SVGs (100% English, friendly numbers)
  * for An Lake's 08/12/2026 lesson.
  * Output: frontend/public/images/lop1/find_x_pro_0812/
  */
@@ -16,122 +16,123 @@ const sparkle = (x, y, s, fill = '#FACC15') => {
   return `<path d="M${x} ${y - r} L${x + ir} ${y - ir} L${x + r} ${y} L${x + ir} ${y + ir} L${x} ${y + r} L${x - ir} ${y + ir} L${x - r} ${y} L${x - ir} ${y - ir} Z" fill="${fill}" opacity="0.92"/>`;
 };
 
-const crystalTower = (x, y, levelText, scale = 1) => `
-  <g transform="translate(${x}, ${y}) scale(${scale})">
-    <ellipse cx="0" cy="48" rx="44" ry="12" fill="#E9D5FF" opacity="0.65"/>
-    <!-- Tower Base -->
-    <rect x="-32" y="-4" width="64" height="50" rx="8" fill="#F3E8FF" stroke="#9333EA" stroke-width="2.4"/>
-    <!-- Tower Roof -->
-    <polygon points="0,-54 -38,-4 38,-4" fill="#EC4899" stroke="#BE185D" stroke-width="2.4" stroke-linejoin="round"/>
-    <circle cx="0" cy="-58" r="6" fill="#FACC15" stroke="#B45309" stroke-width="1.6"/>
-    <!-- Glowing Window -->
-    <path d="M-16 42 L-16 14 A16 16 0 0 1 16 14 L16 42 Z" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
-    <text x="0" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#B45309">${levelText}</text>
+const candyJar = (x, y, label) => `
+  <g transform="translate(${x}, ${y})">
+    <rect x="-28" y="-22" width="56" height="58" rx="14" fill="#FCE7F3" stroke="#EC4899" stroke-width="2.6"/>
+    <rect x="-22" y="-32" width="44" height="12" rx="5" fill="#FACC15" stroke="#B45309" stroke-width="2"/>
+    <circle cx="-10" cy="18" r="7" fill="#FB7185"/>
+    <circle cx="8" cy="20" r="7" fill="#38BDF8"/>
+    <circle cx="0" cy="6" r="7" fill="#A855F7"/>
+    <text x="0" y="-4" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#9D174D">${label}</text>
   </g>
 `;
 
-// 1. Main Lecture SVG: 4 Pro Strategies for Finding x (760 x 420)
-const lectureSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="100%" height="auto">
+// 1. Main Lecture SVG: Super Easy Guide to Finding x (+, -, ×, ÷) (760 x 430)
+const lectureSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="100%" height="auto">
   <defs>
-    <linearGradient id="bgP" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FDF4FF"/>
-      <stop offset="50%" stop-color="#FFF1F2"/>
+    <linearGradient id="bgE" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF1F2"/>
+      <stop offset="50%" stop-color="#FEFCE8"/>
       <stop offset="100%" stop-color="#EFF6FF"/>
     </linearGradient>
   </defs>
-  <rect width="760" height="420" rx="28" fill="url(#bgP)" stroke="#A855F7" stroke-width="4"/>
+  <rect width="760" height="430" rx="28" fill="url(#bgE)" stroke="#F472B6" stroke-width="4"/>
   ${sparkle(42, 38, 10, '#FACC15')}
   ${sparkle(718, 38, 10, '#FACC15')}
 
-  <rect x="95" y="14" width="570" height="40" rx="20" fill="#7C3AED"/>
-  <text x="380" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#FFFFFF">4 PRO STRATEGIES TO SOLVE HARDER FIND-x EQUATIONS</text>
+  <rect x="95" y="14" width="570" height="40" rx="20" fill="#EC4899"/>
+  <text x="380" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#FFFFFF">EASY PICTURE GUIDE: HOW TO FIND x (+ , - , × , ÷)</text>
 
-  <!-- Strategy 1 -->
-  <rect x="24" y="70" width="346" height="156" rx="20" fill="#FFFFFF" stroke="#3B82F6" stroke-width="3"/>
-  <rect x="40" y="82" width="314" height="28" rx="12" fill="#DBEAFE"/>
-  <text x="197" y="101" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1D4ED8">1. SIMPLIFY THE RIGHT SIDE FIRST!</text>
-  <text x="197" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1E293B">x × 6 = 145 + 215</text>
-  <rect x="44" y="146" width="306" height="64" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.8"/>
-  <text x="197" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1E40AF">Step 1: 145 + 215 = 360 ➔ x × 6 = 360</text>
-  <text x="197" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#059669">Step 2: x = 360 ÷ 6 = 60 ✓</text>
+  <!-- Left: Candy Jar (+ and -) -->
+  <rect x="22" y="70" width="348" height="336" rx="22" fill="#FFFFFF" stroke="#EC4899" stroke-width="3"/>
+  <rect x="40" y="84" width="312" height="32" rx="14" fill="#FCE7F3"/>
+  <text x="196" y="105" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#BE185D">PART 1: ADD (+) &amp; SUBTRACT (-)</text>
 
-  <!-- Strategy 2 -->
-  <rect x="390" y="70" width="346" height="156" rx="20" fill="#FFFFFF" stroke="#EC4899" stroke-width="3"/>
-  <rect x="406" y="82" width="314" height="28" rx="12" fill="#FCE7F3"/>
-  <text x="563" y="101" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#BE185D">2. PEEL THE OUTER LAYER (2-STEP)</text>
-  <text x="563" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1E293B">800 - x × 5 = 275</text>
-  <rect x="410" y="146" width="306" height="64" rx="14" fill="#FDF2F8" stroke="#FBCFE8" stroke-width="1.8"/>
-  <text x="563" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#9D174D">Step 1: x × 5 = 800 - 275 = 525</text>
-  <text x="563" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#059669">Step 2: x = 525 ÷ 5 = 105 ✓</text>
+  <rect x="38" y="128" width="316" height="80" rx="14" fill="#FDF2F8" stroke="#FBCFE8" stroke-width="1.8"/>
+  <text x="196" y="152" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#9D174D">1) x + 15 = 40  (Total is 40)</text>
+  <text x="196" y="176" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#475569">Take away 15 from 40:</text>
+  <text x="196" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#059669">x = 40 - 15 = 25 ✓</text>
 
-  <!-- Strategy 3 -->
-  <rect x="24" y="244" width="346" height="156" rx="20" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/>
-  <rect x="40" y="256" width="314" height="28" rx="12" fill="#FEF3C7"/>
-  <text x="197" y="275" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#B45309">3. UNLOCK PARENTHESES ( ) AS A BOX</text>
-  <text x="197" y="306" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1E293B">840 ÷ (x - 14) = 7</text>
-  <rect x="44" y="320" width="306" height="64" rx="14" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.8"/>
-  <text x="197" y="344" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#92400E">Step 1: x - 14 = 840 ÷ 7 = 120</text>
-  <text x="197" y="370" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#059669">Step 2: x = 120 + 14 = 134 ✓</text>
+  <rect x="38" y="218" width="316" height="80" rx="14" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.8"/>
+  <text x="196" y="242" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#B45309">2) x - 12 = 30  (x is the BIG start!)</text>
+  <text x="196" y="266" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#475569">Put 12 back together with 30:</text>
+  <text x="196" y="288" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#059669">x = 30 + 12 = 42 ✓</text>
 
-  <!-- Strategy 4 -->
-  <rect x="390" y="244" width="346" height="156" rx="20" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="3"/>
-  <rect x="406" y="256" width="314" height="28" rx="12" fill="#F3E8FF"/>
-  <text x="563" y="275" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#6B21A8">4. GROUP MATCHING x BOXES!</text>
-  <text x="563" y="306" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1E293B">x × 3 + x × 2 = 625</text>
-  <rect x="410" y="320" width="306" height="64" rx="14" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.8"/>
-  <text x="563" y="344" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#5B21B6">Step 1: x × (3 + 2) = x × 5 = 625</text>
-  <text x="563" y="370" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#059669">Step 2: x = 625 ÷ 5 = 125 ✓</text>
+  <rect x="38" y="308" width="316" height="80" rx="14" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.8"/>
+  <text x="196" y="332" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#6B21A8">3) 50 - x = 18  (50 is the BIG start!)</text>
+  <text x="196" y="356" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#475569">BIG minus what is left:</text>
+  <text x="196" y="378" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#059669">x = 50 - 18 = 32 ✓</text>
+
+  <!-- Right: Equal Bags (× and ÷) -->
+  <rect x="390" y="70" width="348" height="336" rx="22" fill="#FFFFFF" stroke="#3B82F6" stroke-width="3"/>
+  <rect x="408" y="84" width="312" height="32" rx="14" fill="#DBEAFE"/>
+  <text x="564" y="105" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1D4ED8">PART 2: MULTIPLY (×) &amp; DIVIDE (÷)</text>
+
+  <rect x="406" y="128" width="316" height="80" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.8"/>
+  <text x="564" y="152" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1E40AF">4) x × 4 = 36  (Total is 36)</text>
+  <text x="564" y="176" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#475569">Share 36 into 4 equal bags:</text>
+  <text x="564" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#059669">x = 36 ÷ 4 = 9 ✓</text>
+
+  <rect x="406" y="218" width="316" height="80" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.8"/>
+  <text x="564" y="242" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#047857">5) x ÷ 5 = 12  (x is the BIG total!)</text>
+  <text x="564" y="266" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#475569">Put 5 bags of 12 together:</text>
+  <text x="564" y="288" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#059669">x = 12 × 5 = 60 ✓</text>
+
+  <rect x="406" y="308" width="316" height="80" rx="14" fill="#FDF2F8" stroke="#FBCFE8" stroke-width="1.8"/>
+  <text x="564" y="332" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#BE185D">6) 48 ÷ x = 6  (48 is the BIG total!)</text>
+  <text x="564" y="356" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#475569">Divide BIG by 6:</text>
+  <text x="564" y="378" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#059669">x = 48 ÷ 6 = 8 ✓</text>
 </svg>`;
 
 fs.writeFileSync(path.join(OUT_DIR, 'lecture_find_x_pro_0812.svg'), lectureSvg);
 
 const questions = [
-  { id: 'q01', title: 'Floor 1: Simplify Right Side', lv: 'LV 1', eq: 'x × 6 = 145 + 215', hint: 'Step 1: Add 145 + 215 first!' },
-  { id: 'q02', title: 'Floor 2: Simplify Right Division', lv: 'LV 1', eq: 'x ÷ 5 = 420 ÷ 3', hint: 'Step 1: Divide 420 ÷ 3 first!' },
-  { id: 'q03', title: 'Floor 3: Simplify + Divisor Trap', lv: 'LV 1', eq: '960 ÷ x = 32 - 24', hint: 'Step 1: Subtract 32 - 24 first!' },
-  { id: 'q04', title: 'Floor 4: Simplify Right Product', lv: 'LV 1', eq: '4 × x = 156 × 2', hint: 'Step 1: Multiply 156 × 2 first!' },
-  { id: 'q05', title: 'Floor 5: Peel the + 135 Layer', lv: 'LV 2', eq: 'x × 4 + 135 = 555', hint: 'Step 1: Find (x × 4) = 555 - 135!' },
-  { id: 'q06', title: 'Floor 6: Peel the - 45 Layer', lv: 'LV 2', eq: 'x ÷ 3 - 45 = 115', hint: 'Step 1: Find (x ÷ 3) = 115 + 45!' },
-  { id: 'q07', title: 'Floor 7: Subtraction Trap!', lv: 'LV 2', eq: '800 - x × 5 = 275', hint: 'Step 1: Find (x × 5) = 800 - 275!' },
-  { id: 'q08', title: 'Floor 8: Subtraction + Division', lv: 'LV 2', eq: '640 - x ÷ 4 = 515', hint: 'Step 1: Find (x ÷ 4) = 640 - 515!' },
-  { id: 'q09', title: 'Floor 9: Hidden Divisor Box', lv: 'LV 2', eq: '325 + 630 ÷ x = 430', hint: 'Step 1: Find (630 ÷ x) = 430 - 325!' },
-  { id: 'q10', title: 'Floor 10: Hidden Divisor Trap', lv: 'LV 2', eq: '900 - 720 ÷ x = 810', hint: 'Step 1: Find (720 ÷ x) = 900 - 810!' },
-  { id: 'q11', title: 'Floor 11: Parentheses × 3', lv: 'LV 3', eq: '(x + 145) × 3 = 975', hint: 'Step 1: Find (x + 145) = 975 ÷ 3!' },
-  { id: 'q12', title: 'Floor 12: Parentheses ÷ 4', lv: 'LV 3', eq: '(x - 86) ÷ 4 = 125', hint: 'Step 1: Find (x - 86) = 125 × 4!' },
-  { id: 'q13', title: 'Floor 13: Reverse Inside ( )', lv: 'LV 3', eq: '(750 - x) × 2 = 640', hint: 'Step 1: Find (750 - x) = 640 ÷ 2!' },
-  { id: 'q14', title: 'Floor 14: Brackets as Divisor!', lv: 'LV 3', eq: '840 ÷ (x - 14) = 7', hint: 'Step 1: Find (x - 14) = 840 ÷ 7!' },
-  { id: 'q15', title: 'Floor 15: Brackets as Divisor!', lv: 'LV 3', eq: '960 ÷ (x + 28) = 8', hint: 'Step 1: Find (x + 28) = 960 ÷ 8!' },
-  { id: 'q16', title: 'Floor 16: Group Matching x!', lv: 'PRO', eq: 'x × 3 + x × 2 = 625', hint: '3 boxes + 2 boxes = 5 boxes of x!' },
-  { id: 'q17', title: 'Floor 17: Subtract Matching x!', lv: 'PRO', eq: 'x × 7 - x × 3 = 432', hint: '7 boxes - 3 boxes = 4 boxes of x!' },
-  { id: 'q18', title: 'Floor 18: 3-Step Crystal Lock', lv: 'BOSS', eq: '5 × (x + 35) - 120 = 630', hint: 'Peel - 120 ➔ ÷ 5 ➔ - 35!' },
-  { id: 'q19', title: 'Floor 19: Secret Number Riddle', lv: 'BOSS', eq: '(x - 45) × 6 = 750', hint: 'Step 1: 750 ÷ 6, then + 45!' },
-  { id: 'q20', title: 'Grand Crown Floor #20!', lv: 'KING', eq: '(x × 4 + 80) ÷ 5 = 120', hint: 'Peel ÷ 5 ➔ - 80 ➔ ÷ 4!' },
+  { id: 'q01', title: 'Quest #1: Candy Jar Addition', tag: '+', eq: 'x + 15 = 40', hint: 'Opposite of + 15 is - 15 ➔ 40 - 15!' },
+  { id: 'q02', title: 'Quest #2: Candy Jar Addition', tag: '+', eq: '24 + x = 60', hint: 'Opposite of + 24 is - 24 ➔ 60 - 24!' },
+  { id: 'q03', title: 'Quest #3: Find the Big Start!', tag: '-', eq: 'x - 12 = 30', hint: 'x is the BIG start ➔ Put 12 back: 30 + 12!' },
+  { id: 'q04', title: 'Quest #4: How Many Taken Away?', tag: '-', eq: '50 - x = 18', hint: '50 is the BIG start ➔ 50 - 18!' },
+  { id: 'q05', title: 'Quest #5: Share Into 4 Bags', tag: '×', eq: 'x × 4 = 36', hint: 'Opposite of × 4 is ÷ 4 ➔ 36 ÷ 4!' },
+  { id: 'q06', title: 'Quest #6: Share Into 5 Bags', tag: '×', eq: '5 × x = 45', hint: 'Opposite of × 5 is ÷ 5 ➔ 45 ÷ 5!' },
+  { id: 'q07', title: 'Quest #7: Find the Big Total!', tag: '÷', eq: 'x ÷ 3 = 12', hint: 'x is the BIG total ➔ Multiply: 12 × 3!' },
+  { id: 'q08', title: 'Quest #8: How Many Equal Bags?', tag: '÷', eq: '48 ÷ x = 6', hint: '48 is the BIG total ➔ Divide: 48 ÷ 6!' },
+  { id: 'q09', title: 'Quest #9: Make 100!', tag: '+', eq: 'x + 35 = 100', hint: 'Subtract 35 from 100 ➔ 100 - 35!' },
+  { id: 'q10', title: 'Quest #10: Put Candies Back!', tag: '-', eq: 'x - 28 = 52', hint: 'x is the BIG start ➔ Add: 52 + 28!' },
+  { id: 'q11', title: 'Quest #11: Find What Was Taken', tag: '-', eq: '90 - x = 35', hint: '90 is the BIG start ➔ Subtract: 90 - 35!' },
+  { id: 'q12', title: 'Quest #12: 6 Equal Star Bags', tag: '×', eq: 'x × 6 = 72', hint: 'Share 72 into 6 bags ➔ 72 ÷ 6!' },
+  { id: 'q13', title: 'Quest #13: 4 Bags of 25 Stars', tag: '÷', eq: 'x ÷ 4 = 25', hint: 'x is the BIG total ➔ 25 × 4!' },
+  { id: 'q14', title: 'Quest #14: Share 84 Candies', tag: '÷', eq: '84 ÷ x = 4', hint: '84 is the BIG total ➔ 84 ÷ 4!' },
+  { id: 'q15', title: 'Quest #15: 7 Magic Boxes', tag: '×', eq: '7 × x = 140', hint: 'Share 140 into 7 boxes ➔ 140 ÷ 7!' },
+  { id: 'q16', title: 'Quest #16: 5 Bags of 30 Gems', tag: '÷', eq: 'x ÷ 5 = 30', hint: 'x is the BIG total ➔ 30 × 5!' },
+  { id: 'q17', title: 'Quest #17: 120 Gems Shared', tag: '÷', eq: '120 ÷ x = 6', hint: '120 is the BIG total ➔ 120 ÷ 6!' },
+  { id: 'q18', title: 'Quest #18: Add Right Side First!', tag: '★', eq: 'x + 20 = 35 + 25', hint: 'Step 1: 35 + 25 = 60. Then 60 - 20!' },
+  { id: 'q19', title: 'Quest #19: Add Right Side First!', tag: '★', eq: 'x × 3 = 40 + 20', hint: 'Step 1: 40 + 20 = 60. Then 60 ÷ 3!' },
+  { id: 'q20', title: 'Final Quest #20: Subtract First!', tag: '👑', eq: 'x ÷ 4 = 50 - 20', hint: 'Step 1: 50 - 20 = 30. Then 30 × 4!' },
 ];
 
 for (const q of questions) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 280" width="100%" height="auto">
   <defs>
-    <linearGradient id="pbg_${q.id}" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FDF4FF"/>
+    <linearGradient id="ebg_${q.id}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF1F2"/>
       <stop offset="100%" stop-color="#EFF6FF"/>
     </linearGradient>
   </defs>
-  <rect width="540" height="280" rx="24" fill="url(#pbg_${q.id})" stroke="#A855F7" stroke-width="3.5"/>
+  <rect width="540" height="280" rx="24" fill="url(#ebg_${q.id})" stroke="#F472B6" stroke-width="3.5"/>
   ${sparkle(36, 36, 9, '#FACC15')}
   ${sparkle(504, 40, 9, '#FACC15')}
 
-  <rect x="65" y="14" width="410" height="32" rx="16" fill="#7C3AED"/>
+  <rect x="65" y="14" width="410" height="32" rx="16" fill="#EC4899"/>
   <text x="270" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">${q.title}</text>
 
-  <!-- Crystal Tower on left -->
-  <rect x="24" y="62" width="142" height="156" rx="18" fill="#FFFFFF" stroke="#E9D5FF" stroke-width="2.5"/>
-  ${crystalTower(95, 148, q.lv, 1.0)}
+  <!-- Candy Jar on left -->
+  <rect x="24" y="62" width="136" height="156" rx="18" fill="#FFFFFF" stroke="#FBCFE8" stroke-width="2.5"/>
+  ${candyJar(92, 146, q.tag)}
 
   <!-- Equation Card on right -->
-  <rect x="180" y="62" width="336" height="156" rx="18" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
-  <rect x="198" y="96" width="300" height="72" rx="14" fill="#FDF2F8" stroke="#EC4899" stroke-width="2.4"/>
-  <text x="348" y="139" text-anchor="middle" font-family="Arial, sans-serif" font-size="${q.eq.length > 21 ? 16 : 19}" font-weight="bold" fill="#9D174D">${q.eq}</text>
-  <text x="348" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#64748B">Exact division only — no remainders!</text>
+  <rect x="174" y="62" width="342" height="156" rx="18" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
+  <rect x="194" y="94" width="302" height="74" rx="14" fill="#FDF2F8" stroke="#EC4899" stroke-width="2.4"/>
+  <text x="345" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#9D174D">${q.eq}</text>
+  <text x="345" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#64748B">Plug your x back in to check!</text>
 
   <rect x="24" y="228" width="492" height="36" rx="14" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
   <text x="270" y="251" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#B45309">${q.hint}</text>
@@ -139,4 +140,4 @@ for (const q of questions) {
   fs.writeFileSync(path.join(OUT_DIR, `${q.id}.svg`), svg);
 }
 
-console.log(`✅ Generated 21 Find-x Pro SVGs in ${OUT_DIR}`);
+console.log(`✅ Generated 21 Easy Find-x SVGs in ${OUT_DIR}`);
