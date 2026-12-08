@@ -25,7 +25,7 @@
   <path d="M492 228 L494.24 233.76 L500 236 L494.24 238.24 L492 244 L489.76 238.24 L484 236 L489.76 233.76 Z" fill="#FACC15" opacity="0.9"/>
 
   <rect x="65" y="14" width="410" height="32" rx="16" fill="#8B5CF6"/>
-  <text x="270" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">Station 11: VIP Car & Multiply</text>
+  <text x="270" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">Station 11: VIP Car &amp; Multiply</text>
 
   
   <g transform="translate(78, 150) scale(0.9)">

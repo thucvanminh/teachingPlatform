@@ -10,7 +10,7 @@
   <path d="M504 31 L506.52 37.48 L513 40 L506.52 42.52 L504 49 L501.48 42.52 L495 40 L501.48 37.48 Z" fill="#FACC15" opacity="0.92"/>
 
   <rect x="65" y="14" width="410" height="32" rx="16" fill="#EC4899"/>
-  <text x="270" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">Quest #2: Add & Subtract Triangle</text>
+  <text x="270" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">Quest #2: Add &amp; Subtract Triangle</text>
 
   <!-- Magic Triangle on left -->
   <rect x="24" y="62" width="176" height="156" rx="18" fill="#FFFFFF" stroke="#FBCFE8" stroke-width="2.5"/>

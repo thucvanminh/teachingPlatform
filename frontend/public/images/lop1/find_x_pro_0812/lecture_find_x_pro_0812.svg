@@ -13,7 +13,7 @@
   <rect x="85" y="14" width="590" height="40" rx="20" fill="#EC4899"/>
   <text x="380" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#FFFFFF">2 MAGIC TRIANGLES: COVER x TO SOLVE (+ , - , × , ÷)!</text>
 
-  <!-- Left: Add & Subtract Magic Triangle -->
+  <!-- Left: Add &amp; Subtract Magic Triangle -->
   <rect x="22" y="70" width="348" height="336" rx="22" fill="#FFFFFF" stroke="#EC4899" stroke-width="3"/>
   <rect x="40" y="84" width="312" height="30" rx="14" fill="#FCE7F3"/>
   <text x="196" y="104" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#BE185D">TRIANGLE 1: ADD (+) &amp; SUBTRACT (-)</text>
@@ -40,7 +40,7 @@
   <text x="196" y="332" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#6B21A8">• x at BOTTOM (50 - x = 18) ➔ SUB: 50 - 18 = 32</text>
   <text x="196" y="366" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#475569">BIG total / BIG start ALWAYS goes on TOP!</text>
 
-  <!-- Right: Multiply & Divide Magic Triangle -->
+  <!-- Right: Multiply &amp; Divide Magic Triangle -->
   <rect x="390" y="70" width="348" height="336" rx="22" fill="#FFFFFF" stroke="#3B82F6" stroke-width="3"/>
   <rect x="408" y="84" width="312" height="30" rx="14" fill="#DBEAFE"/>
   <text x="564" y="104" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1D4ED8">TRIANGLE 2: MULTIPLY (×) &amp; DIVIDE (÷)</text>

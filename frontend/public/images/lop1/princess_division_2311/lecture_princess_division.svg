@@ -30,7 +30,7 @@
     <!-- Gown skirt -->
     <path d="M-22 22 Q-34 55 -38 68 Q0 78 38 68 Q34 55 22 22 Z" fill="#F472B6" stroke="#BE185D" stroke-width="2.2"/>
     <path d="M-12 24 Q-16 56 -18 69 M0 24 L0 72 M12 24 Q16 56 18 69" stroke="#FBCFE8" stroke-width="1.8" fill="none" opacity="0.8"/>
-    <!-- Puff sleeves & bodice -->
+    <!-- Puff sleeves &amp; bodice -->
     <circle cx="-18" cy="14" r="8" fill="#F9A8D4" stroke="#BE185D" stroke-width="2"/>
     <circle cx="18" cy="14" r="8" fill="#F9A8D4" stroke="#BE185D" stroke-width="2"/>
     <path d="M-14 10 L14 10 L11 25 L-11 25 Z" fill="#EC4899" stroke="#BE185D" stroke-width="2"/>
@@ -41,7 +41,7 @@
     <!-- Magic Star Wand -->
     <line x1="37" y1="12" x2="49" y2="-12" stroke="#D97706" stroke-width="3" stroke-linecap="round"/>
     <polygon points="49,-24 52,-15 61,-15 54,-10 57,-1 49,-6 41,-1 44,-10 37,-15 46,-15" fill="#FACC15" stroke="#D97706" stroke-width="1.5"/>
-    <!-- Hair back & fluffy side curls -->
+    <!-- Hair back &amp; fluffy side curls -->
     <ellipse cx="0" cy="-12" rx="25" ry="25" fill="#5C3328"/>
     <circle cx="-22" cy="-2" r="11" fill="#5C3328"/>
     <circle cx="22" cy="-2" r="11" fill="#5C3328"/>
@@ -51,7 +51,7 @@
     <circle cx="0" cy="-9" r="19" fill="#FDE2C8" stroke="#E5B89B" stroke-width="1.5"/>
     <!-- Smooth parted princess bangs -->
     <path d="M-19 -13 C-19 -28 19 -28 19 -13 C13 -16 5 -18 0 -22 C-5 -18 -13 -16 -19 -13 Z" fill="#5C3328"/>
-    <!-- Cute eyes, lashes, rosy cheeks & sweet smile -->
+    <!-- Cute eyes, lashes, rosy cheeks &amp; sweet smile -->
     <circle cx="-7" cy="-9" r="2.7" fill="#1E293B"/>
     <circle cx="7" cy="-9" r="2.7" fill="#1E293B"/>
     <circle cx="-6" cy="-10" r="1" fill="#FFFFFF"/>
@@ -85,7 +85,7 @@
   <text x="244" y="140" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" fill="#DB2777">6</text>
   <text x="264" y="140" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" fill="#7C3AED">8</text>
 
-  <!-- Divisor 7 & Quotient 24 -->
+  <!-- Divisor 7 &amp; Quotient 24 -->
   <text x="322" y="140" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" fill="#0F766E">7</text>
   <text x="332" y="186" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" fill="#059669">24</text>
 

@@ -25,7 +25,7 @@
   <path d="M492 228 L494.24 233.76 L500 236 L494.24 238.24 L492 244 L489.76 238.24 L484 236 L489.76 233.76 Z" fill="#FACC15" opacity="0.92"/>
 
   <rect x="65" y="14" width="410" height="32" rx="16" fill="#9333EA"/>
-  <text x="270" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">Chest #14: Subtract & Multiply</text>
+  <text x="270" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">Chest #14: Subtract &amp; Multiply</text>
 
   
   <g transform="translate(76, 150) scale(0.9)">

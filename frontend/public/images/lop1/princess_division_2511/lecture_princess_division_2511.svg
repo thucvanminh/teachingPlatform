@@ -75,7 +75,7 @@
   <text x="244" y="140" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" fill="#DB2777">1</text>
   <text x="264" y="140" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" fill="#7C3AED">6</text>
 
-  <!-- Divisor 3 & Quotient 72 -->
+  <!-- Divisor 3 &amp; Quotient 72 -->
   <text x="322" y="140" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" fill="#0F766E">3</text>
   <text x="332" y="186" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" fill="#059669">72</text>
 
