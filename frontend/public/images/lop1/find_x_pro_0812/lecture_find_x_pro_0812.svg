@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="100%" height="auto">
+  <defs>
+    <linearGradient id="bgP" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDF4FF"/>
+      <stop offset="50%" stop-color="#FFF1F2"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="420" rx="28" fill="url(#bgP)" stroke="#A855F7" stroke-width="4"/>
+  <path d="M42 28 L44.8 35.2 L52 38 L44.8 40.8 L42 48 L39.2 40.8 L32 38 L39.2 35.2 Z" fill="#FACC15" opacity="0.92"/>
+  <path d="M718 28 L720.8 35.2 L728 38 L720.8 40.8 L718 48 L715.2 40.8 L708 38 L715.2 35.2 Z" fill="#FACC15" opacity="0.92"/>
+
+  <rect x="95" y="14" width="570" height="40" rx="20" fill="#7C3AED"/>
+  <text x="380" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#FFFFFF">4 PRO STRATEGIES TO SOLVE HARDER FIND-x EQUATIONS</text>
+
+  <!-- Strategy 1 -->
+  <rect x="24" y="70" width="346" height="156" rx="20" fill="#FFFFFF" stroke="#3B82F6" stroke-width="3"/>
+  <rect x="40" y="82" width="314" height="28" rx="12" fill="#DBEAFE"/>
+  <text x="197" y="101" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1D4ED8">1. SIMPLIFY THE RIGHT SIDE FIRST!</text>
+  <text x="197" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1E293B">x × 6 = 145 + 215</text>
+  <rect x="44" y="146" width="306" height="64" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.8"/>
+  <text x="197" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1E40AF">Step 1: 145 + 215 = 360 ➔ x × 6 = 360</text>
+  <text x="197" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#059669">Step 2: x = 360 ÷ 6 = 60 ✓</text>
+
+  <!-- Strategy 2 -->
+  <rect x="390" y="70" width="346" height="156" rx="20" fill="#FFFFFF" stroke="#EC4899" stroke-width="3"/>
+  <rect x="406" y="82" width="314" height="28" rx="12" fill="#FCE7F3"/>
+  <text x="563" y="101" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#BE185D">2. PEEL THE OUTER LAYER (2-STEP)</text>
+  <text x="563" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1E293B">800 - x × 5 = 275</text>
+  <rect x="410" y="146" width="306" height="64" rx="14" fill="#FDF2F8" stroke="#FBCFE8" stroke-width="1.8"/>
+  <text x="563" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#9D174D">Step 1: x × 5 = 800 - 275 = 525</text>
+  <text x="563" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#059669">Step 2: x = 525 ÷ 5 = 105 ✓</text>
+
+  <!-- Strategy 3 -->
+  <rect x="24" y="244" width="346" height="156" rx="20" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/>
+  <rect x="40" y="256" width="314" height="28" rx="12" fill="#FEF3C7"/>
+  <text x="197" y="275" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#B45309">3. UNLOCK PARENTHESES ( ) AS A BOX</text>
+  <text x="197" y="306" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1E293B">840 ÷ (x - 14) = 7</text>
+  <rect x="44" y="320" width="306" height="64" rx="14" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.8"/>
+  <text x="197" y="344" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#92400E">Step 1: x - 14 = 840 ÷ 7 = 120</text>
+  <text x="197" y="370" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#059669">Step 2: x = 120 + 14 = 134 ✓</text>
+
+  <!-- Strategy 4 -->
+  <rect x="390" y="244" width="346" height="156" rx="20" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="3"/>
+  <rect x="406" y="256" width="314" height="28" rx="12" fill="#F3E8FF"/>
+  <text x="563" y="275" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#6B21A8">4. GROUP MATCHING x BOXES!</text>
+  <text x="563" y="306" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1E293B">x × 3 + x × 2 = 625</text>
+  <rect x="410" y="320" width="306" height="64" rx="14" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.8"/>
+  <text x="563" y="344" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#5B21B6">Step 1: x × (3 + 2) = x × 5 = 625</text>
+  <text x="563" y="370" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#059669">Step 2: x = 625 ÷ 5 = 125 ✓</text>
+</svg>
