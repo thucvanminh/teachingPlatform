@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 300" width="540" height="300" role="img" aria-label="Scale Model Check: Real Field vs. Drawing">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="540" height="300" rx="14" fill="#FAF9F6" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="24" y="34" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Scale Model Check: Real Field vs. Drawing</text>
+  
+  <!-- Real Field -->
+  <rect x="38" y="72" width="210" height="136" rx="6" fill="#DCFCE7" stroke="#059669" stroke-width="2.4"/>
+  <line x1="143" y1="72" x2="143" y2="208" stroke="#059669" stroke-width="1.6"/>
+  <circle cx="143" cy="140" r="22" fill="none" stroke="#059669" stroke-width="1.6"/>
+  <text x="143" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Real Field: 105 m</text>
+  <text x="23" y="140" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0F172A" transform="rotate(-90 23 140)">68 m</text>
+  <text x="143" y="232" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#047857">Ratio = 105 / 68</text>
+
+  <!-- Arrow -->
+  <line x1="264" y1="140" x2="318" y2="140" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <text x="291" y="128" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#2563EB">Scale</text>
+  <text x="291" y="160" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#475569">1 : 500</text>
+
+  <!-- Drawing -->
+  <rect x="342" y="96" width="150" height="96" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2"/>
+  <line x1="417" y1="96" x2="417" y2="192" stroke="#2563EB" stroke-width="1.4"/>
+  <circle cx="417" cy="144" r="15" fill="none" stroke="#2563EB" stroke-width="1.4"/>
+  <text x="417" y="86" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Drawing: 21 cm</text>
+  <text x="508" y="144" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0F172A" transform="rotate(90 508 144)">13.6 cm</text>
+  <text x="417" y="232" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#1D4ED8">Ratio = 21 / 13.6</text>
+
+  <rect x="115" y="250" width="310" height="32" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="270" y="271" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#047857">105 · 13.6 = 1428  and  68 · 21 = 1428  (True!)</text>
+
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 300" width="540" height="300" role="img" aria-label="Equal Width-to-Length Ratios (2 : 3)">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="540" height="300" rx="14" fill="#FAF9F6" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="24" y="34" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Equal Width-to-Length Ratios (2 : 3)</text>
+  
+  <!-- Large Flag -->
+  <rect x="44" y="68" width="180" height="120" rx="4" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.2"/>
+  <polygon points="134,96 142,118 165,118 146,131 153,153 134,140 115,153 122,131 103,118 126,118" fill="#F59E0B"/>
+  <text x="134" y="210" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Length = 9 m</text>
+  <text x="28" y="132" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0F172A" transform="rotate(-90 28 132)">Width = 6 m</text>
+  <rect x="64" y="226" width="140" height="36" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="134" y="249" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#1D4ED8">6 / 9 = 2 / 3</text>
+
+  <!-- Equals sign -->
+  <circle cx="278" cy="128" r="22" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="278" y="135" text-anchor="middle" font-family="Inter, sans-serif" font-size="22" font-weight="800" fill="#059669">=</text>
+
+  <!-- Small Flag -->
+  <rect x="348" y="88" width="120" height="80" rx="4" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.2"/>
+  <polygon points="408,108 413,122 428,122 416,131 421,145 408,136 395,145 400,131 388,122 403,122" fill="#F59E0B"/>
+  <text x="408" y="192" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Length = 1.2 m</text>
+  <text x="330" y="128" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0F172A" transform="rotate(-90 330 128)">0.8 m</text>
+  <rect x="333" y="226" width="150" height="36" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="408" y="249" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#047857">0.8 / 1.2 = 2 / 3</text>
+
+  <text x="270" y="284" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#334155">Proportion: 6 / 9 = 0.8 / 1.2  (or 6 : 9 = 0.8 : 1.2)</text>
+
+</svg>
