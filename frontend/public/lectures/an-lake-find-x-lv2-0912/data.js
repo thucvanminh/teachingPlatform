@@ -11,10 +11,8 @@ window.PRINCESS_LESSON = {
     title: '🏰 Crystal Tower: Level 1 & Level 2 Find-x (Exact Division)',
     dateBadge: '💎 Crystal Tower LV 1–2 • 09/12/2026',
     subtitleHtml: 'Level-Up Mission for <strong>an_lake</strong> • Master <strong>Simplify Right Side (LV 1)</strong> &amp; <strong>Peel Outer Layer / Subtraction &amp; Divisor Traps (LV 2)</strong>!',
-    storyTabLabel: '📖 1. LV 1 & LV 2 Guide',
-    simTabLabel: '🪄 2. Layer-Peeling Wand',
-    quizTabLabel: '👑 3. 20 Tower Floors',
-    parentsTabLabel: '💌 4. Parents\' Guide',
+    storyTabLabel: '📖 1. Step-by-Step Guide',
+    quizTabLabel: '👑 2. 20 Tower Floors',
     footerHtml: '👑 Princess Math Academy • <strong>An Lake</strong> • 09/12/2026'
   },
   story: {

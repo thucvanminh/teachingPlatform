@@ -2,61 +2,160 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Winter Magic Express - Princess An Lake</title>
+  <title>Crystal Tower: Level 1 &amp; Level 2 Find-x - Princess An Lake</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/lectures/_shared/kids-princess/style.css" />
+  <style>
+    .detail-section { background: #FFFFFF; border: 3px solid #E9D5FF; border-radius: 24px; padding: 20px; margin-top: 18px; box-shadow: 0 8px 22px rgba(147,51,234,0.08); }
+    .detail-section.lv1 { border-color: #93C5FD; }
+    .detail-section.lv2 { border-color: #F9A8D4; }
+    .detail-section.check { border-color: #6EE7B7; background: #ECFDF5; }
+    .sec-badge { display: inline-block; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 0.92rem; color: #FFFFFF; margin-bottom: 10px; }
+    .walk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+    @media (max-width: 720px) { .walk-grid { grid-template-columns: 1fr; } }
+    .walk-card { background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 18px; padding: 14px 16px; }
+    .walk-eq { font-size: 1.15rem; font-weight: 700; color: #9D174D; background: #FDF2F8; border: 2px solid #FBCFE8; border-radius: 12px; padding: 8px 12px; text-align: center; margin-bottom: 10px; }
+    .walk-step { display: flex; gap: 8px; align-items: flex-start; margin-top: 7px; font-size: 0.96rem; line-height: 1.45; color: #1E293B; }
+    .walk-num { flex-shrink: 0; background: #7C3AED; color: #FFF; font-weight: 700; font-size: 0.78rem; padding: 2px 8px; border-radius: 999px; margin-top: 2px; }
+    .walk-num.blue { background: #2563EB; }
+    .walk-num.pink { background: #DB2777; }
+    .walk-num.green { background: #059669; }
+    .box-hl { display: inline-block; background: #FEF3C7; border: 2px solid #F59E0B; color: #B45309; font-weight: 700; padding: 0 6px; border-radius: 8px; }
+    .checklist-ul { list-style: none; padding: 0; margin-top: 8px; display: grid; gap: 8px; }
+    .checklist-ul li { background: #FFFFFF; border: 2px solid #A7F3D0; border-radius: 14px; padding: 10px 14px; font-weight: 600; color: #065F46; }
+  </style>
 </head>
 <body>
   <canvas id="confettiCanvas"></canvas>
   <div class="main-container">
     <div class="top-bar-actions"><a href="/student" class="back-home-btn">🏠 Back to Dashboard</a><button class="sound-toggle-btn" id="soundToggle" title="Toggle Sound">🔊</button></div>
-    <div class="header-section"><div class="date-badge" id="dateBadge">❄️ Crystal Snow Station</div><h1 class="kid-title" id="kidTitle"></h1><p class="kid-subtitle" id="kidSubtitle"></p></div>
+    <div class="header-section"><div class="date-badge" id="dateBadge">💎 Crystal Tower LV 1–2 • 09/12/2026</div><h1 class="kid-title" id="kidTitle"></h1><p class="kid-subtitle" id="kidSubtitle"></p></div>
+
+    <!-- ONLY 2 CLEAN TABS -->
     <div class="tabs-nav">
-      <button class="tab-btn active" data-tab="storyTab" id="tabBtnStory">📖 1. Magic Train Guide</button>
-      <button class="tab-btn" data-tab="simTab" id="tabBtnSim">🪄 2. Step-by-Step Wand</button>
-      <button class="tab-btn" data-tab="quizTab" id="tabBtnQuiz">👑 3. 20-Station Arena</button>
-      <button class="tab-btn" data-tab="parentsTab" id="tabBtnParents">💌 4. Parents' Guide</button>
+      <button class="tab-btn active" data-tab="storyTab" id="tabBtnStory">📖 1. Step-by-Step Guide</button>
+      <button class="tab-btn" data-tab="quizTab" id="tabBtnQuiz">👑 2. 20 Tower Floors</button>
     </div>
 
-    <!-- TAB 1: STORY & GUIDE -->
+    <!-- TAB 1: ULTRA-DETAILED STEP-BY-STEP GUIDE -->
     <div id="storyTab" class="tab-content active">
       <div class="story-banner">
-        <div class="story-bubble"><div class="story-emoji" id="storyEmoji">👸🚂❄️✨</div><div id="storyBody"></div></div>
+        <div class="story-bubble"><div class="story-emoji" id="storyEmoji">👸🏰💎✨</div><div id="storyBody"></div></div>
         <div class="lecture-img-wrap" id="lectureImgWrap"></div>
-        <h3 style="color: #9D174D; font-size: 1.35rem; margin-top: 12px;" id="storyStepsTitle"></h3>
-        <div class="steps-grid" id="storyStepsGrid"></div>
-        <h3 style="color: #6B21A8; font-size: 1.35rem; margin-top: 22px;" id="storyExamplesTitle"></h3>
-        <div class="example-grid" id="storyExamplesGrid"></div>
-      </div>
-      <div style="text-align: center; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
-        <button class="big-action-btn" onclick="switchTab('simTab')">🪄 Try the Magic Wand</button>
-        <button class="big-action-btn" style="background: linear-gradient(135deg, #F59E0B, #EC4899);" onclick="switchTab('quizTab')">👑 Start the 20-Station Quest!</button>
-      </div>
-    </div>
 
-    <!-- TAB 2: INTERACTIVE SIMULATOR -->
-    <div id="simTab" class="tab-content">
-      <div class="sim-box">
-        <h2 style="text-align: center; color: #831843; margin-bottom: 12px;" id="simTitle">🪄 Step-by-Step Expression Solver</h2>
-        <p style="text-align: center; color: #6B21A8; margin-bottom: 16px; font-weight: 600;" id="simSubtitle"></p>
-        <div class="sim-picker" id="simPicker"></div>
-        <div class="sim-stage">
-          <div class="long-div-board" id="longDivBoard"></div>
-          <div>
-            <div class="sim-narration" id="simNarration"></div>
-            <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
-              <button class="big-action-btn" id="simNextBtn" onclick="nextSimStep()">✨ Next Step</button><button class="tab-btn" onclick="resetSim()">🔄 Reset</button>
+        <!-- PART A: QUICK MAGIC TRIANGLE RECAP -->
+        <div class="detail-section">
+          <span class="sec-badge" style="background:#7C3AED;">🔺 Reminder: Your 2 Magic Triangles (Final Step Tool)</span>
+          <p style="font-size:0.98rem; color:#334155; font-weight:600; line-height:1.5;">
+            After Step 1 turns any hard equation into a simple 1-step equation, always ask: <strong>"Is x the BIG total/start, or a SMALLER piece?"</strong>
+          </p>
+          <div class="steps-grid" id="storyStepsGrid" style="margin-top:12px;"></div>
+        </div>
+
+        <!-- PART B: LEVEL 1 DETAILED WALKTHROUGH -->
+        <div class="detail-section lv1">
+          <span class="sec-badge" style="background:#2563EB;">🔹 LEVEL 1 (Floors 1–8): Simplify the Right Side First!</span>
+          <p style="font-size:0.98rem; color:#1E3A8A; font-weight:600; line-height:1.5;">
+            Whenever the right side of <code>=</code> has a math operation (<code>+</code>, <code>-</code>, <code>×</code>, or <code>÷</code>), <strong>do NOT touch x yet!</strong> Calculate the right side first so it becomes ONE clean number.
+          </p>
+          <div class="walk-grid">
+            <div class="walk-card">
+              <div class="walk-eq">x × 6 = 145 + 215</div>
+              <div class="walk-step"><span class="walk-num blue">Step 1</span><span>Calculate the right side first: <strong>145 + 215 = 360</strong>.</span></div>
+              <div class="walk-step"><span class="walk-num blue">Step 2</span><span>Rewrite the clean equation: <strong>x × 6 = 360</strong>.</span></div>
+              <div class="walk-step"><span class="walk-num blue">Step 3</span><span>360 is the BIG total, x is a factor ➔ Divide: <strong>x = 360 ÷ 6 = 60</strong>.</span></div>
+              <div class="walk-step"><span class="walk-num green">Check</span><span><strong>60 × 6 = 360</strong>, and <strong>145 + 215 = 360</strong> ✓ Both sides match!</span></div>
+            </div>
+
+            <div class="walk-card">
+              <div class="walk-eq">x ÷ 5 = 420 ÷ 3</div>
+              <div class="walk-step"><span class="walk-num blue">Step 1</span><span>Calculate the right side first: <strong>420 ÷ 3 = 140</strong>.</span></div>
+              <div class="walk-step"><span class="walk-num blue">Step 2</span><span>Rewrite the clean equation: <strong>x ÷ 5 = 140</strong>.</span></div>
+              <div class="walk-step"><span class="walk-num blue">Step 3</span><span>x is the BIG total on top ➔ Multiply: <strong>x = 140 × 5 = 700</strong>.</span></div>
+              <div class="walk-step"><span class="walk-num green">Check</span><span><strong>700 ÷ 5 = 140</strong>, and <strong>420 ÷ 3 = 140</strong> ✓ Perfect!</span></div>
+            </div>
+
+            <div class="walk-card">
+              <div class="walk-eq">960 ÷ x = 32 − 24</div>
+              <div class="walk-step"><span class="walk-num blue">Step 1</span><span>Calculate the right side first: <strong>32 − 24 = 8</strong>.</span></div>
+              <div class="walk-step"><span class="walk-num blue">Step 2</span><span>Rewrite the clean equation: <strong>960 ÷ x = 8</strong>.</span></div>
+              <div class="walk-step"><span class="walk-num blue">Step 3</span><span>⚠️ <strong>Divisor Trap!</strong> 960 is BIG total, x is at bottom ➔ Divide: <strong>x = 960 ÷ 8 = 120</strong>.</span></div>
+              <div class="walk-step"><span class="walk-num green">Check</span><span><strong>960 ÷ 120 = 8</strong>, and <strong>32 − 24 = 8</strong> ✓ Awesome!</span></div>
+            </div>
+
+            <div class="walk-card">
+              <div class="walk-eq">4 × x = 156 × 2</div>
+              <div class="walk-step"><span class="walk-num blue">Step 1</span><span>Calculate the right side first: <strong>156 × 2 = 312</strong>.</span></div>
+              <div class="walk-step"><span class="walk-num blue">Step 2</span><span>Rewrite the clean equation: <strong>4 × x = 312</strong>.</span></div>
+              <div class="walk-step"><span class="walk-num blue">Step 3</span><span>312 is BIG total, x is a factor ➔ Divide: <strong>x = 312 ÷ 4 = 78</strong>.</span></div>
+              <div class="walk-step"><span class="walk-num green">Check</span><span><strong>4 × 78 = 312</strong>, and <strong>156 × 2 = 312</strong> ✓ Spot on!</span></div>
             </div>
           </div>
         </div>
+
+        <!-- PART C: LEVEL 2 DETAILED WALKTHROUGH -->
+        <div class="detail-section lv2">
+          <span class="sec-badge" style="background:#DB2777;">💖 LEVEL 2 (Floors 9–20): The "Draw a Magic Box" Trick!</span>
+          <p style="font-size:0.98rem; color:#831843; font-weight:600; line-height:1.5;">
+            Remember Order of Operations: <strong>× and ÷ stick tightly together like glue!</strong> So whenever you see <code>x × a</code>, <code>x ÷ a</code>, or <code>a ÷ x</code> mixed with <code>+</code> or <code>-</code>:<br/>
+            👉 <strong>First, draw a golden box</strong> <span class="box-hl">[ ... ]</span> around the <strong>× or ÷</strong> part and treat the whole box as ONE mystery number! Find the box first, then open the box to find <strong>x</strong>!
+          </p>
+          <div class="walk-grid">
+            <div class="walk-card">
+              <div class="walk-eq">Pattern A: <span class="box-hl">[x × 4]</span> + 135 = 555</div>
+              <div class="walk-step"><span class="walk-num pink">Step 1</span><span>Draw a box around <span class="box-hl">[x × 4]</span>. Now it's just <strong>Box + 135 = 555</strong>!</span></div>
+              <div class="walk-step"><span class="walk-num pink">Step 2</span><span>Find the Box (opposite of + 135 is − 135): <strong>[x × 4] = 555 − 135 = 420</strong>.</span></div>
+              <div class="walk-step"><span class="walk-num pink">Step 3</span><span>Open the Box (<strong>x × 4 = 420</strong>): Divide by 4 ➔ <strong>x = 420 ÷ 4 = 105</strong>!</span></div>
+              <div class="walk-step"><span class="walk-num green">Check</span><span><strong>105 × 4 + 135 = 420 + 135 = 555</strong> ✓ Exact match!</span></div>
+            </div>
+
+            <div class="walk-card">
+              <div class="walk-eq">Pattern B: <span class="box-hl">[x ÷ 3]</span> − 45 = 115</div>
+              <div class="walk-step"><span class="walk-num pink">Step 1</span><span>Draw a box around <span class="box-hl">[x ÷ 3]</span>. Now it's <strong>Box − 45 = 115</strong>!</span></div>
+              <div class="walk-step"><span class="walk-num pink">Step 2</span><span>The Box is the BIG start! Put 45 back: <strong>[x ÷ 3] = 115 + 45 = 160</strong>.</span></div>
+              <div class="walk-step"><span class="walk-num pink">Step 3</span><span>Open the Box (<strong>x ÷ 3 = 160</strong>): x is BIG total ➔ <strong>x = 160 × 3 = 480</strong>!</span></div>
+              <div class="walk-step"><span class="walk-num green">Check</span><span><strong>480 ÷ 3 − 45 = 160 − 45 = 115</strong> ✓ Brilliant!</span></div>
+            </div>
+
+            <div class="walk-card">
+              <div class="walk-eq">⚠️ Trap C: 800 − <span class="box-hl">[x × 5]</span> = 275</div>
+              <div class="walk-step"><span class="walk-num pink">Step 1</span><span>Draw a box around <span class="box-hl">[x × 5]</span>. Now it's <strong>800 − Box = 275</strong>!</span></div>
+              <div class="walk-step"><span class="walk-num pink">Step 2</span><span><strong>WATCH OUT!</strong> 800 is the BIG start, so SUBTRACT (do NOT add!): <strong>[x × 5] = 800 − 275 = 525</strong>.</span></div>
+              <div class="walk-step"><span class="walk-num pink">Step 3</span><span>Open the Box (<strong>x × 5 = 525</strong>): Divide by 5 ➔ <strong>x = 525 ÷ 5 = 105</strong>!</span></div>
+              <div class="walk-step"><span class="walk-num green">Check</span><span><strong>800 − 105 × 5 = 800 − 525 = 275</strong> ✓ Trap dodged!</span></div>
+            </div>
+
+            <div class="walk-card">
+              <div class="walk-eq">👑 Double Trap D: 900 − <span class="box-hl">[720 ÷ x]</span> = 810</div>
+              <div class="walk-step"><span class="walk-num pink">Step 1</span><span>Draw a box around <span class="box-hl">[720 ÷ x]</span>. Now it's <strong>900 − Box = 810</strong>!</span></div>
+              <div class="walk-step"><span class="walk-num pink">Step 2</span><span>Trap #1: 900 is the BIG start ➔ Subtract: <strong>[720 ÷ x] = 900 − 810 = 90</strong>.</span></div>
+              <div class="walk-step"><span class="walk-num pink">Step 3</span><span>Trap #2: In <strong>720 ÷ x = 90</strong>, x is the Divisor ➔ Divide: <strong>x = 720 ÷ 90 = 8</strong>!</span></div>
+              <div class="walk-step"><span class="walk-num green">Check</span><span><strong>900 − 720 ÷ 8 = 900 − 90 = 810</strong> ✓ Grand Master!</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PART D: GOLDEN SELF-CHECKLIST -->
+        <div class="detail-section check">
+          <span class="sec-badge" style="background:#059669;">✅ Princess An's 3-Step Golden Checklist</span>
+          <ul class="checklist-ul">
+            <li>1️⃣ <strong>Look first, calculate second:</strong> If the right side has a calculation, simplify it first. If <code>×</code> or <code>÷</code> is mixed with <code>+</code> or <code>-</code>, draw a <span class="box-hl">[Box]</span> around <code>× / ÷</code> first!</li>
+            <li>2️⃣ <strong>Zero Remainders Clue:</strong> Every division in all 20 floors divides <strong>evenly</strong>! If you ever get a remainder, pause and re-check Step 1!</li>
+            <li>3️⃣ <strong>Always Plug Back In:</strong> Put your answer back into the original equation (remember × and ÷ before + and −) to be 100% sure!</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 18px;">
+        <button class="big-action-btn" style="background: linear-gradient(135deg, #F59E0B, #EC4899);" onclick="switchTab('quizTab')">👑 Start Climbing the 20 Tower Floors!</button>
       </div>
     </div>
 
-    <!-- TAB 3: QUIZ CHALLENGES -->
+    <!-- TAB 2: QUIZ CHALLENGES -->
     <div id="quizTab" class="tab-content">
       <div class="quiz-header">
-        <div><h2 style="font-size: 1.4rem; color: #9D174D;" id="quizTitle">👑 20-Station Magic Express Arena</h2><p id="quizTracker" style="color: #64748B; font-weight: 600;">Question 1</p></div>
+        <div><h2 style="font-size: 1.4rem; color: #9D174D;" id="quizTitle">👑 20-Floor Crystal Tower</h2><p id="quizTracker" style="color: #64748B; font-weight: 600;">Floor 1</p></div>
         <div class="star-counter">⭐ <span id="quizScore">0</span> / <span id="quizMaxScore">20</span> Crowns</div>
       </div>
       <div class="quiz-question-box" id="quizBox">
@@ -65,11 +164,9 @@
         <div class="quiz-options" id="quizOptions"></div>
       </div>
       <div id="quizFeedback" style="text-align: center; font-size: 1.2rem; font-weight: 700; min-height: 44px; margin-bottom: 12px;"></div>
-      <div style="text-align: center;"><button id="btnNextQuiz" class="big-action-btn" style="display: none; margin: 0 auto;" onclick="nextQuiz()">➡️ Next Challenge</button></div>
+      <div style="text-align: center;"><button id="btnNextQuiz" class="big-action-btn" style="display: none; margin: 0 auto;" onclick="nextQuiz()">➡️ Climb Next Floor</button></div>
     </div>
 
-    <!-- TAB 4: PARENTS GUIDE -->
-    <div id="parentsTab" class="tab-content"><div class="parent-guide"><h2 style="color: #92400E; margin-bottom: 14px;" id="parentsTitle">💌 Parents' Companion Guide</h2><ul class="guide-list" id="parentsGuideList"></ul></div></div>
     <div class="card-footer" id="cardFooter"></div>
   </div>
   <script src="data.js"></script><script src="/lectures/_shared/kids-princess/princess-core.js"></script>
