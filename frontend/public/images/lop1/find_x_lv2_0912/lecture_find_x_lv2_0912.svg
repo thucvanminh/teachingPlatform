@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="100%" height="auto">
+  <defs>
+    <linearGradient id="bg09" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="50%" stop-color="#FDF4FF"/>
+      <stop offset="100%" stop-color="#FFF1F2"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="400" rx="28" fill="url(#bg09)" stroke="#A855F7" stroke-width="4"/>
+  <path d="M42 28 L44.8 35.2 L52 38 L44.8 40.8 L42 48 L39.2 40.8 L32 38 L39.2 35.2 Z" fill="#FACC15" opacity="0.92"/>
+  <path d="M718 28 L720.8 35.2 L728 38 L720.8 40.8 L718 48 L715.2 40.8 L708 38 L715.2 35.2 Z" fill="#FACC15" opacity="0.92"/>
+
+  <rect x="85" y="14" width="590" height="40" rx="20" fill="#7C3AED"/>
+  <text x="380" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#FFFFFF">CRYSTAL TOWER GUIDE: LEVEL 1 &amp; LEVEL 2 FIND-x</text>
+
+  <!-- Left Card: Level 1 -->
+  <rect x="24" y="72" width="346" height="304" rx="22" fill="#FFFFFF" stroke="#3B82F6" stroke-width="3"/>
+  <rect x="42" y="86" width="310" height="32" rx="14" fill="#DBEAFE"/>
+  <text x="197" y="107" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1D4ED8">LEVEL 1: SIMPLIFY RIGHT SIDE FIRST!</text>
+
+  <rect x="42" y="132" width="310" height="106" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.8"/>
+  <text x="197" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#1E40AF">x × 6 = 145 + 215</text>
+  <text x="197" y="184" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#475569">Step 1: Compute 145 + 215 = 360</text>
+  <text x="197" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1D4ED8">➔ x × 6 = 360</text>
+  <text x="197" y="229" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#059669">Step 2: x = 360 ÷ 6 = 60 ✓</text>
+
+  <rect x="42" y="252" width="310" height="106" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+  <text x="197" y="276" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#6B21A8">960 ÷ x = 32 - 24</text>
+  <text x="197" y="304" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#475569">Step 1: Compute 32 - 24 = 8</text>
+  <text x="197" y="328" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#7C3AED">➔ 960 ÷ x = 8</text>
+  <text x="197" y="349" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#059669">Step 2: x = 960 ÷ 8 = 120 ✓</text>
+
+  <!-- Right Card: Level 2 -->
+  <rect x="390" y="72" width="346" height="304" rx="22" fill="#FFFFFF" stroke="#EC4899" stroke-width="3"/>
+  <rect x="408" y="86" width="310" height="32" rx="14" fill="#FCE7F3"/>
+  <text x="563" y="107" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#BE185D">LEVEL 2: PEEL OUTER LAYER &amp; TRAPS!</text>
+
+  <rect x="408" y="132" width="310" height="106" rx="14" fill="#FDF2F8" stroke="#FBCFE8" stroke-width="1.8"/>
+  <text x="563" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#9D174D">800 - [ x × 5 ] = 275</text>
+  <text x="563" y="184" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#475569">Step 1: Box [x × 5] = 800 - 275</text>
+  <text x="563" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#BE185D">➔ x × 5 = 525</text>
+  <text x="563" y="229" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#059669">Step 2: x = 525 ÷ 5 = 105 ✓</text>
+
+  <rect x="408" y="252" width="310" height="106" rx="14" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.8"/>
+  <text x="563" y="276" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#B45309">900 - [ 720 ÷ x ] = 810</text>
+  <text x="563" y="304" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#475569">Step 1: Box [720 ÷ x] = 900 - 810</text>
+  <text x="563" y="328" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#D97706">➔ 720 ÷ x = 90</text>
+  <text x="563" y="349" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#059669">Step 2: x = 720 ÷ 90 = 8 ✓</text>
+</svg>
