@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 280" width="100%" height="auto">
+  <defs>
+    <linearGradient id="lv1_q09" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#FFF1F2"/>
+    </linearGradient>
+  </defs>
+  <rect width="540" height="280" rx="24" fill="url(#lv1_q09)" stroke="#3B82F6" stroke-width="3.5"/>
+  <path d="M36 27 L38.52 33.48 L45 36 L38.52 38.52 L36 45 L33.48 38.52 L27 36 L33.48 33.48 Z" fill="#FACC15" opacity="0.92"/>
+  <path d="M504 31 L506.52 37.48 L513 40 L506.52 42.52 L504 49 L501.48 42.52 L495 40 L501.48 37.48 Z" fill="#FACC15" opacity="0.92"/>
+
+  <rect x="65" y="14" width="410" height="32" rx="16" fill="#2563EB"/>
+  <text x="270" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">Quest #9: Subtract + Zero in Quotient</text>
+
+  <rect x="24" y="62" width="176" height="156" rx="18" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
+  
+  <g transform="translate(112, 146) scale(1.05)">
+    <polygon points="0,-54 -64,46 64,46" fill="#FFFFFF" stroke="#3B82F6" stroke-width="3.2" stroke-linejoin="round"/>
+    <line x1="-32" y1="-4" x2="32" y2="-4" stroke="#60A5FA" stroke-width="2.4"/>
+    <line x1="0" y1="-4" x2="0" y2="46" stroke="#60A5FA" stroke-width="2.4"/>
+    <circle cx="-18" cy="-4" r="9" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.4"/>
+    <text x="-18" y="0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#B45309">÷</text>
+    <circle cx="18" cy="-4" r="9" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.4"/>
+    <text x="18" y="0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#B45309">÷</text>
+    <circle cx="0" cy="24" r="9" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.4"/>
+    <text x="0" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1D4ED8">×</text>
+    <text x="0" y="-20" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#1E40AF">?</text>
+    <text x="-30" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#DC2626">x</text>
+    <text x="30" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1E293B">7</text>
+  </g>
+
+
+  <rect x="214" y="62" width="302" height="156" rx="18" fill="#FFFFFF" stroke="#FBCFE8" stroke-width="2.5"/>
+  <rect x="234" y="96" width="262" height="72" rx="14" fill="#FDF2F8" stroke="#EC4899" stroke-width="2.4"/>
+  <text x="365" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="bold" fill="#9D174D">x × 7 = 850 - 122</text>
+  <text x="365" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#64748B">Simplify the right side to find ? first!</text>
+
+  <rect x="24" y="228" width="492" height="36" rx="14" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+  <text x="270" y="251" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#B45309">Step 1: Subtract 850 - 122, then ÷ 7!</text>
+</svg>

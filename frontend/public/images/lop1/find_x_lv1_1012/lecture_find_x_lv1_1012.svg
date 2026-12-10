@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="100%" height="auto">
+  <defs>
+    <linearGradient id="bg10" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="50%" stop-color="#FDF4FF"/>
+      <stop offset="100%" stop-color="#FFF1F2"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="400" rx="28" fill="url(#bg10)" stroke="#3B82F6" stroke-width="4"/>
+  <path d="M42 28 L44.8 35.2 L52 38 L44.8 40.8 L42 48 L39.2 40.8 L32 38 L39.2 35.2 Z" fill="#FACC15" opacity="0.92"/>
+  <path d="M718 28 L720.8 35.2 L728 38 L720.8 40.8 L718 48 L715.2 40.8 L708 38 L715.2 35.2 Z" fill="#FACC15" opacity="0.92"/>
+
+  <rect x="85" y="14" width="590" height="40" rx="20" fill="#2563EB"/>
+  <text x="380" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#FFFFFF">LV 1 MASTER RULE: SIMPLIFY THE RIGHT SIDE FIRST!</text>
+
+  <!-- Step 1 Card -->
+  <rect x="24" y="72" width="226" height="304" rx="20" fill="#FFFFFF" stroke="#3B82F6" stroke-width="3"/>
+  <rect x="38" y="86" width="198" height="30" rx="14" fill="#DBEAFE"/>
+  <text x="137" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1D4ED8">STEP 1: RIGHT SIDE</text>
+  <text x="137" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#475569">Do NOT touch x yet!</text>
+  <rect x="38" y="158" width="198" height="82" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.8"/>
+  <text x="137" y="186" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#1E40AF">x × 4 = 128 + 152</text>
+  <text x="137" y="218" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#059669">128 + 152 = 280</text>
+  <rect x="38" y="258" width="198" height="98" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="137" y="286" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#334155">Rewrite cleanly:</text>
+  <text x="137" y="318" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#BE185D">x × 4 = 280</text>
+
+  <!-- Step 2 Card -->
+  <rect x="267" y="72" width="226" height="304" rx="20" fill="#FFFFFF" stroke="#EC4899" stroke-width="3"/>
+  <rect x="281" y="86" width="198" height="30" rx="14" fill="#FCE7F3"/>
+  <text x="380" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#BE185D">STEP 2: TRIANGLE</text>
+  
+  <g transform="translate(380, 196) scale(1.05)">
+    <polygon points="0,-54 -64,46 64,46" fill="#FFFFFF" stroke="#3B82F6" stroke-width="3.2" stroke-linejoin="round"/>
+    <line x1="-32" y1="-4" x2="32" y2="-4" stroke="#60A5FA" stroke-width="2.4"/>
+    <line x1="0" y1="-4" x2="0" y2="46" stroke="#60A5FA" stroke-width="2.4"/>
+    <circle cx="-18" cy="-4" r="9" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.4"/>
+    <text x="-18" y="0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#B45309">÷</text>
+    <circle cx="18" cy="-4" r="9" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.4"/>
+    <text x="18" y="0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#B45309">÷</text>
+    <circle cx="0" cy="24" r="9" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.4"/>
+    <text x="0" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1D4ED8">×</text>
+    <text x="0" y="-20" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#1E40AF">280</text>
+    <text x="-30" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#DC2626">x</text>
+    <text x="30" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1E293B">4</text>
+  </g>
+
+  <rect x="281" y="264" width="198" height="92" rx="14" fill="#FDF2F8" stroke="#FBCFE8" stroke-width="1.8"/>
+  <text x="380" y="292" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#9D174D">Cover x at bottom:</text>
+  <text x="380" y="322" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#059669">x = 280 ÷ 4 = 70</text>
+
+  <!-- Step 3 Card -->
+  <rect x="510" y="72" width="226" height="304" rx="20" fill="#FFFFFF" stroke="#10B981" stroke-width="3"/>
+  <rect x="524" y="86" width="198" height="30" rx="14" fill="#D1FAE5"/>
+  <text x="623" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#047857">STEP 3: CHECK!</text>
+  <rect x="524" y="136" width="198" height="106" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.8"/>
+  <text x="623" y="166" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#065F46">Left: 70 × 4 = 280</text>
+  <text x="623" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#065F46">Right: 128 + 152 = 280</text>
+  <text x="623" y="226" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#059669">280 = 280 ✓ MATCH!</text>
+  <rect x="524" y="264" width="198" height="92" rx="14" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.8"/>
+  <text x="623" y="294" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#B45309">100% Exact Division!</text>
+  <text x="623" y="322" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#92400E">No remainders today!</text>
+</svg>

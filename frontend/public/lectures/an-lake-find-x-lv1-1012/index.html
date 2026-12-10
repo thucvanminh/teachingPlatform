@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LV 1 Mastery: Simplify Right Side First! - Princess An Lake</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/lectures/_shared/kids-princess/style.css" />
+  <style>
+    .detail-section { background: #FFFFFF; border: 3px solid #93C5FD; border-radius: 24px; padding: 20px; margin-top: 18px; box-shadow: 0 8px 22px rgba(37,99,235,0.08); }
+    .detail-section.check { border-color: #6EE7B7; background: #ECFDF5; }
+    .sec-badge { display: inline-block; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 0.92rem; color: #FFFFFF; margin-bottom: 10px; }
+    .walk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+    @media (max-width: 720px) { .walk-grid { grid-template-columns: 1fr; } }
+    .walk-card { background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 18px; padding: 14px 16px; }
+    .walk-eq { font-size: 1.15rem; font-weight: 700; color: #1E40AF; background: #EFF6FF; border: 2px solid #BFDBFE; border-radius: 12px; padding: 8px 12px; text-align: center; margin-bottom: 10px; }
+    .walk-step { display: flex; gap: 8px; align-items: flex-start; margin-top: 7px; font-size: 0.96rem; line-height: 1.45; color: #1E293B; }
+    .walk-num { flex-shrink: 0; background: #2563EB; color: #FFF; font-weight: 700; font-size: 0.78rem; padding: 2px 8px; border-radius: 999px; margin-top: 2px; }
+    .walk-num.pink { background: #DB2777; }
+    .walk-num.green { background: #059669; }
+    .checklist-ul { list-style: none; padding: 0; margin-top: 8px; display: grid; gap: 8px; }
+    .checklist-ul li { background: #FFFFFF; border: 2px solid #A7F3D0; border-radius: 14px; padding: 10px 14px; font-weight: 600; color: #065F46; }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+  <div class="main-container">
+    <div class="top-bar-actions"><a href="/student" class="back-home-btn">🏠 Back to Dashboard</a><button class="sound-toggle-btn" id="soundToggle" title="Toggle Sound">🔊</button></div>
+    <div class="header-section"><div class="date-badge" id="dateBadge">🔹 LV 1 Mastery • 10/12/2026</div><h1 class="kid-title" id="kidTitle"></h1><p class="kid-subtitle" id="kidSubtitle"></p></div>
+
+    <!-- ONLY 2 CLEAN TABS -->
+    <div class="tabs-nav">
+      <button class="tab-btn active" data-tab="storyTab" id="tabBtnStory">📖 1. Step-by-Step Guide</button>
+      <button class="tab-btn" data-tab="quizTab" id="tabBtnQuiz">👑 2. 20 Magic Quests</button>
+    </div>
+
+    <!-- TAB 1: ULTRA-DETAILED LV1 STEP-BY-STEP GUIDE -->
+    <div id="storyTab" class="tab-content active">
+      <div class="story-banner">
+        <div class="story-bubble"><div class="story-emoji" id="storyEmoji">👸🔺✨💎</div><div id="storyBody"></div></div>
+        <div class="lecture-img-wrap" id="lectureImgWrap"></div>
+
+        <div class="detail-section">
+          <span class="sec-badge" style="background:#2563EB;">🔹 4 Complete Step-by-Step Examples (All 4 Right-Side Types!)</span>
+          <p style="font-size:0.98rem; color:#1E3A8A; font-weight:600; line-height:1.5;">
+            No matter whether the right side has <strong>+</strong>, <strong>−</strong>, <strong>×</strong>, or <strong>÷</strong>, always follow the exact same <strong>3 steps</strong>: (1) Compute the right side first ➔ (2) Use the Magic Triangle to find <strong>x</strong> ➔ (3) Plug <strong>x</strong> back in to check!
+          </p>
+          <div class="walk-grid">
+            <div class="walk-card">
+              <div class="walk-eq">Type 1 (+ on Right): x × 4 = 128 + 152</div>
+              <div class="walk-step"><span class="walk-num">Step 1</span><span>Add the right side first: <strong>128 + 152 = 280</strong>.</span></div>
+              <div class="walk-step"><span class="walk-num">Step 2</span><span>Rewrite cleanly: <strong>x × 4 = 280</strong>.</span></div>
+              <div class="walk-step"><span class="walk-num pink">Step 3</span><span>x is at the bottom of the triangle ➔ Divide: <strong>x = 280 ÷ 4 = 70</strong>!</span></div>
+              <div class="walk-step"><span class="walk-num green">Check</span><span><strong>70 × 4 = 280</strong>, and <strong>128 + 152 = 280</strong> ✓ Match!</span></div>
+            </div>
+
+            <div class="walk-card">
+              <div class="walk-eq">Type 2 (÷ on Right): x ÷ 4 = 360 ÷ 3</div>
+              <div class="walk-step"><span class="walk-num">Step 1</span><span>Divide the right side first: <strong>360 ÷ 3 = 120</strong>.</span></div>
+              <div class="walk-step"><span class="walk-num">Step 2</span><span>Rewrite cleanly: <strong>x ÷ 4 = 120</strong>.</span></div>
+              <div class="walk-step"><span class="walk-num pink">Step 3</span><span>x is on TOP (BIG total) ➔ Multiply: <strong>x = 120 × 4 = 480</strong>!</span></div>
+              <div class="walk-step"><span class="walk-num green">Check</span><span><strong>480 ÷ 4 = 120</strong>, and <strong>360 ÷ 3 = 120</strong> ✓ Perfect!</span></div>
+            </div>
+
+            <div class="walk-card">
+              <div class="walk-eq">⚠️ Type 3 (− &amp; Divisor Trap): 840 ÷ x = 25 − 18</div>
+              <div class="walk-step"><span class="walk-num">Step 1</span><span>Subtract the right side first: <strong>25 − 18 = 7</strong>.</span></div>
+              <div class="walk-step"><span class="walk-num">Step 2</span><span>Rewrite cleanly: <strong>840 ÷ x = 7</strong>.</span></div>
+              <div class="walk-step"><span class="walk-num pink">Step 3</span><span><strong>Divisor Trap!</strong> 840 is BIG on top, x is at bottom ➔ Divide: <strong>x = 840 ÷ 7 = 120</strong>!</span></div>
+              <div class="walk-step"><span class="walk-num green">Check</span><span><strong>840 ÷ 120 = 7</strong>, and <strong>25 − 18 = 7</strong> ✓ Awesome!</span></div>
+            </div>
+
+            <div class="walk-card">
+              <div class="walk-eq">Type 4 (× on Right): 5 × x = 135 × 2</div>
+              <div class="walk-step"><span class="walk-num">Step 1</span><span>Multiply the right side first: <strong>135 × 2 = 270</strong>.</span></div>
+              <div class="walk-step"><span class="walk-num">Step 2</span><span>Rewrite cleanly: <strong>5 × x = 270</strong>.</span></div>
+              <div class="walk-step"><span class="walk-num pink">Step 3</span><span>270 is BIG on top, x is at bottom ➔ Divide: <strong>x = 270 ÷ 5 = 54</strong>!</span></div>
+              <div class="walk-step"><span class="walk-num green">Check</span><span><strong>5 × 54 = 270</strong>, and <strong>135 × 2 = 270</strong> ✓ Spot on!</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-section check">
+          <span class="sec-badge" style="background:#059669;">✅ Princess An's 3-Step Checklist</span>
+          <ul class="checklist-ul">
+            <li>1️⃣ <strong>Right side first!</strong> Turn the right side into ONE clean number before solving for <strong>x</strong>.</li>
+            <li>2️⃣ <strong>Watch the Triangle:</strong> Only multiply when <strong>x</strong> is on TOP (<code>x ÷ a = ?</code>). Divide whenever <strong>x</strong> is at the BOTTOM (<code>x × a = ?</code> or <code>BIG ÷ x = ?</code>)!</li>
+            <li>3️⃣ <strong>Zero Remainders:</strong> Every division today is 100% exact! If you get a remainder, double-check Step 1!</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 18px;">
+        <button class="big-action-btn" style="background: linear-gradient(135deg, #2563EB, #EC4899);" onclick="switchTab('quizTab')">👑 Start the 20 Magic Quests!</button>
+      </div>
+    </div>
+
+    <!-- TAB 2: QUIZ CHALLENGES -->
+    <div id="quizTab" class="tab-content">
+      <div class="quiz-header">
+        <div><h2 style="font-size: 1.4rem; color: #9D174D;" id="quizTitle">👑 20 LV 1 Magic Quests</h2><p id="quizTracker" style="color: #64748B; font-weight: 600;">Quest 1</p></div>
+        <div class="star-counter">⭐ <span id="quizScore">0</span> / <span id="quizMaxScore">20</span> Crowns</div>
+      </div>
+      <div class="quiz-question-box" id="quizBox">
+        <div id="quizPrompt" style="font-size: 1.22rem; font-weight: 700; color: #0F172A; line-height: 1.55;"></div>
+        <div class="quiz-visual" id="quizVisual"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+      </div>
+      <div id="quizFeedback" style="text-align: center; font-size: 1.2rem; font-weight: 700; min-height: 44px; margin-bottom: 12px;"></div>
+      <div style="text-align: center;"><button id="btnNextQuiz" class="big-action-btn" style="display: none; margin: 0 auto;" onclick="nextQuiz()">➡️ Next Quest</button></div>
+    </div>
+
+    <div class="card-footer" id="cardFooter"></div>
+  </div>
+  <script src="data.js"></script><script src="/lectures/_shared/kids-princess/princess-core.js"></script>
+</body>
+</html>
