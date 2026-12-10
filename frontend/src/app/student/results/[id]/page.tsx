@@ -66,7 +66,8 @@ export default function StudentResultPage({ params }: { params: Promise<{ id: st
     attempt?.users_assessment_attempts_student_idTousers?.username === 'keithley' ||
     attempt?.users_assessment_attempts_student_idTousers?.full_name?.toLowerCase().includes('keithley') ||
     attempt?.assessments?.learning_units?.subjects?.code === 'MATH_7' ||
-    attempt?.assessments?.learning_units?.subjects?.code === 'CHEM_9';
+    attempt?.assessments?.learning_units?.subjects?.code === 'CHEM_9' ||
+    attempt?.assessments?.learning_units?.subjects?.code === 'PHYS_6';
 
   if (loading) {
     return (

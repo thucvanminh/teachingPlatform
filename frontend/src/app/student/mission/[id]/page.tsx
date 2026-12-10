@@ -921,6 +921,7 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
       user?.student_profiles?.ui_theme === 'STANDARD_SECONDARY' ||
       attempt?.assessments?.learning_units?.subjects?.code === 'MATH_7' ||
       attempt?.assessments?.learning_units?.subjects?.code === 'CHEM_9' ||
+      attempt?.assessments?.learning_units?.subjects?.code === 'PHYS_6' ||
       attempt?.assessments?.title?.toLowerCase().includes('cosmic') ||
       attempt?.assessments?.title?.toLowerCase().includes('acid') ||
       attempt?.assessments?.title?.toLowerCase().includes('angle') ||

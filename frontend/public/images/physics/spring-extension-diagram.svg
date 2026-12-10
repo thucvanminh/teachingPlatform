@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 300" width="540" height="300" font-family="Inter, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0F172A"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="540" height="300" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  
+  <text x="270" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#0F172A">Vertical Spring Extension: Δl = l − l₀</text>
+  <!-- Support bar -->
+  <rect x="70" y="48" width="320" height="10" rx="3" fill="#475569"/>
+  <!-- Natural spring (l0 = 20 cm -> 100px) -->
+  <path d="M 145 58 L 145 68 L 133 70.85714285714286 L 157 76.57142857142857 L 133 82.28571428571429 L 157 88 L 133 93.71428571428572 L 157 99.42857142857143 L 133 105.14285714285714 L 157 110.85714285714285 L 133 116.57142857142858 L 157 122.28571428571429 L 133 128 L 157 133.71428571428572 L 133 139.42857142857142 L 157 145.14285714285714 L 145 148 L 145 158" fill="none" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="145" y="228" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">Natural length (no mass)</text>
+  <!-- l0 bracket -->
+  <line x1="100" y1="58" x2="100" y2="158" stroke="#2563EB" stroke-width="2" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)"/>
+  <text x="88" y="112" text-anchor="end" font-size="12.5" font-weight="700" fill="#2563EB">l₀ = 20 cm</text>
+
+  <!-- Dashed reference line at l0 bottom -->
+  <line x1="110" y1="158" x2="365" y2="158" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+  <!-- Stretched spring (l = 24 cm -> 148px) -->
+  <path d="M 285 58 L 285 68 L 273 72.57142857142857 L 297 81.71428571428571 L 273 90.85714285714285 L 297 99.99999999999999 L 273 109.14285714285714 L 297 118.28571428571428 L 273 127.42857142857143 L 297 136.57142857142858 L 273 145.71428571428572 L 297 154.85714285714286 L 273 164 L 297 173.14285714285714 L 273 182.2857142857143 L 297 191.42857142857144 L 285 196 L 285 206" fill="none" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- Hanging mass -->
+  <rect x="261" y="206" width="48" height="44" rx="5" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+  <text x="285" y="233" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E3A8A">100 g</text>
+
+  <!-- Dashed line at stretched bottom -->
+  <line x1="210" y1="206" x2="365" y2="206" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+  <!-- Extension delta l -->
+  <line x1="226" y1="160" x2="226" y2="204" stroke="#DC2626" stroke-width="2.4" marker-start="url(#arrowRed)" marker-end="url(#arrowRed)"/>
+  <text x="216" y="187" text-anchor="end" font-size="12.5" font-weight="700" fill="#DC2626">Δl = 4 cm</text>
+
+  <!-- Full length l -->
+  <line x1="352" y1="58" x2="352" y2="206" stroke="#059669" stroke-width="2" marker-start="url(#arrowGreen)" marker-end="url(#arrowGreen)"/>
+  <text x="362" y="136" text-anchor="start" font-size="12.5" font-weight="700" fill="#059669">l = 24 cm</text>
+
+  <!-- Ruler on far right -->
+  <rect x="448" y="48" width="44" height="220" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <text x="470" y="68" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E">cm</text>
+  <line x1="448" y1="82" x2="462" y2="82" stroke="#92400E" stroke-width="1.5"/><text x="477" y="86" text-anchor="middle" font-size="10" fill="#92400E">10</text>
+  <line x1="448" y1="158" x2="464" y2="158" stroke="#92400E" stroke-width="2"/><text x="477" y="162" text-anchor="middle" font-size="10" font-weight="700" fill="#92400E">20</text>
+  <line x1="448" y1="206" x2="464" y2="206" stroke="#DC2626" stroke-width="2"/><text x="477" y="210" text-anchor="middle" font-size="10" font-weight="700" fill="#DC2626">24</text>
+  <line x1="448" y1="252" x2="462" y2="252" stroke="#92400E" stroke-width="1.5"/><text x="477" y="256" text-anchor="middle" font-size="10" fill="#92400E">30</text>
+
+</svg>

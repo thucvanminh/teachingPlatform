@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 300" width="540" height="300" font-family="Inter, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0F172A"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="540" height="300" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  
+  <text x="270" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#0F172A">Four Bar-Magnet Arrangements</text>
+  
+    <text x="38" y="74" font-size="14" font-weight="700" fill="#0F172A">a)</text>
+    <rect x="85" y="52" width="85" height="34" fill="#EF4444" stroke="#0F172A" stroke-width="1.5"/>
+    <text x="127" y="74" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">N</text>
+    <rect x="170" y="52" width="85" height="34" fill="#3B82F6" stroke="#0F172A" stroke-width="1.5"/>
+    <text x="212" y="74" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">S</text>
+
+    <rect x="295" y="52" width="85" height="34" fill="#3B82F6" stroke="#0F172A" stroke-width="1.5"/>
+    <text x="337" y="74" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">S</text>
+    <rect x="380" y="52" width="85" height="34" fill="#EF4444" stroke="#0F172A" stroke-width="1.5"/>
+    <text x="422" y="74" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">N</text>
+  
+  
+    <text x="38" y="128" font-size="14" font-weight="700" fill="#0F172A">b)</text>
+    <rect x="85" y="106" width="85" height="34" fill="#3B82F6" stroke="#0F172A" stroke-width="1.5"/>
+    <text x="127" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">S</text>
+    <rect x="170" y="106" width="85" height="34" fill="#EF4444" stroke="#0F172A" stroke-width="1.5"/>
+    <text x="212" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">N</text>
+
+    <rect x="295" y="106" width="85" height="34" fill="#3B82F6" stroke="#0F172A" stroke-width="1.5"/>
+    <text x="337" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">S</text>
+    <rect x="380" y="106" width="85" height="34" fill="#EF4444" stroke="#0F172A" stroke-width="1.5"/>
+    <text x="422" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">N</text>
+  
+  
+    <text x="38" y="182" font-size="14" font-weight="700" fill="#0F172A">c)</text>
+    <rect x="85" y="160" width="85" height="34" fill="#3B82F6" stroke="#0F172A" stroke-width="1.5"/>
+    <text x="127" y="182" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">S</text>
+    <rect x="170" y="160" width="85" height="34" fill="#EF4444" stroke="#0F172A" stroke-width="1.5"/>
+    <text x="212" y="182" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">N</text>
+
+    <rect x="295" y="160" width="85" height="34" fill="#EF4444" stroke="#0F172A" stroke-width="1.5"/>
+    <text x="337" y="182" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">N</text>
+    <rect x="380" y="160" width="85" height="34" fill="#3B82F6" stroke="#0F172A" stroke-width="1.5"/>
+    <text x="422" y="182" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">S</text>
+  
+  
+    <text x="38" y="236" font-size="14" font-weight="700" fill="#0F172A">d)</text>
+    <rect x="85" y="214" width="85" height="34" fill="#EF4444" stroke="#0F172A" stroke-width="1.5"/>
+    <text x="127" y="236" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">N</text>
+    <rect x="170" y="214" width="85" height="34" fill="#3B82F6" stroke="#0F172A" stroke-width="1.5"/>
+    <text x="212" y="236" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">S</text>
+
+    <rect x="295" y="214" width="85" height="34" fill="#EF4444" stroke="#0F172A" stroke-width="1.5"/>
+    <text x="337" y="236" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">N</text>
+    <rect x="380" y="214" width="85" height="34" fill="#3B82F6" stroke="#0F172A" stroke-width="1.5"/>
+    <text x="422" y="236" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">S</text>
+  
+  <text x="270" y="276" text-anchor="middle" font-size="12" fill="#475569">Like poles (N–N or S–S) repel · Unlike poles (N–S) attract</text>
+
+</svg>

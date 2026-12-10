@@ -214,6 +214,8 @@ export default function StudentDashboard() {
                       ? 'Chemistry 9'
                       : subjectCode === 'MATH_7'
                       ? 'Math 7'
+                      : subjectCode === 'PHYS_6'
+                      ? 'Physics 6'
                       : assignment.learning_units?.subjects?.name || 'Subject';
                   const inSessionAttempt = assignment.assessment_attempts?.find(
                     (a: any) => a.assessments?.type === 'IN_SESSION_90M',
