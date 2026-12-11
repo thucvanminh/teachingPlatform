@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 250" width="100%" height="auto" font-family='system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'>
+  <rect x="4" y="4" width="472" height="242" rx="12" fill="#FAF9F6" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <defs>
+    <clipPath id="zoomClip">
+      <circle cx="352" cy="112" r="72"/>
+    </clipPath>
+  </defs>
+
+  <!-- Table surface -->
+  <rect x="26" y="164" width="204" height="22" rx="3" fill="#CBD5E1" stroke="#475569" stroke-width="1.8"/>
+  <text x="128" y="206" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">Table Surface</text>
+
+  <!-- Wooden block -->
+  <rect x="64" y="96" width="128" height="68" rx="4" fill="#FDE68A" stroke="#B45309" stroke-width="2"/>
+  <text x="128" y="135" text-anchor="middle" font-size="14" font-weight="700" fill="#92400E">Wooden Block</text>
+
+  <!-- Contact focus circle & zoom cone -->
+  <circle cx="164" cy="164" r="12" fill="none" stroke="#DC2626" stroke-width="2" stroke-dasharray="3,2"/>
+  <line x1="172" y1="154" x2="294" y2="66" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <line x1="172" y1="173" x2="310" y2="174" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+  <!-- Magnifying glass handle -->
+  <line x1="404" y1="164" x2="438" y2="198" stroke="#334155" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Magnifying glass interior -->
+  <circle cx="352" cy="112" r="72" fill="#FFFFFF"/>
+  <g clip-path="url(#zoomClip)">
+    <!-- Upper jagged block surface -->
+    <path d="M 275 35 L 430 35 L 430 104 L 414 114 L 400 100 L 386 116 L 372 103 L 358 117 L 344 102 L 330 116 L 316 101 L 302 115 L 288 103 L 275 112 Z" fill="#FDE68A" stroke="#B45309" stroke-width="2"/>
+    <!-- Lower jagged table surface -->
+    <path d="M 275 190 L 430 190 L 430 120 L 416 126 L 402 113 L 388 128 L 374 115 L 360 129 L 346 114 L 332 128 L 318 114 L 304 127 L 290 115 L 275 124 Z" fill="#CBD5E1" stroke="#475569" stroke-width="2"/>
+  </g>
+  <circle cx="352" cy="112" r="72" fill="none" stroke="#0F172A" stroke-width="4"/>
+
+  <!-- Labels -->
+  <text x="352" y="216" text-anchor="middle" font-size="14" font-weight="700" fill="#DC2626">Microscopic Roughness</text>
+  <text x="352" y="233" text-anchor="middle" font-size="11" fill="#475569">Tiny bumps interlock &amp; resist motion</text>
+
+</svg>

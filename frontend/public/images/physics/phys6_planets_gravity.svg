@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 270" width="100%" height="auto" font-family='system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'>
+  <rect x="4" y="4" width="492" height="262" rx="12" fill="#FAF9F6" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="250" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#0F172A">Weight of a 1 kg Block Across Worlds</text>
+  <text x="250" y="48" text-anchor="middle" font-size="12" fill="#475569">Mass stays 1 kg everywhere — gravity changes the Weight (P)</text>
+
+  <!-- Subtle grid lines -->
+  <line x1="56" y1="82" x2="454" y2="82" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="56" y1="142" x2="454" y2="142" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="56" y1="202" x2="454" y2="202" stroke="#475569" stroke-width="2"/>
+
+  <!-- Y-axis ticks -->
+  <text x="48" y="86" text-anchor="end" font-size="10" fill="#64748B">10 N</text>
+  <text x="48" y="146" text-anchor="end" font-size="10" fill="#64748B">5 N</text>
+  <text x="48" y="206" text-anchor="end" font-size="10" fill="#64748B">0 N</text>
+
+  <!-- Earth Column (9.8 N -> height 117.6px) -->
+  <rect x="92" y="84" width="66" height="118" rx="6" fill="#2563EB"/>
+  <text x="125" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#1D4ED8">9.8 N</text>
+  <text x="125" y="222" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">Earth</text>
+  <rect x="88" y="230" width="74" height="22" rx="11" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="125" y="245" text-anchor="middle" font-size="11" font-weight="600" fill="#1E40AF">Mass: 1 kg</text>
+
+  <!-- Mars Column (3.6 N -> height 43.2px) -->
+  <rect x="222" y="159" width="66" height="43" rx="6" fill="#D97706"/>
+  <text x="255" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#B45309">3.6 N</text>
+  <text x="255" y="222" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">Mars</text>
+  <rect x="218" y="230" width="74" height="22" rx="11" fill="#FEF3C7" stroke="#FDE68A" stroke-width="1"/>
+  <text x="255" y="245" text-anchor="middle" font-size="11" font-weight="600" fill="#92400E">Mass: 1 kg</text>
+
+  <!-- Moon Column (1.7 N -> height 20.4px) -->
+  <rect x="352" y="182" width="66" height="20" rx="5" fill="#64748B"/>
+  <text x="385" y="173" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">1.7 N</text>
+  <text x="385" y="222" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">Moon</text>
+  <rect x="348" y="230" width="74" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="385" y="245" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Mass: 1 kg</text>
+
+</svg>

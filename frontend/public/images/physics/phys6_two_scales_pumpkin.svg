@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 280" width="100%" height="auto" font-family='system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'>
+  <rect x="4" y="4" width="452" height="272" rx="12" fill="#FAF9F6" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Top support bar -->
+  <rect x="44" y="20" width="372" height="10" rx="4" fill="#334155"/>
+
+  <!-- Scale 1 (left, x=165) -->
+  <circle cx="165" cy="36" r="5" fill="none" stroke="#334155" stroke-width="2"/>
+  <rect x="150" y="41" width="30" height="66" rx="5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+  <line x1="156" y1="53" x2="165" y2="53" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="156" y1="63" x2="165" y2="63" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="156" y1="73" x2="165" y2="73" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="156" y1="83" x2="165" y2="83" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="156" y1="93" x2="165" y2="93" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="153" y1="83" x2="177" y2="83" stroke="#DC2626" stroke-width="2.5"/>
+  <line x1="165" y1="107" x2="165" y2="122" stroke="#334155" stroke-width="2.2"/>
+  <text x="136" y="70" text-anchor="end" font-size="12" font-weight="700" fill="#0F172A">Scale 1</text>
+  <text x="136" y="86" text-anchor="end" font-size="11" font-weight="600" fill="#2563EB">(5 N max)</text>
+
+  <!-- Scale 2 (right, x=295) -->
+  <circle cx="295" cy="36" r="5" fill="none" stroke="#334155" stroke-width="2"/>
+  <rect x="280" y="41" width="30" height="66" rx="5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+  <line x1="286" y1="53" x2="295" y2="53" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="286" y1="63" x2="295" y2="63" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="286" y1="73" x2="295" y2="73" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="286" y1="83" x2="295" y2="83" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="286" y1="93" x2="295" y2="93" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="283" y1="83" x2="307" y2="83" stroke="#DC2626" stroke-width="2.5"/>
+  <line x1="295" y1="107" x2="295" y2="122" stroke="#334155" stroke-width="2.2"/>
+  <text x="324" y="70" text-anchor="start" font-size="12" font-weight="700" fill="#0F172A">Scale 2</text>
+  <text x="324" y="86" text-anchor="start" font-size="11" font-weight="600" fill="#2563EB">(5 N max)</text>
+
+  <!-- Crossbar & center hook -->
+  <rect x="148" y="122" width="164" height="7" rx="3.5" fill="#475569"/>
+  <line x1="230" y1="129" x2="230" y2="146" stroke="#334155" stroke-width="2.5"/>
+
+  <!-- Pumpkin -->
+  <g transform="translate(230, 182)">
+    <path d="M 0 -28 Q 4 -38 10 -37" fill="none" stroke="#047857" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="-20" cy="0" rx="22" ry="28" fill="#F97316" stroke="#C2410C" stroke-width="2"/>
+    <ellipse cx="20" cy="0" rx="22" ry="28" fill="#F97316" stroke="#C2410C" stroke-width="2"/>
+    <ellipse cx="0" cy="0" rx="20" ry="30" fill="#FB923C" stroke="#C2410C" stroke-width="2"/>
+    <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#7C2D12">800 g</text>
+  </g>
+
+  <!-- Bottom info badges -->
+  <text x="230" y="232" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Pumpkin Weight = 8 N (800 g)</text>
+  <rect x="145" y="242" width="170" height="24" rx="12" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="230" y="258" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">Max limit: 5 N each</text>
+
+</svg>

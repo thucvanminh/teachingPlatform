@@ -590,7 +590,7 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
     return () => clearInterval(qInterval);
   }, [isQuestionTimerRunning, breakModal]);
 
-  // 30-second Stretch Break countdown
+  // 60-second (1-minute) Stretch Break countdown
   useEffect(() => {
     if (!breakModal || breakModal.secondsLeft <= 0) return;
     const t = setInterval(() => {
@@ -617,13 +617,13 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
     const completedNumber = currentIndex + 1;
     if (
       isKeithleyStudent &&
-      completedNumber >= 5 &&
-      completedNumber % 5 === 0 &&
+      completedNumber >= 10 &&
+      completedNumber % 10 === 0 &&
       nextIdx > currentIndex &&
       !shownBreaksRef.current.has(completedNumber)
     ) {
       shownBreaksRef.current.add(completedNumber);
-      setBreakModal({ milestone: completedNumber, secondsLeft: 30 });
+      setBreakModal({ milestone: completedNumber, secondsLeft: 60 });
     }
     setCurrentIndex(nextIdx);
   };
@@ -1974,7 +1974,7 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
         )}
       </main>
 
-      {/* 3B. 30-SECOND STRETCH BREAK MODAL (Every 5 Questions for Keithley) */}
+      {/* 3B. 1-MINUTE STRETCH BREAK MODAL (Every 10 Questions for Keithley) */}
       {breakModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
           <div className="w-full max-w-md rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 text-center shadow-xl">
@@ -1982,20 +1982,20 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
               {breakModal.milestone} Questions Done
             </p>
             <h3 className="text-xl font-bold text-slate-900 mb-2">
-              Take a 30-Second Stretch Break
+              Take a 1-Minute Stretch Break
             </h3>
             <p className="text-sm text-slate-600 mb-6">
-              Stand up, stretch your shoulders, or take a sip of water before the next 5 questions.
+              Stand up, stretch your shoulders, or take a sip of water before the next 10 questions.
             </p>
             <div className="text-4xl font-mono font-bold text-slate-900 mb-6">
-              0:{String(breakModal.secondsLeft).padStart(2, '0')}
+              {Math.floor(breakModal.secondsLeft / 60)}:{String(breakModal.secondsLeft % 60).padStart(2, '0')}
             </div>
             <button
               type="button"
               onClick={() => setBreakModal(null)}
               className="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition"
             >
-              {breakModal.secondsLeft > 0 ? 'Continue Now' : 'Start Next 5 Questions'}
+              {breakModal.secondsLeft > 0 ? 'Continue Now' : 'Start Next 10 Questions'}
             </button>
           </div>
         </div>

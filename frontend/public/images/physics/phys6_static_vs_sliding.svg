@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 250" width="100%" height="auto" font-family='system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'>
+  <rect x="4" y="4" width="512" height="242" rx="12" fill="#FAF9F6" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <defs>
+    <marker id="arrBlue8" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrRed8" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+
+  <!-- Panel (a): Static -->
+  <rect x="18" y="18" width="234" height="214" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="48" y="30" width="174" height="26" rx="13" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="135" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#1D4ED8">(a) At Rest (Static)</text>
+
+  <!-- Floor -->
+  <line x1="34" y1="158" x2="236" y2="158" stroke="#475569" stroke-width="2"/>
+  <!-- Crate -->
+  <rect x="114" y="106" width="58" height="52" rx="4" fill="#FDE68A" stroke="#B45309" stroke-width="2"/>
+  <line x1="114" y1="106" x2="172" y2="158" stroke="#D97706" stroke-width="1.2" opacity="0.5"/>
+  <line x1="172" y1="106" x2="114" y2="158" stroke="#D97706" stroke-width="1.2" opacity="0.5"/>
+
+  <!-- Short Push Arrow (50px) -->
+  <line x1="56" y1="132" x2="108" y2="132" stroke="#2563EB" stroke-width="3" marker-end="url(#arrBlue8)"/>
+  <text x="80" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#2563EB">Push</text>
+
+  <!-- Equal Friction Arrow (50px) -->
+  <line x1="143" y1="172" x2="91" y2="172" stroke="#DC2626" stroke-width="3" marker-end="url(#arrRed8)"/>
+  <text x="117" y="191" text-anchor="middle" font-size="12" font-weight="700" fill="#DC2626">Friction</text>
+  <text x="135" y="216" text-anchor="middle" font-size="11" fill="#64748B">Push = Friction (no motion)</text>
+
+  <!-- Panel (b): Sliding -->
+  <rect x="268" y="18" width="234" height="214" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="292" y="30" width="186" height="26" rx="13" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="385" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">(b) Moving → (Sliding)</text>
+
+  <!-- Floor -->
+  <line x1="284" y1="158" x2="486" y2="158" stroke="#475569" stroke-width="2"/>
+  <!-- Motion lines -->
+  <line x1="364" y1="88" x2="394" y2="88" stroke="#059669" stroke-width="2" stroke-linecap="round"/>
+  <line x1="376" y1="96" x2="412" y2="96" stroke="#059669" stroke-width="2" stroke-linecap="round"/>
+  <text x="434" y="95" font-size="11" font-weight="700" fill="#059669">Moving →</text>
+
+  <!-- Crate -->
+  <rect x="382" y="106" width="58" height="52" rx="4" fill="#FDE68A" stroke="#B45309" stroke-width="2"/>
+  <line x1="382" y1="106" x2="440" y2="158" stroke="#D97706" stroke-width="1.2" opacity="0.5"/>
+  <line x1="440" y1="106" x2="382" y2="158" stroke="#D97706" stroke-width="1.2" opacity="0.5"/>
+
+  <!-- Longer Push Arrow (84px) -->
+  <line x1="290" y1="132" x2="374" y2="132" stroke="#2563EB" stroke-width="3.2" marker-end="url(#arrBlue8)"/>
+  <text x="330" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#2563EB">Stronger Push</text>
+
+  <!-- Shorter Friction Arrow (48px) -->
+  <line x1="411" y1="172" x2="363" y2="172" stroke="#DC2626" stroke-width="3" marker-end="url(#arrRed8)"/>
+  <text x="387" y="191" text-anchor="middle" font-size="12" font-weight="700" fill="#DC2626">Friction</text>
+  <text x="385" y="216" text-anchor="middle" font-size="11" fill="#64748B">Push &gt; Friction (slides forward)</text>
+
+</svg>
