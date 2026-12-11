@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>8 Thì Cơ Bản Trong Tiếng Anh (Siêu Dễ Hiểu) — Minh Anh &amp; Thái | Thầy Thức</title>
+  <link rel="stylesheet" href="/lectures/_shared/eng-studio/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Header: Unit Title, Meta Pill & Grammar Quick Jump Box -->
+    <header class="lecture-header">
+      <div class="lecture-header-top">
+        <h1 class="lecture-unit-badge" id="lectureUnitTitle">
+          <span class="unit-tag-pill">8 THÌ CƠ BẢN</span>
+          <span>8 Thì Cơ Bản Trong Tiếng Anh — Cỗ Máy Thời Gian 3 Ngăn</span>
+        </h1>
+        <span class="lecture-meta-pill" id="lectureMetaPill">Tiếng Anh Cơ Bản • 8 Thì Cốt Lõi • Minh Anh &amp; Thái • 11/12/2026</span>
+      </div>
+
+      <!-- Tóm Tắt Ngữ Pháp Trọng Tâm -->
+      <div class="lecture-grammar-box" id="headerGrammarJump" role="button" tabindex="0" title="Bấm để xem chi tiết Ngữ pháp &amp; Quick Check Drills">
+        <div class="lecture-grammar-header">
+          <span class="lecture-grammar-title">⚡ 3 Nhóm Bạn Thân — Nhớ Ngay 8 Thì Trong 30 Giây</span>
+          <span class="lecture-grammar-jump-hint">Xem chuyên đề chi tiết ➔</span>
+        </div>
+        <div class="lecture-grammar-grid" id="headerGrammarGrid">
+          <div class="grammar-item-chip">
+            <span class="grammar-item-label">1. 3 Thì ĐƠN (Kể chuyện bình thường):</span>
+            <span class="grammar-item-formula">V(s/es) | V2/ed | will + V0</span>
+            <span class="grammar-item-desc">Hiện tại đơn (thói quen) • Quá khứ đơn (xong hôm qua) • Tương lai đơn (ngày mai sẽ làm).</span>
+          </div>
+          <div class="grammar-item-chip">
+            <span class="grammar-item-label">2. 3 Thì TIẾP DIỄN (Đang làm dở tay):</span>
+            <span class="grammar-item-formula">be + V-ing</span>
+            <span class="grammar-item-desc">am/is/are + V-ing (bây giờ) • was/were + V-ing (lúc đó hôm qua) • will be + V-ing (lúc đó ngày mai).</span>
+          </div>
+          <div class="grammar-item-chip">
+            <span class="grammar-item-label">3. 2 Thì HOÀN THÀNH (Đã làm xong rồi):</span>
+            <span class="grammar-item-formula">have/has + V3 | had + V3</span>
+            <span class="grammar-item-desc">Bị động khi chủ ngữ bị/được tác động: has/have been + V3/ed • had been + V3/ed.</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs Bar (2 Sections) -->
+    <nav class="tabs-bar" role="tablist">
+      <button class="tab-btn active" data-tab="tab-flashcards" role="tab" aria-selected="true">1. Flashcard 3D (2 Chiều)</button>
+      <button class="tab-btn" data-tab="tab-vocab" role="tab" aria-selected="false">2. Lý Thuyết &amp; Từ Vựng Cốt Lõi</button>
+    </nav>
+
+    <!-- TAB 1: INTERACTIVE 3D FLASHCARDS -->
+    <section id="tab-flashcards" class="tab-content active" role="tabpanel">
+      <div class="flashcard-panel-wrapper">
+        <div class="fc-control-card">
+          <div class="fc-control-top">
+            <div class="fc-heading-area">
+              <span class="fc-badge-pill">ACTIVE RECALL FLASHCARDS</span>
+              <h3 class="fc-main-title">Phòng Luyện Flashcards 3D — 24 Dấu Hiệu Nhận Biết 8 Thì</h3>
+              <p class="fc-subtitle">Chạm vào thẻ hoặc bấm phím cách (Space) để lật mặt sau. Chỉ cần thấy từ dấu hiệu là biết ngay phải dùng thì nào!</p>
+            </div>
+            <div class="fc-view-selector" role="group" aria-label="Kiểu hiển thị">
+              <button type="button" class="fc-view-pill active" id="fcViewDeckBtn" data-view="deck">Luyện Từng Thẻ (Deck)</button>
+              <button type="button" class="fc-view-pill" id="fcViewGridBtn" data-view="grid">Lưới Thẻ (Grid)</button>
+            </div>
+          </div>
+
+          <div class="fc-mode-toolbar">
+            <span class="fc-mode-caption">Chọn chức năng hiển thị mặt thẻ:</span>
+            <div class="fc-mode-switch-group">
+              <button type="button" class="fc-mode-btn active" id="btnModeEnVi" data-mode="en-vi">
+                <span class="fc-mode-icon">EN ➔ VI</span>
+                <div class="fc-mode-text"><strong>Chức năng 1: Hiện Tiếng Anh ➔ Giấu Tiếng Việt</strong><small>Mặt trước: Từ dấu hiệu, IPA, phát âm • Mặt sau: Nghĩa tiếng Việt, ví dụ</small></div>
+              </button>
+              <button type="button" class="fc-mode-btn" id="btnModeViEn" data-mode="vi-en">
+                <span class="fc-mode-icon">VI ➔ EN</span>
+                <div class="fc-mode-text"><strong>Chức năng 2: Hiện Tiếng Việt ➔ Giấu Tiếng Anh</strong><small>Mặt trước: Nghĩa tiếng Việt • Mặt sau: Từ dấu hiệu, IPA, phát âm, ví dụ</small></div>
+              </button>
+            </div>
+          </div>
+
+          <div class="fc-filter-row">
+            <span class="fc-filter-caption">Lọc theo nhóm thì:</span>
+            <div class="fc-filter-chips" id="fcFilterChips"></div>
+          </div>
+        </div>
+
+        <!-- 1. DECK PLAYER VIEW -->
+        <div class="fc-deck-container" id="fcDeckContainer">
+          <div class="fc-deck-header">
+            <div class="fc-progress-wrap">
+              <div class="fc-progress-bar"><div class="fc-progress-fill" id="fcProgressFill" style="width: 0%;"></div></div>
+              <span class="fc-progress-counter" id="fcProgressCounter">Thẻ 1 / 24</span>
+            </div>
+            <div class="fc-deck-actions-top">
+              <button type="button" class="fc-btn-sm fc-btn-fullscreen" id="fcFullscreenBtn" title="Bật/Tắt chế độ Toàn màn hình (Phím F)"><span>⛶</span> Toàn màn hình</button>
+              <button type="button" class="fc-btn-sm fc-btn-newtab" id="fcNewTabBtn" title="Mở phòng flashcard trong tab riêng"><span>↗</span> Mở tab riêng</button>
+              <button type="button" class="fc-exit-fullscreen-btn" id="fcExitFullscreenBtn" title="Thoát chế độ toàn màn hình (Phím Esc)"><span>✕</span> Thoát toàn màn hình</button>
+              <button type="button" class="fc-btn-sm" id="fcShuffleBtn" title="Xáo trộn thứ tự các thẻ (Phím S)"><span>🔀</span> Xáo trộn</button>
+              <button type="button" class="fc-btn-sm" id="fcResetOrderBtn" title="Đặt lại thứ tự ban đầu"><span>↩️</span> Thứ tự gốc</button>
+            </div>
+          </div>
+
+          <div class="fc-scene" id="fcScene">
+            <div class="fc-card" id="fcCard" tabindex="0" role="button" aria-label="Thẻ ghi nhớ flashcard. Bấm hoặc nhấn phím Space để lật.">
+              <div class="fc-side fc-side-front" id="fcFront"></div>
+              <div class="fc-side fc-side-back" id="fcBack"></div>
+            </div>
+          </div>
+
+          <div class="fc-deck-controls">
+            <button type="button" class="fc-nav-btn" id="fcPrevBtn" title="Thẻ trước (Phím ←)"><span>⬅️</span> Thẻ Trước</button>
+            <button type="button" class="fc-flip-btn" id="fcFlipBtn" title="Lật thẻ (Phím Space hoặc Click vào thẻ)"><span>🔄</span> Lật Mặt Sau</button>
+            <button type="button" class="fc-audio-btn" id="fcSpeakBtn" title="Nghe phát âm chuẩn (Phím P)"><span>🔊</span> Phát Âm</button>
+            <button type="button" class="fc-nav-btn primary" id="fcNextBtn" title="Thẻ kế tiếp (Phím →)">Thẻ Kế Tiếp <span>➡️</span></button>
+          </div>
+
+          <div class="fc-keyboard-guide">
+            <span>⌨️ Phím tắt:</span>
+            <kbd>Space</kbd> Lật &nbsp;•&nbsp; <kbd>←</kbd> <kbd>→</kbd> Chuyển &nbsp;•&nbsp; <kbd>P</kbd> Phát âm &nbsp;•&nbsp; <kbd>F</kbd> Toàn màn hình &nbsp;•&nbsp; <kbd>Esc</kbd> Thoát &nbsp;•&nbsp; <kbd>1</kbd> Anh ➔ Việt &nbsp;•&nbsp; <kbd>2</kbd> Việt ➔ Anh
+          </div>
+        </div>
+
+        <!-- Floating bar -->
+        <div class="fc-floating-bar" id="fcFloatingBar">
+          <div class="fc-floating-inner">
+            <span class="fc-floating-label">⚡ Flashcards 3D:</span>
+            <button type="button" class="fc-floating-btn primary" id="fcFloatFullscreenBtn" title="Xem toàn màn hình"><span>⛶</span> Toàn màn hình</button>
+            <button type="button" class="fc-floating-btn" id="fcFloatNewTabBtn" title="Mở sang tab riêng"><span>↗</span> Mở tab riêng</button>
+          </div>
+        </div>
+
+        <!-- 2. GRID VIEW -->
+        <div class="fc-grid-container" id="fcGridContainer" style="display: none;">
+          <div class="fc-grid-toolbar">
+            <span id="fcGridCountText">Hiển thị thẻ flashcard</span>
+            <div class="fc-grid-actions">
+              <button type="button" class="fc-btn-sm" id="fcGridFlipAllBtn"><span>🔄</span> Lật tất cả mặt sau</button>
+              <button type="button" class="fc-btn-sm" id="fcGridResetAllBtn"><span>↩️</span> Úp lại mặt trước</button>
+            </div>
+          </div>
+          <div class="fc-grid-cards" id="fcGridCards"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LÝ THUYẾT & TỪ VỰNG CỐT LÕI -->
+    <section id="tab-vocab" class="tab-content" role="tabpanel">
+      <div class="section-box">
+        <div class="section-header-row">
+          <div>
+            <h2 class="section-title">Bảng 24 Từ Dấu Hiệu Nhận Biết 8 Thì Cơ Bản</h2>
+            <p class="section-subtitle">Nhớ thuộc 24 từ khóa thời gian siêu cơ bản này giúp Minh Anh &amp; Thái nhìn đề là chọn đúng thì trong 3 giây!</p>
+          </div>
+          <div class="vocab-stat-badge" id="statVocabCount">24 Từ</div>
+        </div>
+
+        <div class="search-filter-row">
+          <div class="search-input-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="vocabSearchInput" class="search-input" placeholder="Tìm nhanh từ dấu hiệu (ví dụ: yesterday, now, since, before)...">
+          </div>
+          <div class="filter-btn-group" id="filterButtonGroup"></div>
+        </div>
+
+        <div class="vocab-grid" id="vocabGrid"></div>
+        <div id="vocabEmptyState" class="vocab-empty-state" style="display: none;">
+          <p class="vocab-empty-title">Không tìm thấy từ dấu hiệu phù hợp</p>
+          <p class="vocab-empty-desc">Hãy thử gõ từ khóa khác hoặc bấm nút "Tất cả".</p>
+        </div>
+      </div>
+
+      <!-- GRAMMAR COMPENDIUM SECTION -->
+      <div class="grammar-section-wrap" id="grammarSection">
+        <div class="grammar-section-header">
+          <div>
+            <h3 class="section-headline"><span>⚡</span> Chuyên Đề 8 Thì Cơ Bản (Giải Thích Kiểu Bé 6 Tuổi) &amp; Quick Check Drills</h3>
+            <p class="grammar-section-desc">Học theo Cỗ Máy Thời Gian 3 Ngăn &amp; 3 Nhóm Bạn Thân: công thức ngắn gọn, ví dụ phân tích S–V–O dễ hiểu, bẫy hay sai và câu hỏi phản xạ tức thì.</p>
+          </div>
+          <div class="grammar-expand-actions">
+            <button type="button" class="fc-btn-sm" id="btnExpandAllGrammar">Mở tất cả</button>
+            <button type="button" class="fc-btn-sm" id="btnCollapseAllGrammar">Thu gọn</button>
+          </div>
+        </div>
+        <div id="grammarContainer"></div>
+      </div>
+    </section>
+
+    <!-- Footer Note from Teacher -->
+    <footer class="lecture-footer">
+      <div class="footer-card" id="footerTeacherNote">
+        <div class="footer-avatar">👨‍🏫</div>
+        <div class="footer-text">
+          <h4>Lời dặn dò từ Thầy Thức (Dành riêng cho Minh Anh &amp; Thái):</h4>
+          <p>Đừng sợ 8 thì nhé! Hai em chỉ cần nhớ đúng <strong>3 Nhóm Bạn Thân</strong>: <strong>ĐƠN</strong> (<code>V(s/es) | V2/ed | will + V0</code>), <strong>TIẾP DIỄN</strong> (cứ thấy đang làm là <code>be + V-ing</code>), và <strong>HOÀN THÀNH</strong> (đã xong là <code>have/has + V3</code> hoặc <code>had + V3</code>, nhớ thêm <code>been</code> nếu là Bị động). Luyện 24 Flashcard dấu hiệu trước rồi làm bài tập nhé — chắc chắn điểm cao!</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="/lectures/_shared/eng-studio/app.js"></script>
+</body>
+</html>
