@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="420" height="260" font-family="Inter, system-ui, -apple-system, sans-serif">
+  <rect width="420" height="260" rx="12" fill="#FAF9F6" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Green Highway Sign Board -->
+  <rect x="46" y="18" width="328" height="224" rx="16" fill="#15803D" stroke="#0F172A" stroke-width="2"/>
+  <rect x="56" y="28" width="308" height="204" rx="11" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+
+  <!-- Top Row: Max 120 (Red Circle) & Min 70 (Blue Circle) -->
+  <!-- Max 120 -->
+  <circle cx="136" cy="84" r="36" fill="#FFFFFF" stroke="#DC2626" stroke-width="8"/>
+  <text x="136" y="92" text-anchor="middle" font-size="24" font-weight="800" fill="#0F172A">120</text>
+  <text x="136" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">MAX (km/h)</text>
+
+  <!-- Min 70 -->
+  <circle cx="284" cy="84" r="36" fill="#2563EB" stroke="#FFFFFF" stroke-width="4"/>
+  <text x="284" y="93" text-anchor="middle" font-size="25" font-weight="800" fill="#FFFFFF">70</text>
+  <text x="284" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">MIN (km/h)</text>
+
+  <!-- Divider -->
+  <line x1="80" y1="150" x2="340" y2="150" stroke="#FFFFFF" stroke-width="1.5" opacity="0.55"/>
+
+  <!-- Bottom Row: Rainy Limit 100 (Red Circle) + Rain Cloud Icon -->
+  <circle cx="152" cy="190" r="30" fill="#FFFFFF" stroke="#DC2626" stroke-width="7"/>
+  <text x="152" y="198" text-anchor="middle" font-size="21" font-weight="800" fill="#0F172A">100</text>
+
+  <!-- Rain Cloud Icon -->
+  <g transform="translate(226, 162)">
+    <path d="M18 32 H64 C71 32 76 27 76 21 C76 15 71 10 65 10 C63 4 56 0 48 0 C39 0 32 6 30 14 C28 13 25 12 22 12 C14 12 8 18 8 24 C8 29 12 32 18 32 Z" fill="#FFFFFF"/>
+    <line x1="22" y1="38" x2="17" y2="49" stroke="#BAE6FD" stroke-width="3" stroke-linecap="round"/>
+    <line x1="36" y1="38" x2="31" y2="49" stroke="#BAE6FD" stroke-width="3" stroke-linecap="round"/>
+    <line x1="50" y1="38" x2="45" y2="49" stroke="#BAE6FD" stroke-width="3" stroke-linecap="round"/>
+    <line x1="64" y1="38" x2="59" y2="49" stroke="#BAE6FD" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>
