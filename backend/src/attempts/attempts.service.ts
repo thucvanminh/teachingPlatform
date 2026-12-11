@@ -285,25 +285,21 @@ export class AttemptsService {
     // Nếu đề có câu tự luận -> chuyển thành SUBMITTED chờ giáo viên chấm
     const finalStatus = hasEssayQuestions ? attempt_status.SUBMITTED : attempt_status.GRADED;
 
-    return this.prisma.$transaction(async (tx) => {
-      // Lưu câu trả lời
-      for (const rec of answerRecords) {
-        await tx.student_answers.upsert({
-          where: {
-            attempt_id_question_id: {
-              attempt_id: rec.attempt_id,
-              question_id: rec.question_id,
+    return this.prisma.$transaction(
+      async (tx) => {
+        // Lưu câu trả lời hàng loạt (tránh N+1 upsert gây timeout transaction với đề 100 câu)
+        if (answerRecords.length > 0) {
+          const questionIds = answerRecords.map((r) => r.question_id);
+          await tx.student_answers.deleteMany({
+            where: {
+              attempt_id: attempt.id,
+              question_id: { in: questionIds },
             },
-          },
-          update: {
-            answer_payload: rec.answer_payload,
-            is_correct: rec.is_correct,
-            awarded_points: rec.awarded_points,
-            updated_at: new Date(),
-          },
-          create: rec,
-        });
-      }
+          });
+          await tx.student_answers.createMany({
+            data: answerRecords,
+          });
+        }
 
       // Cập nhật attempt
       const updatedAttempt = await tx.assessment_attempts.update({
@@ -321,8 +317,10 @@ export class AttemptsService {
         },
       });
 
-      return updatedAttempt;
-    });
+        return updatedAttempt;
+      },
+      { maxWait: 10000, timeout: 30000 },
+    );
   }
 
   async getAttemptDetails(attemptId: string, user: { id: string; role: user_role }) {
