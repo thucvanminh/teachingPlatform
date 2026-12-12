@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" width="680" height="260" font-family="Inter, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="windArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1 L9 5 L0 9 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  <rect width="680" height="260" rx="12" fill="#FAF9F6" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="340" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#0F172A">Air Resistance in Cycling: Upright vs. Crouched Posture</text>
+
+  <!-- Left: Upright -->
+  <g transform="translate(24, 46)">
+    <rect x="0" y="0" width="304" height="194" rx="10" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.5"/>
+    <text x="152" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#B91C1C">A. Upright Posture</text>
+    <!-- Road -->
+    <line x1="20" y1="154" x2="284" y2="154" stroke="#64748B" stroke-width="2"/>
+    <!-- Bike wheels -->
+    <circle cx="96" cy="136" r="18" fill="none" stroke="#334155" stroke-width="2.5"/>
+    <circle cx="176" cy="136" r="18" fill="none" stroke="#334155" stroke-width="2.5"/>
+    <!-- Bike frame -->
+    <path d="M 96 136 L 130 104 L 168 104 L 176 136 M 130 104 L 136 136 L 96 136" fill="none" stroke="#2563EB" stroke-width="2.4"/>
+    <!-- Upright rider -->
+    <line x1="126" y1="102" x2="128" y2="62" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
+    <line x1="128" y1="74" x2="164" y2="96" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="130" cy="48" r="9" fill="#F59E0B" stroke="#92400E" stroke-width="1.8"/>
+    <!-- Strong wind arrows -->
+    <line x1="268" y1="56" x2="196" y2="56" stroke="#DC2626" stroke-width="2.8" marker-end="url(#windArr)"/>
+    <line x1="268" y1="78" x2="196" y2="78" stroke="#DC2626" stroke-width="2.8" marker-end="url(#windArr)"/>
+    <line x1="268" y1="100" x2="196" y2="100" stroke="#DC2626" stroke-width="2.8" marker-end="url(#windArr)"/>
+    <text x="236" y="45" text-anchor="middle" font-size="11" font-weight="700" fill="#DC2626">Strong Air Drag</text>
+    <text x="152" y="178" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">Large frontal area &#8594; harder to speed up</text>
+  </g>
+
+  <!-- Right: Crouched -->
+  <g transform="translate(352, 46)">
+    <rect x="0" y="0" width="304" height="194" rx="10" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5"/>
+    <text x="152" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#15803D">B. Crouched Racing Posture</text>
+    <!-- Road -->
+    <line x1="20" y1="154" x2="284" y2="154" stroke="#64748B" stroke-width="2"/>
+    <!-- Bike wheels -->
+    <circle cx="90" cy="136" r="18" fill="none" stroke="#334155" stroke-width="2.5"/>
+    <circle cx="174" cy="136" r="18" fill="none" stroke="#334155" stroke-width="2.5"/>
+    <!-- Racing frame (high saddle, low handlebars) -->
+    <path d="M 90 136 L 116 94 L 166 106 L 174 136 M 116 94 L 132 136 L 90 136" fill="none" stroke="#0EA5E9" stroke-width="2.4"/>
+    <!-- Crouched rider -->
+    <line x1="112" y1="92" x2="158" y2="86" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
+    <line x1="154" y1="88" x2="168" y2="108" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+    <!-- Aero helmet -->
+    <path d="M 158 76 C 170 74, 180 82, 174 90 L 154 88 Z" fill="#16A34A" stroke="#14532D" stroke-width="1.6"/>
+    <!-- Small wind arrow -->
+    <line x1="264" y1="84" x2="216" y2="84" stroke="#DC2626" stroke-width="2.2" marker-end="url(#windArr)"/>
+    <text x="240" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#15803D">Less Air Drag</text>
+    <text x="152" y="178" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803D">High saddle + aero helmet &#8594; faster</text>
+  </g>
+</svg>

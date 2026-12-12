@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" width="640" height="270" font-family="Inter, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrDrop" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrRes" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  <rect width="640" height="270" rx="12" fill="#FAF9F6" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="320" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#0F172A">Resistance in Different Liquids: Fresh Water vs. Saturated Saltwater</text>
+
+  <!-- Bottle 1: Fresh Water -->
+  <g transform="translate(50, 46)">
+    <rect x="0" y="0" width="240" height="204" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="120" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#0369A1">Bottle A: Fresh Water</text>
+    <!-- Tall cylinder bottle -->
+    <rect x="52" y="38" width="90" height="132" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+    <line x1="52" y1="50" x2="142" y2="50" stroke="#0284C7" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <!-- Sinking weighted capsule near bottom -->
+    <rect x="81" y="132" width="32" height="22" rx="4" fill="#F59E0B" stroke="#92400E" stroke-width="1.8"/>
+    <line x1="97" y1="130" x2="97" y2="106" stroke="#DC2626" stroke-width="2.4" marker-end="url(#arrRes)"/>
+    <text x="152" y="122" font-size="10.5" font-weight="700" fill="#DC2626">Smaller drag</text>
+    <text x="120" y="190" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0369A1">Reaches bottom faster</text>
+  </g>
+
+  <!-- Bottle 2: Saturated Saltwater -->
+  <g transform="translate(350, 46)">
+    <rect x="0" y="0" width="240" height="204" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+    <text x="120" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A8A">Bottle B: Saturated Saltwater</text>
+    <!-- Tall cylinder bottle -->
+    <rect x="52" y="38" width="90" height="132" rx="8" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="2"/>
+    <line x1="52" y1="50" x2="142" y2="50" stroke="#1D4ED8" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <!-- Sinking weighted capsule higher up -->
+    <rect x="81" y="96" width="32" height="22" rx="4" fill="#F59E0B" stroke="#92400E" stroke-width="1.8"/>
+    <line x1="97" y1="94" x2="97" y2="58" stroke="#DC2626" stroke-width="3" marker-end="url(#arrRes)"/>
+    <text x="152" y="80" font-size="10.5" font-weight="700" fill="#DC2626">Larger drag</text>
+    <text x="120" y="190" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">Falls more slowly</text>
+  </g>
+</svg>
