@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LV 2 Mastery: Peel the Outer Layer &amp; Traps - Princess An Lake</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/lectures/_shared/kids-princess/style.css" />
+  <style>
+    .stepper-card { background: #FFFFFF; border: 3px solid #F9A8D4; border-radius: 26px; padding: 24px 22px; box-shadow: 0 12px 28px rgba(236,72,153,0.1); }
+    .stepper-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .stepper-badge { background: #DB2777; color: #FFF; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 0.92rem; }
+    .stepper-dots { display: flex; gap: 8px; }
+    .step-dot { width: 14px; height: 14px; border-radius: 50%; background: #FBCFE8; border: 2px solid #F472B6; cursor: pointer; transition: 0.15s; }
+    .step-dot.active { background: #DB2777; transform: scale(1.2); }
+    .step-dot.done { background: #10B981; border-color: #059669; }
+    .slide-title { font-size: 1.4rem; color: #9D174D; font-weight: 700; margin-bottom: 8px; }
+    .slide-desc { font-size: 1.02rem; color: #334155; font-weight: 600; line-height: 1.55; margin-bottom: 14px; }
+    .slide-eq-banner { font-size: 1.5rem; font-weight: 700; color: #9D174D; background: #FDF2F8; border: 3px solid #F472B6; border-radius: 18px; padding: 14px 18px; text-align: center; margin-bottom: 16px; }
+    .box-hl { display: inline-block; background: #FEF3C7; border: 2.5px dashed #F59E0B; color: #B45309; padding: 1px 10px; border-radius: 10px; }
+    .reveal-list { display: grid; gap: 10px; margin-bottom: 16px; }
+    .reveal-item { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 16px; background: #F8FAFC; border: 2px solid #E2E8F0; font-size: 1.02rem; font-weight: 600; color: #1E293B; animation: fadeSlide 0.25s ease; }
+    .reveal-item.is-check { background: #ECFDF5; border-color: #6EE7B7; color: #065F46; }
+    .reveal-tag { flex-shrink: 0; background: #7C3AED; color: #FFF; font-size: 0.8rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-top: 2px; }
+    .reveal-item.is-check .reveal-tag { background: #059669; }
+    .stepper-actions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 18px; padding-top: 14px; border-top: 2px dashed #FBCFE8; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+  <div class="main-container">
+    <div class="top-bar-actions"><a href="/student" class="back-home-btn">🏠 Back to Dashboard</a><button class="sound-toggle-btn" id="soundToggle" title="Toggle Sound">🔊</button></div>
+    <div class="header-section"><div class="date-badge" id="dateBadge">💖 LV 2 Mastery • 12/12/2026</div><h1 class="kid-title" id="kidTitle"></h1><p class="kid-subtitle" id="kidSubtitle"></p></div>
+
+    <!-- ONLY 2 CLEAN TABS -->
+    <div class="tabs-nav">
+      <button class="tab-btn active" data-tab="storyTab" id="tabBtnStory">📖 1. Step-by-Step Lesson</button>
+      <button class="tab-btn" data-tab="quizTab" id="tabBtnQuiz">👑 2. 20 LV 2 Quests</button>
+    </div>
+
+    <!-- TAB 1: ONE-STEP-AT-A-TIME GUIDED SLIDES -->
+    <div id="storyTab" class="tab-content active">
+      <div class="stepper-card">
+        <div class="stepper-top">
+          <span class="stepper-badge" id="slideCounter">Lesson 1 of 6</span>
+          <div class="stepper-dots" id="slideDots"></div>
+        </div>
+        <div id="slideBody"></div>
+        <div class="stepper-actions">
+          <button class="tab-btn" id="btnPrevSlide" onclick="prevLessonSlide()">⬅️ Previous</button>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="big-action-btn" id="btnRevealLine" style="display:none; background: linear-gradient(135deg, #7C3AED, #EC4899);" onclick="revealNextLine()">✨ Reveal Next Step</button>
+            <button class="big-action-btn" id="btnNextSlide" onclick="nextLessonSlide()">Next Lesson ➡️</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: QUIZ CHALLENGES -->
+    <div id="quizTab" class="tab-content">
+      <div class="quiz-header">
+        <div><h2 style="font-size: 1.4rem; color: #9D174D;" id="quizTitle">👑 20 LV 2 Quests</h2><p id="quizTracker" style="color: #64748B; font-weight: 600;">Quest 1</p></div>
+        <div class="star-counter">⭐ <span id="quizScore">0</span> / <span id="quizMaxScore">20</span> Crowns</div>
+      </div>
+      <div class="quiz-question-box" id="quizBox">
+        <div id="quizPrompt" style="font-size: 1.22rem; font-weight: 700; color: #0F172A; line-height: 1.55;"></div>
+        <div class="quiz-visual" id="quizVisual"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+      </div>
+      <div id="quizFeedback" style="text-align: center; font-size: 1.2rem; font-weight: 700; min-height: 44px; margin-bottom: 12px;"></div>
+      <div style="text-align: center;"><button id="btnNextQuiz" class="big-action-btn" style="display: none; margin: 0 auto;" onclick="nextQuiz()">➡️ Next Quest</button></div>
+    </div>
+
+    <div class="card-footer" id="cardFooter"></div>
+  </div>
+  <script src="data.js"></script>
+  <script src="/lectures/_shared/kids-princess/princess-core.js"></script>
+  <script src="lesson-stepper.js"></script>
+</body>
+</html>

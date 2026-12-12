@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="100%" height="auto">
+  <defs>
+    <linearGradient id="bg12" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDF4FF"/>
+      <stop offset="50%" stop-color="#FFF1F2"/>
+      <stop offset="100%" stop-color="#FEFCE8"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="360" rx="28" fill="url(#bg12)" stroke="#EC4899" stroke-width="4"/>
+  <path d="M42 28 L44.8 35.2 L52 38 L44.8 40.8 L42 48 L39.2 40.8 L32 38 L39.2 35.2 Z" fill="#FACC15" opacity="0.92"/>
+  <path d="M718 28 L720.8 35.2 L728 38 L720.8 40.8 L718 48 L715.2 40.8 L708 38 L715.2 35.2 Z" fill="#FACC15" opacity="0.92"/>
+
+  <rect x="85" y="14" width="590" height="40" rx="20" fill="#DB2777"/>
+  <text x="380" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#FFFFFF">LV 2 SECRET: DRAW A MAGIC BOX AROUND [× / ÷] FIRST!</text>
+
+  <!-- Step 1 -->
+  <rect x="24" y="72" width="226" height="264" rx="20" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/>
+  <rect x="38" y="86" width="198" height="30" rx="14" fill="#FEF3C7"/>
+  <text x="137" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#B45309">STEP 1: DRAW THE BOX</text>
+  <text x="137" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#475569">× and ÷ stick like glue!</text>
+  <rect x="38" y="156" width="198" height="66" rx="14" fill="#FFFBEB" stroke="#FCD34D" stroke-width="2" stroke-dasharray="5,4"/>
+  <text x="137" y="195" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#9D174D">800 - [ x × 5 ] = 275</text>
+  <text x="137" y="254" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#334155">Treat [x × 5] as ONE</text>
+  <text x="137" y="276" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#B45309">mystery box first!</text>
+
+  <!-- Step 2 -->
+  <rect x="267" y="72" width="226" height="264" rx="20" fill="#FFFFFF" stroke="#EC4899" stroke-width="3"/>
+  <rect x="281" y="86" width="198" height="30" rx="14" fill="#FCE7F3"/>
+  <text x="380" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#BE185D">STEP 2: FIND THE BOX</text>
+  <text x="380" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#475569">Peel the outer + or -!</text>
+  <rect x="281" y="156" width="198" height="66" rx="14" fill="#FDF2F8" stroke="#FBCFE8" stroke-width="2"/>
+  <text x="380" y="182" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#9D174D">[x × 5] = 800 - 275</text>
+  <text x="380" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#BE185D">[x × 5] = 525</text>
+  <text x="380" y="254" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#DC2626">Watch the trap:</text>
+  <text x="380" y="276" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#334155">800 is BIG ➔ Subtract!</text>
+
+  <!-- Step 3 -->
+  <rect x="510" y="72" width="226" height="264" rx="20" fill="#FFFFFF" stroke="#10B981" stroke-width="3"/>
+  <rect x="524" y="86" width="198" height="30" rx="14" fill="#D1FAE5"/>
+  <text x="623" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#047857">STEP 3: OPEN &amp; CHECK</text>
+  <text x="623" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#475569">Unlock x inside the box!</text>
+  <rect x="524" y="156" width="198" height="66" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="623" y="182" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#065F46">x = 525 ÷ 5</text>
+  <text x="623" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#059669">x = 105 ✓</text>
+  <text x="623" y="254" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#047857">Check: 800 - 105 × 5</text>
+  <text x="623" y="276" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#059669">= 800 - 525 = 275 ✓</text>
+</svg>
