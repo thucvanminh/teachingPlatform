@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   BookOpen,
+  Calculator,
   Check,
   ChevronDown,
   ChevronLeft,
@@ -19,6 +20,8 @@ import {
   X,
 } from 'lucide-react';
 import { FormattedContent } from '@/components/KatexMath';
+import CasioStatCalculator from '@/components/CasioStatCalculator';
+import { CalculatorMode, detectCalculatorMode } from '@/lib/statCalculatorEngine';
 
 interface SectionGroup {
   id: string;
@@ -138,6 +141,10 @@ export function HighSchoolExamStudio({
   const [mobilePassageOpen, setMobilePassageOpen] = useState(true);
   const [passageSize, setPassageSize] = useState<'sm' | 'base' | 'lg'>('base');
   const [showExplanation, setShowExplanation] = useState(false);
+  const [showCalculator, setShowCalculator] = useState(false);
+  const [calcMode, setCalcMode] = useState<CalculatorMode>('STAT');
+  const isStatMedSubject =
+    attempt?.assessments?.learning_units?.subjects?.code === 'STAT_MED';
 
   useEffect(() => {
     setShowExplanation(false);
@@ -348,6 +355,27 @@ export function HighSchoolExamStudio({
                 {currentIndex + 1}/{totalQuestions}
               </span>
             </button>
+
+            {isStatMedSubject && (
+              <button
+                type="button"
+                onClick={() => {
+                  const detected = detectCalculatorMode(prompt);
+                  setCalcMode(detected || 'COMP');
+                  setShowCalculator((prev) => !prev);
+                }}
+                className={`inline-flex items-center justify-center gap-1.5 px-2.5 min-h-[40px] rounded-xl border text-xs font-bold transition-[background-color,border-color] duration-150 ${
+                  showCalculator
+                    ? 'bg-emerald-500 border-emerald-400 text-slate-950'
+                    : 'bg-slate-800 border-slate-600 text-white hover:bg-slate-700'
+                }`}
+                title="Mở máy tính ảo Casio (STAT / COMP)"
+                aria-label="Mở máy tính ảo Casio"
+              >
+                <Calculator className="w-4 h-4 shrink-0" />
+                <span className="hidden sm:inline">Casio</span>
+              </button>
+            )}
 
             <button
               type="button"
@@ -611,6 +639,25 @@ export function HighSchoolExamStudio({
                       text={prompt}
                       className="text-slate-950 font-medium text-[17px] sm:text-[19px] lg:text-[20px] leading-[1.8] max-w-[66ch]"
                     />
+                    {isStatMedSubject && detectCalculatorMode(prompt) && (
+                      <div className="mt-3 pt-3 border-t border-slate-200/80 flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setCalcMode(detectCalculatorMode(prompt) || 'COMP');
+                            setShowCalculator(true);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-xs font-bold shadow-sm transition"
+                        >
+                          <Calculator className="w-3.5 h-3.5" />
+                          <span>
+                            {detectCalculatorMode(prompt) === 'STAT'
+                              ? 'Mở máy tính Casio (STAT: x̄, s², s)'
+                              : 'Mở máy tính Casio'}
+                          </span>
+                        </button>
+                      </div>
+                    )}
                   </div>
                 </div>
               )}
@@ -994,6 +1041,13 @@ export function HighSchoolExamStudio({
             </div>
           </div>
         </div>
+      )}
+      {isStatMedSubject && (
+        <CasioStatCalculator
+          open={showCalculator}
+          initialMode={calcMode}
+          onClose={() => setShowCalculator(false)}
+        />
       )}
     </div>
   );
