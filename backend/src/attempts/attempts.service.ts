@@ -119,51 +119,51 @@ export class AttemptsService {
         ? Math.max(attempt.time_spent_seconds || 0, Math.floor(dto.timeSpentSeconds))
         : attempt.time_spent_seconds || 0;
 
-    return this.prisma.$transaction(async (tx) => {
-      for (const ans of validAnswers) {
-        await tx.student_answers.upsert({
-          where: {
-            attempt_id_question_id: {
+    return this.prisma.$transaction(
+      async (tx) => {
+        if (validAnswers.length > 0) {
+          const questionIds = validAnswers.map((ans) => ans.questionId);
+          await tx.student_answers.deleteMany({
+            where: {
+              attempt_id: attemptId,
+              question_id: { in: questionIds },
+            },
+          });
+          await tx.student_answers.createMany({
+            data: validAnswers.map((ans) => ({
               attempt_id: attemptId,
               question_id: ans.questionId,
-            },
-          },
-          update: {
-            answer_payload: ans.answerPayload,
-            updated_at: new Date(),
-          },
-          create: {
-            attempt_id: attemptId,
-            question_id: ans.questionId,
-            answer_payload: ans.answerPayload,
-            is_correct: null,
-            awarded_points: 0,
-          },
-        });
-      }
+              answer_payload: ans.answerPayload,
+              is_correct: null,
+              awarded_points: 0,
+            })),
+          });
+        }
 
-      const attemptUpdateData: any = {};
-      if (attempt.status === attempt_status.NOT_STARTED) {
-        attemptUpdateData.status = attempt_status.IN_PROGRESS;
-        attemptUpdateData.started_at = attempt.started_at || new Date();
-      }
-      if (nextTimeSpent !== attempt.time_spent_seconds) {
-        attemptUpdateData.time_spent_seconds = nextTimeSpent;
-      }
-      if (validAnswers.length > 0 || Object.keys(attemptUpdateData).length > 0) {
-        attemptUpdateData.updated_at = new Date();
-        await tx.assessment_attempts.update({
-          where: { id: attemptId },
-          data: attemptUpdateData,
-        });
-      }
+        const attemptUpdateData: any = {};
+        if (attempt.status === attempt_status.NOT_STARTED) {
+          attemptUpdateData.status = attempt_status.IN_PROGRESS;
+          attemptUpdateData.started_at = attempt.started_at || new Date();
+        }
+        if (nextTimeSpent !== attempt.time_spent_seconds) {
+          attemptUpdateData.time_spent_seconds = nextTimeSpent;
+        }
+        if (validAnswers.length > 0 || Object.keys(attemptUpdateData).length > 0) {
+          attemptUpdateData.updated_at = new Date();
+          await tx.assessment_attempts.update({
+            where: { id: attemptId },
+            data: attemptUpdateData,
+          });
+        }
 
-      return {
-        savedCount: validAnswers.length,
-        timeSpentSeconds: nextTimeSpent,
-        updatedAt: new Date(),
-      };
-    });
+        return {
+          savedCount: validAnswers.length,
+          timeSpentSeconds: nextTimeSpent,
+          updatedAt: new Date(),
+        };
+      },
+      { maxWait: 10000, timeout: 30000 },
+    );
   }
 
   async retakeAttempt(attemptId: string, studentId: string) {
