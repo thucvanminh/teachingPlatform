@@ -329,6 +329,11 @@ export class AttemptsService {
       include: {
         assessments: {
           include: {
+            learning_units: {
+              include: {
+                subjects: true,
+              },
+            },
             questions: {
               orderBy: { order_index: 'asc' },
               include: { other_questions: true },
