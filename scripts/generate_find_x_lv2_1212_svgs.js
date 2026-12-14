@@ -12,6 +12,11 @@ const OUT_DIR = path.join(__dirname, '..', 'frontend', 'public', 'images', 'lop1
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
 const esc = (str) => String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const fmtX = (str) =>
+  esc(str).replace(
+    /\bx\b/g,
+    `<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" fill="#DC2626" font-size="1.1em">x</tspan>`
+  );
 
 const sparkle = (x, y, s, fill = '#FACC15') => {
   const r = s, ir = s * 0.28;
@@ -22,7 +27,7 @@ const magicBoxBadge = (x, y, label, accent = '#EC4899') => `
   <g transform="translate(${x}, ${y})">
     <rect x="-48" y="-36" width="96" height="72" rx="16" fill="#FEF3C7" stroke="#F59E0B" stroke-width="3" stroke-dasharray="6,4"/>
     <text x="0" y="-12" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#B45309">MAGIC BOX</text>
-    <text x="0" y="16" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="${accent}">${esc(label)}</text>
+    <text x="0" y="16" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="${accent}">${fmtX(label)}</text>
   </g>
 `;
 
@@ -48,8 +53,8 @@ const lectureSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360
   <text x="137" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#B45309">STEP 1: DRAW THE BOX</text>
   <text x="137" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#475569">× and ÷ stick like glue!</text>
   <rect x="38" y="156" width="198" height="66" rx="14" fill="#FFFBEB" stroke="#FCD34D" stroke-width="2" stroke-dasharray="5,4"/>
-  <text x="137" y="195" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#9D174D">800 - [ x × 5 ] = 275</text>
-  <text x="137" y="254" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#334155">Treat [x × 5] as ONE</text>
+  <text x="137" y="195" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#9D174D">${fmtX('800 - [ x × 5 ] = 275')}</text>
+  <text x="137" y="254" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#334155">${fmtX('Treat [x × 5] as ONE')}</text>
   <text x="137" y="276" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#B45309">mystery box first!</text>
 
   <!-- Step 2 -->
@@ -58,8 +63,8 @@ const lectureSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360
   <text x="380" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#BE185D">STEP 2: FIND THE BOX</text>
   <text x="380" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#475569">Peel the outer + or -!</text>
   <rect x="281" y="156" width="198" height="66" rx="14" fill="#FDF2F8" stroke="#FBCFE8" stroke-width="2"/>
-  <text x="380" y="182" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#9D174D">[x × 5] = 800 - 275</text>
-  <text x="380" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#BE185D">[x × 5] = 525</text>
+  <text x="380" y="182" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#9D174D">${fmtX('[x × 5] = 800 - 275')}</text>
+  <text x="380" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#BE185D">${fmtX('[x × 5] = 525')}</text>
   <text x="380" y="254" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#DC2626">Watch the trap:</text>
   <text x="380" y="276" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#334155">800 is BIG ➔ Subtract!</text>
 
@@ -67,10 +72,10 @@ const lectureSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360
   <rect x="510" y="72" width="226" height="264" rx="20" fill="#FFFFFF" stroke="#10B981" stroke-width="3"/>
   <rect x="524" y="86" width="198" height="30" rx="14" fill="#D1FAE5"/>
   <text x="623" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#047857">STEP 3: OPEN &amp; CHECK</text>
-  <text x="623" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#475569">Unlock x inside the box!</text>
+  <text x="623" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#475569">${fmtX('Unlock x inside the box!')}</text>
   <rect x="524" y="156" width="198" height="66" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="2"/>
-  <text x="623" y="182" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#065F46">x = 525 ÷ 5</text>
-  <text x="623" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#059669">x = 105 ✓</text>
+  <text x="623" y="182" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#065F46">${fmtX('x = 525 ÷ 5')}</text>
+  <text x="623" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#059669">${fmtX('x = 105 ✓')}</text>
   <text x="623" y="254" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#047857">Check: 800 - 105 × 5</text>
   <text x="623" y="276" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#059669">= 800 - 525 = 275 ✓</text>
 </svg>`;
@@ -121,11 +126,11 @@ for (const q of questions) {
 
   <rect x="180" y="62" width="336" height="156" rx="18" fill="#FFFFFF" stroke="#FBCFE8" stroke-width="2.5"/>
   <rect x="198" y="96" width="300" height="72" rx="14" fill="#FDF2F8" stroke="${accent}" stroke-width="2.4"/>
-  <text x="348" y="139" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="bold" fill="#9D174D">${esc(q.eq)}</text>
-  <text x="348" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#64748B">Find the Magic Box first, then unlock x!</text>
+  <text x="348" y="139" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="bold" fill="#9D174D">${fmtX(q.eq)}</text>
+  <text x="348" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#64748B">${fmtX('Find the Magic Box first, then unlock x!')}</text>
 
   <rect x="24" y="228" width="492" height="36" rx="14" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
-  <text x="270" y="251" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#B45309">${esc(q.hint)}</text>
+  <text x="270" y="251" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#B45309">${fmtX(q.hint)}</text>
 </svg>`;
   fs.writeFileSync(path.join(OUT_DIR, `${q.id}.svg`), svg);
 }

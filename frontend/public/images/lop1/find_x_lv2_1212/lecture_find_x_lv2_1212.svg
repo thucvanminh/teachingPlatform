@@ -19,8 +19,8 @@
   <text x="137" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#B45309">STEP 1: DRAW THE BOX</text>
   <text x="137" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#475569">× and ÷ stick like glue!</text>
   <rect x="38" y="156" width="198" height="66" rx="14" fill="#FFFBEB" stroke="#FCD34D" stroke-width="2" stroke-dasharray="5,4"/>
-  <text x="137" y="195" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#9D174D">800 - [ x × 5 ] = 275</text>
-  <text x="137" y="254" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#334155">Treat [x × 5] as ONE</text>
+  <text x="137" y="195" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#9D174D">800 - [ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" fill="#DC2626" font-size="1.1em">x</tspan> × 5 ] = 275</text>
+  <text x="137" y="254" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#334155">Treat [<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" fill="#DC2626" font-size="1.1em">x</tspan> × 5] as ONE</text>
   <text x="137" y="276" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#B45309">mystery box first!</text>
 
   <!-- Step 2 -->
@@ -29,8 +29,8 @@
   <text x="380" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#BE185D">STEP 2: FIND THE BOX</text>
   <text x="380" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#475569">Peel the outer + or -!</text>
   <rect x="281" y="156" width="198" height="66" rx="14" fill="#FDF2F8" stroke="#FBCFE8" stroke-width="2"/>
-  <text x="380" y="182" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#9D174D">[x × 5] = 800 - 275</text>
-  <text x="380" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#BE185D">[x × 5] = 525</text>
+  <text x="380" y="182" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#9D174D">[<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" fill="#DC2626" font-size="1.1em">x</tspan> × 5] = 800 - 275</text>
+  <text x="380" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#BE185D">[<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" fill="#DC2626" font-size="1.1em">x</tspan> × 5] = 525</text>
   <text x="380" y="254" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#DC2626">Watch the trap:</text>
   <text x="380" y="276" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#334155">800 is BIG ➔ Subtract!</text>
 
@@ -38,10 +38,10 @@
   <rect x="510" y="72" width="226" height="264" rx="20" fill="#FFFFFF" stroke="#10B981" stroke-width="3"/>
   <rect x="524" y="86" width="198" height="30" rx="14" fill="#D1FAE5"/>
   <text x="623" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#047857">STEP 3: OPEN &amp; CHECK</text>
-  <text x="623" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#475569">Unlock x inside the box!</text>
+  <text x="623" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#475569">Unlock <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" fill="#DC2626" font-size="1.1em">x</tspan> inside the box!</text>
   <rect x="524" y="156" width="198" height="66" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="2"/>
-  <text x="623" y="182" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#065F46">x = 525 ÷ 5</text>
-  <text x="623" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#059669">x = 105 ✓</text>
+  <text x="623" y="182" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#065F46"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" fill="#DC2626" font-size="1.1em">x</tspan> = 525 ÷ 5</text>
+  <text x="623" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#059669"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" fill="#DC2626" font-size="1.1em">x</tspan> = 105 ✓</text>
   <text x="623" y="254" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#047857">Check: 800 - 105 × 5</text>
   <text x="623" y="276" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#059669">= 800 - 525 = 275 ✓</text>
 </svg>
