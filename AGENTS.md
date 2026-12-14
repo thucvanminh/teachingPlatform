@@ -121,12 +121,20 @@ OpenCode commands are configured in `.opencode/commands/` and can be invoked dir
   4. **Chống bẫy đáp án dài nhất:** Không để phương án dài nhất luôn luôn là đáp án đúng, phân bổ đều độ dài giữa các phương án.
   5. Seed DB (`seed_from_json.js`), test build và push `main`.
 
+### 4. `/soanlykeithley` hoặc `/soanly [ngày] [chủ đề / bài học]`
+- **Mục đích:** Tạo bài giảng tương tác, hình SVG và bộ bài tập Vật lý 6 (KHTN 6) cho Keithley Lake, môn `PHYS_6` (`78d585a9-f1c1-4cae-852c-3c5c3f5793a5`).
+- **Nguồn tài liệu:** Đọc trực tiếp từ `PDF_of_documents/SGK KHTN 6 KNTT.pdf` và `PDF_of_documents/bai-tap-khoa-hoc-tu-nhien-6.pdf`.
+- **Thực thi:** Xem chi tiết tại `.agents/skills/soanlykeithley/SKILL.md` (100% Pure English, Ultra-Minimalist Focus, SVG tại `frontend/public/images/physics/`, Web Studio tái sử dụng `_shared/math7-lab/` tại `frontend/public/lectures/phys6-<slug>/`, 100 câu chia 20 Parts / 120 phút, `quality_gate.js --profile=phys6`, `seed_from_json.js --profile=phys6`, `verify_lecture_studio.js`, build và push `main`).
+
 ---
 
 ## 📚 Tài Liệu Nguồn PDF, Pandoc, pdftotext & Khai Thác MCPs
 
 ### 1. Kho Sách Giáo Khoa & Sách Bài Tập PDF Sẵn Có (`PDF_of_documents/`)
 Hệ thống tận dụng trực tiếp các file PDF bản chuẩn được lưu tại `PDF_of_documents/` ở thư mục gốc của dự án:
+- **Vật lý 6 / KHTN 6 (Keithley Lake):**
+  - `PDF_of_documents/SGK KHTN 6 KNTT.pdf`
+  - `PDF_of_documents/bai-tap-khoa-hoc-tu-nhien-6.pdf`
 - **Toán 7 (Keithley Lake):**
   - `PDF_of_documents/sach-giao-khoa-toan-7-tap-1-ket-noi-tri-thuc-voi-cuoc-song.pdf`
 - **Hóa học 9 / KHTN 9 (Keithley Lake):**
@@ -194,3 +202,5 @@ Dự án tích hợp các skills chuyên sâu:
 - `soanbai`: Shortcut skill cho quy trình soạn bài tiếng Anh.
 - `soanhoakeithley`: Shortcut skill cho Hóa học Keithley.
 - `soantoankeithley`: Shortcut skill cho Toán học Keithley.
+- `soanlykeithley`: Shortcut skill cho Vật lý 6 (KHTN 6) Keithley.
+- `soantoananlake`: Shortcut skill cho Toán Công Chúa (MATH_1) bé An Lake (`an_lake`) — 100% tiếng Anh, ẩn `x` viết cong chống nhầm `×`, bài giảng 2 tab Step-by-Step slide, SVG chuẩn XML.
