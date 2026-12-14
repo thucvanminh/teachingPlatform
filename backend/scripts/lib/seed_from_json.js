@@ -15,7 +15,7 @@ async function main() {
   }
 
   if (!metaFile) {
-    console.error('Usage: node seed_from_json.js --meta=<meta.json> [--profile=eng|chem9|math7|math1] [--dry-run] <batch1.json> [...]');
+    console.error('Usage: node seed_from_json.js --meta=<meta.json> [--profile=eng|chem9|math7|phys6|math1] [--dry-run] <batch1.json> [...]');
     process.exit(1);
   }
 
@@ -29,7 +29,7 @@ async function main() {
     studentUsername, subjectCode, assignedDate, mode = 'BOTH', unitTitle,
     unitDescription = '', lectureMarkdownFile, lectureMarkdown: inlineLectureMd,
     teacherDailyNote, assessmentTitle, assessmentInstructions,
-    timeLimitMinutes = 90, maxScore = 10.0
+    timeLimitMinutes = 90, maxScore = 10.0, expectedWordFormation = 10
   } = meta;
 
   if (!studentUsername || !subjectCode || !assignedDate || !unitTitle) {
@@ -56,7 +56,7 @@ async function main() {
     }
 
     console.log(`[SeedFromJson] Validating ${questions.length} questions (profile: ${profile})...`);
-    const valResult = validateQuestions(questions, { profile });
+    const valResult = validateQuestions(questions, { profile, expectedWf: expectedWordFormation });
     if (!valResult.valid) {
       console.error('❌ Quality Gate failed! Aborting database seed:');
       valResult.errors.forEach(e => console.error(`  ✖ ${e}`));

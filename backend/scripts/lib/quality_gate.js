@@ -39,7 +39,7 @@ function checkWordFormation(q) {
 }
 
 function validateQuestions(questions, options = {}) {
-  const { profile = 'eng', expectedCount = null, rootDir = path.resolve(__dirname, '../../..') } = options;
+  const { profile = 'eng', expectedCount = null, expectedWf = 10, rootDir = path.resolve(__dirname, '../../..') } = options;
   const errors = [];
   const warnings = [];
 
@@ -113,13 +113,13 @@ function validateQuestions(questions, options = {}) {
     if (missingSection.length > 0) warnings.push(`ENG: Missing section_name on Q: [${missingSection.join(', ')}].`);
 
     let wfCount = normalized.filter(checkWordFormation).length;
-    if (wfCount !== 10) {
-      errors.push(`ENG profile requires exactly 10 Word Formation questions, but detected ${wfCount}.`);
+    if (wfCount !== Number(expectedWf)) {
+      errors.push(`ENG profile requires exactly ${expectedWf} Word Formation questions, but detected ${wfCount}.`);
     }
   }
 
-  // 6. Profile specifics: CHEM9 & MATH7
-  if (profile === 'chem9' || profile === 'math7') {
+  // 6. Profile specifics: CHEM9, MATH7 & PHYS6
+  if (profile === 'chem9' || profile === 'math7' || profile === 'phys6') {
     normalized.forEach(q => {
       const texts = [q.content, q.explanation, ...q.options.map(o => o.text || '')];
       for (const t of texts) {
@@ -147,8 +147,8 @@ function validateQuestions(questions, options = {}) {
     });
   }
 
-  // 7. Profile specifics: Images check for MATH7 & MATH1
-  if (profile === 'math7' || profile === 'math1') {
+  // 7. Profile specifics: Images check for MATH7, PHYS6 & MATH1
+  if (profile === 'math7' || profile === 'phys6' || profile === 'math1') {
     const publicDir = path.resolve(rootDir, 'frontend/public');
     const imgRegex = /\/images\/[a-zA-Z0-9_\-\.\/]+/g;
     normalized.forEach(q => {
@@ -171,16 +171,18 @@ if (require.main === module) {
   const args = process.argv.slice(2);
   let profile = 'eng';
   let expectedCount = null;
+  let expectedWf = 10;
   const files = [];
 
   for (const arg of args) {
     if (arg.startsWith('--profile=')) profile = arg.split('=')[1].toLowerCase();
     else if (arg.startsWith('--expected-count=')) expectedCount = parseInt(arg.split('=')[1], 10);
+    else if (arg.startsWith('--expected-wf=')) expectedWf = parseInt(arg.split('=')[1], 10);
     else if (!arg.startsWith('--')) files.push(arg);
   }
 
   if (files.length === 0) {
-    console.error('Usage: node quality_gate.js --profile=eng|chem9|math7|math1 [--expected-count=N] <file1.json> [file2.json ...]');
+    console.error('Usage: node quality_gate.js --profile=eng|chem9|math7|phys6|math1 [--expected-count=N] <file1.json> [file2.json ...]');
     process.exit(1);
   }
 
@@ -201,7 +203,7 @@ if (require.main === module) {
   }
 
   console.log(`[Quality Gate] Validating ${allQuestions.length} questions (Profile: ${profile.toUpperCase()})...`);
-  const result = validateQuestions(allQuestions, { profile, expectedCount });
+  const result = validateQuestions(allQuestions, { profile, expectedCount, expectedWf });
 
   if (result.warnings.length > 0) {
     console.warn('\n⚠️ Quality Gate Warnings:');
