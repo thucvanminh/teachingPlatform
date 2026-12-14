@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" width="100%" height="auto">
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+  </defs>
+  <rect x="2" y="2" width="476" height="236" rx="14" fill="#FAF9F6" stroke="#CBD5E1" stroke-width="2"/>
+
+  <polygon points="175,44 82,192 398,192" fill="#DBEAFE" fill-opacity="0.32" stroke="#0F172A" stroke-width="2.8" stroke-linejoin="round"/>
+  <circle cx="175" cy="44" r="4" fill="#0F172A"/>
+  <circle cx="82" cy="192" r="4" fill="#0F172A"/>
+  <circle cx="398" cy="192" r="4" fill="#0F172A"/>
+  <text x="112" y="114" text-anchor="end" font-size="20" font-weight="800" font-style="italic" fill="#2563EB">x</text>
+  <text x="302" y="106" text-anchor="start" font-size="20" font-weight="800" font-style="italic" fill="#059669">y</text>
+  <text x="240" y="218" text-anchor="middle" font-size="20" font-weight="800" font-style="italic" fill="#DC2626">z</text>
+
+</svg>

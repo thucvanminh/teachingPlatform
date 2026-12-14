@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" width="100%" height="auto">
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+  </defs>
+  <rect x="2" y="2" width="476" height="236" rx="14" fill="#FAF9F6" stroke="#CBD5E1" stroke-width="2"/>
+
+  <rect x="105" y="58" width="290" height="136" rx="3" fill="#DBEAFE" fill-opacity="0.32" stroke="#2563EB" stroke-width="2.8"/>
+  <path d="M 105 178 L 121 178 L 121 194" fill="none" stroke="#2563EB" stroke-width="2"/>
+  <path d="M 379 194 L 379 178 L 395 178" fill="none" stroke="#2563EB" stroke-width="2"/>
+  <text x="250" y="44" text-anchor="middle" font-size="18" font-weight="800" fill="#0F172A">y (length)</text>
+  <text x="92" y="130" text-anchor="end" font-size="18" font-weight="800" fill="#2563EB">x</text>
+  <text x="92" y="148" text-anchor="end" font-size="13" font-weight="600" fill="#2563EB">(width)</text>
+
+</svg>
