@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 285" width="100%" height="auto">
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+  </defs>
+  <rect x="2" y="2" width="536" height="281" rx="14" fill="#FAF9F6" stroke="#CBD5E1" stroke-width="2"/>
+
+    <text x="270" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">Profit Sharing by Capital Ratio 2 : 3 : 4</text>
+  <text x="270" y="50" text-anchor="middle" font-size="12.5" fill="#475569">Total Year-End Profit = 72 million VND</text>
+  <!-- 3 cards -->
+  <rect x="35" y="84" width="145" height="118" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.2"/>
+  <text x="107" y="112" text-anchor="middle" font-size="14" font-weight="800" fill="#2563EB">Investor A</text>
+  <rect x="62" y="126" width="90" height="28" rx="6" fill="#DBEAFE"/>
+  <text x="107" y="145" text-anchor="middle" font-size="13.5" font-weight="800" fill="#2563EB">2 parts (a)</text>
+  <text x="107" y="182" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">a / 2 = k</text>
+
+  <rect x="197" y="84" width="145" height="118" rx="12" fill="#FFFFFF" stroke="#059669" stroke-width="2.2"/>
+  <text x="270" y="112" text-anchor="middle" font-size="14" font-weight="800" fill="#059669">Investor B</text>
+  <rect x="225" y="126" width="90" height="28" rx="6" fill="#D1FAE5"/>
+  <text x="270" y="145" text-anchor="middle" font-size="13.5" font-weight="800" fill="#059669">3 parts (b)</text>
+  <text x="270" y="182" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">b / 3 = k</text>
+
+  <rect x="360" y="84" width="145" height="118" rx="12" fill="#FFFFFF" stroke="#D97706" stroke-width="2.2"/>
+  <text x="432" y="112" text-anchor="middle" font-size="14" font-weight="800" fill="#D97706">Investor C</text>
+  <rect x="387" y="126" width="90" height="28" rx="6" fill="#FEF3C7"/>
+  <text x="432" y="145" text-anchor="middle" font-size="13.5" font-weight="800" fill="#D97706">4 parts (c)</text>
+  <text x="432" y="182" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">c / 4 = k</text>
+
+  <rect x="65" y="224" width="410" height="40" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="270" y="249" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F172A">a / 2 = b / 3 = c / 4 = (a + b + c) / (2 + 3 + 4) = 72 / 9</text>
+
+</svg>

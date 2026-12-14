@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 290" width="100%" height="auto">
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+  </defs>
+  <rect x="2" y="2" width="536" height="286" rx="14" fill="#FAF9F6" stroke="#CBD5E1" stroke-width="2"/>
+
+    <text x="270" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">Tree Planting Campaign: Ratio 7 : 8 : 9</text>
+  <text x="270" y="50" text-anchor="middle" font-size="12.5" fill="#475569">Classes 7A, 7B, and 7C plant 120 trees in total</text>
+  <!-- Axes -->
+  <line x1="70" y1="225" x2="480" y2="225" stroke="#0F172A" stroke-width="2.2"/>
+  <line x1="70" y1="75" x2="70" y2="225" stroke="#0F172A" stroke-width="2.2"/>
+  <!-- Bars: scale 14px per ratio unit -->
+  <rect x="115" y="127" width="80" height="98" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.2"/>
+  <text x="155" y="118" text-anchor="middle" font-size="13.5" font-weight="800" fill="#2563EB">7 parts</text>
+  <text x="155" y="182" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">x</text>
+  <text x="155" y="246" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F172A">Class 7A</text>
+
+  <rect x="235" y="113" width="80" height="112" rx="6" fill="#D1FAE5" stroke="#059669" stroke-width="2.2"/>
+  <text x="275" y="104" text-anchor="middle" font-size="13.5" font-weight="800" fill="#059669">8 parts</text>
+  <text x="275" y="175" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">y</text>
+  <text x="275" y="246" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F172A">Class 7B</text>
+
+  <rect x="355" y="99" width="80" height="126" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="2.2"/>
+  <text x="395" y="90" text-anchor="middle" font-size="13.5" font-weight="800" fill="#D97706">9 parts</text>
+  <text x="395" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">z</text>
+  <text x="395" y="246" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F172A">Class 7C</text>
+
+  <text x="270" y="274" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">Total: x + y + z = 120 trees   |   x/7 = y/8 = z/9</text>
+
+</svg>

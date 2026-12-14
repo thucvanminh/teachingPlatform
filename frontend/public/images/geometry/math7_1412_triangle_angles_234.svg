@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 296" width="100%" height="auto">
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+  </defs>
+  <rect x="2" y="2" width="536" height="292" rx="14" fill="#FAF9F6" stroke="#CBD5E1" stroke-width="2"/>
+
+    <text x="270" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">Interior Angles of ΔABC in Ratio 2 : 3 : 4</text>
+  <text x="270" y="50" text-anchor="middle" font-size="12.5" fill="#475569">Angle sum: ∠A + ∠B + ∠C = 180°</text>
+  <!-- Vertices: A(295, 76), B(110, 232), C(430, 232) -->
+  <polygon points="295,76 110,232 430,232" fill="#FEF3C7" fill-opacity="0.3" stroke="#0F172A" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- Angle arcs -->
+  <path d="M 274 94 A 28 28 0 0 0 313 97" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+  <path d="M 145 232 A 35 35 0 0 0 136 210" fill="none" stroke="#059669" stroke-width="2.5"/>
+  <path d="M 405 204 A 36 36 0 0 0 394 232" fill="none" stroke="#DC2626" stroke-width="2.5"/>
+  <!-- Vertex labels -->
+  <text x="295" y="66" text-anchor="middle" font-size="15" font-weight="800" fill="#2563EB">A (2 parts)</text>
+  <text x="95" y="240" text-anchor="end" font-size="15" font-weight="800" fill="#059669">B</text>
+  <text x="155" y="220" text-anchor="start" font-size="13" font-weight="700" fill="#059669">3 parts</text>
+  <text x="445" y="240" text-anchor="start" font-size="15" font-weight="800" fill="#DC2626">C</text>
+  <text x="385" y="220" text-anchor="end" font-size="13" font-weight="700" fill="#DC2626">4 parts</text>
+  <rect x="85" y="252" width="370" height="30" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="270" y="272" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">∠A / 2 = ∠B / 3 = ∠C / 4 = 180° / (2 + 3 + 4)</text>
+
+</svg>

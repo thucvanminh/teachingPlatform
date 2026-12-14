@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 300" width="100%" height="auto">
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+  </defs>
+  <rect x="2" y="2" width="536" height="296" rx="14" fill="#FAF9F6" stroke="#CBD5E1" stroke-width="2"/>
+
+    <text x="270" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">Triangle Sides in Ratio 2 : 3 : 4</text>
+  <text x="270" y="50" text-anchor="middle" font-size="12.5" fill="#475569">Longest side minus shortest side: z - x = 6 cm</text>
+  <!-- Triangle vertices: A(200, 82), B(95, 225), C(445, 225) -->
+  <polygon points="200,82 95,225 445,225" fill="#DBEAFE" fill-opacity="0.35" stroke="#0F172A" stroke-width="2.8" stroke-linejoin="round"/>
+  <circle cx="200" cy="82" r="4" fill="#0F172A"/>
+  <circle cx="95" cy="225" r="4" fill="#0F172A"/>
+  <circle cx="445" cy="225" r="4" fill="#0F172A"/>
+  <!-- Side labels -->
+  <text x="128" y="148" text-anchor="end" font-size="15" font-weight="800" fill="#2563EB">x (2 parts)</text>
+  <text x="332" y="142" text-anchor="start" font-size="15" font-weight="800" fill="#059669">y (3 parts)</text>
+  <text x="270" y="248" text-anchor="middle" font-size="15" font-weight="800" fill="#DC2626">z (4 parts)</text>
+  <!-- Info box -->
+  <rect x="65" y="260" width="410" height="26" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="270" y="278" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">x : y : z = 2 : 3 : 4   and   z - x = 6 cm</text>
+
+</svg>

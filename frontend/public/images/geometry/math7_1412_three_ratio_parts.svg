@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 290" width="100%" height="auto">
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+  </defs>
+  <rect x="2" y="2" width="536" height="286" rx="14" fill="#FAF9F6" stroke="#CBD5E1" stroke-width="2"/>
+
+    <text x="270" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">Bar Model: x : y : z = 3 : 5 : 7</text>
+  <text x="270" y="50" text-anchor="middle" font-size="12.5" fill="#475569">Total = 450  →  3 + 5 + 7 = 15 equal parts  →  1 part = 30</text>
+  <!-- Row x (3 parts) -->
+  <text x="36" y="100" font-size="15" font-weight="700" fill="#2563EB">x</text>
+  <rect x="65" y="80" width="44" height="30" rx="5" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/><text x="87" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#2563EB">30</text><rect x="113" y="80" width="44" height="30" rx="5" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/><text x="135" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#2563EB">30</text><rect x="161" y="80" width="44" height="30" rx="5" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/><text x="183" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#2563EB">30</text>
+  <text x="225" y="100" font-size="13" font-weight="700" fill="#0F172A">= 90 (3 parts)</text>
+
+  <!-- Row y (5 parts) -->
+  <text x="36" y="152" font-size="15" font-weight="700" fill="#059669">y</text>
+  <rect x="65" y="132" width="44" height="30" rx="5" fill="#D1FAE5" stroke="#059669" stroke-width="1.8"/><text x="87" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">30</text><rect x="113" y="132" width="44" height="30" rx="5" fill="#D1FAE5" stroke="#059669" stroke-width="1.8"/><text x="135" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">30</text><rect x="161" y="132" width="44" height="30" rx="5" fill="#D1FAE5" stroke="#059669" stroke-width="1.8"/><text x="183" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">30</text><rect x="209" y="132" width="44" height="30" rx="5" fill="#D1FAE5" stroke="#059669" stroke-width="1.8"/><text x="231" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">30</text><rect x="257" y="132" width="44" height="30" rx="5" fill="#D1FAE5" stroke="#059669" stroke-width="1.8"/><text x="279" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">30</text>
+  <text x="320" y="152" font-size="13" font-weight="700" fill="#0F172A">= 150 (5 parts)</text>
+
+  <!-- Row z (7 parts) -->
+  <text x="36" y="204" font-size="15" font-weight="700" fill="#D97706">z</text>
+  <rect x="65" y="184" width="44" height="30" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/><text x="87" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="#D97706">30</text><rect x="113" y="184" width="44" height="30" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/><text x="135" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="#D97706">30</text><rect x="161" y="184" width="44" height="30" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/><text x="183" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="#D97706">30</text><rect x="209" y="184" width="44" height="30" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/><text x="231" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="#D97706">30</text><rect x="257" y="184" width="44" height="30" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/><text x="279" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="#D97706">30</text><rect x="305" y="184" width="44" height="30" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/><text x="327" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="#D97706">30</text><rect x="353" y="184" width="44" height="30" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/><text x="375" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="#D97706">30</text>
+  <text x="415" y="204" font-size="13" font-weight="700" fill="#0F172A">= 210 (7 parts)</text>
+
+  <!-- Summary pill -->
+  <rect x="55" y="234" width="430" height="40" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+  <text x="270" y="259" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F172A">x/3 = y/5 = z/7 = (x + y + z) / (3 + 5 + 7) = 450 / 15 = 30</text>
+
+</svg>

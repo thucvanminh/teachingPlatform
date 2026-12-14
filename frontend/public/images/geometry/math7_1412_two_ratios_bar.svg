@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 290" width="100%" height="auto">
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+  </defs>
+  <rect x="2" y="2" width="536" height="286" rx="14" fill="#FAF9F6" stroke="#CBD5E1" stroke-width="2"/>
+
+    <text x="270" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">Property of Two Equal Ratios</text>
+  <text x="270" y="50" text-anchor="middle" font-size="12.5" fill="#475569">Adding numerators and denominators keeps the exact same ratio</text>
+  <!-- Ratio 1: 2/3 -->
+  <rect x="30" y="72" width="135" height="90" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="97" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#2563EB">a / b = 2 / 3</text>
+  <rect x="46" y="108" width="44" height="18" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="68" y="121" text-anchor="middle" font-size="11" font-weight="700" fill="#2563EB">2</text>
+  <rect x="46" y="132" width="66" height="18" rx="4" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.5"/>
+  <text x="79" y="145" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">3</text>
+
+  <!-- Plus sign -->
+  <circle cx="187" cy="117" r="14" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+  <text x="187" y="122" text-anchor="middle" font-size="18" font-weight="800" fill="#D97706">+</text>
+
+  <!-- Ratio 2: 6/9 -->
+  <rect x="210" y="72" width="135" height="90" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="277" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#059669">c / d = 6 / 9</text>
+  <rect x="226" y="108" width="68" height="18" rx="4" fill="#D1FAE5" stroke="#059669" stroke-width="1.5"/>
+  <text x="260" y="121" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">6</text>
+  <rect x="226" y="132" width="102" height="18" rx="4" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.5"/>
+  <text x="277" y="145" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">9</text>
+
+  <!-- Equals sign -->
+  <circle cx="367" cy="117" r="14" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.8"/>
+  <text x="367" y="122" text-anchor="middle" font-size="18" font-weight="800" fill="#7C3AED">=</text>
+
+  <!-- Combined: 8/12 -->
+  <rect x="390" y="72" width="124" height="90" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/>
+  <text x="452" y="96" text-anchor="middle" font-size="13.5" font-weight="700" fill="#7C3AED">(a+c)/(b+d)</text>
+  <text x="452" y="124" text-anchor="middle" font-size="16" font-weight="800" fill="#0F172A">8 / 12</text>
+  <text x="452" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#7C3AED">= 2 / 3</text>
+
+  <!-- Formula box -->
+  <rect x="40" y="186" width="460" height="84" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="270" y="216" text-anchor="middle" font-size="16" font-weight="800" fill="#0F172A">a / b  =  c / d  =  (a + c) / (b + d)  =  (a - c) / (b - d)</text>
+  <text x="270" y="242" text-anchor="middle" font-size="12.5" fill="#475569">Condition: denominators must be non-zero (b + d ≠ 0 and b - d ≠ 0)</text>
+  <text x="270" y="260" text-anchor="middle" font-size="12" font-weight="600" fill="#DC2626">Warning: NEVER multiply numerators or mix signs inconsistently!</text>
+
+</svg>
