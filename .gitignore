@@ -33,5 +33,7 @@ Thumbs.db
 *.tsbuildinfo
 .taste-skill/
 .claude/
+.agents/
+.opencode/
 PDF_of_documents/*
 PDF_of_documents/
