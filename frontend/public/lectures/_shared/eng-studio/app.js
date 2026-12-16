@@ -311,10 +311,39 @@
 
     if (!container || !DATA.grammarModules) return;
 
+    function normalizeDrill(quiz) {
+      const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+      const rawOpts = Array.isArray(quiz.options) ? quiz.options : [];
+      const options = rawOpts.map((opt, idx) => {
+        if (typeof opt === 'string') {
+          const m = opt.match(/^([A-F])\.\s*(.*)$/);
+          return m ? { id: m[1], text: m[2] } : { id: letters[idx] || String(idx + 1), text: opt };
+        }
+        return { id: String(opt.id ?? letters[idx] ?? idx + 1), text: String(opt.text ?? '') };
+      });
+      let correctId = quiz.correct;
+      if (typeof correctId === 'number') {
+        correctId = options[correctId]?.id || letters[correctId] || 'A';
+      } else {
+        correctId = String(correctId || 'A');
+      }
+      return { ...quiz, options, correctId };
+    }
+
+    const drillMap = new Map();
+
     container.innerHTML = DATA.grammarModules
       .map((mod, index) => {
         const isFirst = index === 0;
-        const quiz = mod.quickQuiz || (Array.isArray(mod.drills) ? mod.drills[0] : null);
+        const rawDrills = Array.isArray(mod.drills) && mod.drills.length > 0
+          ? mod.drills
+          : (mod.quickQuiz ? [mod.quickQuiz] : []);
+        const drills = rawDrills.map((d, dIdx) => {
+          const drillKey = `${mod.id}-${dIdx}`;
+          const normalized = normalizeDrill(d);
+          drillMap.set(drillKey, normalized);
+          return { drillKey, num: dIdx + 1, ...normalized };
+        });
         const rules = Array.isArray(mod.rules) ? mod.rules : [];
         const examples = Array.isArray(mod.examples) ? mod.examples : [];
 
@@ -394,9 +423,9 @@
                 </div>
               </div>` : ''}
 
-              <!-- Interactive Quick Check Drill -->
+              <!-- Interactive Quick Check Drills -->
               ${
-                quiz
+                drills.length > 0
                   ? `
                     <div class="grammar-drills-container" id="quick-quiz-${mod.id}">
                       <div class="drills-header">
@@ -404,36 +433,42 @@
                           <span class="drills-icon">⚡</span>
                           <span>BÀI TẬP NHANH VẬN DỤNG NGAY (QUICK CHECK)</span>
                         </div>
-                        <span class="drills-badge">Phản xạ tức thì</span>
+                        <span class="drills-badge">Phản xạ tức thì (${drills.length} câu)</span>
                       </div>
 
-                      <div class="drill-card" data-mod-id="${mod.id}">
-                        <div class="drill-q-row">
-                          <span class="drill-q-num">Câu ${mod.id}:</span>
-                          <span class="drill-q-text">${escapeHtml(quiz.question)}</span>
-                        </div>
-
-                        <div class="drill-options-grid">
-                          ${quiz.options
-                            .map(
-                              (opt) => `
-                                <button type="button" class="drill-opt-btn" data-mod-id="${mod.id}" data-opt-id="${escapeHtml(opt.id)}">
-                                  <span class="opt-letter">${escapeHtml(opt.id)}</span>
-                                  <span class="opt-content">${escapeHtml(opt.text)}</span>
-                                </button>
-                              `
-                            )
-                            .join('')}
-                        </div>
-
-                        <div class="drill-explanation-box" id="quizFeedback-${mod.id}" style="display: none;">
-                          <div class="drill-expl-top">
-                            <div class="drill-expl-header" id="feedbackBadge-${mod.id}"></div>
-                            <button type="button" class="drill-retry-btn" data-mod-id="${mod.id}">Làm lại</button>
+                      ${drills
+                        .map(
+                          (quiz) => `
+                        <div class="drill-card" id="drill-card-${escapeHtml(quiz.drillKey)}" data-drill-key="${escapeHtml(quiz.drillKey)}">
+                          <div class="drill-q-row">
+                            <span class="drill-q-num">Câu ${quiz.num}:</span>
+                            <span class="drill-q-text">${escapeHtml(quiz.question)}</span>
                           </div>
-                          <div class="drill-expl-text" id="feedbackText-${mod.id}"></div>
+
+                          <div class="drill-options-grid">
+                            ${quiz.options
+                              .map(
+                                (opt) => `
+                                  <button type="button" class="drill-opt-btn" data-drill-key="${escapeHtml(quiz.drillKey)}" data-opt-id="${escapeHtml(opt.id)}">
+                                    <span class="opt-letter">${escapeHtml(opt.id)}</span>
+                                    <span class="opt-content">${escapeHtml(opt.text)}</span>
+                                  </button>
+                                `
+                              )
+                              .join('')}
+                          </div>
+
+                          <div class="drill-explanation-box" id="quizFeedback-${escapeHtml(quiz.drillKey)}" style="display: none;">
+                            <div class="drill-expl-top">
+                              <div class="drill-expl-header" id="feedbackBadge-${escapeHtml(quiz.drillKey)}"></div>
+                              <button type="button" class="drill-retry-btn" data-drill-key="${escapeHtml(quiz.drillKey)}">Làm lại</button>
+                            </div>
+                            <div class="drill-expl-text" id="feedbackText-${escapeHtml(quiz.drillKey)}"></div>
+                          </div>
                         </div>
-                      </div>
+                      `
+                        )
+                        .join('')}
                     </div>
                   `
                   : ''
@@ -477,25 +512,23 @@
     // Quick Quiz Option handlers
     container.querySelectorAll('.drill-opt-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const modId = btn.getAttribute('data-mod-id') || '';
+        const drillKey = btn.getAttribute('data-drill-key') || '';
         const selectedId = btn.getAttribute('data-opt-id');
-        const moduleData = DATA.grammarModules.find((m) => String(m.id) === String(modId));
-        const quizObj = moduleData ? (moduleData.quickQuiz || (Array.isArray(moduleData.drills) ? moduleData.drills[0] : null)) : null;
-        if (!moduleData || !quizObj) return;
+        const quizObj = drillMap.get(drillKey);
+        if (!quizObj) return;
 
-        const widget = document.getElementById(`quick-quiz-${modId}`);
-        const card = widget?.querySelector('.drill-card');
-        if (!widget || !card || card.classList.contains('answered')) return;
+        const card = document.getElementById(`drill-card-${drillKey}`);
+        if (!card || card.classList.contains('answered')) return;
 
-        const feedbackBox = document.getElementById(`quizFeedback-${modId}`);
-        const feedbackBadge = document.getElementById(`feedbackBadge-${modId}`);
-        const feedbackText = document.getElementById(`feedbackText-${modId}`);
+        const feedbackBox = document.getElementById(`quizFeedback-${drillKey}`);
+        const feedbackBadge = document.getElementById(`feedbackBadge-${drillKey}`);
+        const feedbackText = document.getElementById(`feedbackText-${drillKey}`);
 
-        const correctId = quizObj.correct;
+        const correctId = quizObj.correctId;
         const isCorrect = selectedId === correctId;
 
         card.classList.add('answered');
-        widget.querySelectorAll('.drill-opt-btn').forEach((b) => {
+        card.querySelectorAll('.drill-opt-btn').forEach((b) => {
           b.disabled = true;
           if (b.getAttribute('data-opt-id') === correctId) {
             b.classList.add('is-correct');
@@ -531,14 +564,13 @@
     // Retry quick quiz handlers
     container.querySelectorAll('.drill-retry-btn').forEach((retryBtn) => {
       retryBtn.addEventListener('click', () => {
-        const modId = parseInt(retryBtn.getAttribute('data-mod-id') || '0', 10);
-        const widget = document.getElementById(`quick-quiz-${modId}`);
-        const card = widget?.querySelector('.drill-card');
-        const feedbackBox = document.getElementById(`quizFeedback-${modId}`);
-        if (!widget || !card) return;
+        const drillKey = retryBtn.getAttribute('data-drill-key') || '';
+        const card = document.getElementById(`drill-card-${drillKey}`);
+        const feedbackBox = document.getElementById(`quizFeedback-${drillKey}`);
+        if (!card) return;
 
         card.classList.remove('answered');
-        widget.querySelectorAll('.drill-opt-btn').forEach((b) => {
+        card.querySelectorAll('.drill-opt-btn').forEach((b) => {
           b.disabled = false;
           b.classList.remove('is-correct', 'is-wrong');
         });

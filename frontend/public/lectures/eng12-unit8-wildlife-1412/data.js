@@ -70,9 +70,9 @@ window.LECTURE_DATA = {
         </div>
       `,
       drills: [
-        { id: "g1_1", question: "Many rare animals will become extinct ______ we stop illegal poaching.", options: ["A. unless", "B. if", "C. provided that", "D. until"], correct: 0, explanation: "Nghĩa câu: 'Nhiều loài quý hiếm sẽ tuyệt chủng TRỪ KHI ta dừng nạn săn trộm' ➔ chọn 'unless' (= if ... not)." },
-        { id: "g1_2", question: "You can visit the rescue centre ______ you follow all the safety rules.", options: ["A. unless", "B. provided that", "C. otherwise", "D. until"], correct: 1, explanation: "Diễn tả điều kiện bắt buộc 'miễn là bạn tuân thủ mọi quy tắc an toàn' ➔ chọn 'provided that'." },
-        { id: "g1_3", question: "What would you do if you ______ a lot of money to help wildlife?", options: ["A. have", "B. will have", "C. had", "D. has"], correct: 2, explanation: "Câu điều kiện loại 2 (mệnh đề chính có 'would do') ➔ mệnh đề 'if' chia quá khứ đơn 'had'." }
+        { id: "g1_1", question: "Many rare animals will become extinct ______ we stop illegal poaching.", options: [{ id: "A", text: "unless" }, { id: "B", text: "if" }, { id: "C", text: "provided that" }, { id: "D", text: "until" }], correct: "A", explanation: "Nghĩa câu: 'Nhiều loài quý hiếm sẽ tuyệt chủng TRỪ KHI ta dừng nạn săn trộm' ➔ chọn 'unless' (= if ... not)." },
+        { id: "g1_2", question: "You can visit the rescue centre ______ you follow all the safety rules.", options: [{ id: "A", text: "unless" }, { id: "B", text: "provided that" }, { id: "C", text: "otherwise" }, { id: "D", text: "until" }], correct: "B", explanation: "Diễn tả điều kiện bắt buộc 'miễn là bạn tuân thủ mọi quy tắc an toàn' ➔ chọn 'provided that'." },
+        { id: "g1_3", question: "What would you do if you ______ a lot of money to help wildlife?", options: [{ id: "A", text: "have" }, { id: "B", text: "will have" }, { id: "C", text: "had" }, { id: "D", text: "has" }], correct: "C", explanation: "Câu điều kiện loại 2 (mệnh đề chính có 'would do') ➔ mệnh đề 'if' chia quá khứ đơn 'had'." }
       ]
     },
     {
@@ -104,9 +104,9 @@ window.LECTURE_DATA = {
         </div>
       `,
       drills: [
-        { id: "g2_1", question: "Gibbons are ______ other apes, so they can move easily through trees.", options: ["A. more small than", "B. smaller than", "C. as smaller as", "D. small than"], correct: 1, explanation: "'small' là tính từ ngắn (1 âm tiết) ➔ so sánh hơn là 'smaller than'." },
-        { id: "g2_2", question: "Protecting wildlife habitats is ______ building new zoos.", options: ["A. as important than", "B. important than", "C. more important than", "D. most important than"], correct: 2, explanation: "'important' là tính từ dài (3 âm tiết) ➔ so sánh hơn là 'more important than'." },
-        { id: "g2_3", question: "Sharks are not ______ dangerous ______ many people think.", options: ["A. as / as", "B. more / as", "C. as / than", "D. so / than"], correct: 0, explanation: "Cấu trúc so sánh không bằng: 'not as + adj + as' ➔ chọn 'as / as'." }
+        { id: "g2_1", question: "Gibbons are ______ other apes, so they can move easily through trees.", options: [{ id: "A", text: "more small than" }, { id: "B", text: "smaller than" }, { id: "C", text: "as smaller as" }, { id: "D", text: "small than" }], correct: "B", explanation: "'small' là tính từ ngắn (1 âm tiết) ➔ so sánh hơn là 'smaller than'." },
+        { id: "g2_2", question: "Protecting wildlife habitats is ______ building new zoos.", options: [{ id: "A", text: "as important than" }, { id: "B", text: "important than" }, { id: "C", text: "more important than" }, { id: "D", text: "most important than" }], correct: "C", explanation: "'important' là tính từ dài (3 âm tiết) ➔ so sánh hơn là 'more important than'." },
+        { id: "g2_3", question: "Sharks are not ______ dangerous ______ many people think.", options: [{ id: "A", text: "as / as" }, { id: "B", text: "more / as" }, { id: "C", text: "as / than" }, { id: "D", text: "so / than" }], correct: "A", explanation: "Cấu trúc so sánh không bằng: 'not as + adj + as' ➔ chọn 'as / as'." }
       ]
     },
     {
@@ -131,8 +131,8 @@ window.LECTURE_DATA = {
         </div>
       `,
       drills: [
-        { id: "g3_1", question: "Lan looks very sad after reading the news about sea turtles. Minh says: '______'", options: ["A. Congratulations on your win!", "B. Are you OK? Is there something wrong?", "C. You're welcome.", "D. Never mind, I don't care."], correct: 1, explanation: "Khi thấy bạn trông buồn, ta dùng mẫu câu hỏi thăm, bày tỏ sự lo lắng: 'Are you OK? Is there something wrong?'." },
-        { id: "g3_2", question: "Nam: 'I'm really worried about my wildlife presentation tomorrow.' — Mai: '______'", options: ["A. Is there anything I can do to help?", "B. Good luck next year.", "C. That sounds like a great trip.", "D. I have no idea where it is."], correct: 0, explanation: "Đáp lại khi bạn đang lo lắng bằng lời đề nghị giúp đỡ: 'Is there anything I can do to help?'." }
+        { id: "g3_1", question: "Lan looks very sad after reading the news about sea turtles. Minh says: '______'", options: [{ id: "A", text: "Congratulations on your win!" }, { id: "B", text: "Are you OK? Is there something wrong?" }, { id: "C", text: "You're welcome." }, { id: "D", text: "Never mind, I don't care." }], correct: "B", explanation: "Khi thấy bạn trông buồn, ta dùng mẫu câu hỏi thăm, bày tỏ sự lo lắng: 'Are you OK? Is there something wrong?'." },
+        { id: "g3_2", question: "Nam: 'I'm really worried about my wildlife presentation tomorrow.' — Mai: '______'", options: [{ id: "A", text: "Is there anything I can do to help?" }, { id: "B", text: "Good luck next year." }, { id: "C", text: "That sounds like a great trip." }, { id: "D", text: "I have no idea where it is." }], correct: "A", explanation: "Đáp lại khi bạn đang lo lắng bằng lời đề nghị giúp đỡ: 'Is there anything I can do to help?'." }
       ]
     }
   ]
