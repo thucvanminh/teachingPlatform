@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" width="680" height="340">
+  <rect width="680" height="340" rx="24" fill="#FFF5F9" stroke="#F9A8D4" stroke-width="4"/>
+  <text x="340" y="38" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#9D174D">MAGIC BOX DETECTIVE: 3 GOLDEN QUESTIONS</text>
+
+  <!-- Step 1 -->
+  <rect x="24" y="56" width="632" height="76" rx="16" fill="#FFFFFF" stroke="#F472B6" stroke-width="2.5"/>
+  <rect x="38" y="70" width="90" height="28" rx="14" fill="#DB2777"/>
+  <text x="83" y="89" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">STEP 1</text>
+  <text x="142" y="89" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#1E293B">Wrap × or ÷ in a Box ➔ Addition (+) or Subtraction (−)?</text>
+  <text x="142" y="116" font-family="Arial, sans-serif" font-size="15" fill="#475569">Example: [<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" fill="#DC2626">x</tspan> × 3] + 120 = 420  ➔  Addition (+) problem!</text>
+
+  <!-- Step 2 -->
+  <rect x="24" y="146" width="632" height="78" rx="16" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2.5"/>
+  <rect x="38" y="160" width="90" height="28" rx="14" fill="#D97706"/>
+  <text x="83" y="179" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">STEP 2</text>
+  <text x="142" y="179" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#78350F">Where is the BIG Number? (1st, 2nd, or 3rd?)</text>
+  <text x="142" y="207" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#92400E">• Addition (+): BIG is 3rd (Result)    • Subtraction (−): BIG is 1st!</text>
+
+  <!-- Step 3 -->
+  <rect x="24" y="238" width="632" height="82" rx="16" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5"/>
+  <rect x="38" y="252" width="90" height="28" rx="14" fill="#059669"/>
+  <text x="83" y="271" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">STEP 3</text>
+  <text x="142" y="271" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#065F46">Do we KNOW the BIG Number yet?</text>
+  <text x="142" y="301" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#047857">• YES (known) ➔ SUBTRACT (−)      • NO (it is the Box!) ➔ ADD (+)</text>
+</svg>

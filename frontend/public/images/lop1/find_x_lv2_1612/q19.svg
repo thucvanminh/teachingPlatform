@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" width="600" height="220">
+  <rect width="600" height="220" rx="22" fill="#FFF5F9" stroke="#F9A8D4" stroke-width="4"/>
+  <rect x="175" y="14" width="250" height="28" rx="14" fill="#DB2777"/>
+  <text x="300" y="33" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF">DETECTIVE #19 · OPERATION</text>
+
+  <!-- Position 1 -->
+  <rect x="28" y="64" width="150" height="72" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.5" />
+  <text x="103" y="109" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#1E293B">850</text>
+  <text x="103" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#64748B">1st number</text>
+
+  <!-- Operator -->
+  <text x="206" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="32" font-weight="bold" fill="#DB2777">−</text>
+
+  <!-- Position 2 -->
+  <rect x="234" y="64" width="150" height="72" rx="16" fill="#FEF3C7" stroke="#F59E0B" stroke-width="3.5" stroke-dasharray="8 5"/>
+  <text x="309" y="109" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#B45309">[<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" fill="#DC2626">x</tspan> ÷ 5]</text>
+  <text x="309" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#64748B">2nd number</text>
+
+  <!-- Equals -->
+  <text x="412" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="32" font-weight="bold" fill="#64748B">=</text>
+
+  <!-- Position 3 -->
+  <rect x="440" y="64" width="132" height="72" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.5"/>
+  <text x="506" y="109" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="bold" fill="#1E293B">730</text>
+  <text x="506" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#64748B">3rd (Result)</text>
+
+  <!-- Hint Footer -->
+  <text x="300" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#9D174D">Do we know the BIG Number? Add (+) or Subtract (−)?</text>
+</svg>
