@@ -58,7 +58,7 @@ window.MATH7_LESSON = {
           html: `
             <p class="intro"><strong>Symmetry:</strong> If $y = \\dfrac{a}{x}$, then $x = \\dfrac{a}{y}$. Both $x$ and $y$ share the <strong>same constant $a = xy$</strong>.</p>
             <div class="callout">
-              <strong>Worked Example (SGK Ex. 1):</strong> $x$ and $y$ are inversely proportional; when $x = 2$, $y = -4$.<br>
+              <strong>Worked Example:</strong> Suppose $x$ and $y$ are inversely proportional, and when $x = 2$, $y = -4$.<br>
               <strong>Step 1 (Find $a$):</strong> $a = xy = 2 \\cdot (-4) = -8 \\implies y = \\dfrac{-8}{x}$.<br>
               <strong>Step 2 (Find $y$ at $x = 4$):</strong> $y = \\dfrac{-8}{4} = -2$.<br>
               <strong>Step 3 (Find $x$ at $y = 0.5$):</strong> $x = \\dfrac{-8}{0.5} = -16$.
@@ -85,7 +85,7 @@ window.MATH7_LESSON = {
           html: `
             <p class="intro"><strong>Property 1:</strong> The product of corresponding values is always constant: <strong>$x_1 y_1 = x_2 y_2 = x_3 y_3 = \\dots = a$</strong>.</p>
             <div class="callout">
-              <strong>Worked Example (SGK Ex. 2):</strong> Given $y = \\dfrac{12}{x}$:<br>
+              <strong>Worked Example:</strong> Suppose $y = \\dfrac{12}{x}$. Multiply each $(x, y)$ pair:<br>
               • $x_1 = 2 \\implies y_1 = 6$ ($2 \\cdot 6 = 12$)<br>
               • $x_2 = 3 \\implies y_2 = 4$ ($3 \\cdot 4 = 12$)<br>
               • $x_3 = 4 \\implies y_3 = 3$ ($4 \\cdot 3 = 12$)
@@ -106,7 +106,7 @@ window.MATH7_LESSON = {
           html: `
             <p class="intro"><strong>Property 2:</strong> The ratio of any two values of $y$ equals the <strong>reciprocal</strong> ratio of $x$: <strong>$\\dfrac{y_1}{y_2} = \\dfrac{x_2}{x_1}$</strong>.</p>
             <div class="callout">
-              <strong>Worked Example (SGK Ex. 3):</strong> 4 workers build a wall in 9 days. How many days for 6 workers?<br>
+              <strong>Worked Example:</strong> 4 workers build a wall in 9 days. How many days will 6 workers take?<br>
               <strong>Step 1:</strong> Let $x$ (days) be the time for 6 workers. Workers &amp; days are inversely proportional.<br>
               <strong>Step 2:</strong> Set ratio: $\\dfrac{x}{9} = \\dfrac{4}{6}$.<br>
               <strong>Step 3:</strong> Solve: $x = \\dfrac{4 \\cdot 9}{6} = 6$ days.
@@ -133,7 +133,7 @@ window.MATH7_LESSON = {
           html: `
             <p class="intro">When $k_1 x = k_2 y = k_3 z$, divide all terms by <strong>$\\text{LCM}(k_1, k_2, k_3)$</strong> to get an equal-ratio chain!</p>
             <div class="callout">
-              <strong>Worked Example (SGK Ex. 4):</strong> 65 eggs of 3 types cost 4k, 3k, 2k VND each. Equal money spent on each type.<br>
+              <strong>Worked Example:</strong> A shopper buys 65 eggs of 3 types priced at $4, $3, and $2 each, spending the same amount on each type.<br>
               <strong>Step 1:</strong> $x + y + z = 65$ and $4x = 3y = 2z$.<br>
               <strong>Step 2 (Divide by $\\text{LCM}(4,3,2)=12$):</strong> $\\dfrac{x}{3} = \\dfrac{y}{4} = \\dfrac{z}{6} = \\dfrac{x+y+z}{3+4+6} = \\dfrac{65}{13} = 5$.<br>
               <strong>Step 3:</strong> $x = 15,\\; y = 20,\\; z = 30$ eggs.
@@ -154,13 +154,13 @@ window.MATH7_LESSON = {
           html: `
             <p class="intro">For equal distances or equal workloads, <strong>speed $\\times$ time = const</strong> and <strong>workers $\\times$ days = const</strong>.</p>
             <div class="callout">
-              <strong>Worked Example (SBT Ex. 3):</strong> 3 equal road segments driven at $60, 80, 120\\text{ km/h}$ in $3\\text{ h}$ total.<br>
+              <strong>Worked Example:</strong> A car drives 3 equal road segments at $60, 80, 120\\text{ km/h}$ in $3\\text{ h}$ total.<br>
               <strong>Step 1:</strong> $60x = 80y = 120z$ and $x + y + z = 3$.<br>
               <strong>Step 2 (Divide by $240$):</strong> $\\dfrac{x}{4} = \\dfrac{y}{3} = \\dfrac{z}{2} = \\dfrac{3}{9} = \\dfrac{1}{3} \\implies x = \\dfrac{4}{3}\\text{ h}$.<br>
               <strong>Step 3:</strong> Total distance $= 3 \\cdot 60 \\cdot \\dfrac{4}{3} = 240\\text{ km}$.
             </div>
             <div class="quiz-box" id="mc6">
-              <div class="quiz-question">Quick Check (SBT 6.31): 52 workers in 3 teams finish the same job in 2, 3, and 4 days. How many in Team I?</div>
+              <div class="quiz-question">Quick Check: 52 workers in 3 teams finish the same job in 2, 3, and 4 days. How many in Team I?</div>
               <div class="quiz-options">
                 <button class="quiz-btn" onclick="checkDrill('mc6','A',false)">A. $12$</button>
                 <button class="quiz-btn" onclick="checkDrill('mc6','B',false)">B. $16$</button>
