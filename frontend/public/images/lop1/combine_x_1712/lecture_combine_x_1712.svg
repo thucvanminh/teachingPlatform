@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF5F9"/>
+      <stop offset="100%" stop-color="#F5F3FF"/>
+    </linearGradient>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#9D174D" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <rect width="880" height="430" rx="26" fill="url(#bg)" stroke="#F9A8D4" stroke-width="4"/>
+  <rect x="24" y="18" width="832" height="58" rx="18" fill="url(#hdr)"/>
+  <text x="440" y="55" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#FFFFFF" text-anchor="middle">MAGIC CANDY BAGS: COMBINING x TOGETHER!</text>
+
+  <!-- Analogy Banner -->
+  <rect x="28" y="90" width="824" height="84" rx="16" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2.5" filter="url(#sh)"/>
+  <text x="440" y="122" font-family="Arial, sans-serif" font-size="21" font-weight="bold" fill="#B45309" text-anchor="middle">3 Candy Bags + 5 Candy Bags = 8 Candy Bags!</text>
+  <text x="440" y="156" font-family="Arial, sans-serif" font-size="23" font-weight="bold" fill="#1E293B" text-anchor="middle"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" fill="#DC2626" font-size="1.12em">x</tspan> × 3  +  <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" fill="#DC2626" font-size="1.12em">x</tspan> × 5  =  <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" fill="#DC2626" font-size="1.12em">x</tspan> × (3 + 5)  =  <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" fill="#DC2626" font-size="1.12em">x</tspan> × 8</text>
+
+  <!-- Card 1: Add Bags -->
+  <rect x="28" y="192" width="262" height="214" rx="18" fill="#FFFFFF" stroke="#F472B6" stroke-width="2.5" filter="url(#sh)"/>
+  <rect x="28" y="192" width="262" height="42" rx="18" fill="#FCE7F3"/>
+  <text x="159" y="219" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#BE185D" text-anchor="middle">1. ADD CANDY BAGS</text>
+  <text x="159" y="264" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#1E293B" text-anchor="middle"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" fill="#DC2626" font-size="1.12em">x</tspan> × 3 + <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" fill="#DC2626" font-size="1.12em">x</tspan> × 5 = 640</text>
+  <rect x="48" y="282" width="222" height="36" rx="10" fill="#FDF2F8" stroke="#F9A8D4" stroke-width="1.5"/>
+  <text x="159" y="306" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#9D174D" text-anchor="middle"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" fill="#DC2626" font-size="1.12em">x</tspan> × (3 + 5) = 640</text>
+  <text x="159" y="346" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#0F766E" text-anchor="middle"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" fill="#DC2626" font-size="1.12em">x</tspan> × 8 = 640</text>
+  <text x="159" y="382" font-family="Arial, sans-serif" font-size="19" font-weight="bold" fill="#059669" text-anchor="middle"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" fill="#DC2626" font-size="1.12em">x</tspan> = 640 ÷ 8 = 80</text>
+
+  <!-- Card 2: Subtract Bags -->
+  <rect x="309" y="192" width="262" height="214" rx="18" fill="#FFFFFF" stroke="#A78BFA" stroke-width="2.5" filter="url(#sh)"/>
+  <rect x="309" y="192" width="262" height="42" rx="18" fill="#EDE9FE"/>
+  <text x="440" y="219" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#6D28D9" text-anchor="middle">2. SUBTRACT BAGS</text>
+  <text x="440" y="264" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#1E293B" text-anchor="middle"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" fill="#DC2626" font-size="1.12em">x</tspan> × 9 − <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" fill="#DC2626" font-size="1.12em">x</tspan> × 4 = 525</text>
+  <rect x="329" y="282" width="222" height="36" rx="10" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.5"/>
+  <text x="440" y="306" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#5B21B6" text-anchor="middle"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" fill="#DC2626" font-size="1.12em">x</tspan> × (9 − 4) = 525</text>
+  <text x="440" y="346" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#0F766E" text-anchor="middle"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" fill="#DC2626" font-size="1.12em">x</tspan> × 5 = 525</text>
+  <text x="440" y="382" font-family="Arial, sans-serif" font-size="19" font-weight="bold" fill="#059669" text-anchor="middle"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" fill="#DC2626" font-size="1.12em">x</tspan> = 525 ÷ 5 = 105</text>
+
+  <!-- Card 3: Lone x Trap -->
+  <rect x="590" y="192" width="262" height="214" rx="18" fill="#FFFFFF" stroke="#FB7185" stroke-width="2.5" filter="url(#sh)"/>
+  <rect x="590" y="192" width="262" height="42" rx="18" fill="#FFE4E6"/>
+  <text x="721" y="219" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#BE123C" text-anchor="middle">3. LONE x = x × 1 TRAP!</text>
+  <text x="721" y="264" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#1E293B" text-anchor="middle"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" fill="#DC2626" font-size="1.12em">x</tspan> × 6 + <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" fill="#DC2626" font-size="1.12em">x</tspan> = 735</text>
+  <rect x="610" y="282" width="222" height="36" rx="10" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.5"/>
+  <text x="721" y="306" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#BE123C" text-anchor="middle"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" fill="#DC2626" font-size="1.12em">x</tspan> × (6 + 1) = 735</text>
+  <text x="721" y="346" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#0F766E" text-anchor="middle"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" fill="#DC2626" font-size="1.12em">x</tspan> × 7 = 735</text>
+  <text x="721" y="382" font-family="Arial, sans-serif" font-size="19" font-weight="bold" fill="#059669" text-anchor="middle"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" fill="#DC2626" font-size="1.12em">x</tspan> = 735 ÷ 7 = 105</text>
+</svg>
