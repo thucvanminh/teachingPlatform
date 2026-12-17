@@ -23,15 +23,15 @@ window.MATH7_LESSON = {
               </ul>
             </div>
             <div class="formula-card">
-              <strong>SI Unit of Energy: Joule ($\text{J}$)</strong>
-              <p>$1\text{ J}$ lifts a $1\text{ N}$ object by $1\text{ m}$ &nbsp;|&nbsp; $1\text{ kJ} = 1000\text{ J}$ &nbsp;|&nbsp; $1\text{ cal} \approx 4.2\text{ J}$ &nbsp;|&nbsp; $1\text{ kcal} = 1000\text{ cal} \approx 4200\text{ J}$</p>
+              <strong>SI Unit of Energy: Joule ($\\text{J}$)</strong>
+              <p>$1\\text{ J}$ lifts a $1\\text{ N}$ object by $1\\text{ m}$ &nbsp;|&nbsp; $1\\text{ kJ} = 1000\\text{ J}$ &nbsp;|&nbsp; $1\\text{ cal} \\approx 4.2\\text{ J}$ &nbsp;|&nbsp; $1\\text{ kcal} = 1000\\text{ cal} \\approx 4200\\text{ J}$</p>
             </div>
           `
         },
         {
           title: 'Interactive Lab: Lifting Energy Calculator',
           html: `
-            <p class="intro">Use the sliders to lift a load. Since $1\text{ J}$ lifts $1\text{ N}$ by $1\text{ m}$, the lifting energy is $E = P \times h$.</p>
+            <p class="intro">Use the sliders to lift a load. Since $1\\text{ J}$ lifts $1\\text{ N}$ by $1\\text{ m}$, the lifting energy is $E = P \\times h$.</p>
             <div class="sim-box" style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;">
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center;">
                 <div>
@@ -42,7 +42,7 @@ window.MATH7_LESSON = {
                   <div id="liftReadout" style="margin-top:14px;padding:10px 12px;background:#EFF6FF;border-radius:8px;font-weight:700;color:#1D4ED8;">
                     Energy needed: 700 J (0.70 kJ)
                   </div>
-                  <p style="font-size:0.85rem;color:#475569;margin-top:8px;">Tip: Walking from the 1st floor to the 3rd floor climbs <strong>2 floors</strong> (e.g., $2 \times 3.5\text{ m} = 7\text{ m}$).</p>
+                  <p style="font-size:0.85rem;color:#475569;margin-top:8px;">Tip: Walking from the 1st floor to the 3rd floor climbs <strong>2 floors</strong> (e.g., $2 \\times 3.5\\text{ m} = 7\\text{ m}$).</p>
                 </div>
                 <svg id="liftSvg" viewBox="0 0 220 200" style="width:100%;max-height:200px;background:#FAF9F6;border-radius:8px;border:1px solid #e5e7eb;">
                   <line x1="20" y1="180" x2="200" y2="180" stroke="#475569" stroke-width="3"/>
@@ -85,11 +85,11 @@ window.MATH7_LESSON = {
           html: `
             <img src="/images/physics/phys6_energy_transfer.svg" alt="Two ways energy transfers" style="width:100%;border-radius:10px;margin-bottom:14px;">
             <div class="quiz-box" id="q1">
-              <p><strong>Quick Check 1:</strong> A student carries a $100\text{ N}$ backpack from the 1st floor to the 3rd floor (each floor is $3.5\text{ m}$ tall). How much energy is used?</p>
+              <p><strong>Quick Check 1:</strong> A student carries a $100\\text{ N}$ backpack from the 1st floor to the 3rd floor (each floor is $3.5\\text{ m}$ tall). How much energy is used?</p>
               <div class="quiz-options">
-                <button class="quiz-btn" data-option="A" onclick="checkDrill('q1','A',false,'From 1st to 3rd floor is 2 floors, not 1 floor.')">A. $350\text{ J}$</button>
-                <button class="quiz-btn" data-option="B" onclick="checkDrill('q1','B',true,'Height climbed $= 2 \\times 3.5\\text{ m} = 7\\text{ m}$, so $E = 100 \\times 7 = 700\\text{ J}$.')">B. $700\text{ J}$</button>
-                <button class="quiz-btn" data-option="C" onclick="checkDrill('q1','C',false,'3 floors would take you from 1st to 4th floor.')">C. $1050\text{ J}$</button>
+                <button class="quiz-btn" data-option="A" onclick="checkDrill('q1','A',false,'From 1st to 3rd floor is 2 floors, not 1 floor.')">A. $350\\text{ J}$</button>
+                <button class="quiz-btn" data-option="B" onclick="checkDrill('q1','B',true,'Height climbed $= 2 \\\\times 3.5\\\\text{ m} = 7\\\\text{ m}$, so $E = 100 \\\\times 7 = 700\\\\text{ J}$.')">B. $700\\text{ J}$</button>
+                <button class="quiz-btn" data-option="C" onclick="checkDrill('q1','C',false,'3 floors would take you from 1st to 4th floor.')">C. $1050\\text{ J}$</button>
               </div>
               <div class="quiz-feedback" id="q1-fb"></div>
             </div>
@@ -263,7 +263,7 @@ window.MATH7_LESSON = {
           html: `
             <img src="/images/physics/phys6_vertical_bounce.svg" alt="Vertical throw and bouncing ball" style="width:100%;border-radius:10px;margin-bottom:14px;">
             <div class="quiz-box" id="q5">
-              <p><strong>Quick Check 5:</strong> A rubber ball dropped from $1\text{ m}$ bounces back to only $0.7\text{ m}$. Does this break the Law of Conservation of Energy?</p>
+              <p><strong>Quick Check 5:</strong> A rubber ball dropped from $1\\text{ m}$ bounces back to only $0.7\\text{ m}$. Does this break the Law of Conservation of Energy?</p>
               <div class="quiz-options">
                 <button class="quiz-btn" data-option="A" onclick="checkDrill('q5','A',false,'Energy is never destroyed; it only changes form.')">A. Yes, 30% of the energy disappeared</button>
                 <button class="quiz-btn" data-option="B" onclick="checkDrill('q5','B',true,'Part of the energy transformed into thermal and sound energy during impact, so total energy is conserved.')">B. No, part turned into thermal and sound energy</button>
