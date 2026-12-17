@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" width="640" height="310" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <rect width="640" height="310" fill="#FAF9F6" rx="12"/>
+  <rect x="1" y="1" width="638" height="308" fill="none" stroke="#E5E7EB" stroke-width="1.5" rx="11"/>
+  <defs>
+    <marker id="arrPend" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <text x="320" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">Swinging Pendulum: Conservation of Energy</text>
+
+  <!-- Support bar -->
+  <rect x="140" y="48" width="360" height="12" rx="3" fill="#334155"/>
+  <circle cx="320" cy="60" r="5" fill="#0F172A"/>
+
+  <!-- Horizontal max-height reference line -->
+  <line x1="120" y1="185" x2="520" y2="185" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="530" y="189" font-size="11.5" font-weight="600" fill="#64748B">Same height</text>
+
+  <!-- Arc path -->
+  <path d="M 185 185 A 185 185 0 0 0 455 185" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5 4"/>
+
+  <!-- Strings -->
+  <line x1="320" y1="60" x2="185" y2="185" stroke="#64748B" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="320" y1="60" x2="320" y2="245" stroke="#334155" stroke-width="2.5"/>
+  <line x1="320" y1="60" x2="455" y2="185" stroke="#64748B" stroke-width="2" stroke-dasharray="4 3"/>
+
+  <!-- Direction arrows along arc -->
+  <path d="M 435 206 A 185 185 0 0 1 358 240" fill="none" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrPend)"/>
+  <path d="M 282 240 A 185 185 0 0 1 205 206" fill="none" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrPend)"/>
+
+  <!-- Bobs -->
+  <circle cx="185" cy="185" r="14" fill="#DDD6FE" stroke="#6D28D9" stroke-width="2"/>
+  <text x="185" y="190" text-anchor="middle" font-size="13" font-weight="700" fill="#4C1D95">B</text>
+
+  <circle cx="320" cy="245" r="14" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="2.5"/>
+  <text x="320" y="250" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A8A">C</text>
+
+  <circle cx="455" cy="185" r="14" fill="#DDD6FE" stroke="#6D28D9" stroke-width="2"/>
+  <text x="455" y="190" text-anchor="middle" font-size="13" font-weight="700" fill="#4C1D95">A</text>
+
+  <!-- Labels -->
+  <rect x="34" y="110" width="130" height="44" rx="7" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="99" y="129" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5B21B6">Position B (High)</text>
+  <text x="99" y="145" text-anchor="middle" font-size="11" fill="#374151">Max Potential, v = 0</text>
+
+  <rect x="476" y="110" width="130" height="44" rx="7" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="541" y="129" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5B21B6">Position A (Start)</text>
+  <text x="541" y="145" text-anchor="middle" font-size="11" fill="#374151">Max Potential, v = 0</text>
+
+  <rect x="220" y="268" width="200" height="30" rx="7" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="320" y="287" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8">Position C (Lowest): Max Kinetic</text>
+</svg>

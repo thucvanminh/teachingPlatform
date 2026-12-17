@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 286" width="680" height="286" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <rect width="680" height="286" fill="#FAF9F6" rx="12"/>
+  <rect x="1" y="1" width="678" height="284" fill="none" stroke="#E5E7EB" stroke-width="1.5" rx="11"/>
+  <text x="340" y="31" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">Common Forms of Energy</text>
+  
+  <rect x="20" y="50" width="150" height="102" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <rect x="20" y="50" width="150" height="28" rx="10" fill="#2563EB"/>
+  <rect x="20" y="68" width="150" height="10" fill="#2563EB"/>
+  <text x="95" y="69" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Kinetic</text>
+  <text x="95" y="104" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1F2937">Moving objects</text>
+  <text x="95" y="126" text-anchor="middle" font-size="11" fill="#4B5563">e.g. Car, fan, wind</text>
+  <rect x="182" y="50" width="150" height="102" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+  <rect x="182" y="50" width="150" height="28" rx="10" fill="#7C3AED"/>
+  <rect x="182" y="68" width="150" height="10" fill="#7C3AED"/>
+  <text x="257" y="69" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Grav. Potential</text>
+  <text x="257" y="104" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1F2937">Height above ground</text>
+  <text x="257" y="126" text-anchor="middle" font-size="11" fill="#4B5563">e.g. Dam water, kite</text>
+  <rect x="344" y="50" width="150" height="102" rx="10" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+  <rect x="344" y="50" width="150" height="28" rx="10" fill="#0D9488"/>
+  <rect x="344" y="68" width="150" height="10" fill="#0D9488"/>
+  <text x="419" y="69" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Elastic Potential</text>
+  <text x="419" y="104" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1F2937">Stretched / bent</text>
+  <text x="419" y="126" text-anchor="middle" font-size="11" fill="#4B5563">e.g. Rubber band, spring</text>
+  <rect x="506" y="50" width="150" height="102" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+  <rect x="506" y="50" width="150" height="28" rx="10" fill="#16A34A"/>
+  <rect x="506" y="68" width="150" height="10" fill="#16A34A"/>
+  <text x="581" y="69" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Chemical</text>
+  <text x="581" y="104" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1F2937">Stored in chemicals</text>
+  <text x="581" y="126" text-anchor="middle" font-size="11" fill="#4B5563">e.g. Food, battery, fuel</text>
+  <rect x="20" y="166" width="150" height="102" rx="10" fill="#FEFCE8" stroke="#CA8A04" stroke-width="1.5"/>
+  <rect x="20" y="166" width="150" height="28" rx="10" fill="#CA8A04"/>
+  <rect x="20" y="184" width="150" height="10" fill="#CA8A04"/>
+  <text x="95" y="185" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Electrical</text>
+  <text x="95" y="220" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1F2937">Electric current</text>
+  <text x="95" y="242" text-anchor="middle" font-size="11" fill="#4B5563">e.g. TV, lamp, computer</text>
+  <rect x="182" y="166" width="150" height="102" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <rect x="182" y="166" width="150" height="28" rx="10" fill="#EA580C"/>
+  <rect x="182" y="184" width="150" height="10" fill="#EA580C"/>
+  <text x="257" y="185" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Light</text>
+  <text x="257" y="220" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1F2937">Light sources</text>
+  <text x="257" y="242" text-anchor="middle" font-size="11" fill="#4B5563">e.g. Sun, bulb, firefly</text>
+  <rect x="344" y="166" width="150" height="102" rx="10" fill="#FDF2F8" stroke="#DB2777" stroke-width="1.5"/>
+  <rect x="344" y="166" width="150" height="28" rx="10" fill="#DB2777"/>
+  <rect x="344" y="184" width="150" height="10" fill="#DB2777"/>
+  <text x="419" y="185" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Sound</text>
+  <text x="419" y="220" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1F2937">Vibrating sources</text>
+  <text x="419" y="242" text-anchor="middle" font-size="11" fill="#4B5563">e.g. Bell, speaker, voice</text>
+  <rect x="506" y="166" width="150" height="102" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+  <rect x="506" y="166" width="150" height="28" rx="10" fill="#DC2626"/>
+  <rect x="506" y="184" width="150" height="10" fill="#DC2626"/>
+  <text x="581" y="185" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Thermal</text>
+  <text x="581" y="220" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1F2937">Heat sources</text>
+  <text x="581" y="242" text-anchor="middle" font-size="11" fill="#4B5563">e.g. Stove, fire, Sun</text>
+</svg>
