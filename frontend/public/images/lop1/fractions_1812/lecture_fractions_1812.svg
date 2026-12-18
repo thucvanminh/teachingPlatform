@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF5F9"/>
+      <stop offset="100%" stop-color="#F5F3FF"/>
+    </linearGradient>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#9D174D" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <rect width="880" height="440" rx="26" fill="url(#bg)" stroke="#F9A8D4" stroke-width="4"/>
+  <rect x="24" y="18" width="832" height="56" rx="18" fill="url(#hdr)"/>
+  <text x="440" y="54" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#FFFFFF" text-anchor="middle">PRINCESS BAKERY: WHAT IS A FRACTION?</text>
+
+  <!-- Card 1: Top & Bottom Anatomy -->
+  <rect x="26" y="90" width="268" height="328" rx="20" fill="#FFFFFF" stroke="#F472B6" stroke-width="2.5" filter="url(#sh)"/>
+  <rect x="26" y="90" width="268" height="42" rx="20" fill="#FCE7F3"/>
+  <text x="160" y="117" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#BE185D" text-anchor="middle">1. TOP &amp; BOTTOM</text>
+  <circle cx="105" cy="220" r="61" fill="#FDE68A" stroke="#D97706" stroke-width="3"/><path d="M 105 220 L 105.00 164.00 A 56 56 0 0 1 161.00 220.00 Z" fill="#F472B6" stroke="#9D174D" stroke-width="2.5"/><circle cx="128.0" cy="197.0" r="6" fill="#FFFFFF" opacity="0.65"/><path d="M 105 220 L 161.00 220.00 A 56 56 0 0 1 105.00 276.00 Z" fill="#FFF1F2" stroke="#9D174D" stroke-width="2.5"/><path d="M 105 220 L 105.00 276.00 A 56 56 0 0 1 49.00 220.00 Z" fill="#FFF1F2" stroke="#9D174D" stroke-width="2.5"/><path d="M 105 220 L 49.00 220.00 A 56 56 0 0 1 105.00 164.00 Z" fill="#FFF1F2" stroke="#9D174D" stroke-width="2.5"/>
+  
+    <text x="228" y="214" font-family="Arial, sans-serif" font-size="34" font-weight="bold" fill="#DB2777" text-anchor="middle">1</text>
+    <line x1="208" y1="222" x2="248" y2="222" stroke="#DB2777" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="228" y="256" font-family="Arial, sans-serif" font-size="34" font-weight="bold" fill="#DB2777" text-anchor="middle">4</text>
+  
+  <rect x="40" y="302" width="240" height="46" rx="12" fill="#FDF2F8" stroke="#F9A8D4" stroke-width="1.5"/>
+  <text x="160" y="322" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#BE185D" text-anchor="middle">TOP (1) = Slices we pick</text>
+  <text x="160" y="341" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#6D28D9" text-anchor="middle">BOTTOM (4) = Total equal slices</text>
+  <text x="160" y="388" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#059669" text-anchor="middle">Say: "One Quarter!"</text>
+
+  <!-- Card 2: Bigger Slice Rule -->
+  <rect x="306" y="90" width="268" height="328" rx="20" fill="#FFFFFF" stroke="#A78BFA" stroke-width="2.5" filter="url(#sh)"/>
+  <rect x="306" y="90" width="268" height="42" rx="20" fill="#EDE9FE"/>
+  <text x="440" y="117" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#6D28D9" text-anchor="middle">2. WHICH SLICE IS BIGGER?</text>
+  <circle cx="374" cy="212" r="53" fill="#FDE68A" stroke="#D97706" stroke-width="3"/><path d="M 374 212 L 374.00 164.00 A 48 48 0 0 1 374.00 260.00 Z" fill="#A78BFA" stroke="#9D174D" stroke-width="2.5"/><circle cx="401.8" cy="212.0" r="6" fill="#FFFFFF" opacity="0.65"/><path d="M 374 212 L 374.00 260.00 A 48 48 0 0 1 374.00 164.00 Z" fill="#F5F3FF" stroke="#9D174D" stroke-width="2.5"/>
+  <text x="440" y="220" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#DB2777" text-anchor="middle">&gt;</text>
+  <circle cx="506" cy="212" r="53" fill="#FDE68A" stroke="#D97706" stroke-width="3"/><path d="M 506 212 L 506.00 164.00 A 48 48 0 0 1 554.00 212.00 Z" fill="#A78BFA" stroke="#9D174D" stroke-width="2.5"/><circle cx="525.7" cy="192.3" r="6" fill="#FFFFFF" opacity="0.65"/><path d="M 506 212 L 554.00 212.00 A 48 48 0 0 1 506.00 260.00 Z" fill="#F5F3FF" stroke="#9D174D" stroke-width="2.5"/><path d="M 506 212 L 506.00 260.00 A 48 48 0 0 1 458.00 212.00 Z" fill="#F5F3FF" stroke="#9D174D" stroke-width="2.5"/><path d="M 506 212 L 458.00 212.00 A 48 48 0 0 1 506.00 164.00 Z" fill="#F5F3FF" stroke="#9D174D" stroke-width="2.5"/>
+  
+    <text x="374" y="292" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#6D28D9" text-anchor="middle">1</text>
+    <line x1="354" y1="300" x2="394" y2="300" stroke="#6D28D9" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="374" y="324" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#6D28D9" text-anchor="middle">2</text>
+  
+  <text x="440" y="306" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#DB2777" text-anchor="middle">&gt;</text>
+  
+    <text x="506" y="292" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#6D28D9" text-anchor="middle">1</text>
+    <line x1="486" y1="300" x2="526" y2="300" stroke="#6D28D9" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="506" y="324" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#6D28D9" text-anchor="middle">4</text>
+  
+  <rect x="320" y="352" width="240" height="52" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.5"/>
+  <text x="440" y="374" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#5B21B6" text-anchor="middle">Fewer cuts = BIGGER slice!</text>
+  <text x="440" y="394" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#475569" text-anchor="middle">Half a pizza beats a quarter!</text>
+
+  <!-- Card 3: Adding Slices -->
+  <rect x="586" y="90" width="268" height="328" rx="20" fill="#FFFFFF" stroke="#10B981" stroke-width="2.5" filter="url(#sh)"/>
+  <rect x="586" y="90" width="268" height="42" rx="20" fill="#D1FAE5"/>
+  <text x="720" y="117" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#047857" text-anchor="middle">3. ADDING SLICES</text>
+  <circle cx="720" cy="212" r="61" fill="#FDE68A" stroke="#D97706" stroke-width="3"/><path d="M 720 212 L 720.00 156.00 A 56 56 0 0 1 776.00 212.00 Z" fill="#EC4899" stroke="#9D174D" stroke-width="2.5"/><circle cx="743.0" cy="189.0" r="6" fill="#FFFFFF" opacity="0.65"/><path d="M 720 212 L 776.00 212.00 A 56 56 0 0 1 720.00 268.00 Z" fill="#8B5CF6" stroke="#9D174D" stroke-width="2.5"/><circle cx="743.0" cy="235.0" r="6" fill="#FFFFFF" opacity="0.65"/><path d="M 720 212 L 720.00 268.00 A 56 56 0 0 1 664.00 212.00 Z" fill="#8B5CF6" stroke="#9D174D" stroke-width="2.5"/><circle cx="697.0" cy="235.0" r="6" fill="#FFFFFF" opacity="0.65"/><path d="M 720 212 L 664.00 212.00 A 56 56 0 0 1 720.00 156.00 Z" fill="#ECFDF5" stroke="#9D174D" stroke-width="2.5"/>
+  
+    <text x="646" y="294" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#DB2777" text-anchor="middle">1</text>
+    <line x1="626" y1="302" x2="666" y2="302" stroke="#DB2777" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="646" y="324" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#DB2777" text-anchor="middle">4</text>
+  
+  <text x="683" y="308" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#0F172A" text-anchor="middle">+</text>
+  
+    <text x="720" y="294" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#7C3AED" text-anchor="middle">2</text>
+    <line x1="700" y1="302" x2="740" y2="302" stroke="#7C3AED" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="720" y="324" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#7C3AED" text-anchor="middle">4</text>
+  
+  <text x="757" y="308" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#0F172A" text-anchor="middle">=</text>
+  
+    <text x="794" y="294" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#059669" text-anchor="middle">3</text>
+    <line x1="774" y1="302" x2="814" y2="302" stroke="#059669" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="794" y="324" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#059669" text-anchor="middle">4</text>
+  
+  <rect x="600" y="352" width="240" height="52" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
+  <text x="720" y="374" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#065F46" text-anchor="middle">Add ONLY the TOP numbers!</text>
+  <text x="720" y="394" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#047857" text-anchor="middle">Bottom stays 4 (same pizza!)</text>
+</svg>

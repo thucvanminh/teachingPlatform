@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" width="760" height="310">
+  <defs>
+    <linearGradient id="qbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF7FB"/>
+      <stop offset="100%" stop-color="#F5F3FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="310" rx="24" fill="url(#qbg)" stroke="#F9A8D4" stroke-width="3.5"/>
+  <rect x="24" y="16" width="712" height="42" rx="14" fill="#FCE7F3" stroke="#DB2777" stroke-width="2"/>
+  <text x="380" y="43" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#DB2777" text-anchor="middle">QUEST #1 • FAIR SHARING RULE!</text>
+  <rect x="34" y="70" width="692" height="176" rx="18" fill="#FFFFFF" stroke="#FBCFE8" stroke-width="2.5"/>
+  <circle cx="210" cy="154" r="67" fill="#FDE68A" stroke="#D97706" stroke-width="3"/><path d="M 210 154 L 210.00 92.00 A 62 62 0 0 1 210.00 216.00 Z" fill="#F472B6" stroke="#9D174D" stroke-width="2.5"/><circle cx="246.0" cy="154.0" r="6" fill="#FFFFFF" opacity="0.65"/><path d="M 210 154 L 210.00 216.00 A 62 62 0 0 1 210.00 92.00 Z" fill="#FFF1F2" stroke="#9D174D" stroke-width="2.5"/><text x="210" y="236" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#059669" text-anchor="middle">Cake 1</text><text x="380" y="164" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#94A3B8" text-anchor="middle">VS</text>
+    <defs><clipPath id="c2clip"><circle cx="550" cy="154" r="62"/></clipPath></defs>
+    <circle cx="550" cy="154" r="67" fill="#FDE68A" stroke="#D97706" stroke-width="3"/>
+    <circle cx="550" cy="154" r="62" fill="#FFF1F2" stroke="#9D174D" stroke-width="2.5"/>
+    <rect x="488" y="92" width="124" height="34" fill="#F472B6" clip-path="url(#c2clip)"/>
+    <line x1="496" y1="126" x2="604" y2="126" stroke="#9D174D" stroke-width="3"/>
+    <circle cx="550" cy="154" r="62" fill="none" stroke="#9D174D" stroke-width="2.5"/>
+    <text x="550" y="236" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#E11D48" text-anchor="middle">Cake 2</text>
+  
+  <rect x="34" y="256" width="692" height="38" rx="12" fill="#FEFCE8" stroke="#F59E0B" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="380" y="281" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#B45309" text-anchor="middle">A real fraction MUST have EQUAL slices (exact same size)!</text>
+</svg>
