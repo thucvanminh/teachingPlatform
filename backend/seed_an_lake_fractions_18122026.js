@@ -2,7 +2,7 @@ const { PrismaClient } = require('./node_modules/@prisma/client');
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log('🍰 Seeding Princess Bakery: Magic Fractions! (18/12/2026, 20 Quests) for an_lake...');
+  console.log('🍰 Seeding Princess Bakery: Magic Fractions! (18/12/2026, 65 Quests) for an_lake...');
 
   const studentAn = await prisma.users.findUnique({ where: { username: 'an_lake' } });
   if (!studentAn) throw new Error('Student account an_lake not found');
@@ -32,15 +32,15 @@ async function main() {
     }
   }
 
-  const lectureMarkdown = `# 🍰 PRINCESS BAKERY: MAGIC FRACTIONS! (40 QUESTS)
-**Super-Easy Visual Lesson for Princess an_lake • 18/12/2026**
+  const lectureMarkdown = `# 🍰 PRINCESS BAKERY: MAGIC FRACTIONS! (65 QUESTS)
+**Super-Easy Visual Lesson + Harder Challenges for Princess an_lake • 18/12/2026**
 
 Interactive Simulation Studio: \`/lectures/an-lake-fractions-1812/index.html\`
 
 ---
 
 ### 📖 1. What Is a Fraction?
-Click **"Khám Phá Bài Học 🎈"** to walk through our **7 interactive Step-by-Step Bakery Slides** (one tiny step at a time!).
+Click **"Khám Phá Bài Học 🎈"** to walk through our **8 interactive Step-by-Step Bakery Slides** (one tiny step at a time!).
 
 A **fraction** is a fun way to count **EQUAL slices** of a yummy pizza, cake, or chocolate bar!
 
@@ -48,26 +48,30 @@ A **fraction** is a fun way to count **EQUAL slices** of a yummy pizza, cake, or
 
 ---
 
-### 🗝️ 2. Six Super-Easy Fraction Secrets
+### 🗝️ 2. Seven Super-Easy Fraction Secrets
 
 1. **Fair Sharing ONLY:** Every slice MUST be the **EXACT SAME SIZE**!
 2. **Top & Bottom Numbers ($\\frac{1}{4}$):**
    * **TOP ($1$):** How many shaded / yummy slices we picked.
    * **BOTTOM ($4$):** How many **total equal slices** in the whole pizza.
-3. **Whole Cake Magic:** When TOP and BOTTOM match, you have **1 WHOLE cake**! ($\\frac{2}{2} = 1$, $\\frac{4}{4} = 1$).
+3. **Whole Cake Magic:** When TOP and BOTTOM match, you have **1 WHOLE cake**! ($\\frac{2}{2} = 1$, $\\frac{4}{4} = 1$, $\\frac{7}{7} = 1$).
 4. **Which Slice Is Bigger?** Fewer cuts = BIGGER slice! Half a pizza ($\\frac{1}{2}$) is BIGGER than a quarter ($\\frac{1}{4}$)!
 5. **Adding Fractions with the SAME Bottom:** Add ONLY the TOP numbers, keep the BOTTOM the same!
-   * $\\frac{1}{4} + \\frac{2}{4} = \\frac{1 + 2}{4} = \\frac{3}{4}$ *(1 slice + 2 slices = 3 slices of the same 4-slice pizza!)*
+   * $\\frac{1}{4} + \\frac{2}{4} = \\frac{1 + 2}{4} = \\frac{3}{4}$
 6. **Subtracting Fractions with the SAME Bottom:** Subtract ONLY the TOP numbers, keep the BOTTOM the same!
-   * $\\frac{5}{6} - \\frac{2}{6} = \\frac{5 - 2}{6} = \\frac{3}{6}$ *(5 slices − 2 eaten slices = 3 slices left on the 6-slice cake!)*
+   * $\\frac{5}{6} - \\frac{2}{6} = \\frac{5 - 2}{6} = \\frac{3}{6}$
+7. **Super Boss Tricks (Quests #41–#65):**
+   * **Whole 1 Trick:** $1 - \\frac{3}{7} = \\frac{7}{7} - \\frac{3}{7} = \\frac{4}{7}$
+   * **Parentheses First:** Always solve inside $( \\dots )$ first!
+   * **Missing Fraction Detective:** Just solve on the TOP and keep the same BOTTOM!
 `;
 
   const learningUnit = await prisma.learning_units.create({
     data: {
       subject_id: mathSubject.id,
       created_by: teacher.id,
-      title: 'Princess Bakery: Magic Fractions + / − (40 Quests • 18/12)',
-      description: 'Visual Fractions for 6-year-old Princess an_lake! 7-slide step-by-step lesson + 40 Bakery Quests covering Fair Sharing, Reading Fractions, Whole Cakes, Visual Comparing, and 20 dedicated Quests for Adding & Subtracting Same-Denominator Fractions.',
+      title: 'Princess Bakery: Magic Fractions Pro (65 Quests • 18/12)',
+      description: 'Complete Visual Fractions for Princess an_lake! 8-slide step-by-step lesson + 65 Bakery Quests covering Fair Sharing, Reading, Comparing, Adding/Subtracting Same-Denominator Fractions, 3-term chains, Whole 1 subtraction, Parentheses, and Missing Fraction Detective.',
       lecture_content_markdown: lectureMarkdown,
       lecture_attachments: [],
       is_template: true,
@@ -78,10 +82,10 @@ A **fraction** is a fun way to count **EQUAL slices** of a yummy pizza, cake, or
     data: {
       learning_unit_id: learningUnit.id,
       type: 'IN_SESSION_90M',
-      title: 'Princess Bakery Arena: 40 Magic Fraction Quests 🍰👑',
-      max_score: 40.0,
-      time_limit_minutes: 45,
-      instructions: 'Welcome to Princess Bakery! Look closely at the yummy pizzas, cakes, and chocolate bars to read, compare, add, and subtract fractions with the same bottom number across 40 fun quests!',
+      title: 'Princess Bakery Arena: 65 Magic Fraction Quests 🍰👑',
+      max_score: 65.0,
+      time_limit_minutes: 60,
+      instructions: 'Welcome to Princess Bakery! Master reading, comparing, adding & subtracting same-bottom fractions, 3-term chains, Whole 1 tricks, and Missing Fraction Detective across 65 fun quests!',
     },
   });
 
@@ -125,7 +129,32 @@ A **fraction** is a fun way to count **EQUAL slices** of a yummy pizza, cake, or
     { order_index: 37, prompt: '![Quest #37](/images/lop1/fractions_1812/q37.svg)\n\n🎂 **Quest #37:** Eat from a WHOLE cake! **$\\frac{5}{5} - \\frac{2}{5} = ?$**', options: [{ id: 'A', text: '$\\frac{3}{5}$' }, { id: 'B', text: '$\\frac{2}{5}$' }, { id: 'C', text: '$\\frac{4}{5}$' }, { id: 'D', text: '$\\frac{3}{0}$' }], correct_option_id: 'A', explanation: '$5 - 2 = 3$ slices left, keep $5$ on the bottom! Answer: $\\frac{3}{5}$! 🎂' },
     { order_index: 38, prompt: '![Quest #38](/images/lop1/fractions_1812/q38.svg)\n\n🎂 **Quest #38:** Eat from a WHOLE bar! **$\\frac{6}{6} - \\frac{4}{6} = ?$**', options: [{ id: 'A', text: '$\\frac{4}{6}$' }, { id: 'B', text: '$\\frac{2}{6}$' }, { id: 'C', text: '$\\frac{3}{6}$' }, { id: 'D', text: '$\\frac{1}{6}$' }], correct_option_id: 'B', explanation: '$6 - 4 = 2$ pieces left, keep $6$ on the bottom! Answer: $\\frac{2}{6}$! 🎂' },
     { order_index: 39, prompt: '![Quest #39](/images/lop1/fractions_1812/q39.svg)\n\n➖ **Quest #39:** Subtract the pie slices: **$\\frac{8}{9} - \\frac{5}{9} = ?$**', options: [{ id: 'A', text: '$\\frac{4}{9}$' }, { id: 'B', text: '$\\frac{2}{9}$' }, { id: 'C', text: '$\\frac{3}{9}$' }, { id: 'D', text: '$\\frac{3}{18}$' }], correct_option_id: 'C', explanation: '$8 - 5 = 3$ slices left, keep $9$ on the bottom! Answer: $\\frac{3}{9}$! ➖' },
-    { order_index: 40, prompt: '![Final Boss #40](/images/lop1/fractions_1812/q40.svg)\n\n👑 **Final Boss #40:** Princess An has **$\\frac{9}{10}$** of a birthday cake and shares **$\\frac{4}{10}$** with her friends. How much is left? (**$\\frac{9}{10} - \\frac{4}{10} = ?$**)', options: [{ id: 'A', text: '$\\frac{4}{10}$' }, { id: 'B', text: '$\\frac{6}{10}$' }, { id: 'C', text: '$\\frac{5}{20}$' }, { id: 'D', text: '$\\frac{5}{10}$' }], correct_option_id: 'D', explanation: '$9 - 4 = 5$ slices left out of $10$! Answer: $\\frac{5}{10}$! Royal Fraction Master Crown unlocked! 🍰👑✨' },
+    { order_index: 40, prompt: '![Quest #40](/images/lop1/fractions_1812/q40.svg)\n\n➖ **Quest #40:** Princess An has **$\\frac{9}{10}$** of a birthday cake and shares **$\\frac{4}{10}$** with her friends. How much is left? (**$\\frac{9}{10} - \\frac{4}{10} = ?$**)', options: [{ id: 'A', text: '$\\frac{4}{10}$' }, { id: 'B', text: '$\\frac{6}{10}$' }, { id: 'C', text: '$\\frac{5}{20}$' }, { id: 'D', text: '$\\frac{5}{10}$' }], correct_option_id: 'D', explanation: '$9 - 4 = 5$ slices left out of $10$! Answer: $\\frac{5}{10}$! 🍰' },
+    { order_index: 41, prompt: '![Hard Quest #41](/images/lop1/fractions_1812/q41.svg)\n\n🔥 **Hard Quest #41:** 3-Fraction Chain! **$\\frac{1}{7} + \\frac{2}{7} + \\frac{3}{7} = ?$**', options: [{ id: 'A', text: '$\\frac{6}{7}$' }, { id: 'B', text: '$\\frac{6}{21}$' }, { id: 'C', text: '$\\frac{5}{7}$' }, { id: 'D', text: '$\\frac{7}{7}$' }], correct_option_id: 'A', explanation: '$1 + 2 + 3 = 6$ on top, keep $7$ on the bottom! Answer: $\\frac{6}{7}$! 🔥' },
+    { order_index: 42, prompt: '![Hard Quest #42](/images/lop1/fractions_1812/q42.svg)\n\n🔥 **Hard Quest #42:** 3-Fraction Chain! **$\\frac{2}{9} + \\frac{3}{9} + \\frac{2}{9} = ?$**', options: [{ id: 'A', text: '$\\frac{7}{27}$' }, { id: 'B', text: '$\\frac{7}{9}$' }, { id: 'C', text: '$\\frac{6}{9}$' }, { id: 'D', text: '$\\frac{8}{9}$' }], correct_option_id: 'B', explanation: '$2 + 3 + 2 = 7$ on top, keep $9$ on the bottom! Answer: $\\frac{7}{9}$! 🔥' },
+    { order_index: 43, prompt: '![Hard Quest #43](/images/lop1/fractions_1812/q43.svg)\n\n🔥 **Hard Quest #43:** 3-Fraction Chain! **$\\frac{3}{10} + \\frac{2}{10} + \\frac{4}{10} = ?$**', options: [{ id: 'A', text: '$\\frac{9}{30}$' }, { id: 'B', text: '$\\frac{8}{10}$' }, { id: 'C', text: '$\\frac{9}{10}$' }, { id: 'D', text: '$\\frac{7}{10}$' }], correct_option_id: 'C', explanation: '$3 + 2 + 4 = 9$ on top, keep $10$ on the bottom! Answer: $\\frac{9}{10}$! 🔥' },
+    { order_index: 44, prompt: '![Hard Quest #44](/images/lop1/fractions_1812/q44.svg)\n\n🔥 **Hard Quest #44:** Double Subtraction! **$\\frac{7}{8} - \\frac{2}{8} - \\frac{1}{8} = ?$**', options: [{ id: 'A', text: '$\\frac{5}{8}$' }, { id: 'B', text: '$\\frac{3}{8}$' }, { id: 'C', text: '$\\frac{4}{0}$' }, { id: 'D', text: '$\\frac{4}{8}$' }], correct_option_id: 'D', explanation: '$7 - 2 = 5$, then $5 - 1 = 4$ on top (keep $8$)! Answer: $\\frac{4}{8}$! 🔥' },
+    { order_index: 45, prompt: '![Hard Quest #45](/images/lop1/fractions_1812/q45.svg)\n\n🔥 **Hard Quest #45:** Double Subtraction! **$\\frac{9}{10} - \\frac{3}{10} - \\frac{2}{10} = ?$**', options: [{ id: 'A', text: '$\\frac{4}{10}$' }, { id: 'B', text: '$\\frac{5}{10}$' }, { id: 'C', text: '$\\frac{6}{10}$' }, { id: 'D', text: '$\\frac{4}{30}$' }], correct_option_id: 'A', explanation: '$9 - 3 = 6$, then $6 - 2 = 4$ on top (keep $10$)! Answer: $\\frac{4}{10}$! 🔥' },
+    { order_index: 46, prompt: '![Hard Quest #46](/images/lop1/fractions_1812/q46.svg)\n\n🔥 **Hard Quest #46:** Mixed Chain! **$\\frac{5}{6} - \\frac{3}{6} + \\frac{2}{6} = ?$**', options: [{ id: 'A', text: '$\\frac{2}{6}$' }, { id: 'B', text: '$\\frac{4}{6}$' }, { id: 'C', text: '$\\frac{5}{6}$' }, { id: 'D', text: '$\\frac{4}{18}$' }], correct_option_id: 'B', explanation: '$5 - 3 = 2$, then $2 + 2 = 4$ on top (keep $6$)! Answer: $\\frac{4}{6}$! 🔥' },
+    { order_index: 47, prompt: '![Hard Quest #47](/images/lop1/fractions_1812/q47.svg)\n\n🔥 **Hard Quest #47:** Mixed Chain! **$\\frac{4}{10} + \\frac{5}{10} - \\frac{3}{10} = ?$**', options: [{ id: 'A', text: '$\\frac{5}{10}$' }, { id: 'B', text: '$\\frac{7}{10}$' }, { id: 'C', text: '$\\frac{6}{10}$' }, { id: 'D', text: '$\\frac{6}{30}$' }], correct_option_id: 'C', explanation: '$4 + 5 = 9$, then $9 - 3 = 6$ on top (keep $10$)! Answer: $\\frac{6}{10}$! 🔥' },
+    { order_index: 48, prompt: '![Hard Quest #48](/images/lop1/fractions_1812/q48.svg)\n\n🔥 **Hard Quest #48:** Mixed Chain! **$\\frac{8}{12} - \\frac{5}{12} + \\frac{4}{12} = ?$**', options: [{ id: 'A', text: '$\\frac{6}{12}$' }, { id: 'B', text: '$\\frac{8}{12}$' }, { id: 'C', text: '$\\frac{9}{12}$' }, { id: 'D', text: '$\\frac{7}{12}$' }], correct_option_id: 'D', explanation: '$8 - 5 = 3$, then $3 + 4 = 7$ on top (keep $12$)! Answer: $\\frac{7}{12}$! 🔥' },
+    { order_index: 49, prompt: '![Hard Quest #49](/images/lop1/fractions_1812/q49.svg)\n\n🎂 **Hard Quest #49:** Whole 1 Trick! **$1 - \\frac{1}{4} = ?$**', options: [{ id: 'A', text: '$\\frac{3}{4}$' }, { id: 'B', text: '$\\frac{1}{4}$' }, { id: 'C', text: '$\\frac{2}{4}$' }, { id: 'D', text: '$\\frac{4}{4}$' }], correct_option_id: 'A', explanation: '$1 = \\frac{4}{4}$! So $\\frac{4}{4} - \\frac{1}{4} = \\frac{3}{4}$! 🎂' },
+    { order_index: 50, prompt: '![Hard Quest #50](/images/lop1/fractions_1812/q50.svg)\n\n🎂 **Hard Quest #50:** Whole 1 Trick! **$1 - \\frac{3}{7} = ?$**', options: [{ id: 'A', text: '$\\frac{3}{7}$' }, { id: 'B', text: '$\\frac{4}{7}$' }, { id: 'C', text: '$\\frac{5}{7}$' }, { id: 'D', text: '$\\frac{2}{7}$' }], correct_option_id: 'B', explanation: '$1 = \\frac{7}{7}$! So $\\frac{7}{7} - \\frac{3}{7} = \\frac{4}{7}$! 🎂' },
+    { order_index: 51, prompt: '![Hard Quest #51](/images/lop1/fractions_1812/q51.svg)\n\n🎂 **Hard Quest #51:** Whole 1 Trick! **$1 - \\frac{5}{8} = ?$**', options: [{ id: 'A', text: '$\\frac{4}{8}$' }, { id: 'B', text: '$\\frac{2}{8}$' }, { id: 'C', text: '$\\frac{3}{8}$' }, { id: 'D', text: '$\\frac{5}{8}$' }], correct_option_id: 'C', explanation: '$1 = \\frac{8}{8}$! So $\\frac{8}{8} - \\frac{5}{8} = \\frac{3}{8}$! 🎂' },
+    { order_index: 52, prompt: '![Hard Quest #52](/images/lop1/fractions_1812/q52.svg)\n\n🎂 **Hard Quest #52:** Whole 1 Trick! **$1 - \\frac{3}{10} = ?$**', options: [{ id: 'A', text: '$\\frac{6}{10}$' }, { id: 'B', text: '$\\frac{8}{10}$' }, { id: 'C', text: '$\\frac{3}{10}$' }, { id: 'D', text: '$\\frac{7}{10}$' }], correct_option_id: 'D', explanation: '$1 = \\frac{10}{10}$! So $\\frac{10}{10} - \\frac{3}{10} = \\frac{7}{10}$! 🎂' },
+    { order_index: 53, prompt: '![Hard Quest #53](/images/lop1/fractions_1812/q53.svg)\n\n🎂 **Hard Quest #53:** Whole 1 Trick! **$1 - \\frac{7}{12} = ?$**', options: [{ id: 'A', text: '$\\frac{5}{12}$' }, { id: 'B', text: '$\\frac{6}{12}$' }, { id: 'C', text: '$\\frac{4}{12}$' }, { id: 'D', text: '$\\frac{7}{12}$' }], correct_option_id: 'A', explanation: '$1 = \\frac{12}{12}$! So $\\frac{12}{12} - \\frac{7}{12} = \\frac{5}{12}$! 🎂' },
+    { order_index: 54, prompt: '![Hard Quest #54](/images/lop1/fractions_1812/q54.svg)\n\n🎂 **Hard Quest #54:** Whole 1 Double Subtract! **$1 - \\frac{2}{9} - \\frac{3}{9} = ?$**', options: [{ id: 'A', text: '$\\frac{5}{9}$' }, { id: 'B', text: '$\\frac{4}{9}$' }, { id: 'C', text: '$\\frac{3}{9}$' }, { id: 'D', text: '$\\frac{6}{9}$' }], correct_option_id: 'B', explanation: '$1 = \\frac{9}{9}$! Do $9 - 2 - 3 = 4$ on top (keep $9$)! Answer: $\\frac{4}{9}$! 🎂' },
+    { order_index: 55, prompt: '![Detective #55](/images/lop1/fractions_1812/q55.svg)\n\n🔍 **Detective #55:** Find the missing fraction: **$\\frac{2}{7} + ? = \\frac{6}{7}$**', options: [{ id: 'A', text: '$\\frac{3}{7}$' }, { id: 'B', text: '$\\frac{5}{7}$' }, { id: 'C', text: '$\\frac{4}{7}$' }, { id: 'D', text: '$\\frac{8}{7}$' }], correct_option_id: 'C', explanation: '$6 - 2 = 4$ on top, keep $7$! Check: $\\frac{2}{7} + \\frac{4}{7} = \\frac{6}{7}$! 🔍' },
+    { order_index: 56, prompt: '![Detective #56](/images/lop1/fractions_1812/q56.svg)\n\n🔍 **Detective #56:** Find the missing fraction: **$? + \\frac{3}{8} = \\frac{7}{8}$**', options: [{ id: 'A', text: '$\\frac{3}{8}$' }, { id: 'B', text: '$\\frac{5}{8}$' }, { id: 'C', text: '$\\frac{10}{8}$' }, { id: 'D', text: '$\\frac{4}{8}$' }], correct_option_id: 'D', explanation: '$7 - 3 = 4$ on top, keep $8$! Check: $\\frac{4}{8} + \\frac{3}{8} = \\frac{7}{8}$! 🔍' },
+    { order_index: 57, prompt: '![Detective #57](/images/lop1/fractions_1812/q57.svg)\n\n🔍 **Detective #57:** Subtraction Trap! **$\\frac{7}{9} - ? = \\frac{2}{9}$**', options: [{ id: 'A', text: '$\\frac{5}{9}$' }, { id: 'B', text: '$\\frac{4}{9}$' }, { id: 'C', text: '$\\frac{6}{9}$' }, { id: 'D', text: '$\\frac{9}{9}$' }], correct_option_id: 'A', explanation: '$7 - 2 = 5$ on top, keep $9$! Check: $\\frac{7}{9} - \\frac{5}{9} = \\frac{2}{9}$! 🔍' },
+    { order_index: 58, prompt: '![Detective #58](/images/lop1/fractions_1812/q58.svg)\n\n🔍 **Detective #58:** Find the BIG start! **$? - \\frac{3}{10} = \\frac{4}{10}$**', options: [{ id: 'A', text: '$\\frac{1}{10}$' }, { id: 'B', text: '$\\frac{7}{10}$' }, { id: 'C', text: '$\\frac{6}{10}$' }, { id: 'D', text: '$\\frac{8}{10}$' }], correct_option_id: 'B', explanation: 'Put $\\frac{3}{10}$ back! $\\frac{4}{10} + \\frac{3}{10} = \\frac{7}{10}$! 🔍' },
+    { order_index: 59, prompt: '![Detective #59](/images/lop1/fractions_1812/q59.svg)\n\n🔍 **Detective #59:** Complete the Whole 1! **$\\frac{3}{8} + ? = 1$**', options: [{ id: 'A', text: '$\\frac{4}{8}$' }, { id: 'B', text: '$\\frac{6}{8}$' }, { id: 'C', text: '$\\frac{5}{8}$' }, { id: 'D', text: '$\\frac{3}{8}$' }], correct_option_id: 'C', explanation: '$1 = \\frac{8}{8}$! $8 - 3 = 5$ on top $\\implies \\frac{5}{8}$! 🔍' },
+    { order_index: 60, prompt: '![Detective #60](/images/lop1/fractions_1812/q60.svg)\n\n🔍 **Detective #60:** Whole 1 Trap! **$1 - ? = \\frac{4}{9}$**', options: [{ id: 'A', text: '$\\frac{4}{9}$' }, { id: 'B', text: '$\\frac{6}{9}$' }, { id: 'C', text: '$\\frac{3}{9}$' }, { id: 'D', text: '$\\frac{5}{9}$' }], correct_option_id: 'D', explanation: '$1 = \\frac{9}{9}$! $9 - 4 = 5$ on top $\\implies \\frac{5}{9}$! 🔍' },
+    { order_index: 61, prompt: '![Detective #61](/images/lop1/fractions_1812/q61.svg)\n\n🔍 **Detective #61:** 3-Part Mystery! **$\\frac{2}{12} + \\frac{3}{12} + ? = \\frac{11}{12}$**', options: [{ id: 'A', text: '$\\frac{6}{12}$' }, { id: 'B', text: '$\\frac{5}{12}$' }, { id: 'C', text: '$\\frac{7}{12}$' }, { id: 'D', text: '$\\frac{8}{12}$' }], correct_option_id: 'A', explanation: '$2 + 3 = 5$, and $11 - 5 = 6$ on top (keep $12$) $\\implies \\frac{6}{12}$! 🔍' },
+    { order_index: 62, prompt: '![Boss #62](/images/lop1/fractions_1812/q62.svg)\n\n👑 **Boss #62:** Parentheses First! **$\\frac{11}{12} - (\\frac{3}{12} + \\frac{4}{12}) = ?$**', options: [{ id: 'A', text: '$\\frac{5}{12}$' }, { id: 'B', text: '$\\frac{4}{12}$' }, { id: 'C', text: '$\\frac{6}{12}$' }, { id: 'D', text: '$\\frac{7}{12}$' }], correct_option_id: 'B', explanation: 'Step 1: $\\frac{3}{12} + \\frac{4}{12} = \\frac{7}{12}$. Step 2: $\\frac{11}{12} - \\frac{7}{12} = \\frac{4}{12}$! 👑' },
+    { order_index: 63, prompt: '![Boss #63](/images/lop1/fractions_1812/q63.svg)\n\n👑 **Boss #63:** Whole 1 & Parentheses! **$1 - (\\frac{2}{10} + \\frac{5}{10}) = ?$**', options: [{ id: 'A', text: '$\\frac{4}{10}$' }, { id: 'B', text: '$\\frac{2}{10}$' }, { id: 'C', text: '$\\frac{3}{10}$' }, { id: 'D', text: '$\\frac{7}{10}$' }], correct_option_id: 'C', explanation: 'Step 1: $\\frac{2}{10} + \\frac{5}{10} = \\frac{7}{10}$. Step 2: $\\frac{10}{10} - \\frac{7}{10} = \\frac{3}{10}$! 👑' },
+    { order_index: 64, prompt: '![Boss #64](/images/lop1/fractions_1812/q64.svg)\n\n👑 **Boss #64:** Princess An baked 1 whole 12-slice cake. She gave **$\\frac{4}{12}$** to Mom and **$\\frac{3}{12}$** to Dad. What fraction is **LEFT**?', options: [{ id: 'A', text: '$\\frac{6}{12}$' }, { id: 'B', text: '$\\frac{4}{12}$' }, { id: 'C', text: '$\\frac{7}{12}$' }, { id: 'D', text: '$\\frac{5}{12}$' }], correct_option_id: 'D', explanation: '$\\frac{12}{12} - \\frac{4}{12} - \\frac{3}{12} = \\frac{5}{12}$ of the cake is left! 👑' },
+    { order_index: 65, prompt: '![Final Grand Boss #65](/images/lop1/fractions_1812/q65.svg)\n\n👑 **FINAL GRAND BOSS #65:** 4-Term Super Chain! **$\\frac{15}{15} - \\frac{4}{15} - \\frac{6}{15} + \\frac{2}{15} = ?$**', options: [{ id: 'A', text: '$\\frac{7}{15}$' }, { id: 'B', text: '$\\frac{5}{15}$' }, { id: 'C', text: '$\\frac{6}{15}$' }, { id: 'D', text: '$\\frac{8}{15}$' }], correct_option_id: 'A', explanation: '$15 - 4 = 11$, $11 - 6 = 5$, $5 + 2 = 7$ on top (keep $15$)! Answer: $\\frac{7}{15}$! FRACTION GRAND MASTER CROWN UNLOCKED! 🍰👑✨' },
   ];
 
   for (const q of questionsData) {
@@ -170,7 +199,7 @@ A **fraction** is a fun way to count **EQUAL slices** of a yummy pizza, cake, or
     },
   });
 
-  console.log('✓ Successfully seeded Princess Bakery: Magic Fractions! (18/12/2026, 20 Quests) for an_lake!');
+  console.log('✓ Successfully seeded Princess Bakery: Magic Fractions! (18/12/2026, 65 Quests) for an_lake!');
   console.log(`  - Assignment ID: ${assignment.id}`);
   console.log(`  - Assessment ID: ${assessment.id}`);
   console.log(`  - Attempt ID: ${attempt.id}`);

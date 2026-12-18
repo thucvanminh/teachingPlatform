@@ -254,6 +254,45 @@ function makeSubQuest(badge, n1, n2, den, isBar) {
   return wrapCard(badge, '#E11D48', '#FFE4E6', visual + eq, `Start with ${n1}, take away ${n2} (light pink)! Count the green slices left — bottom stays ${den}!`);
 }
 
+// Render a sequence of tokens (fractions [n, d], whole numbers, operators, parens, or '?') centered horizontally
+function makeHardEqQuest(badge, tokens, footer, accent = '#7C3AED', badgeBg = '#EDE9FE') {
+  // Compute total width to center nicely inside x=[50..710] (width 660)
+  const widths = tokens.map(t => {
+    if (t.type === 'frac') return 58;
+    if (t.type === 'box') return 62;
+    if (t.type === 'op') return 36;
+    if (t.type === 'paren') return 22;
+    return 44; // whole
+  });
+  const totalW = widths.reduce((a, b) => a + b, 0);
+  let curX = 380 - totalW / 2;
+  let body = '';
+  tokens.forEach((t, idx) => {
+    const w = widths[idx];
+    const cx = curX + w / 2;
+    if (t.type === 'frac') {
+      body += drawFrac(cx, 158, t.n, t.d, t.color || '#DB2777', 26);
+    } else if (t.type === 'box') {
+      body += `<rect x="${(cx - 24).toFixed(1)}" y="128" width="48" height="60" rx="12" fill="#FEF3C7" stroke="#F59E0B" stroke-width="3" stroke-dasharray="5,3"/>`;
+      body += `<text x="${cx.toFixed(1)}" y="169" font-family="Arial, sans-serif" font-size="32" font-weight="bold" fill="#D97706" text-anchor="middle">?</text>`;
+    } else if (t.type === 'whole') {
+      body += `<text x="${cx.toFixed(1)}" y="170" font-family="Arial, sans-serif" font-size="36" font-weight="bold" fill="${t.color || '#059669'}" text-anchor="middle">${esc(t.val)}</text>`;
+    } else if (t.type === 'paren') {
+      body += `<text x="${cx.toFixed(1)}" y="170" font-family="Arial, sans-serif" font-size="42" font-weight="bold" fill="#64748B" text-anchor="middle">${esc(t.val)}</text>`;
+    } else {
+      body += `<text x="${cx.toFixed(1)}" y="168" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#1E293B" text-anchor="middle">${esc(t.val)}</text>`;
+    }
+    curX += w;
+  });
+  return wrapCard(badge, accent, badgeBg, body, footer);
+}
+
+const F = (n, d, color = '#DB2777') => ({ type: 'frac', n, d, color });
+const OP = (val) => ({ type: 'op', val });
+const W = (val, color = '#059669') => ({ type: 'whole', val, color });
+const P = (val) => ({ type: 'paren', val });
+const BOX = () => ({ type: 'box' });
+
 // Q13: Whole cake (4/4 = 1)
 function makeQ13() {
   const body = `
@@ -318,7 +357,33 @@ const files = {
   'q37.svg': makeSubQuest('QUEST #37 • EAT FROM A WHOLE CAKE!', 5, 2, 5, false),
   'q38.svg': makeSubQuest('QUEST #38 • EAT FROM A WHOLE BAR!', 6, 4, 6, true),
   'q39.svg': makeSubQuest('QUEST #39 • SUBTRACT 9-SLICE PIE!', 8, 5, 9, false),
-  'q40.svg': makeSubQuest('FINAL BOSS #40 • ROYAL BIRTHDAY CAKE!', 9, 4, 10, false),
+  'q40.svg': makeSubQuest('QUEST #40 • ROYAL BIRTHDAY CAKE!', 9, 4, 10, false),
+  // 25 Harder Add & Subtract Fraction Quests (Q41–Q65)
+  'q41.svg': makeHardEqQuest('HARD QUEST #41 • 3-FRACTION CHAIN!', [F(1,7), OP('+'), F(2,7,'#7C3AED'), OP('+'), F(3,7,'#059669'), OP('='), BOX()], 'Add all 3 TOP numbers (1 + 2 + 3) and keep 7 on the bottom!'),
+  'q42.svg': makeHardEqQuest('HARD QUEST #42 • 3-FRACTION CHAIN!', [F(2,9), OP('+'), F(3,9,'#7C3AED'), OP('+'), F(2,9,'#059669'), OP('='), BOX()], 'Add all 3 TOP numbers (2 + 3 + 2) and keep 9 on the bottom!'),
+  'q43.svg': makeHardEqQuest('HARD QUEST #43 • 3-FRACTION CHAIN!', [F(3,10), OP('+'), F(2,10,'#7C3AED'), OP('+'), F(4,10,'#059669'), OP('='), BOX()], 'Add all 3 TOP numbers (3 + 2 + 4) and keep 10 on the bottom!'),
+  'q44.svg': makeHardEqQuest('HARD QUEST #44 • DOUBLE SUBTRACTION!', [F(7,8), OP('−'), F(2,8,'#E11D48'), OP('−'), F(1,8,'#E11D48'), OP('='), BOX()], 'Go left to right on TOP: 7 − 2 − 1, and keep 8 on the bottom!', '#E11D48', '#FFE4E6'),
+  'q45.svg': makeHardEqQuest('HARD QUEST #45 • DOUBLE SUBTRACTION!', [F(9,10), OP('−'), F(3,10,'#E11D48'), OP('−'), F(2,10,'#E11D48'), OP('='), BOX()], 'Go left to right on TOP: 9 − 3 − 2, and keep 10 on the bottom!', '#E11D48', '#FFE4E6'),
+  'q46.svg': makeHardEqQuest('HARD QUEST #46 • MIXED − AND + CHAIN!', [F(5,6), OP('−'), F(3,6,'#E11D48'), OP('+'), F(2,6,'#059669'), OP('='), BOX()], 'Go left to right on TOP: 5 − 3 = 2, then 2 + 2 = ? (keep 6)!', '#D97706', '#FEF3C7'),
+  'q47.svg': makeHardEqQuest('HARD QUEST #47 • MIXED + AND − CHAIN!', [F(4,10), OP('+'), F(5,10,'#7C3AED'), OP('−'), F(3,10,'#E11D48'), OP('='), BOX()], 'Go left to right on TOP: 4 + 5 = 9, then 9 − 3 = ? (keep 10)!', '#D97706', '#FEF3C7'),
+  'q48.svg': makeHardEqQuest('HARD QUEST #48 • MIXED − AND + CHAIN!', [F(8,12), OP('−'), F(5,12,'#E11D48'), OP('+'), F(4,12,'#059669'), OP('='), BOX()], 'Go left to right on TOP: 8 − 5 = 3, then 3 + 4 = ? (keep 12)!', '#D97706', '#FEF3C7'),
+  'q49.svg': makeHardEqQuest('HARD QUEST #49 • WHOLE 1 MINUS FRACTION!', [W('1'), OP('−'), F(1,4,'#E11D48'), OP('='), BOX()], 'Magic Trick: Turn 1 whole into 4/4 first, then do 4/4 − 1/4!', '#059669', '#D1FAE5'),
+  'q50.svg': makeHardEqQuest('HARD QUEST #50 • WHOLE 1 MINUS FRACTION!', [W('1'), OP('−'), F(3,7,'#E11D48'), OP('='), BOX()], 'Magic Trick: Turn 1 whole into 7/7 first, then do 7/7 − 3/7!', '#059669', '#D1FAE5'),
+  'q51.svg': makeHardEqQuest('HARD QUEST #51 • WHOLE 1 MINUS FRACTION!', [W('1'), OP('−'), F(5,8,'#E11D48'), OP('='), BOX()], 'Magic Trick: Turn 1 whole into 8/8 first, then do 8/8 − 5/8!', '#059669', '#D1FAE5'),
+  'q52.svg': makeHardEqQuest('HARD QUEST #52 • WHOLE 1 MINUS FRACTION!', [W('1'), OP('−'), F(3,10,'#E11D48'), OP('='), BOX()], 'Magic Trick: Turn 1 whole into 10/10 first, then subtract!', '#059669', '#D1FAE5'),
+  'q53.svg': makeHardEqQuest('HARD QUEST #53 • WHOLE 1 MINUS FRACTION!', [W('1'), OP('−'), F(7,12,'#E11D48'), OP('='), BOX()], 'Magic Trick: Turn 1 whole into 12/12 first, then subtract!', '#059669', '#D1FAE5'),
+  'q54.svg': makeHardEqQuest('HARD QUEST #54 • WHOLE 1 DOUBLE SUBTRACT!', [W('1'), OP('−'), F(2,9,'#E11D48'), OP('−'), F(3,9,'#E11D48'), OP('='), BOX()], 'Turn 1 into 9/9, then do 9 − 2 − 3 on top (keep 9)!', '#059669', '#D1FAE5'),
+  'q55.svg': makeHardEqQuest('DETECTIVE #55 • FIND THE MISSING FRACTION!', [F(2,7), OP('+'), BOX(), OP('='), F(6,7,'#059669')], '2 plus WHAT equals 6? Keep the bottom number 7!', '#DB2777', '#FCE7F3'),
+  'q56.svg': makeHardEqQuest('DETECTIVE #56 • FIND THE MISSING FRACTION!', [BOX(), OP('+'), F(3,8,'#7C3AED'), OP('='), F(7,8,'#059669')], 'WHAT plus 3 equals 7? Keep the bottom number 8!', '#DB2777', '#FCE7F3'),
+  'q57.svg': makeHardEqQuest('DETECTIVE #57 • SUBTRACTION TRAP!', [F(7,9), OP('−'), BOX(), OP('='), F(2,9,'#059669')], '7 minus WHAT equals 2? Subtract: 7 − 2 = ? (keep 9)!', '#E11D48', '#FFE4E6'),
+  'q58.svg': makeHardEqQuest('DETECTIVE #58 • FIND THE BIG START!', [BOX(), OP('−'), F(3,10,'#E11D48'), OP('='), F(4,10,'#059669')], 'The missing box is the BIG start! Add: 4/10 + 3/10 = ?', '#E11D48', '#FFE4E6'),
+  'q59.svg': makeHardEqQuest('DETECTIVE #59 • COMPLETE THE WHOLE 1!', [F(3,8), OP('+'), BOX(), OP('='), W('1')], 'Remember 1 = 8/8! What plus 3/8 makes 8/8?', '#7C3AED', '#EDE9FE'),
+  'q60.svg': makeHardEqQuest('DETECTIVE #60 • WHOLE 1 SUBTRACTION TRAP!', [W('1'), OP('−'), BOX(), OP('='), F(4,9,'#059669')], 'Remember 1 = 9/9! 9/9 minus WHAT equals 4/9?', '#7C3AED', '#EDE9FE'),
+  'q61.svg': makeHardEqQuest('DETECTIVE #61 • 3-PART MISSING FRACTION!', [F(2,12), OP('+'), F(3,12,'#7C3AED'), OP('+'), BOX(), OP('='), F(11,12,'#059669')], 'First add 2/12 + 3/12 = 5/12. Then 5 plus WHAT equals 11?', '#7C3AED', '#EDE9FE'),
+  'q62.svg': makeHardEqQuest('BOSS #62 • PARENTHESES FIRST!', [F(11,12), OP('−'), P('('), F(3,12,'#7C3AED'), OP('+'), F(4,12,'#7C3AED'), P(')'), OP('='), BOX()], 'Step 1: Add inside ( ) first! Step 2: Subtract from 11/12!', '#7C3AED', '#EDE9FE'),
+  'q63.svg': makeHardEqQuest('BOSS #63 • WHOLE 1 & PARENTHESES!', [W('1'), OP('−'), P('('), F(2,10,'#7C3AED'), OP('+'), F(5,10,'#7C3AED'), P(')'), OP('='), BOX()], 'Step 1: Add inside ( ) = 7/10. Step 2: Do 10/10 − 7/10!', '#7C3AED', '#EDE9FE'),
+  'q64.svg': makeHardEqQuest('BOSS #64 • ROYAL CAKE WORD PROBLEM!', [W('1'), OP('−'), F(4,12,'#E11D48'), OP('−'), F(3,12,'#E11D48'), OP('='), BOX()], 'Whole 12-slice cake (12/12) minus Mom (4/12) minus Dad (3/12)!', '#D97706', '#FEF3C7'),
+  'q65.svg': makeHardEqQuest('FINAL GRAND BOSS #65 • 4-TERM CHALLENGE!', [F(15,15,'#059669'), OP('−'), F(4,15,'#E11D48'), OP('−'), F(6,15,'#E11D48'), OP('+'), F(2,15,'#7C3AED'), OP('='), BOX()], 'Go calmly left to right on TOP: 15 − 4 − 6 + 2 (keep 15)!', '#7C3AED', '#EDE9FE'),
 };
 
 for (const [name, content] of Object.entries(files)) {

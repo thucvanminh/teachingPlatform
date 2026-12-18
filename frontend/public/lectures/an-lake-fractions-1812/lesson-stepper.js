@@ -67,7 +67,17 @@
       steps: [
         { tag: 'Step 1', text: 'Check the bottom numbers: both are <strong>6</strong> (same 6-slice cake!).' },
         { tag: 'Step 2', text: 'Subtract ONLY the TOP numbers: <strong>5 slices − 2 slices = 3 slices left</strong>.' },
-        { tag: 'Rule ✓', isCheck: true, text: 'NEVER subtract the bottom numbers! Keep 6 on the bottom ➔ Answer: <strong>' + f(3, 6) + '</strong>! Ready for all 40 Quests!' }
+        { tag: 'Rule ✓', isCheck: true, text: 'NEVER subtract the bottom numbers! Keep 6 on the bottom ➔ Answer: <strong>' + f(3, 6) + '</strong>!' }
+      ]
+    },
+    {
+      title: '👑 Secret #7: Super Boss Tricks (Whole 1 & Missing ?)',
+      desc: 'In Quests #41–#65, you will level up to <strong>3-fraction chains</strong>, <strong>1 minus a fraction</strong>, and <strong>Missing Fraction Detective</strong>!',
+      eqHtml: `1 − ${f(3, 7)} = ${f(7, 7)} − ${f(3, 7)} = ${f(4, 7)}`,
+      steps: [
+        { tag: 'Trick 1', text: '<strong>Whole 1 Trick:</strong> Turn <strong>1</strong> into a matching fraction! For bottom 7, <strong>1 = ' + f(7, 7) + '</strong>, so ' + f(7, 7) + ' − ' + f(3, 7) + ' = <strong>' + f(4, 7) + '</strong>!' },
+        { tag: 'Trick 2', text: '<strong>Parentheses ( ):</strong> Always solve inside <strong>( )</strong> first before subtracting!' },
+        { tag: 'Ready ✓', isCheck: true, text: '<strong>Missing ?:</strong> Just count on TOP! In ' + f(2, 7) + ' + ? = ' + f(6, 7) + ', 2 + <strong>4</strong> = 6 ➔ Answer: <strong>' + f(4, 7) + '</strong>! Ready for all 65 Quests!' }
       ]
     }
   ];
@@ -114,7 +124,7 @@
     }
 
     if (curSlide === SLIDES.length - 1) {
-      btnNext.textContent = '👑 Start 40 Bakery Quests!';
+      btnNext.textContent = '👑 Start 65 Bakery Quests!';
       btnNext.onclick = () => window.switchTab('quizTab');
     } else {
       btnNext.textContent = 'Next Lesson ➡️';
