@@ -116,19 +116,25 @@ function makeLectureSvg() {
   <text x="440" y="374" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#5B21B6" text-anchor="middle">Fewer cuts = BIGGER slice!</text>
   <text x="440" y="394" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#475569" text-anchor="middle">Half a pizza beats a quarter!</text>
 
-  <!-- Card 3: Adding Slices -->
+  <!-- Card 3: Adding & Subtracting Slices -->
   <rect x="586" y="90" width="268" height="328" rx="20" fill="#FFFFFF" stroke="#10B981" stroke-width="2.5" filter="url(#sh)"/>
   <rect x="586" y="90" width="268" height="42" rx="20" fill="#D1FAE5"/>
-  <text x="720" y="117" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#047857" text-anchor="middle">3. ADDING SLICES</text>
-  ${drawPie(720, 212, 56, 4, 1, '#EC4899', '#ECFDF5', 2, '#8B5CF6')}
-  ${drawFrac(646, 302, '1', '4', '#DB2777', 22)}
-  <text x="683" y="308" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#0F172A" text-anchor="middle">+</text>
-  ${drawFrac(720, 302, '2', '4', '#7C3AED', 22)}
-  <text x="757" y="308" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#0F172A" text-anchor="middle">=</text>
-  ${drawFrac(794, 302, '3', '4', '#059669', 22)}
-  <rect x="600" y="352" width="240" height="52" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
-  <text x="720" y="374" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#065F46" text-anchor="middle">Add ONLY the TOP numbers!</text>
-  <text x="720" y="394" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#047857" text-anchor="middle">Bottom stays 4 (same pizza!)</text>
+  <text x="720" y="117" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#047857" text-anchor="middle">3. ADD &amp; SUBTRACT SLICES</text>
+  <rect x="602" y="148" width="236" height="86" rx="14" fill="#FDF2F8" stroke="#F9A8D4" stroke-width="1.5"/>
+  ${drawFrac(646, 190, '1', '4', '#DB2777', 22)}
+  <text x="683" y="196" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#0F172A" text-anchor="middle">+</text>
+  ${drawFrac(720, 190, '2', '4', '#7C3AED', 22)}
+  <text x="757" y="196" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#0F172A" text-anchor="middle">=</text>
+  ${drawFrac(794, 190, '3', '4', '#059669', 22)}
+  <rect x="602" y="248" width="236" height="86" rx="14" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.5"/>
+  ${drawFrac(646, 290, '5', '6', '#DB2777', 22)}
+  <text x="683" y="296" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#0F172A" text-anchor="middle">−</text>
+  ${drawFrac(720, 290, '2', '6', '#E11D48', 22)}
+  <text x="757" y="296" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#0F172A" text-anchor="middle">=</text>
+  ${drawFrac(794, 290, '3', '6', '#059669', 22)}
+  <rect x="600" y="348" width="240" height="56" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
+  <text x="720" y="371" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#065F46" text-anchor="middle">Add/Sub ONLY the TOP!</text>
+  <text x="720" y="392" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#047857" text-anchor="middle">Same BOTTOM stays the same!</text>
 </svg>`;
 }
 
@@ -228,6 +234,26 @@ function makeAddQuest(badge, n1, n2, den, isBar) {
   return wrapCard(badge, '#059669', '#D1FAE5', visual + eq, `Add the pink slices + purple slices! Remember: the bottom number stays ${den}!`);
 }
 
+function makeSubQuest(badge, n1, n2, den, isBar) {
+  const left = n1 - n2;
+  // Remaining slices in emerald green, taken-away slices in light rose/gray, originally empty in soft white
+  const visual = isBar
+    ? drawBar(130, 96, 500, 62, den, left, '#34D399', '#F8FAFC', n2, '#FECDD3')
+    : drawPie(240, 158, 66, den, left, '#34D399', '#F8FAFC', n2, '#FECDD3');
+  const eq = isBar
+    ? `${drawFrac(290, 204, n1, den, '#DB2777', 22)}
+       <text x="335" y="210" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#1E293B" text-anchor="middle">−</text>
+       ${drawFrac(380, 204, n2, den, '#E11D48', 22)}
+       <text x="425" y="210" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#1E293B" text-anchor="middle">=</text>
+       <text x="468" y="212" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#059669" text-anchor="middle">?</text>`
+    : `${drawFrac(420, 158, n1, den, '#DB2777', 28)}
+       <text x="475" y="166" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#1E293B" text-anchor="middle">−</text>
+       ${drawFrac(530, 158, n2, den, '#E11D48', 28)}
+       <text x="585" y="166" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#1E293B" text-anchor="middle">=</text>
+       <text x="632" y="168" font-family="Arial, sans-serif" font-size="34" font-weight="bold" fill="#059669" text-anchor="middle">?</text>`;
+  return wrapCard(badge, '#E11D48', '#FFE4E6', visual + eq, `Start with ${n1}, take away ${n2} (light pink)! Count the green slices left — bottom stays ${den}!`);
+}
+
 // Q13: Whole cake (4/4 = 1)
 function makeQ13() {
   const body = `
@@ -272,7 +298,27 @@ const files = {
   'q17.svg': makeCompareQuest('QUEST #17 • WHICH SLICE IS BIGGER?', 1, 3, 1, 6),
   'q18.svg': makeAddQuest('QUEST #18 • ADD PIZZA SLICES!', 1, 2, 4, false),
   'q19.svg': makeAddQuest('QUEST #19 • ADD CHOCOLATE PIECES!', 2, 2, 5, true),
-  'q20.svg': makeAddQuest('FINAL BOSS #20 • PRINCESS CAKE PARTY!', 2, 3, 6, false),
+  'q20.svg': makeAddQuest('QUEST #20 • PRINCESS CAKE PARTY!', 2, 3, 6, false),
+  'q21.svg': makeAddQuest('QUEST #21 • ADD SAME-BOTTOM FRACTIONS!', 1, 1, 3, false),
+  'q22.svg': makeAddQuest('QUEST #22 • ADD CHOCOLATE PIECES!', 1, 3, 5, true),
+  'q23.svg': makeAddQuest('QUEST #23 • ADD PIZZA SLICES!', 1, 4, 6, false),
+  'q24.svg': makeAddQuest('QUEST #24 • ADD PARTY PIE SLICES!', 3, 2, 8, false),
+  'q25.svg': makeAddQuest('QUEST #25 • ADD SWEET BAR SQUARES!', 2, 4, 7, true),
+  'q26.svg': makeAddQuest('QUEST #26 • ADD 8-SLICE PIZZA!', 4, 3, 8, false),
+  'q27.svg': makeAddQuest('QUEST #27 • MAKE A WHOLE PIZZA!', 3, 1, 4, false),
+  'q28.svg': makeAddQuest('QUEST #28 • ADD 9-PIECE BAR!', 4, 3, 9, true),
+  'q29.svg': makeAddQuest('QUEST #29 • ADD 10-SLICE CAKE!', 3, 4, 10, false),
+  'q30.svg': makeAddQuest('QUEST #30 • ADD 8-PIECE BAR!', 5, 2, 8, true),
+  'q31.svg': makeSubQuest('QUEST #31 • SUBTRACT PIZZA SLICES!', 3, 1, 4, false),
+  'q32.svg': makeSubQuest('QUEST #32 • SUBTRACT CHOCOLATE PIECES!', 4, 1, 5, true),
+  'q33.svg': makeSubQuest('QUEST #33 • SUBTRACT CAKE SLICES!', 5, 2, 6, false),
+  'q34.svg': makeSubQuest('QUEST #34 • SUBTRACT PARTY PIE!', 7, 3, 8, false),
+  'q35.svg': makeSubQuest('QUEST #35 • SUBTRACT 7-PIECE BAR!', 6, 2, 7, true),
+  'q36.svg': makeSubQuest('QUEST #36 • SUBTRACT 8-SLICE PIZZA!', 6, 1, 8, false),
+  'q37.svg': makeSubQuest('QUEST #37 • EAT FROM A WHOLE CAKE!', 5, 2, 5, false),
+  'q38.svg': makeSubQuest('QUEST #38 • EAT FROM A WHOLE BAR!', 6, 4, 6, true),
+  'q39.svg': makeSubQuest('QUEST #39 • SUBTRACT 9-SLICE PIE!', 8, 5, 9, false),
+  'q40.svg': makeSubQuest('FINAL BOSS #40 • ROYAL BIRTHDAY CAKE!', 9, 4, 10, false),
 };
 
 for (const [name, content] of Object.entries(files)) {

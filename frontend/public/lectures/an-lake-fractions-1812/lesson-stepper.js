@@ -49,13 +49,25 @@
       ]
     },
     {
-      title: '➕ Secret #5: Super Easy Slice Adding!',
-      desc: 'Adding slices from the SAME pizza is as easy as counting 1, 2, 3!',
+      title: '➕ Secret #5: Adding Fractions with the SAME Bottom!',
+      desc: 'When two fractions have the <strong>SAME bottom number</strong> (same pizza size!), adding them is as easy as counting slices!',
+      img: '/images/lop1/fractions_1812/q18.svg',
       eqHtml: `${f(1, 4)} + ${f(2, 4)} = ${f(3, 4)}`,
       steps: [
-        { tag: 'Step 1', text: 'Both fractions are from a <strong>4-slice pizza</strong> (same bottom number 4!).' },
+        { tag: 'Step 1', text: 'Check the bottom numbers: both are <strong>4</strong> (same 4-slice pizza!).' },
         { tag: 'Step 2', text: 'Add ONLY the TOP numbers: <strong>1 slice + 2 slices = 3 slices</strong>.' },
-        { tag: 'Keep Bot', isCheck: true, text: 'Keep the BOTTOM number the same (4)! Answer: <strong>' + f(3, 4) + '</strong>! Ready for 20 Bakery Quests!' }
+        { tag: 'Rule ✓', isCheck: true, text: 'NEVER add the bottom numbers! Keep 4 on the bottom ➔ Answer: <strong>' + f(3, 4) + '</strong>!' }
+      ]
+    },
+    {
+      title: '➖ Secret #6: Subtracting Fractions with the SAME Bottom!',
+      desc: 'Subtracting slices from the SAME cake works the exact same way — just take away on the TOP and keep the BOTTOM!',
+      img: '/images/lop1/fractions_1812/q33.svg',
+      eqHtml: `${f(5, 6)} − ${f(2, 6)} = ${f(3, 6)}`,
+      steps: [
+        { tag: 'Step 1', text: 'Check the bottom numbers: both are <strong>6</strong> (same 6-slice cake!).' },
+        { tag: 'Step 2', text: 'Subtract ONLY the TOP numbers: <strong>5 slices − 2 slices = 3 slices left</strong>.' },
+        { tag: 'Rule ✓', isCheck: true, text: 'NEVER subtract the bottom numbers! Keep 6 on the bottom ➔ Answer: <strong>' + f(3, 6) + '</strong>! Ready for all 40 Quests!' }
       ]
     }
   ];
@@ -102,7 +114,7 @@
     }
 
     if (curSlide === SLIDES.length - 1) {
-      btnNext.textContent = '👑 Start 20 Bakery Quests!';
+      btnNext.textContent = '👑 Start 40 Bakery Quests!';
       btnNext.onclick = () => window.switchTab('quizTab');
     } else {
       btnNext.textContent = 'Next Lesson ➡️';
