@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" width="720" height="270" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <rect width="720" height="270" rx="14" fill="#FAF9F6" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="360" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">Energy Flow (Sankey Diagrams) for 100 J Input</text>
+
+  <!-- Incandescent -->
+  <rect x="24" y="48" width="212" height="202" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="130" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#991B1B">Incandescent Bulb</text>
+  <!-- Input bar (height 60) -->
+  <rect x="44" y="106" width="54" height="60" fill="#3B82F6"/>
+  <text x="71" y="133" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Input</text>
+  <text x="71" y="147" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">100 J</text>
+  <!-- Useful light (5% -> 4px min visible) -->
+  <rect x="98" y="106" width="72" height="6" fill="#FACC15"/>
+  <polygon points="170,101 182,109 170,117" fill="#EAB308"/>
+  <text x="188" y="113" font-size="11" font-weight="700" fill="#854D0E">5 J</text>
+  <text x="134" y="96" text-anchor="middle" font-size="10.5" fill="#854D0E">Light (5%)</text>
+  <!-- Wasted heat (95% -> 54px curving down) -->
+  <path d="M98,112 L122,112 Q156,112 156,148 L156,192 L104,192 L104,166 L98,166 Z" fill="#EF4444" opacity="0.88"/>
+  <polygon points="94,192 166,192 130,210" fill="#DC2626"/>
+  <text x="130" y="226" text-anchor="middle" font-size="11" font-weight="700" fill="#B91C1C">Wasted Heat: 95 J (95%)</text>
+  <text x="130" y="241" text-anchor="middle" font-size="10.5" fill="#64748B">Lowest efficiency</text>
+
+  <!-- Compact CFL -->
+  <rect x="254" y="48" width="212" height="202" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="360" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#92400E">Compact (CFL) Bulb</text>
+  <rect x="274" y="106" width="54" height="60" fill="#3B82F6"/>
+  <text x="301" y="133" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Input</text>
+  <text x="301" y="147" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">100 J</text>
+  <!-- Useful light (20% -> 14px) -->
+  <rect x="328" y="106" width="70" height="14" fill="#FACC15"/>
+  <polygon points="398,100 412,113 398,126" fill="#EAB308"/>
+  <text x="418" y="117" font-size="11" font-weight="700" fill="#854D0E">20 J</text>
+  <text x="364" y="96" text-anchor="middle" font-size="10.5" fill="#854D0E">Light (20%)</text>
+  <!-- Wasted heat (80% -> 46px) -->
+  <path d="M328,120 L356,120 Q384,120 384,152 L384,192 L340,192 L340,166 L328,166 Z" fill="#EF4444" opacity="0.85"/>
+  <polygon points="330,192 394,192 362,210" fill="#DC2626"/>
+  <text x="360" y="226" text-anchor="middle" font-size="11" font-weight="700" fill="#B91C1C">Wasted Heat: 80 J (80%)</text>
+  <text x="360" y="241" text-anchor="middle" font-size="10.5" fill="#64748B">Moderate efficiency</text>
+
+  <!-- LED -->
+  <rect x="484" y="48" width="212" height="202" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="590" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">LED Bulb</text>
+  <rect x="504" y="106" width="54" height="60" fill="#3B82F6"/>
+  <text x="531" y="133" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Input</text>
+  <text x="531" y="147" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">100 J</text>
+  <!-- Useful light (80% -> 46px) -->
+  <rect x="558" y="106" width="70" height="46" fill="#22C55E"/>
+  <polygon points="628,99 644,129 628,159" fill="#16A34A"/>
+  <text x="650" y="133" font-size="11" font-weight="700" fill="#15803D">80 J</text>
+  <text x="594" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803D">Light (80%)</text>
+  <!-- Wasted heat (20% -> 14px) -->
+  <path d="M558,152 L578,152 Q594,152 594,168 L594,192 L580,192 L580,166 L558,166 Z" fill="#EF4444" opacity="0.88"/>
+  <polygon points="572,192 602,192 587,208" fill="#DC2626"/>
+  <text x="590" y="226" text-anchor="middle" font-size="11" font-weight="700" fill="#B91C1C">Wasted Heat: 20 J (20%)</text>
+  <text x="590" y="241" text-anchor="middle" font-size="10.5" font-weight="600" fill="#15803D">Highest efficiency</text>
+</svg>

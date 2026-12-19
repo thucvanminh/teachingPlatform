@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" height="260" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <rect width="720" height="260" rx="14" fill="#FAF9F6" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="360" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">Natural Energy Sources: Renewable vs. Non-renewable</text>
+
+  <!-- Renewable column -->
+  <rect x="24" y="48" width="324" height="192" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="186" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#065F46">Renewable Energy Sources</text>
+  <text x="186" y="88" text-anchor="middle" font-size="10.5" fill="#047857">Continuously replenished by natural processes</text>
+
+  <!-- 5 badges -->
+  <g transform="translate(42,102)">
+    <rect width="136" height="36" rx="7" fill="#FFFFFF" stroke="#6EE7B7"/>
+    <circle cx="20" cy="18" r="8" fill="#FACC15" stroke="#CA8A04" stroke-width="1.2"/>
+    <text x="36" y="22" font-size="12" font-weight="600" fill="#0F172A">Solar (Sun)</text>
+  </g>
+  <g transform="translate(194,102)">
+    <rect width="136" height="36" rx="7" fill="#FFFFFF" stroke="#6EE7B7"/>
+    <path d="M12,22 Q20,10 28,22" fill="none" stroke="#0284C7" stroke-width="2.2"/>
+    <line x1="20" y1="12" x2="20" y2="26" stroke="#0284C7" stroke-width="2"/>
+    <text x="36" y="22" font-size="12" font-weight="600" fill="#0F172A">Wind Energy</text>
+  </g>
+  <g transform="translate(42,146)">
+    <rect width="136" height="36" rx="7" fill="#FFFFFF" stroke="#6EE7B7"/>
+    <path d="M20,9 Q28,20 20,27 Q12,20 20,9 Z" fill="#38BDF8"/>
+    <text x="36" y="22" font-size="12" font-weight="600" fill="#0F172A">Water (Hydro)</text>
+  </g>
+  <g transform="translate(194,146)">
+    <rect width="136" height="36" rx="7" fill="#FFFFFF" stroke="#6EE7B7"/>
+    <circle cx="20" cy="18" r="9" fill="#FED7AA" stroke="#EA580C" stroke-width="1.5"/>
+    <circle cx="20" cy="18" r="4" fill="#DC2626"/>
+    <text x="36" y="22" font-size="12" font-weight="600" fill="#0F172A">Geothermal</text>
+  </g>
+  <g transform="translate(118,190)">
+    <rect width="136" height="36" rx="7" fill="#FFFFFF" stroke="#6EE7B7"/>
+    <path d="M20,26 L20,12 M20,18 L13,13 M20,18 L27,13" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round"/>
+    <text x="36" y="22" font-size="12" font-weight="600" fill="#0F172A">Biomass</text>
+  </g>
+
+  <!-- Non-renewable column -->
+  <rect x="372" y="48" width="324" height="192" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="534" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#991B1B">Non-renewable Energy Sources</text>
+  <text x="534" y="88" text-anchor="middle" font-size="10.5" fill="#B91C1C">Take millions of years to form; limited supply</text>
+
+  <g transform="translate(390,108)">
+    <rect width="136" height="44" rx="7" fill="#FFFFFF" stroke="#FCA5A5"/>
+    <rect x="12" y="16" width="16" height="12" rx="2" fill="#334155"/>
+    <text x="36" y="26" font-size="12" font-weight="600" fill="#0F172A">Coal</text>
+  </g>
+  <g transform="translate(542,108)">
+    <rect width="136" height="44" rx="7" fill="#FFFFFF" stroke="#FCA5A5"/>
+    <path d="M20,12 Q27,23 20,30 Q13,23 20,12 Z" fill="#1E293B"/>
+    <text x="36" y="26" font-size="12" font-weight="600" fill="#0F172A">Oil (Petroleum)</text>
+  </g>
+  <g transform="translate(390,164)">
+    <rect width="136" height="44" rx="7" fill="#FFFFFF" stroke="#FCA5A5"/>
+    <path d="M14,28 Q16,14 20,12 Q25,18 26,28 Z" fill="#F97316"/>
+    <text x="36" y="26" font-size="12" font-weight="600" fill="#0F172A">Natural Gas</text>
+  </g>
+  <g transform="translate(542,164)">
+    <rect width="136" height="44" rx="7" fill="#FFFFFF" stroke="#FCA5A5"/>
+    <rect x="10" y="11" width="20" height="22" rx="3" fill="#475569"/>
+    <text x="20" y="26" text-anchor="middle" font-size="9" font-weight="700" fill="#FACC15">U</text>
+    <text x="36" y="26" font-size="12" font-weight="600" fill="#0F172A">Uranium-235</text>
+  </g>
+</svg>

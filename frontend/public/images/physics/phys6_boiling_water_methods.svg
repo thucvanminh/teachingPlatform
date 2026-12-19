@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" height="260" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <rect width="720" height="260" rx="14" fill="#FAF9F6" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="360" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">Three Ways to Boil Water: Useful vs. Wasted Heat</text>
+
+  <!-- Panel A: Wood Fire -->
+  <rect x="24" y="48" width="212" height="190" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="130" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#991B1B">A. Pot Over Wood Fire</text>
+  <!-- Tripod -->
+  <line x1="130" y1="86" x2="76" y2="188" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+  <line x1="130" y1="86" x2="184" y2="188" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+  <line x1="130" y1="86" x2="130" y2="132" stroke="#475569" stroke-width="2"/>
+  <!-- Pot -->
+  <path d="M100,130 L160,130 L154,158 Q130,166 106,158 Z" fill="#94A3B8" stroke="#334155" stroke-width="2"/>
+  <ellipse cx="130" cy="130" rx="30" ry="6" fill="#CBD5E1" stroke="#334155" stroke-width="1.5"/>
+  <!-- Fire -->
+  <path d="M110,188 Q116,162 130,174 Q138,158 150,188 Z" fill="#F97316"/>
+  <path d="M118,188 Q125,170 130,178 Q136,168 142,188 Z" fill="#FACC15"/>
+  <!-- Wood logs -->
+  <rect x="104" y="188" width="52" height="7" rx="3" fill="#78350F"/>
+  <!-- Wasted heat arrows -->
+  <path d="M98,170 L70,152" stroke="#DC2626" stroke-width="2" stroke-dasharray="4 2"/>
+  <polygon points="70,152 77,151 74,158" fill="#DC2626"/>
+  <path d="M162,170 L190,152" stroke="#DC2626" stroke-width="2" stroke-dasharray="4 2"/>
+  <polygon points="190,152 183,151 186,158" fill="#DC2626"/>
+  <text x="130" y="216" text-anchor="middle" font-size="11.5" font-weight="600" fill="#DC2626">Most heat escapes</text>
+  <text x="130" y="230" text-anchor="middle" font-size="11" fill="#64748B">(Highest energy loss)</text>
+
+  <!-- Panel B: Charcoal Stove -->
+  <rect x="254" y="48" width="212" height="190" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="360" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#92400E">B. Kettle on Charcoal Stove</text>
+  <!-- Stove body -->
+  <rect x="316" y="148" width="88" height="46" rx="4" fill="#CBD5E1" stroke="#475569" stroke-width="2"/>
+  <!-- Glowing coals -->
+  <rect x="328" y="152" width="64" height="18" rx="3" fill="#EA580C"/>
+  <path d="M336,156 Q344,142 354,156 Q364,140 374,156 Q380,146 386,156" fill="#FACC15"/>
+  <!-- Kettle -->
+  <path d="M328,148 Q324,114 360,114 Q396,114 392,148 Z" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
+  <rect x="348" y="106" width="24" height="8" rx="3" fill="#64748B"/>
+  <path d="M336,118 Q360,88 384,118" fill="none" stroke="#334155" stroke-width="2.5"/>
+  <path d="M390,130 L408,118" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+  <!-- Steam -->
+  <path d="M411,110 Q416,102 411,96" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+  <!-- Wasted heat arrow -->
+  <path d="M312,162 L286,152" stroke="#D97706" stroke-width="2" stroke-dasharray="4 2"/>
+  <polygon points="286,152 293,150 291,158" fill="#D97706"/>
+  <text x="360" y="216" text-anchor="middle" font-size="11.5" font-weight="600" fill="#B45309">Some heat escapes</text>
+  <text x="360" y="230" text-anchor="middle" font-size="11" fill="#64748B">(Moderate energy loss)</text>
+
+  <!-- Panel C: Electric Kettle -->
+  <rect x="484" y="48" width="212" height="190" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="590" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">C. Electric Kettle</text>
+  <!-- Kettle body -->
+  <path d="M554,186 L562,110 L616,110 L624,186 Z" fill="#86EFAC" stroke="#15803D" stroke-width="2"/>
+  <rect x="550" y="186" width="78" height="10" rx="3" fill="#334155"/>
+  <rect x="562" y="102" width="54" height="8" rx="3" fill="#166534"/>
+  <!-- Handle -->
+  <path d="M618,120 Q644,120 644,148 Q644,174 622,174" fill="none" stroke="#166534" stroke-width="5" stroke-linecap="round"/>
+  <!-- Spout -->
+  <path d="M562,114 L544,124 L560,136 Z" fill="#4ADE80" stroke="#15803D" stroke-width="1.5"/>
+  <!-- Heating element inside -->
+  <line x1="564" y1="172" x2="614" y2="172" stroke="#DC2626" stroke-width="3" stroke-dasharray="6 4"/>
+  <!-- Plug cord -->
+  <path d="M628,191 Q654,191 654,170 L664,170" fill="none" stroke="#334155" stroke-width="2.5"/>
+  <rect x="664" y="160" width="12" height="20" rx="2" fill="#475569"/>
+  <!-- Check indicator -->
+  <circle cx="589" cy="144" r="10" fill="#DCFCE7" stroke="#15803D" stroke-width="1.5"/>
+  <text x="589" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#15803D">✓</text>
+  <text x="590" y="216" text-anchor="middle" font-size="11.5" font-weight="600" fill="#15803D">Least heat wasted</text>
+  <text x="590" y="230" text-anchor="middle" font-size="11" fill="#64748B">(Most efficient heating)</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" width="720" height="240" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <rect width="720" height="240" rx="14" fill="#FAF9F6" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="360" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">Two Ways to Harness Solar Energy</text>
+
+  <!-- Row A: Solar Panels -->
+  <rect x="24" y="44" width="672" height="82" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="42" y="66" font-size="12.5" font-weight="700" fill="#0369A1">A. Solar Electricity</text>
+  <!-- Step 1 -->
+  <rect x="74" y="76" width="136" height="36" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="142" y="99" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400E">1. Sunlight (Sun)</text>
+  <path d="M214,94 L274,94" stroke="#F59E0B" stroke-width="2.5"/>
+  <polygon points="274,88 286,94 274,100" fill="#F59E0B"/>
+  <!-- Step 2 -->
+  <rect x="290" y="76" width="142" height="36" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+  <text x="361" y="99" text-anchor="middle" font-size="12.5" font-weight="700" fill="#075985">2. Solar Panels</text>
+  <path d="M436,94 L496,94" stroke="#0284C7" stroke-width="2.5"/>
+  <polygon points="496,88 508,94 496,100" fill="#0284C7"/>
+  <!-- Step 3 -->
+  <rect x="512" y="76" width="142" height="36" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+  <text x="583" y="99" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">3. Electricity</text>
+
+  <!-- Row B: Biofuel -->
+  <rect x="24" y="140" width="672" height="84" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="42" y="162" font-size="12.5" font-weight="700" fill="#15803D">B. Biofuel Production from Plants</text>
+  <rect x="42" y="172" width="118" height="36" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="101" y="195" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E">1. Sunlight</text>
+  <path d="M162,190 L194,190" stroke="#16A34A" stroke-width="2.5"/>
+  <polygon points="194,184 204,190 194,196" fill="#16A34A"/>
+
+  <rect x="206" y="172" width="128" height="36" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+  <text x="270" y="195" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">2. Crops / Food</text>
+  <path d="M336,190 L368,190" stroke="#16A34A" stroke-width="2.5"/>
+  <polygon points="368,184 378,190 368,196" fill="#16A34A"/>
+
+  <rect x="380" y="172" width="136" height="36" rx="8" fill="#F3E8FF" stroke="#9333EA" stroke-width="1.5"/>
+  <text x="448" y="195" text-anchor="middle" font-size="12" font-weight="700" fill="#6B21A8">3. Organic Waste</text>
+  <path d="M518,190 L550,190" stroke="#9333EA" stroke-width="2.5"/>
+  <polygon points="550,184 560,190 550,196" fill="#9333EA"/>
+
+  <rect x="562" y="172" width="118" height="36" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+  <text x="621" y="195" text-anchor="middle" font-size="12" font-weight="700" fill="#075985">4. Biofuel (Gas)</text>
+</svg>
