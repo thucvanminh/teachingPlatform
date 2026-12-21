@@ -1,0 +1,376 @@
+// Chuyên đề 3 (Bài 8–10: 15 câu) & Chuyên đề 4 (Bài 13–14: 15 câu)
+module.exports = {
+  card3: [
+    // Bài 8: Kỹ thuật châm cứu (5 câu)
+    {
+      part: 'Bài 8: Kỹ thuật châm cứu',
+      prompt: 'Chỉ định điều trị nhiều nhất của châm cứu là:',
+      options: [
+        { id: 'A', text: 'Giảm đau.' },
+        { id: 'B', text: 'Chống viêm.' },
+        { id: 'C', text: 'Chống dị ứng.' },
+        { id: 'D', text: 'Điều chỉnh rối loạn thực vật.' },
+      ],
+      correct: 'A',
+      exp: 'Giảm đau (đau cơ xương khớp, đau đầu, đau dây thần kinh, đau dạ dày...) là chỉ định phổ biến nhất của châm cứu.',
+    },
+    {
+      part: 'Bài 8: Kỹ thuật châm cứu',
+      prompt: 'Trong châm cứu thao tác xử lý bệnh nhân vựng châm nhẹ, một thao tác KHÔNG cần thiết là:',
+      options: [
+        { id: 'A', text: 'Rút hết kim trên người bệnh nhân.' },
+        { id: 'B', text: 'Để bệnh nhân nằm ngửa đầu thấp ở nơi thoáng ấm yên tĩnh, động viên bệnh nhân yên tâm.' },
+        { id: 'C', text: 'Chích nặn máu huyệt Thập tuyên.' },
+        { id: 'D', text: 'Cho bệnh nhân uống một cốc chè đường nóng.' },
+      ],
+      correct: 'C',
+      exp: 'Vựng châm nhẹ chỉ cần rút hết kim, nằm đầu thấp nơi thoáng ấm và uống nước/chè đường nóng; không cần chích nặn máu Thập tuyên.',
+    },
+    {
+      part: 'Bài 8: Kỹ thuật châm cứu',
+      prompt: 'Trong 4 bước của thủ thuật châm, bước nào làm không đúng kỹ thuật gây đau cho bệnh nhân?',
+      options: [
+        { id: 'A', text: 'Xác định huyệt.' },
+        { id: 'B', text: 'Châm qua da.' },
+        { id: 'C', text: 'Sát trùng.' },
+        { id: 'D', text: 'Tiến kim vô huyệt.' },
+      ],
+      correct: 'B',
+      exp: 'Đầu mút thần kinh cảm giác đau tập trung dày đặc ở lớp da, nên bước châm qua da phải dứt khoát, nhanh gọn để không gây đau.',
+    },
+    {
+      part: 'Bài 8: Kỹ thuật châm cứu',
+      prompt: 'Một thao tác KHÔNG đúng trong phương pháp châm tả:',
+      options: [
+        { id: 'A', text: 'Châm kim thì hít vô.' },
+        { id: 'B', text: 'Lưu kim 10 – 15 phút.' },
+        { id: 'C', text: 'Vê nhẹ hoặc không vê.' },
+        { id: 'D', text: 'Hướng kim ngược đường kinh.' },
+      ],
+      correct: 'C',
+      exp: 'Châm Tả cần kích thích mạnh (vê kim nhiều lần, ngược chiều kim đồng hồ). “Vê nhẹ hoặc không vê” là của châm Bổ!',
+    },
+    {
+      part: 'Bài 8: Kỹ thuật châm cứu',
+      prompt: 'Chống chỉ định của châm cứu là:',
+      options: [
+        { id: 'A', text: 'Cao huyết áp.' },
+        { id: 'B', text: 'Bí đái.' },
+        { id: 'C', text: 'Suy tim.' },
+        { id: 'D', text: 'Mất ngủ.' },
+      ],
+      correct: 'C',
+      exp: 'Suy tim, thiếu máu nặng, cấp cứu, đau bụng ngoại khoa, quá đói/no là chống chỉ định của châm cứu.',
+    },
+
+    // Bài 9: Xác định huyệt & Huyệt thường dùng (5 câu)
+    {
+      part: 'Bài 9: Xác định huyệt & Huyệt thường dùng',
+      prompt: 'Các nhà châm cứu chia chiều dài cơ thể là:',
+      options: [
+        { id: 'A', text: '72 thốn.' },
+        { id: 'B', text: '83 thốn.' },
+        { id: 'C', text: '62 thốn.' },
+        { id: 'D', text: '75 thốn.' },
+      ],
+      correct: 'D',
+      exp: 'Mẹo nhớ cụm số 75 – 9 – 8: Chiều dài cơ thể chia thành 75 thốn (1 thốn = 1/75 chiều dài cơ thể).',
+    },
+    {
+      part: 'Bài 9: Xác định huyệt & Huyệt thường dùng',
+      prompt: 'Phân đoạn thốn từ giữa bờ trên xương ức đến gốc 2 cung sườn là:',
+      options: [
+        { id: 'A', text: '8 thốn.' },
+        { id: 'B', text: '4 thốn.' },
+        { id: 'C', text: '9 thốn.' },
+        { id: 'D', text: '5 thốn.' },
+      ],
+      correct: 'C',
+      exp: 'Từ giữa bờ trên xương ức (huyệt Thiên đột) đến gốc 2 cung sườn là 9 thốn.',
+    },
+    {
+      part: 'Bài 9: Xác định huyệt & Huyệt thường dùng',
+      prompt: 'Phân đoạn thốn từ giữa gốc 2 cung sườn đến rốn là:',
+      options: [
+        { id: 'A', text: '8 thốn.' },
+        { id: 'B', text: '2 thốn.' },
+        { id: 'C', text: '6 thốn.' },
+        { id: 'D', text: '4 thốn.' },
+      ],
+      correct: 'A',
+      exp: 'Từ gốc 2 cung sườn đến rốn là 8 thốn (nên trung điểm là huyệt Trung quản cách rốn 4 thốn!).',
+    },
+    {
+      part: 'Bài 9: Xác định huyệt & Huyệt thường dùng',
+      prompt: 'Huyệt Nghinh hương có vị trí:',
+      options: [
+        { id: 'A', text: 'Giao điểm giữa nếp nhăn mũi má.' },
+        { id: 'B', text: 'Giao điểm giữa nếp nhăn mũi miệng.' },
+        { id: 'C', text: 'Giao điểm giữa nếp nhăn má và chân cánh mũi.' },
+        { id: 'D', text: 'Tất cả đều sai.' },
+      ],
+      correct: 'A',
+      exp: 'Huyệt Nghinh hương nằm tại giao điểm nếp nhăn mũi má khi cười — chủ trị viêm mũi dị ứng, nghẹt mũi, liệt VII.',
+    },
+    {
+      part: 'Bài 9: Xác định huyệt & Huyệt thường dùng',
+      prompt: 'Huyệt Xích trạch có vị trí:',
+      options: [
+        { id: 'A', text: 'Trên nếp khuỷu tay chỗ lõm ngoài gân cơ nhị đầu.' },
+        { id: 'B', text: 'Trên nếp khuỷu tay chỗ lõm trong gân cơ nhị đầu.' },
+        { id: 'C', text: 'Trên nếp khuỷu tay chỗ lõm trên gân cơ nhị đầu.' },
+        { id: 'D', text: 'Trên nếp khuỷu tay chỗ lõm dưới gân cơ nhị đầu.' },
+      ],
+      correct: 'A',
+      exp: 'Xích trạch ở lõm NGOÀI gân cơ nhị đầu trên nếp khuỷu (lõm TRONG là huyệt Khúc trạch).',
+    },
+
+    // Bài 10: Xoa bóp bấm huyệt cơ bản (5 câu)
+    {
+      part: 'Bài 10: Thủ thuật Xoa bóp bấm huyệt',
+      prompt: 'Xoa bóp là:',
+      options: [
+        { id: 'A', text: 'Dùng chân tác động cơ thể.' },
+        { id: 'B', text: 'Dùng tay tác động lên da thịt.' },
+        { id: 'C', text: 'Dùng điếu ngải hơ.' },
+        { id: 'D', text: 'Dùng máy mát xa.' },
+      ],
+      correct: 'B',
+      exp: 'Xoa bóp YHCT là phương pháp dùng bàn tay, ngón tay tác động trực tiếp lên da thịt, cơ, huyệt, khớp.',
+    },
+    {
+      part: 'Bài 10: Thủ thuật Xoa bóp bấm huyệt',
+      prompt: 'Tác dụng của xoa bóp lên hệ thần kinh, khi kích thích nhẹ sẽ gây:',
+      options: [
+        { id: 'A', text: 'Hưng phấn.' },
+        { id: 'B', text: 'Ức chế.' },
+        { id: 'C', text: 'Trầm cảm.' },
+        { id: 'D', text: 'Buồn ngủ.' },
+      ],
+      correct: 'A',
+      exp: 'Kích thích nhẹ gây hưng phấn hệ thần kinh; kích thích mạnh, kéo dài sẽ gây ức chế.',
+    },
+    {
+      part: 'Bài 10: Thủ thuật Xoa bóp bấm huyệt',
+      prompt: 'Tác dụng của xoa bóp đối với da:',
+      options: [
+        { id: 'A', text: 'Da bóng trắng, mịn.' },
+        { id: 'B', text: 'Da co giãn, bóng đẹp.' },
+        { id: 'C', text: 'Da bóng đẹp, mạch máu co lại.' },
+        { id: 'D', text: 'Da bóng đẹp, hô hấp da giảm.' },
+      ],
+      correct: 'B',
+      exp: 'Xoa bóp tăng tuần hoàn và hô hấp da, giúp da co giãn tốt và bóng đẹp.',
+    },
+    {
+      part: 'Bài 10: Thủ thuật Xoa bóp bấm huyệt',
+      prompt: 'Tác dụng xoa bóp đối với tuần hoàn:',
+      options: [
+        { id: 'A', text: 'Bạch cầu giảm.' },
+        { id: 'B', text: 'Hạ huyết áp.' },
+        { id: 'C', text: 'Tiểu cầu giảm.' },
+        { id: 'D', text: 'Hồng cầu giảm.' },
+      ],
+      correct: 'B',
+      exp: 'Xoa bóp làm giãn mạch ngoại vi, giảm sức cản tuần hoàn nên góp phần hạ huyết áp.',
+    },
+    {
+      part: 'Bài 10: Thủ thuật Xoa bóp bấm huyệt',
+      prompt: 'Thủ thuật “xát” là:',
+      options: [
+        { id: 'A', text: 'Dùng ngón tay cái.' },
+        { id: 'B', text: 'Dùng mô ngón cái.' },
+        { id: 'C', text: 'Dùng đầu ngón tay cái.' },
+        { id: 'D', text: 'Dùng ngón trỏ.' },
+      ],
+      correct: 'B',
+      exp: 'Thủ thuật Xát dùng mô ngón cái (hoặc mô út/gốc bàn tay) xát lên xuống, trái phải trên da để làm ấm, khu phong tán hàn.',
+    },
+  ],
+
+  card4: [
+    // Bài 13: Các nhóm thuốc YHCT (10 câu)
+    {
+      part: 'Bài 13: Các nhóm thuốc YHCT',
+      prompt: 'Bộ phận dùng của Quế chi:',
+      options: [
+        { id: 'A', text: 'Thân.' },
+        { id: 'B', text: 'Rễ.' },
+        { id: 'C', text: 'Lá.' },
+        { id: 'D', text: 'Cành.' },
+      ],
+      correct: 'D',
+      exp: 'Mẹo Hán-Việt: “Chi” nghĩa là cành → Quế chi dùng cành quế.',
+    },
+    {
+      part: 'Bài 13: Các nhóm thuốc YHCT',
+      prompt: 'Liều dùng của Quế chi:',
+      options: [
+        { id: 'A', text: '3–5g.' },
+        { id: 'B', text: '2–8g.' },
+        { id: 'C', text: '4–10g.' },
+        { id: 'D', text: '6–12g.' },
+      ],
+      correct: 'D',
+      exp: 'Liều dùng chuẩn của Quế chi theo giáo trình là 6–12g/ngày.',
+    },
+    {
+      part: 'Bài 13: Các nhóm thuốc YHCT',
+      prompt: 'Quế chi kiêng kị:',
+      options: [
+        { id: 'A', text: 'Phụ nữ có thai.' },
+        { id: 'B', text: 'Cảm phong hàn.' },
+        { id: 'C', text: 'Đau nhức xương khớp.' },
+        { id: 'D', text: 'Dương hư.' },
+      ],
+      correct: 'A',
+      exp: 'Quế chi vị cay tính ấm, hoạt huyết mạnh → kiêng kị với phụ nữ có thai.',
+    },
+    {
+      part: 'Bài 13: Các nhóm thuốc YHCT',
+      prompt: 'Thuốc giải biểu thường có vị:',
+      options: [
+        { id: 'A', text: 'Mặn.' },
+        { id: 'B', text: 'Ngọt.' },
+        { id: 'C', text: 'Cay.' },
+        { id: 'D', text: 'Đắng.' },
+      ],
+      correct: 'C',
+      exp: 'Thuốc giải biểu đa số có vị CAY (phát tán, làm ra mồ hôi để đẩy ngoại tà ở biểu ra ngoài).',
+    },
+    {
+      part: 'Bài 13: Các nhóm thuốc YHCT',
+      prompt: 'Bộ phận dùng của Gừng:',
+      options: [
+        { id: 'A', text: 'Quả non.' },
+        { id: 'B', text: 'Thân rễ.' },
+        { id: 'C', text: 'Hạt.' },
+        { id: 'D', text: 'Lá.' },
+      ],
+      correct: 'B',
+      exp: 'Gừng (Sinh khương) dùng phần thân rễ (củ gừng mọc ngầm dưới đất).',
+    },
+    {
+      part: 'Bài 13: Các nhóm thuốc YHCT',
+      prompt: 'Thuốc có tác dụng thanh nhiệt là:',
+      options: [
+        { id: 'A', text: 'Quế chi.' },
+        { id: 'B', text: 'Kinh giới.' },
+        { id: 'C', text: 'Thiên hóa phấn.' },
+        { id: 'D', text: 'Bạc hà.' },
+      ],
+      correct: 'C',
+      exp: 'Quế chi, Kinh giới, Bạc hà đều thuộc nhóm Giải biểu; Thiên hoa (hóa) phấn là vị thuốc Thanh nhiệt.',
+    },
+    {
+      part: 'Bài 13: Các nhóm thuốc YHCT',
+      prompt: 'Bạch mao căn thuộc nhóm thuốc:',
+      options: [
+        { id: 'A', text: 'Giải biểu.' },
+        { id: 'B', text: 'Giải cơ.' },
+        { id: 'C', text: 'Thanh nhiệt.' },
+        { id: 'D', text: 'Phát hãn.' },
+      ],
+      correct: 'C',
+      exp: 'Bạch mao căn (thân rễ cỏ tranh) thuộc nhóm thuốc Thanh nhiệt (và lợi tiểu).',
+    },
+    {
+      part: 'Bài 13: Các nhóm thuốc YHCT',
+      prompt: 'Những thuốc thuộc nhóm thanh nhiệt:',
+      options: [
+        { id: 'A', text: 'Quế chi, Sinh khương, Cát căn.' },
+        { id: 'B', text: 'Sinh khương, Kinh giới, Hành lá.' },
+        { id: 'C', text: 'Quế chi, Bạc hà, Tía tô.' },
+        { id: 'D', text: 'Bạch mao căn, Sinh địa, Khổ qua.' },
+      ],
+      correct: 'D',
+      exp: 'Bạch mao căn (cỏ tranh), Sinh địa, Khổ qua (mướp đắng) đều tính mát/lạnh thuộc nhóm Thanh nhiệt. Các đáp án A, B, C đều là thuốc Giải biểu.',
+    },
+    {
+      part: 'Bài 13: Các nhóm thuốc YHCT',
+      prompt: 'Thuốc KHÔNG phải nhóm thanh nhiệt:',
+      options: [
+        { id: 'A', text: 'Nhân trần.' },
+        { id: 'B', text: 'Cúc hoa.' },
+        { id: 'C', text: 'Mướp.' },
+        { id: 'D', text: 'Kinh giới.' },
+      ],
+      correct: 'D',
+      exp: 'Kinh giới vị cay tính ấm, thuộc nhóm thuốc Giải biểu phát tán phong hàn (không phải Thanh nhiệt).',
+    },
+    {
+      part: 'Bài 13: Các nhóm thuốc YHCT',
+      prompt: 'Những thuốc thuộc nhóm thanh nhiệt (tổ hợp đúng):',
+      options: [
+        { id: 'A', text: 'Quế chi, Sinh khương, Cát căn.' },
+        { id: 'B', text: 'Cúc hoa, Khổ qua, Nhân trần.' },
+        { id: 'C', text: 'Quế chi, Cỏ tranh, Tía tô.' },
+        { id: 'D', text: 'Dưa hấu, Kinh giới, Bạc hà.' },
+      ],
+      correct: 'B',
+      exp: 'Cúc hoa, Khổ qua (mướp đắng), Nhân trần là bộ 3 vị thuốc Thanh nhiệt điển hình trong Bài 13.',
+    },
+
+    // Bài 14: Toa căn bản (5 câu)
+    {
+      part: 'Bài 14: Toa căn bản',
+      prompt: 'Bộ phận dùng của dược liệu cam thảo đất:',
+      options: [
+        { id: 'A', text: 'Toàn cây bỏ rễ.' },
+        { id: 'B', text: 'Lá.' },
+        { id: 'C', text: 'Thân.' },
+        { id: 'D', text: 'Toàn cây cả rễ.' },
+      ],
+      correct: 'A',
+      exp: 'Cam thảo đất (cũng như Cỏ mần trầu, Ké đầu ngựa) dùng toàn cây bỏ rễ (liều 10–12g).',
+    },
+    {
+      part: 'Bài 14: Toa căn bản',
+      prompt: 'Tên gọi khác của dược liệu cam già:',
+      options: [
+        { id: 'A', text: 'Chỉ thực.' },
+        { id: 'B', text: 'Chỉ xác.' },
+        { id: 'C', text: 'Bạch chỉ.' },
+        { id: 'D', text: 'Chi tử.' },
+      ],
+      correct: 'B',
+      exp: 'Mẹo phân biệt: Cam già (sắp chín) = Chỉ xác; Cam non (rụng sớm) = Chỉ thực.',
+    },
+    {
+      part: 'Bài 14: Toa căn bản',
+      prompt: 'Rau má là vị thuốc có tác dụng:',
+      options: [
+        { id: 'A', text: 'Tiêu sưng.' },
+        { id: 'B', text: 'Bổ.' },
+        { id: 'C', text: 'Nhuận tràng.' },
+        { id: 'D', text: 'Thanh nhiệt.' },
+      ],
+      correct: 'D',
+      exp: 'Rau má tính mát, có tác dụng thanh nhiệt, lợi mật, chống dị ứng, chống viêm.',
+    },
+    {
+      part: 'Bài 14: Toa căn bản',
+      prompt: 'Thảo quyết minh dùng sống có tác dụng điều trị bệnh:',
+      options: [
+        { id: 'A', text: 'Táo bón.' },
+        { id: 'B', text: 'Tiểu ít.' },
+        { id: 'C', text: 'Tiêu chảy.' },
+        { id: 'D', text: 'An thần.' },
+      ],
+      correct: 'A',
+      exp: 'Thảo quyết minh (hạt muồng) dùng sống có tác dụng nhuận trường chữa táo bón; sao vàng mới an thần, sáng mắt.',
+    },
+    {
+      part: 'Bài 14: Toa căn bản',
+      prompt: 'Rễ tranh có tác dụng gì?',
+      options: [
+        { id: 'A', text: 'Giải cảm.' },
+        { id: 'B', text: 'Chống co thắt.' },
+        { id: 'C', text: 'Lợi tiểu.' },
+        { id: 'D', text: 'An thần.' },
+      ],
+      correct: 'C',
+      exp: 'Rễ tranh (Bạch mao căn, 8–10g) trong Toa căn bản có tác dụng nổi bật là lợi tiểu, cầm máu, hạ sốt.',
+    },
+  ],
+};

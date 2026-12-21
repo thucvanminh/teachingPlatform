@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" width="100%" height="auto" font-family='system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'>
+  <rect width="760" height="390" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="0" y="0" width="760" height="46" rx="16" fill="#F0FDFA"/>
+  <rect x="0" y="30" width="760" height="16" fill="#F0FDFA"/>
+  <line x1="0" y1="46" x2="760" y2="46" stroke="#99F6E4" stroke-width="1.5"/>
+  <text x="380" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#115E59">MẸO HỌC HIỂU DƯỢC HỌC: TÊN VỊ THUỐC = BỘ PHẬN DÙNG!</text>
+
+  <!-- Left: Etymology Decoder -->
+  <rect x="18" y="60" width="386" height="314" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="211" y="84" text-anchor="middle" font-size="13" font-weight="800" fill="#0F172A">1. DỊCH CHỮ HÁN-VIỆT → KHÔNG BAO GIỜ NHẦM</text>
+
+  <rect x="30" y="98" width="362" height="44" rx="8" fill="#FFFFFF" stroke="#0F766E"/>
+  <text x="42" y="117" font-size="12" font-weight="800" fill="#0F766E">“CHI” = Cành</text>
+  <text x="42" y="134" font-size="11" fill="#334155">Quế <tspan font-weight="800">chi</tspan> (cành quế, 6–12g) · Tang <tspan font-weight="800">chi</tspan> (cành non dâu)</text>
+
+  <rect x="30" y="150" width="362" height="44" rx="8" fill="#FFFFFF" stroke="#2563EB"/>
+  <text x="42" y="169" font-size="12" font-weight="800" fill="#1D4ED8">“CĂN” = Rễ / Thân rễ</text>
+  <text x="42" y="186" font-size="11" fill="#334155">Cát <tspan font-weight="800">căn</tspan> (rễ củ sắn dây) · Bạch mao <tspan font-weight="800">căn</tspan> (thân rễ cỏ tranh)</text>
+
+  <rect x="30" y="202" width="362" height="44" rx="8" fill="#FFFFFF" stroke="#D97706"/>
+  <text x="42" y="221" font-size="12" font-weight="800" fill="#B45309">“BÌ” = Vỏ · “DIỆP” = Lá · “NHÂN” = Hạt</text>
+  <text x="42" y="238" font-size="11" fill="#334155">Trần <tspan font-weight="800">bì</tspan> (vỏ quýt) · Tô <tspan font-weight="800">diệp</tspan> (lá tía tô) · Ma <tspan font-weight="800">nhân</tspan> (hạt mè)</text>
+
+  <rect x="30" y="254" width="362" height="44" rx="8" fill="#FFFFFF" stroke="#7C3AED"/>
+  <text x="42" y="273" font-size="12" font-weight="800" fill="#6D28D9">“KHƯƠNG” = Gừng (Thân rễ)</text>
+  <text x="42" y="290" font-size="11" fill="#334155">Sinh khương (gừng tươi = <tspan font-weight="800">thân rễ</tspan>, không phải quả/hạt!)</text>
+
+  <rect x="30" y="306" width="362" height="56" rx="8" fill="#FFFBEB" stroke="#FCD34D"/>
+  <text x="42" y="324" font-size="11.5" font-weight="800" fill="#92400E">💡 Phân biệt bộ đôi Cam non vs Cam già (Bài 14):</text>
+  <text x="42" y="341" font-size="11" fill="#78350F">• Quả non (rụng sớm) = <tspan font-weight="800">CHỈ THỰC</tspan></text>
+  <text x="42" y="356" font-size="11" fill="#78350F">• Quả già (sắp chín) = <tspan font-weight="800">CHỈ XÁC</tspan></text>
+
+  <!-- Right: Red Alert Exam Traps -->
+  <rect x="418" y="60" width="324" height="314" rx="12" fill="#FFF1F2" stroke="#FDA4AF"/>
+  <text x="580" y="84" text-anchor="middle" font-size="13" font-weight="800" fill="#BE123C">2. TOP 4 BẪY THI TRẮC NGHIỆM DƯỢC HỌC</text>
+
+  <rect x="430" y="98" width="300" height="58" rx="9" fill="#FFFFFF" stroke="#FECDD3"/>
+  <text x="442" y="117" font-size="12" font-weight="800" fill="#BE123C">⚠ Quế chi: Cành · 6–12g · KỴ CÓ THAI</text>
+  <text x="442" y="135" font-size="11" fill="#881337">Hỏi đi hỏi lại 3 câu liền! Nhớ: vị cay ấm làm</text>
+  <text x="442" y="149" font-size="11" fill="#881337">hoạt huyết mạnh → cấm dùng cho thai phụ.</text>
+
+  <rect x="430" y="166" width="300" height="58" rx="9" fill="#FFFFFF" stroke="#FECDD3"/>
+  <text x="442" y="185" font-size="12" font-weight="800" fill="#0369A1">⚠ Giải biểu (Cay) vs Thanh nhiệt (Mát)</text>
+  <text x="442" y="203" font-size="11" fill="#1E3A8A">• Kinh giới, Quế chi, Gừng, Bạc hà = GIẢI BIỂU</text>
+  <text x="442" y="217" font-size="10.2" fill="#1E3A8A">• Cỏ tranh, Cúc hoa, Khổ qua, Nhân trần = THANH NHIỆT</text>
+
+  <rect x="430" y="234" width="300" height="58" rx="9" fill="#FFFFFF" stroke="#FECDD3"/>
+  <text x="442" y="253" font-size="12" font-weight="800" fill="#0F766E">⚠ Cam thảo đất: Toàn cây BỎ RỄ</text>
+  <text x="442" y="271" font-size="11" fill="#115E59">Khác với Rau má &amp; Sả (dùng cả rễ)!</text>
+  <text x="442" y="285" font-size="11" fill="#115E59">Cỏ mần trầu, Ké đầu ngựa, Diếp cá cũng BỎ RỄ.</text>
+
+  <rect x="430" y="302" width="300" height="58" rx="9" fill="#FFFFFF" stroke="#FECDD3"/>
+  <text x="442" y="321" font-size="12" font-weight="800" fill="#6D28D9">⚠ Thảo quyết minh (Hạt muồng)</text>
+  <text x="442" y="339" font-size="11" fill="#4C1D95">• Dùng SỐNG → nhuận trường (chữa TÁO BÓN)</text>
+  <text x="442" y="353" font-size="11" fill="#4C1D95">• Sao vàng/cháy → an thần, hạ áp, sáng mắt.</text>
+</svg>

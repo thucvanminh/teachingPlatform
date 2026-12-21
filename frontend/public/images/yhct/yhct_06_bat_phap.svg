@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="100%" height="auto" font-family='system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'>
+  <rect width="760" height="440" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="0" y="0" width="760" height="46" rx="16" fill="#F0FDFA"/>
+  <rect x="0" y="30" width="760" height="16" fill="#F0FDFA"/>
+  <line x1="0" y1="46" x2="760" y2="46" stroke="#99F6E4" stroke-width="1.5"/>
+  <text x="380" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#115E59">BÀI 7: BÁT PHÁP — 8 PHÉP CHỮA THEO NGUYÊN TẮC “BỆNH NÀO PHÉP NẤY”</text>
+
+  <!-- Column 1: 1-4 -->
+  <rect x="18" y="60" width="354" height="82" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="30" y="80" font-size="13" font-weight="800" fill="#0F766E">1. HÃN (Làm ra mồ hôi)</text>
+  <text x="30" y="99" font-size="11.5" fill="#115E59">Khi bệnh còn ở BIỂU · Vị: Tía tô, Kinh giới, Gừng</text>
+  <text x="30" y="118" font-size="11" font-weight="700" fill="#BE123C">⛔ Cấm: Đang mất nước, mất máu; hết biểu phải ngưng</text>
+
+  <rect x="18" y="152" width="354" height="82" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+  <text x="30" y="172" font-size="13" font-weight="800" fill="#B45309">2. THỔ (Gây nôn)</text>
+  <text x="30" y="191" font-size="11.5" fill="#78350F">Khi trúng thực, ứ dạ dày · Vị: Muối ăn, Phèn xanh</text>
+  <text x="30" y="210" font-size="11" font-weight="700" fill="#BE123C">⛔ Cấm: Người hư suyễn, cơ thể suy nhược</text>
+
+  <rect x="18" y="244" width="354" height="82" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="30" y="264" font-size="13" font-weight="800" fill="#1D4ED8">3. HẠ (Nhuận trường, tẩy xổ)</text>
+  <text x="30" y="283" font-size="11.5" fill="#1E3A8A">Khi táo bón, tích trệ đại trường · Đẩy qua đại tiện</text>
+  <text x="30" y="302" font-size="11" fill="#1E40AF">🌿 Vị: Dầu mè, Dầu dừa, Muồng trâu, Đại hoàng</text>
+
+  <rect x="18" y="336" width="354" height="86" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+  <text x="30" y="356" font-size="13" font-weight="800" fill="#6D28D9">4. HÒA (Hòa giải)</text>
+  <text x="30" y="375" font-size="11.5" fill="#4C1D95">Bệnh BÁN BIỂU BÁN LÝ (lúc nóng lúc lạnh)</text>
+  <text x="30" y="394" font-size="11" fill="#5B21B6">🌿 Lá chanh, Bạc hà, Gừng · ⛔ Không dùng khi còn ở Biểu/Lý</text>
+
+  <!-- Column 2: 5-8 -->
+  <rect x="388" y="60" width="354" height="82" rx="10" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="400" y="80" font-size="13" font-weight="800" fill="#C2410C">5. ÔN (Làm ấm nóng)</text>
+  <text x="400" y="99" font-size="11.5" fill="#7C2D12">Chữa chứng HÀN · Vị: Gừng khô, Quế chi, Phụ tử</text>
+  <text x="400" y="118" font-size="11" font-weight="700" fill="#BE123C">⛔ Chỉ dùng CHÂN HÀN, không dùng cho giả hàn</text>
+
+  <rect x="388" y="152" width="354" height="82" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+  <text x="400" y="172" font-size="13" font-weight="800" fill="#0369A1">6. THANH (Làm mát, giải nhiệt)</text>
+  <text x="400" y="191" font-size="11.5" fill="#0C4A6E">Chữa chứng NHIỆT, dị ứng · Lá tre, Sài đất, Rau má</text>
+  <text x="400" y="210" font-size="11" font-weight="700" fill="#BE123C">⛔ Tránh dùng cho người hư hàn, phụ nữ mới sanh</text>
+
+  <rect x="388" y="244" width="354" height="82" rx="10" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.5"/>
+  <text x="400" y="264" font-size="13" font-weight="800" fill="#BE123C">7. TIÊU (Tiêu viêm, tiêu ứ bầm)</text>
+  <text x="400" y="283" font-size="11.5" fill="#881337">Ngã sưng tím, chấn thương · Tam lăng, Hồng hoa, Tô mộc</text>
+  <text x="400" y="302" font-size="11" font-weight="700" fill="#BE123C">⛔ CẤM thuốc tiêu mạnh cho PHỤ NỮ CÓ THAI</text>
+
+  <rect x="388" y="336" width="354" height="86" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+  <text x="400" y="356" font-size="13" font-weight="800" fill="#166534">8. BỔ (Bồi bổ chính khí HƯ)</text>
+  <text x="400" y="375" font-size="11.5" fill="#14532D">• Bổ Âm (THA, mất ngủ) · Bổ Dương (trầm cảm, lão suy)</text>
+  <text x="400" y="394" font-size="11.5" fill="#14532D">• Bổ Khí (sa trệ, tiêu hóa kém) · Bổ Huyết (thiếu máu)</text>
+</svg>

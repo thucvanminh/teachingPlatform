@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" width="100%" height="auto" font-family='system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'>
+  <rect width="760" height="410" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="0" y="0" width="760" height="46" rx="16" fill="#F0FDFA"/>
+  <rect x="0" y="30" width="760" height="16" fill="#F0FDFA"/>
+  <line x1="0" y1="46" x2="760" y2="46" stroke="#99F6E4" stroke-width="1.5"/>
+  <text x="380" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#115E59">BÀI 6: MA TRẬN BÁT CƯƠNG — 4 CẶP ĐỐI LẬP PHÂN LOẠI BỆNH</text>
+
+  <!-- Row 1: Biểu - Lý -->
+  <rect x="20" y="60" width="136" height="72" rx="10" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="88" y="90" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0F172A">VỊ TRÍ BỆNH</text>
+  <text x="88" y="109" text-anchor="middle" font-size="11" fill="#475569">Nông hay Sâu?</text>
+
+  <rect x="168" y="60" width="276" height="72" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="180" y="80" font-size="12.5" font-weight="800" fill="#B45309">BIỂU (Nông: Da, Cơ, Kinh lạc)</text>
+  <text x="180" y="99" font-size="11" fill="#78350F">Sốt, sợ gió, đau đầu, nghẹt mũi, rêu trắng mỏng</text>
+  <text x="180" y="117" font-size="11" font-weight="800" fill="#92400E">→ Chìa khóa: MẠCH PHÙ</text>
+
+  <rect x="458" y="60" width="282" height="72" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="470" y="80" font-size="12.5" font-weight="800" fill="#1D4ED8">LÝ (Sâu: Tạng phủ bên trong)</text>
+  <text x="470" y="99" font-size="11" fill="#1E3A8A">Sốt cao, mê sảng, đau bụng, táo/lỏng, rêu dày</text>
+  <text x="470" y="117" font-size="11" font-weight="800" fill="#1E40AF">→ Chìa khóa: MẠCH TRẦM</text>
+
+  <!-- Row 2: Hàn - Nhiệt -->
+  <rect x="20" y="144" width="136" height="72" rx="10" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="88" y="174" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0F172A">TÍNH CHẤT</text>
+  <text x="88" y="193" text-anchor="middle" font-size="11" fill="#475569">Lạnh hay Nóng?</text>
+
+  <rect x="168" y="144" width="276" height="72" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+  <text x="180" y="164" font-size="12.5" font-weight="800" fill="#0369A1">HÀN (Lạnh · Mát)</text>
+  <text x="180" y="183" font-size="11" fill="#0C4A6E">Sợ lạnh, không khát, tiểu trong nhiều, phân lỏng</text>
+  <text x="180" y="201" font-size="11" font-weight="800" fill="#075985">→ Rêu trắng ướt · MẠCH TRÌ</text>
+
+  <rect x="458" y="144" width="282" height="72" rx="10" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.5"/>
+  <text x="470" y="164" font-size="12.5" font-weight="800" fill="#BE123C">NHIỆT (Nóng · Khô)</text>
+  <text x="470" y="183" font-size="11" fill="#881337">Khát, thích mát, tiểu ít vàng, táo bón, mặt đỏ</text>
+  <text x="470" y="201" font-size="11" font-weight="800" fill="#9F1239">→ Lưỡi đỏ rêu vàng · MẠCH SÁC</text>
+
+  <!-- Row 3: Hư - Thực -->
+  <rect x="20" y="228" width="136" height="72" rx="10" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="88" y="258" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0F172A">CHÍNH / TÀ</text>
+  <text x="88" y="277" text-anchor="middle" font-size="11" fill="#475569">Yếu hay Mạnh?</text>
+
+  <rect x="168" y="228" width="276" height="72" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+  <text x="180" y="248" font-size="12.5" font-weight="800" fill="#6D28D9">HƯ (Chính khí suy yếu)</text>
+  <text x="180" y="267" font-size="11" fill="#4C1D95">Gầy yếu, nói nhỏ thều thào, ho kéo dài yếu</text>
+  <text x="180" y="285" font-size="11" font-weight="800" fill="#5B21B6">→ THIỆN ÁN (Thích xoa bóp, ấn nắn)</text>
+
+  <rect x="458" y="228" width="282" height="72" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="470" y="248" font-size="12.5" font-weight="800" fill="#047857">THỰC (Tà khí mạnh, ứ trệ)</text>
+  <text x="470" y="267" font-size="11" fill="#065F46">Nói sang sảng, thở mạnh, khí trệ huyết ứ</text>
+  <text x="470" y="285" font-size="11" font-weight="800" fill="#064E3B">→ CỰ ÁN (Sợ ấn, không thích nắn)</text>
+
+  <!-- Row 4: Tổng cương Âm - Dương -->
+  <rect x="20" y="316" width="352" height="78" rx="12" fill="#1E293B"/>
+  <text x="36" y="340" font-size="13" font-weight="800" fill="#93C5FD">☾ TỔNG CƯƠNG: ÂM CHỨNG (Lý · Hàn · Hư)</text>
+  <text x="36" y="360" font-size="11.5" fill="#E2E8F0">Mệt mỏi, nằm quay mặt vào tường, nói nhỏ,</text>
+  <text x="36" y="378" font-size="11.5" fill="#CBD5E1">tay chân lạnh, thích ấm, tiêu lỏng, tiểu trong.</text>
+
+  <rect x="388" y="316" width="352" height="78" rx="12" fill="#9A3412"/>
+  <text x="400" y="340" font-size="11.8" font-weight="800" fill="#FDE68A">☀ TỔNG CƯƠNG: DƯƠNG CHỨNG (Biểu · Nhiệt · Thực)</text>
+  <text x="404" y="360" font-size="11.5" fill="#FFEDD5">Hiếu động, thích quay mặt ra ngoài, nói to,</text>
+  <text x="404" y="378" font-size="11.5" fill="#FED7AA">tay chân nóng, khát, táo bón, tiểu ít vàng.</text>
+</svg>

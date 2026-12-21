@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="100%" height="auto" font-family='system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'>
+  <rect width="760" height="420" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="0" y="0" width="760" height="46" rx="16" fill="#F0FDFA"/>
+  <rect x="0" y="30" width="760" height="16" fill="#F0FDFA"/>
+  <line x1="0" y1="46" x2="760" y2="46" stroke="#99F6E4" stroke-width="1.5"/>
+  <text x="380" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#115E59">BÀI 10–12: 4 TẦNG XOA BÓP BẤM HUYỆT &amp; CHĂM SÓC ĐIỀU DƯỠNG</text>
+
+  <!-- LEFT: 4 Layers of 18 Techniques -->
+  <rect x="18" y="60" width="368" height="344" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="202" y="82" text-anchor="middle" font-size="13" font-weight="800" fill="#0F172A">GOM 18 THỦ THUẬT THÀNH 4 TẦNG TÁC ĐỘNG</text>
+
+  <rect x="30" y="96" width="344" height="62" rx="9" fill="#FEF3C7" stroke="#F59E0B"/>
+  <text x="42" y="114" font-size="12" font-weight="800" fill="#92400E">Tầng 1: Tác động lên DA (Làm nóng, khu phong)</text>
+  <text x="42" y="132" font-size="11" fill="#78350F"><tspan font-weight="800">Xát</tspan> (mô ngón cái) · <tspan font-weight="800">Xoa</tspan> (tròn) · <tspan font-weight="800">Miết</tspan> (thẳng) ·</text>
+  <text x="42" y="148" font-size="11" fill="#78350F"><tspan font-weight="800">Phân – Hợp</tspan> · <tspan font-weight="800">Véo cuộn</tspan> · <tspan font-weight="800">Phát</tspan> (vỗ khum tay)</text>
+
+  <rect x="30" y="168" width="344" height="62" rx="9" fill="#DCFCE7" stroke="#16A34A"/>
+  <text x="42" y="186" font-size="12" font-weight="800" fill="#166534">Tầng 2: Tác động lên CƠ (Làm mềm, giảm đau)</text>
+  <text x="42" y="204" font-size="11" fill="#14532D"><tspan font-weight="800">Day</tspan> (ấn tròn) · <tspan font-weight="800">Đấm</tspan> (ô mô út) · <tspan font-weight="800">Chặt</tspan> (cạnh ngón 5) ·</text>
+  <text x="42" y="220" font-size="11" fill="#14532D"><tspan font-weight="800">Lăn</tspan> · <tspan font-weight="800">Bóp</tspan> (kéo cơ) · <tspan font-weight="800">Vờn</tspan> (2 tay ngược chiều)</text>
+
+  <rect x="30" y="240" width="344" height="54" rx="9" fill="#EFF6FF" stroke="#2563EB"/>
+  <text x="42" y="258" font-size="12" font-weight="800" fill="#1D4ED8">Tầng 3: Tác động vào HUYỆT (Thông kinh lạc)</text>
+  <text x="42" y="278" font-size="11" fill="#1E3A8A"><tspan font-weight="800">Ấn huyệt</tspan> (vân ngón cái) → <tspan font-weight="800">Bấm huyệt</tspan> (1 phút) → <tspan font-weight="800">Điểm huyệt</tspan></text>
+
+  <rect x="30" y="304" width="344" height="54" rx="9" fill="#F5F3FF" stroke="#7C3AED"/>
+  <text x="42" y="322" font-size="12" font-weight="800" fill="#6D28D9">Tầng 4: Tác động lên KHỚP (Phá dính, linh hoạt)</text>
+  <text x="42" y="342" font-size="11" fill="#4C1D95"><tspan font-weight="800">Vê</tspan> (khớp ngón) · <tspan font-weight="800">Rung</tspan> (viêm dính khớp vai) · <tspan font-weight="800">Vận động khớp</tspan></text>
+
+  <text x="202" y="380" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">💡 Kích thích nhẹ → Hưng phấn · Da co giãn bóng đẹp · Hạ HA</text>
+
+  <!-- RIGHT: Clinical Nursing Care Highlights -->
+  <rect x="400" y="60" width="342" height="344" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="571" y="82" text-anchor="middle" font-size="13" font-weight="800" fill="#0F172A">CHĂM SÓC ĐIỀU DƯỠNG TRỌNG TÂM</text>
+
+  <rect x="412" y="96" width="318" height="68" rx="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="424" y="114" font-size="12" font-weight="800" fill="#0F766E">1. Liệt nửa người (Chống loét &amp; Viêm phổi)</text>
+  <text x="424" y="132" font-size="11" fill="#334155">• Đệm hơi/nước, <tspan font-weight="800">lăn trở 2 giờ/lần</tspan>, lau khô.</text>
+  <text x="424" y="149" font-size="11" fill="#BE123C">• KHÔNG bôi mỡ / rắc bột kháng sinh lên da!</text>
+
+  <rect x="412" y="174" width="318" height="68" rx="9" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="424" y="192" font-size="12" font-weight="800" fill="#1D4ED8">2. Liệt VII ngoại biên (Dấu Charles Bell)</text>
+  <text x="424" y="210" font-size="11" fill="#334155">• Miệng méo sang BÊN LÀNH, mắt nhắm không kín.</text>
+  <text x="424" y="227" font-size="11" fill="#334155">• Bảo vệ mắt (kính, NaCl 0,9%, gạc ngủ); giữ ấm cổ gáy.</text>
+
+  <rect x="412" y="252" width="318" height="64" rx="9" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5"/>
+  <text x="424" y="270" font-size="12" font-weight="800" fill="#B45309">3. Tăng huyết áp</text>
+  <text x="424" y="288" font-size="11" fill="#334155">• Nằm đầu cao, đo HA nhiều lần/ngày.</text>
+  <text x="424" y="304" font-size="11" fill="#334155">• Ăn nhạt <tspan font-weight="800">&lt; 2,4 g Na/ngày (~6 g muối)</tspan>, tập 30–40p/ngày.</text>
+
+  <rect x="412" y="326" width="318" height="66" rx="9" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.5"/>
+  <text x="424" y="344" font-size="12" font-weight="800" fill="#6D28D9">4. Đau lưng – Đau dây TK tọa</text>
+  <text x="424" y="362" font-size="11" fill="#334155">• Nghỉ tư thế giảm đau, giữ ấm, XBBH (Thận du, Ủy trung).</text>
+  <text x="424" y="379" font-size="11" fill="#334155">• Uống thuốc kháng viêm <tspan font-weight="800">sau khi ăn no</tspan>.</text>
+</svg>

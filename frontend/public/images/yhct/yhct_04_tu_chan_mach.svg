@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" width="100%" height="auto" font-family='system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'>
+  <rect width="760" height="410" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="0" y="0" width="760" height="46" rx="16" fill="#F0FDFA"/>
+  <rect x="0" y="30" width="760" height="16" fill="#F0FDFA"/>
+  <line x1="0" y1="46" x2="760" y2="46" stroke="#99F6E4" stroke-width="1.5"/>
+  <text x="380" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#115E59">BÀI 5: TỨ CHẨN (4 BƯỚC KHÁM) &amp; BÍ KÍP ĐỌC MẠCH – LƯỠI</text>
+
+  <!-- 4 Cards top -->
+  <rect x="18" y="60" width="172" height="104" rx="10" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="104" y="82" text-anchor="middle" font-size="13" font-weight="800" fill="#1D4ED8">👁 1. VỌNG (Nhìn)</text>
+  <text x="28" y="102" font-size="11" fill="#1E3A8A">• Thần (mắt sáng/lờ đờ)</text>
+  <text x="28" y="119" font-size="11" fill="#1E3A8A">• Sắc mặt (5 màu Ngũ hành)</text>
+  <text x="28" y="136" font-size="11" fill="#1E3A8A">• Hình thái, Mũi, Môi</text>
+  <text x="28" y="153" font-size="11" font-weight="700" fill="#1D4ED8">• Chất lưỡi &amp; Rêu lưỡi</text>
+
+  <rect x="202" y="60" width="172" height="104" rx="10" fill="#F0FDFA" stroke="#5EEAD4"/>
+  <text x="288" y="82" text-anchor="middle" font-size="13" font-weight="800" fill="#0F766E">👂 2. VĂN (Nghe/Ngửi)</text>
+  <text x="212" y="104" font-size="11" fill="#115E59">• Nói nhỏ, thở ngắn:</text>
+  <text x="212" y="120" font-size="11" font-weight="700" fill="#0F766E">  → HƯ CHỨNG</text>
+  <text x="212" y="139" font-size="11" fill="#115E59">• Nói sang sảng, thở to:</text>
+  <text x="212" y="155" font-size="11" font-weight="700" fill="#0F766E">  → THỰC CHỨNG</text>
+
+  <rect x="386" y="60" width="172" height="104" rx="10" fill="#FFFBEB" stroke="#FCD34D"/>
+  <text x="472" y="82" text-anchor="middle" font-size="13" font-weight="800" fill="#B45309">💬 3. VẤN (Hỏi)</text>
+  <text x="396" y="102" font-size="11" fill="#78350F">• Hàn nhiệt &amp; Mồ hôi</text>
+  <text x="396" y="119" font-size="11" fill="#78350F">• Khát? Thích nóng/mát?</text>
+  <text x="396" y="136" font-size="11" fill="#78350F">• Đại tiểu tiện, Giấc ngủ</text>
+  <text x="396" y="153" font-size="11" fill="#78350F">• Kinh nguyệt (nữ), Sởi (nhi)</text>
+
+  <rect x="570" y="60" width="172" height="104" rx="10" fill="#FFF1F2" stroke="#FDA4AF"/>
+  <text x="656" y="82" text-anchor="middle" font-size="13" font-weight="800" fill="#BE123C">✋ 4. THIẾT (Sờ/Mạch)</text>
+  <text x="580" y="102" font-size="11" fill="#881337">• Bắt mạch quay (sáng sớm)</text>
+  <text x="580" y="119" font-size="11" fill="#881337">• Sờ nắn bụng/tay chân:</text>
+  <text x="580" y="136" font-size="11" fill="#881337">  Thích ấn (Thiện án) = Hư</text>
+  <text x="580" y="153" font-size="11" fill="#881337">  Sợ ấn (Cự án) = Thực</text>
+
+  <!-- Bottom Left: Pulse Gauge -->
+  <rect x="18" y="180" width="380" height="214" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="208" y="202" text-anchor="middle" font-size="13" font-weight="800" fill="#0F172A">THƯỚC ĐO MẠCH KINH ĐIỂN (THIẾT CHẨN)</text>
+
+  <!-- Speed Bar -->
+  <text x="32" y="226" font-size="11.5" font-weight="700" fill="#334155">1. Tần số nhịp / phút:</text>
+  <rect x="32" y="236" width="110" height="44" rx="8" fill="#DBEAFE" stroke="#3B82F6"/>
+  <text x="87" y="255" text-anchor="middle" font-size="12" font-weight="800" fill="#1D4ED8">TRÌ (&lt; 60)</text>
+  <text x="87" y="272" text-anchor="middle" font-size="10.5" fill="#1E40AF">Chậm → HÀN</text>
+
+  <rect x="150" y="236" width="116" height="44" rx="8" fill="#DCFCE7" stroke="#16A34A"/>
+  <text x="208" y="255" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">HOÃN (60–80)</text>
+  <text x="208" y="272" text-anchor="middle" font-size="10.5" fill="#14532D">Bình thường</text>
+
+  <rect x="274" y="236" width="110" height="44" rx="8" fill="#FEE2E2" stroke="#EF4444"/>
+  <text x="329" y="255" text-anchor="middle" font-size="12" font-weight="800" fill="#B91C1C">SÁC (&gt; 80)</text>
+  <text x="329" y="272" text-anchor="middle" font-size="10.5" fill="#991B1B">Nhanh → NHIỆT</text>
+
+  <!-- Depth Diagram -->
+  <text x="32" y="302" font-size="11.5" font-weight="700" fill="#334155">2. Độ nông – sâu khi đặt ngón tay:</text>
+  <rect x="32" y="312" width="352" height="30" rx="6" fill="#FEF3C7" stroke="#F59E0B"/>
+  <text x="44" y="331" font-size="11.5" font-weight="800" fill="#92400E">MẠCH PHÙ (Nông)</text>
+  <text x="172" y="331" font-size="11" fill="#78350F">Sờ nhẹ đã thấy nảy → Bệnh ở BIỂU</text>
+
+  <rect x="32" y="350" width="352" height="30" rx="6" fill="#E0E7FF" stroke="#6366F1"/>
+  <text x="44" y="369" font-size="11.5" font-weight="800" fill="#3730A3">MẠCH TRẦM (Sâu)</text>
+  <text x="172" y="369" font-size="11" fill="#312E81">Ấn sát xương mới thấy → Bệnh ở LÝ</text>
+
+  <!-- Bottom Right: Tongue Visual -->
+  <rect x="412" y="180" width="330" height="214" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="577" y="202" text-anchor="middle" font-size="13" font-weight="800" fill="#0F172A">NHÌN LƯỠI ĐỌC NGAY HÀN – NHIỆT</text>
+
+  <!-- Tongue 1: Hàn -->
+  <rect x="426" y="216" width="146" height="164" rx="10" fill="#EFF6FF" stroke="#93C5FD"/>
+  <path d="M 465 234 Q 499 224 533 234 L 528 282 Q 499 306 470 282 Z" fill="#FBCFE8" stroke="#94A3B8" stroke-width="2"/>
+  <ellipse cx="499" cy="262" rx="18" ry="18" fill="#FFFFFF" opacity="0.9"/>
+  <text x="499" y="324" text-anchor="middle" font-size="12" font-weight="800" fill="#1D4ED8">CHỨNG HÀN / HƯ</text>
+  <text x="499" y="343" text-anchor="middle" font-size="11" fill="#1E3A8A">Chất lưỡi: Nhạt màu</text>
+  <text x="499" y="360" text-anchor="middle" font-size="11" fill="#1E3A8A">Rêu lưỡi: Trắng, ướt</text>
+
+  <!-- Tongue 2: Nhiệt -->
+  <rect x="584" y="216" width="144" height="164" rx="10" fill="#FFF1F2" stroke="#FDA4AF"/>
+  <path d="M 622 234 Q 656 224 690 234 L 685 282 Q 656 306 627 282 Z" fill="#E11D48" stroke="#9F1239" stroke-width="2"/>
+  <ellipse cx="656" cy="262" rx="18" ry="18" fill="#FDE047" opacity="0.92"/>
+  <text x="656" y="324" text-anchor="middle" font-size="12" font-weight="800" fill="#BE123C">CHỨNG NHIỆT</text>
+  <text x="656" y="343" text-anchor="middle" font-size="11" fill="#881337">Chất lưỡi: Đỏ sẫm</text>
+  <text x="656" y="360" text-anchor="middle" font-size="11" fill="#881337">Rêu lưỡi: Vàng, dày, khô</text>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="100%" height="auto" font-family='system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'>
+  <rect width="760" height="430" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="0" y="0" width="760" height="46" rx="16" fill="#F0FDFA"/>
+  <rect x="0" y="30" width="760" height="16" fill="#F0FDFA"/>
+  <line x1="0" y1="46" x2="760" y2="46" stroke="#99F6E4" stroke-width="1.5"/>
+  <text x="380" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#115E59">BÀI 13: BẢN ĐỒ 8 NHÓM THUỐC YHCT THƯỜNG DÙNG</text>
+
+  <!-- 8 Cards in 2x4 grid -->
+  <!-- 1 -->
+  <rect x="18" y="60" width="354" height="82" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="30" y="80" font-size="12.5" font-weight="800" fill="#B45309">1. GIẢI BIỂU (Vị CAY · Đuổi tà qua mồ hôi)</text>
+  <text x="30" y="98" font-size="11" fill="#78350F">• Phong hàn (ấm): Quế chi (kỵ thai), Gừng, Kinh giới, Tía tô</text>
+  <text x="30" y="114" font-size="11" fill="#78350F">• Phong nhiệt (mát): Bạc hà, Cúc hoa, Cát căn (sắn dây)</text>
+  <text x="30" y="130" font-size="11" fill="#78350F">• Phong thấp (khớp): Lá lốt, Xấu hổ, Tang ký sinh, Thiên niên kiện</text>
+
+  <!-- 2 -->
+  <rect x="388" y="60" width="354" height="82" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+  <text x="400" y="80" font-size="12.5" font-weight="800" fill="#0369A1">2. THANH NHIỆT (Mát · Giải độc · Hạ sốt)</text>
+  <text x="400" y="99" font-size="11" fill="#0C4A6E">• Kim ngân hoa, Diếp cá, Cúc hoa, Diệp hạ châu</text>
+  <text x="400" y="116" font-size="11" fill="#0C4A6E">• Nhân trần, Bạch mao căn (cỏ tranh), Khổ qua</text>
+  <text x="400" y="132" font-size="11" fill="#0C4A6E">• Sài đất (50–100g), Bồ công anh</text>
+
+  <!-- 3 -->
+  <rect x="18" y="152" width="354" height="74" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="30" y="172" font-size="12.5" font-weight="800" fill="#0F766E">3. LỢI TIỂU (Thông tiểu · Tiêu phù · Sỏi)</text>
+  <text x="30" y="192" font-size="11" fill="#115E59">• Trạch tả (mã đề nước), Râu ngô, Râu mèo</text>
+  <text x="30" y="210" font-size="11" fill="#115E59">• Bạch mao căn (cỏ tranh), Ý dĩ, Kim tiền thảo</text>
+
+  <!-- 4 -->
+  <rect x="388" y="152" width="354" height="74" rx="10" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="400" y="172" font-size="12.5" font-weight="800" fill="#C2410C">4. HO LONG ĐỜM (Ấm phế · Tiêu đờm)</text>
+  <text x="400" y="192" font-size="11" fill="#7C2D12">• Gừng (củ), Trần bì (vỏ quýt), Tử tô (quả chín)</text>
+  <text x="400" y="210" font-size="11" fill="#7C2D12">• Húng chanh (lá tươi), Rẻ quạt / Xạ can (viêm họng)</text>
+
+  <!-- 5 -->
+  <rect x="18" y="236" width="354" height="74" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+  <text x="30" y="256" font-size="12.5" font-weight="800" fill="#6D28D9">5. AN THẦN (Dễ ngủ · Giảm hồi hộp)</text>
+  <text x="30" y="276" font-size="11" fill="#4C1D95">• Toan táo nhân (sao đen), Long nhãn, Viễn chí (bỏ lõi)</text>
+  <text x="30" y="294" font-size="11" fill="#4C1D95">• Lạc tiên (toàn cây), Tâm sen (2–4g)</text>
+
+  <!-- 6 -->
+  <rect x="388" y="236" width="354" height="74" rx="10" fill="#ECFDF5" stroke="#16A34A" stroke-width="1.5"/>
+  <text x="400" y="256" font-size="12.5" font-weight="800" fill="#166534">6. NHUẬN TRÀNG &amp; 7. ĐIỀU KINH</text>
+  <text x="400" y="276" font-size="11" fill="#14532D">• Nhuận tràng: <tspan font-weight="800">Muồng trâu</tspan> (lá, hạt), <tspan font-weight="800">Ma nhân</tspan> (mè đen)</text>
+  <text x="400" y="294" font-size="11" fill="#14532D">• Điều kinh: <tspan font-weight="800">Ích mẫu</tspan> (bỏ rễ), <tspan font-weight="800">Ngải cứu</tspan> (lá, cành non)</text>
+
+  <!-- 8 Full width -->
+  <rect x="18" y="320" width="724" height="94" rx="10" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.5"/>
+  <text x="30" y="340" font-size="12.5" font-weight="800" fill="#BE123C">8. THUỐC BỔ DƯỠNG (4 Nhóm theo Âm – Dương – Khí – Huyết)</text>
+  <text x="30" y="361" font-size="11.5" fill="#881337">• <tspan font-weight="800">Bổ Âm:</tspan> Thiên môn, Câu kỷ tử   |   • <tspan font-weight="800">Bổ Dương:</tspan> Đỗ trọng, Cáp giới (tắc kè), Hải mã (cá ngựa), Đông trùng hạ thảo</text>
+  <text x="30" y="381" font-size="11.5" fill="#881337">• <tspan font-weight="800">Bổ Khí:</tspan> Đinh lăng, Linh chi, Cam thảo, Nhân sâm, Đại táo, Hoài sơn (củ mài)</text>
+  <text x="30" y="401" font-size="11.5" fill="#881337">• <tspan font-weight="800">Bổ Huyết:</tspan> Đương quy, Hà thủ ô, Thục địa</text>
+</svg>

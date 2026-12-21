@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" width="100%" height="auto" font-family='system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'>
+  <rect width="760" height="410" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="0" y="0" width="760" height="46" rx="16" fill="#F0FDFA"/>
+  <rect x="0" y="30" width="760" height="16" fill="#F0FDFA"/>
+  <line x1="0" y1="46" x2="760" y2="46" stroke="#99F6E4" stroke-width="1.5"/>
+  <text x="380" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#115E59">BÀI 1: HỌC THUYẾT ÂM DƯƠNG — BẢN CHẤT &amp; 4 QUY LUẬT CỐT LÕI</text>
+
+  <!-- LEFT: Yin Yang Symbol -->
+  <rect x="18" y="62" width="228" height="330" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="132" y="84" text-anchor="middle" font-size="13" font-weight="800" fill="#0F172A">1. HAI MẶT ĐỐI LẬP</text>
+  <!-- Taijitu centered at (132, 165), r=64 -->
+  <circle cx="132" cy="165" r="64" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <path d="M 132 101 A 64 64 0 0 1 132 229 A 32 32 0 0 1 132 165 A 32 32 0 0 0 132 101 Z" fill="#1E293B"/>
+  <circle cx="132" cy="133" r="9" fill="#FFFFFF"/>
+  <circle cx="132" cy="197" r="9" fill="#1E293B"/>
+
+  <!-- Duong box -->
+  <rect x="28" y="242" width="208" height="64" rx="8" fill="#FFFBEB" stroke="#FCD34D"/>
+  <text x="38" y="260" font-size="12" font-weight="800" fill="#B45309">☀ DƯƠNG (Sáng · Nóng · Động)</text>
+  <text x="38" y="277" font-size="11" fill="#78350F">Đầu, lưng, ngoài, trái, sáng</text>
+  <text x="38" y="293" font-size="11" fill="#78350F">Lục phủ · Khí · Vị cay, ngọt</text>
+
+  <!-- Am box -->
+  <rect x="28" y="315" width="208" height="66" rx="8" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="38" y="333" font-size="12" font-weight="800" fill="#1D4ED8">☾ ÂM (Tối · Lạnh · Tĩnh)</text>
+  <text x="38" y="350" font-size="11" fill="#1E3A8A">Chân, bụng, trong, phải, tối</text>
+  <text x="38" y="366" font-size="11" fill="#1E3A8A">Ngũ tạng · Huyết · Vị đắng, chua, mặn</text>
+
+  <!-- CENTER: 4 Laws -->
+  <rect x="260" y="62" width="250" height="330" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="385" y="84" text-anchor="middle" font-size="13" font-weight="800" fill="#0F172A">2. BỐN QUY LUẬT CƠ BẢN</text>
+
+  <rect x="272" y="98" width="226" height="62" rx="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="284" y="117" font-size="12" font-weight="800" fill="#0F766E">① ĐỐI LẬP (Chế ước nhau)</text>
+  <text x="284" y="135" font-size="11" fill="#334155">Mâu thuẫn kìm hãm nhau.</text>
+  <text x="284" y="150" font-size="10.5" fill="#64748B">VD: Ngày – Đêm; Hưng phấn – Ức chế</text>
+
+  <rect x="272" y="169" width="226" height="62" rx="9" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.5"/>
+  <text x="284" y="188" font-size="12" font-weight="800" fill="#0369A1">② HỖ CĂN (Nương tựa nhau)</text>
+  <text x="284" y="206" font-size="11" fill="#334155">Không có mặt này → mất mặt kia.</text>
+  <text x="284" y="221" font-size="10.5" fill="#64748B">VD: Ga – Thắng xe; Vật chất – Cơ năng</text>
+
+  <rect x="272" y="240" width="226" height="62" rx="9" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5"/>
+  <text x="284" y="259" font-size="12" font-weight="800" fill="#B45309">③ TIÊU TRƯỞNG (Chuyển hóa)</text>
+  <text x="284" y="277" font-size="11" fill="#334155">Vận động không ngừng, cực thì đổi.</text>
+  <text x="284" y="292" font-size="10.5" fill="#64748B">VD: 4 mùa; Tiêu chảy mất nước → sốt</text>
+
+  <rect x="272" y="311" width="226" height="68" rx="9" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.5"/>
+  <text x="284" y="330" font-size="12" font-weight="800" fill="#6D28D9">④ BÌNH HÀNH (Cân bằng động)</text>
+  <text x="284" y="348" font-size="11" fill="#334155">Giữ thế cân bằng sinh lý cơ thể.</text>
+  <text x="284" y="363" font-size="10.5" fill="#64748B">VD: Đồng hóa ↔ Dị hóa cân bằng</text>
+
+  <!-- RIGHT: Pathogenesis Seesaw -->
+  <rect x="524" y="62" width="218" height="330" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="633" y="84" text-anchor="middle" font-size="13" font-weight="800" fill="#0F172A">3. MẤT CÂN BẰNG = BỆNH</text>
+
+  <!-- Balanced -->
+  <text x="633" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">Khỏe mạnh: Bình hành</text>
+  <line x1="560" y1="126" x2="706" y2="126" stroke="#0F766E" stroke-width="3"/>
+  <polygon points="633,126 623,144 643,144" fill="#0F766E"/>
+  <rect x="562" y="110" width="38" height="14" rx="4" fill="#1D4ED8"/>
+  <text x="581" y="121" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">ÂM</text>
+  <rect x="666" y="110" width="38" height="14" rx="4" fill="#EA580C"/>
+  <text x="685" y="121" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">DƯƠNG</text>
+
+  <!-- Duong thinh -->
+  <rect x="536" y="158" width="194" height="66" rx="9" fill="#FFF1F2" stroke="#FDA4AF"/>
+  <text x="546" y="176" font-size="11.5" font-weight="800" fill="#BE123C">🔥 Dương thịnh → Ngoại nhiệt</text>
+  <text x="546" y="193" font-size="10.5" fill="#881337">Sốt 39°C, sưng nóng đỏ đau</text>
+  <text x="546" y="209" font-size="10.5" font-weight="700" fill="#9F1239">→ Thuộc DƯƠNG CHỨNG</text>
+
+  <!-- Am thinh -->
+  <rect x="536" y="234" width="194" height="62" rx="9" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="546" y="252" font-size="11.5" font-weight="800" fill="#1D4ED8">❄ Âm thịnh → Ngoại hàn</text>
+  <text x="546" y="269" font-size="10.5" fill="#1E3A8A">Sợ lạnh, tay chân lạnh, rêu trắng</text>
+  <text x="546" y="285" font-size="10.5" font-weight="700" fill="#1E40AF">→ Thuộc ÂM CHỨNG</text>
+
+  <!-- Tip -->
+  <rect x="536" y="306" width="194" height="74" rx="9" fill="#F0FDFA" stroke="#5EEAD4"/>
+  <text x="546" y="324" font-size="11" font-weight="800" fill="#0F766E">💡 MẸO NHỚ NHANH:</text>
+  <text x="546" y="340" font-size="10.5" fill="#115E59">• Hư sinh NỘI, Thịnh sinh NGOẠI</text>
+  <text x="546" y="355" font-size="10.5" fill="#115E59">• Dương nhiều/Âm thiếu → Nóng</text>
+  <text x="546" y="370" font-size="10.5" fill="#115E59">• Âm nhiều/Dương thiếu → Lạnh</text>
+</svg>

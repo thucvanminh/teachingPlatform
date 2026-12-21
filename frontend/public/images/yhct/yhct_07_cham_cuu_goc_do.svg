@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="100%" height="auto" font-family='system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'>
+  <rect width="760" height="420" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="0" y="0" width="760" height="46" rx="16" fill="#F0FDFA"/>
+  <rect x="0" y="30" width="760" height="16" fill="#F0FDFA"/>
+  <line x1="0" y1="46" x2="760" y2="46" stroke="#99F6E4" stroke-width="1.5"/>
+  <text x="380" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#115E59">BÀI 8: GÓC ĐỘ CHÂM KIM — THỦ THUẬT BỔ/TẢ &amp; KỸ THUẬT CỨU</text>
+
+  <!-- TOP: 3 Needle Angles -->
+  <rect x="18" y="60" width="724" height="148" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="380" y="80" text-anchor="middle" font-size="13" font-weight="800" fill="#0F172A">1. BA GÓC ĐỘ CHÂM KIM (NHỚ THEO ĐỘ DÀY CƠ)</text>
+
+  <!-- Skin layer bar -->
+  <rect x="34" y="148" width="210" height="22" rx="4" fill="#FDE68A" stroke="#F59E0B"/>
+  <rect x="275" y="148" width="210" height="22" rx="4" fill="#FDE68A" stroke="#F59E0B"/>
+  <rect x="516" y="148" width="210" height="22" rx="4" fill="#FDE68A" stroke="#F59E0B"/>
+
+  <!-- 15 deg -->
+  <line x1="62" y1="130" x2="180" y2="158" stroke="#0F766E" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="62" cy="130" r="5" fill="#0F766E"/>
+  <text x="139" y="114" text-anchor="middle" font-size="14" font-weight="800" fill="#0F766E">15° (Châm ngang)</text>
+  <text x="139" y="190" text-anchor="middle" font-size="11" fill="#334155">Da sát xương: Đầu, mặt, khớp</text>
+
+  <!-- 45 deg -->
+  <line x1="312" y1="100" x2="375" y2="164" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="312" cy="100" r="5" fill="#2563EB"/>
+  <text x="348" y="114" text-anchor="start" font-size="13.5" font-weight="800" fill="#1D4ED8">45° (Châm xuyên)</text>
+  <text x="380" y="190" text-anchor="middle" font-size="11" fill="#334155">Vùng da ít cơ (cổ, lưng trên)</text>
+
+  <!-- 70-90 deg -->
+  <line x1="620" y1="94" x2="620" y2="168" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="620" cy="94" r="5" fill="#DC2626"/>
+  <text x="620" y="114" text-anchor="start" dx="14" font-size="14" font-weight="800" fill="#BE123C">70°–90°</text>
+  <text x="620" y="130" text-anchor="start" dx="14" font-size="11" font-weight="700" fill="#BE123C">(Châm thẳng)</text>
+  <text x="621" y="190" text-anchor="middle" font-size="11" fill="#334155">Vùng nhiều cơ: Đùi, mông, lưng, bụng</text>
+
+  <!-- BOTTOM LEFT: Bổ vs Tả -->
+  <rect x="18" y="220" width="414" height="184" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="225" y="242" text-anchor="middle" font-size="13" font-weight="800" fill="#0F172A">2. MẸO NHỚ BỔ (NHẸ · CHẬM · GIỮ) vs TẢ (MẠNH · XẢ)</text>
+
+  <rect x="30" y="254" width="190" height="138" rx="9" fill="#ECFDF5" stroke="#10B981"/>
+  <text x="125" y="274" text-anchor="middle" font-size="12.5" font-weight="800" fill="#047857">BỔ (Chứng HƯ)</text>
+  <text x="40" y="294" font-size="11" fill="#065F46">• Lưu kim lâu: 15–20 phút</text>
+  <text x="40" y="311" font-size="11" fill="#065F46">• Vê kim ít, thuận kim ĐH</text>
+  <text x="40" y="328" font-size="11" fill="#065F46">• Xuôi đường kinh</text>
+  <text x="40" y="345" font-size="11" fill="#065F46">• Châm chậm, rút nhanh</text>
+  <text x="40" y="362" font-size="11" fill="#065F46">• Thở ra châm → Rút BỊT lỗ</text>
+  <text x="40" y="380" font-size="10.5" font-weight="700" fill="#047857">💡 Nhớ: Bịt lỗ để GIỮ khí!</text>
+
+  <rect x="230" y="254" width="190" height="138" rx="9" fill="#FFF1F2" stroke="#F43F5E"/>
+  <text x="325" y="274" text-anchor="middle" font-size="12.5" font-weight="800" fill="#BE123C">TẢ (Chứng THỰC)</text>
+  <text x="240" y="294" font-size="11" fill="#881337">• Lưu kim ngắn: 5–10 phút</text>
+  <text x="240" y="311" font-size="11" fill="#881337">• Vê kim nhiều, ngược ĐH</text>
+  <text x="240" y="328" font-size="11" fill="#881337">• Ngược đường kinh</text>
+  <text x="240" y="345" font-size="11" fill="#881337">• Châm nhanh, rút chậm</text>
+  <text x="240" y="362" font-size="11" fill="#881337">• Hít vào châm → KHÔNG bịt</text>
+  <text x="240" y="380" font-size="10.5" font-weight="700" fill="#BE123C">💡 Nhớ: Mở lỗ để XẢ tà khí!</text>
+
+  <!-- BOTTOM RIGHT: Cứu & Điện châm & Vựng châm -->
+  <rect x="444" y="220" width="298" height="184" rx="12" fill="#FFFBEB" stroke="#FCD34D"/>
+  <text x="593" y="242" text-anchor="middle" font-size="13" font-weight="800" fill="#B45309">3. CỨU NGẢI &amp; AN TOÀN LÂM SÀNG</text>
+  <text x="456" y="264" font-size="11.5" font-weight="800" fill="#92400E">🔥 Cứu ngải: CHỈ dùng chứng HÀN</text>
+  <text x="456" y="281" font-size="11" fill="#78350F">• Ôn hòa (Bổ): hơ cách da 2 cm, ấm đều</text>
+  <text x="456" y="297" font-size="11" fill="#78350F">• Mổ cò (Tả): hơ sát rồi nhấc lên xuống</text>
+  <text x="456" y="313" font-size="11" fill="#78350F">• Lót gừng (Tỳ Vị), tỏi (u nhọt), muối (rốn)</text>
+  <line x1="456" y1="324" x2="730" y2="324" stroke="#FDE68A" stroke-width="1.5"/>
+  <text x="456" y="342" font-size="11.5" font-weight="800" fill="#BE123C">⚡ Điện châm: TẮT MÁY trước khi gỡ dây!</text>
+  <text x="456" y="361" font-size="11" fill="#881337">• Vựng châm nhẹ: Rút hết kim → Nằm đầu thấp</text>
+  <text x="456" y="377" font-size="11" fill="#881337">  nơi thoáng ấm → Uống nước/chè đường nóng.</text>
+  <text x="456" y="393" font-size="11" font-weight="700" fill="#BE123C">• Chống chỉ định: Suy tim, cấp cứu, quá đói/no.</text>
+</svg>

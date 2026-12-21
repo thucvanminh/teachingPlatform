@@ -1,0 +1,667 @@
+/* ==========================================================================
+   YHCT Studio — Shared Stylesheet (Mobile-First, Academic Light + Herbal Teal)
+   ========================================================================== */
+:root {
+  --bg: #FAF9F6;
+  --surface: #FFFFFF;
+  --surface-soft: #F4F7F6;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --text: #0F172A;
+  --text-muted: #475569;
+  --text-subtle: #64748B;
+  --primary: #0F766E;
+  --primary-light: #CCFBF1;
+  --primary-soft: #F0FDFA;
+  --primary-dark: #115E59;
+  --amber: #B45309;
+  --amber-soft: #FFFBEB;
+  --amber-border: #FDE68A;
+  --rose: #BE123C;
+  --rose-soft: #FFF1F2;
+  --rose-border: #FECDD3;
+  --blue: #1D4ED8;
+  --blue-soft: #EFF6FF;
+  --blue-border: #BFDBFE;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 15px;
+  padding-bottom: 48px;
+}
+
+/* Header */
+.yhct-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(8px);
+}
+
+.yhct-header-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 14px 16px 10px;
+}
+
+.yhct-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.yhct-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border: 1px solid #99F6E4;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.yhct-meta {
+  font-size: 12px;
+  color: var(--text-subtle);
+  font-weight: 500;
+}
+
+.yhct-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.yhct-subtitle {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Tabs */
+.yhct-tabs {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.yhct-tab-btn {
+  flex: 1;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 700;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.yhct-tab-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.yhct-tab-btn.active {
+  background: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--primary);
+  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.25);
+}
+
+/* Main Container */
+.yhct-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 18px 16px;
+}
+
+.yhct-panel {
+  display: none;
+}
+
+.yhct-panel.active {
+  display: block;
+}
+
+/* Mindmap / Flow Banner */
+.yhct-logic-banner {
+  background: linear-gradient(135deg, #F0FDFA 0%, #FFFFFF 100%);
+  border: 1px solid #99F6E4;
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.yhct-logic-banner h2 {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.yhct-logic-banner p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Section Card */
+.yhct-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.yhct-section-header {
+  width: 100%;
+  background: var(--surface);
+  border: none;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  text-align: left;
+  border-bottom: 1px solid transparent;
+  transition: background 0.15s ease;
+}
+
+.yhct-section-header:hover {
+  background: #F8FAFC;
+}
+
+.yhct-section.open .yhct-section-header {
+  border-bottom-color: var(--border);
+}
+
+.yhct-section-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.yhct-section-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid #99F6E4;
+}
+
+.yhct-section-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.yhct-section-tag {
+  font-size: 0.78rem;
+  color: var(--text-subtle);
+  margin-top: 2px;
+}
+
+.yhct-chevron {
+  width: 20px;
+  height: 20px;
+  color: var(--text-subtle);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.yhct-section.open .yhct-chevron {
+  transform: rotate(180deg);
+}
+
+.yhct-section-body {
+  display: none;
+  padding: 18px;
+}
+
+.yhct-section.open .yhct-section-body {
+  display: block;
+}
+
+/* SVG Figure Box */
+.yhct-figure {
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.yhct-figure img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border-radius: 8px;
+  cursor: zoom-in;
+  background: #FFFFFF;
+}
+
+.yhct-figure-caption {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--text-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Callout Boxes (Mẹo học hiểu / Bản chất / Cảnh báo thi) */
+.yhct-callout {
+  border-radius: 12px;
+  padding: 13px 15px;
+  margin-bottom: 14px;
+  font-size: 0.92rem;
+}
+
+.yhct-callout-title {
+  font-weight: 800;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.yhct-callout.tip {
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  color: #78350F;
+}
+
+.yhct-callout.tip .yhct-callout-title {
+  color: var(--amber);
+}
+
+.yhct-callout.core {
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-border);
+  color: #1E3A8A;
+}
+
+.yhct-callout.core .yhct-callout-title {
+  color: var(--blue);
+}
+
+.yhct-callout.warn {
+  background: var(--rose-soft);
+  border: 1px solid var(--rose-border);
+  color: #881337;
+}
+
+.yhct-callout.warn .yhct-callout-title {
+  color: var(--rose);
+}
+
+.yhct-callout ul,
+.yhct-bullets {
+  padding-left: 18px;
+  margin-top: 4px;
+}
+
+.yhct-callout li,
+.yhct-bullets li {
+  margin-bottom: 5px;
+}
+
+/* Compact Tables */
+.yhct-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 14px 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.yhct-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  min-width: 460px;
+}
+
+.yhct-table th {
+  background: #F1F5F9;
+  color: var(--text);
+  font-weight: 700;
+  text-align: left;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.yhct-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #F1F5F9;
+  vertical-align: top;
+}
+
+.yhct-table tr:last-child td {
+  border-bottom: none;
+}
+
+.yhct-table tbody tr:hover {
+  background: #F8FAFC;
+}
+
+/* Quick Check Widget */
+.yhct-quiz-box {
+  margin-top: 16px;
+  padding: 15px;
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.yhct-quiz-head {
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.yhct-quiz-q {
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 10px;
+  font-size: 0.94rem;
+}
+
+.yhct-quiz-opts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+@media (min-width: 640px) {
+  .yhct-quiz-opts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.yhct-quiz-opt {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 0.88rem;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-weight: 500;
+}
+
+.yhct-quiz-opt:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.yhct-quiz-opt.correct {
+  background: #DCFCE7;
+  border-color: #16A34A;
+  color: #14532D;
+  font-weight: 700;
+}
+
+.yhct-quiz-opt.wrong {
+  background: #FFE4E6;
+  border-color: #E11D48;
+  color: #881337;
+}
+
+.yhct-quiz-exp {
+  display: none;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.yhct-quiz-exp.show {
+  display: block;
+}
+
+/* Flashcards Panel */
+.yhct-fc-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.yhct-fc-progress {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.yhct-fc-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.yhct-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.yhct-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.yhct-btn-primary {
+  background: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--primary);
+}
+
+.yhct-btn-primary:hover {
+  background: var(--primary-dark);
+  color: #FFFFFF;
+}
+
+.yhct-fc-stage {
+  perspective: 1200px;
+  max-width: 640px;
+  margin: 0 auto 16px;
+}
+
+.yhct-fc-card {
+  position: relative;
+  width: 100%;
+  min-height: 270px;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+.yhct-fc-card.flipped {
+  transform: rotateY(180deg);
+}
+
+.yhct-fc-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+
+.yhct-fc-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(180deg, #F0FDFA 0%, #FFFFFF 100%);
+  border-color: #5EEAD4;
+}
+
+.yhct-fc-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.yhct-fc-front-text {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.yhct-fc-hint {
+  margin-top: 16px;
+  font-size: 0.78rem;
+  color: var(--text-subtle);
+}
+
+.yhct-fc-back-text {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  line-height: 1.5;
+}
+
+.yhct-fc-tip {
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: #78350F;
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  padding: 8px 12px;
+  border-radius: 10px;
+  max-width: 92%;
+}
+
+.yhct-fc-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* Lightbox Zoom for SVG */
+.yhct-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.82);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  cursor: zoom-out;
+}
+
+.yhct-lightbox.open {
+  display: flex;
+}
+
+.yhct-lightbox img {
+  max-width: 96vw;
+  max-height: 92vh;
+  background: #FFFFFF;
+  border-radius: 14px;
+  padding: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 640px) {
+  .yhct-title {
+    font-size: 1.1rem;
+  }
+  .yhct-section-body {
+    padding: 14px;
+  }
+  .yhct-fc-card {
+    min-height: 290px;
+  }
+}

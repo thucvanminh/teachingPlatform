@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="100%" height="auto" font-family='system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'>
+  <rect width="760" height="440" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="0" y="0" width="760" height="46" rx="16" fill="#F0FDFA"/>
+  <rect x="0" y="30" width="760" height="16" fill="#F0FDFA"/>
+  <line x1="0" y1="46" x2="760" y2="46" stroke="#99F6E4" stroke-width="1.5"/>
+  <text x="380" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#115E59">BÀI 9: ĐO THỐN (1/75 CƠ THỂ) &amp; BẢN ĐỒ HUYỆT VỊ TRỌNG ĐIỂM</text>
+
+  <!-- Top rule banner -->
+  <rect x="18" y="58" width="724" height="44" rx="10" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="380" y="77" text-anchor="middle" font-size="11" font-weight="800" fill="#1D4ED8">PHÂN ĐOẠN THỐN: Toàn thân = 75t | Bờ trên xương ức → Gốc 2 cung sườn = 9t | Gốc cung sườn → Rốn = 8t</text>
+  <text x="380" y="94" text-anchor="middle" font-size="11" fill="#1E3A8A">3 cách lấy huyệt: ① Đo Thốn · ② Nhìn mốc giải phẫu (Khúc trì) · ③ Sờ nắn / A thị huyệt (điểm đau tức)</text>
+
+  <!-- 4 Quadrant Region Maps -->
+  <!-- Q1: Đầu - Mặt - Cổ -->
+  <rect x="18" y="114" width="354" height="148" rx="12" fill="#F8FAFC" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="30" y="135" font-size="13" font-weight="800" fill="#0F766E">1. ĐẦU – MẶT – CỔ (Liệt VII &amp; Đau đầu)</text>
+  <text x="30" y="156" font-size="11" fill="#0F172A">• <tspan font-weight="800">Bách hội:</tspan> Đỉnh đầu (mũi thẳng ra + 2 tai ngang) → THA, đau đầu</text>
+  <text x="30" y="174" font-size="11" fill="#0F172A">• <tspan font-weight="800">Ấn đường:</tspan> Giữa 2 đầu lông mày → Viêm xoang, đau trán</text>
+  <text x="30" y="192" font-size="11" fill="#0F172A">• <tspan font-weight="800">Nghinh hương:</tspan> Nếp mũi má khi cười → Nghẹt mũi, liệt VII</text>
+  <text x="30" y="210" font-size="11" fill="#0F172A">• <tspan font-weight="800">Nhân trung:</tspan> 1/3 trên rãnh nhân trung → Cấp cứu ngất!</text>
+  <text x="30" y="228" font-size="11" fill="#0F172A">• <tspan font-weight="800">Địa thương / Giáp xa / Ế phong:</tspan> Bộ huyệt Liệt VII mặt</text>
+  <text x="30" y="246" font-size="11" fill="#0F172A">• <tspan font-weight="800">Phong trì:</tspan> Giữa chẩm &amp; C1 ra 2 thốn → Đau vai gáy, cảm</text>
+
+  <!-- Q2: Ngực - Bụng - Lưng -->
+  <rect x="388" y="114" width="354" height="148" rx="12" fill="#F8FAFC" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="400" y="135" font-size="13" font-weight="800" fill="#1D4ED8">2. NGỰC – BỤNG – LƯNG (Nội tạng &amp; Cột sống)</text>
+  <text x="400" y="156" font-size="11" fill="#0F172A">• <tspan font-weight="800">Đản trung:</tspan> Giữa 2 đầu vú → Tức ngực, hen, ít sữa</text>
+  <text x="400" y="174" font-size="11" fill="#0F172A">• <tspan font-weight="800">Trung quản:</tspan> Trên rốn 4 thốn → Đau thượng vị, đầy hơi</text>
+  <text x="400" y="192" font-size="11" fill="#BE123C">• <tspan font-weight="800">Khí hải (1,5t) &amp; Quan nguyên (3t) dưới rốn:</tspan> Kỵ thai!</text>
+  <text x="400" y="210" font-size="11" fill="#0F172A">• <tspan font-weight="800">Đại chùy:</tspan> Giữa C7–D1 → Cảm sốt, tăng đề kháng</text>
+  <text x="400" y="228" font-size="11" fill="#0F172A">• <tspan font-weight="800">Các huyệt DU (ra 1,5t):</tspan> Phế (D3-4), Can (D9-10),</text>
+  <text x="400" y="246" font-size="11" fill="#0F172A">  Tỳ (D11-12), Vị (D12-L1), Thận (L2-3), Đại trường (L4-5)</text>
+
+  <!-- Q3: Chi trên -->
+  <rect x="18" y="274" width="354" height="148" rx="12" fill="#F8FAFC" stroke="#D97706" stroke-width="1.5"/>
+  <text x="30" y="295" font-size="13" font-weight="800" fill="#B45309">3. CHI TRÊN (Mặt · Tim · Sốt · Tay)</text>
+  <text x="30" y="316" font-size="11" fill="#BE123C">• <tspan font-weight="800">Hợp cốc:</tspan> Hổ khẩu tay → Bệnh vùng mặt, liệt VII (Kỵ thai!)</text>
+  <text x="30" y="334" font-size="11" fill="#0F172A">• <tspan font-weight="800">Nội quan:</tspan> Cổ tay trong lên 2t → Hồi hộp, mất ngủ</text>
+  <text x="30" y="352" font-size="11" fill="#0F172A">• <tspan font-weight="800">Ngoại quan:</tspan> Cổ tay ngoài lên 2t → Cảm sốt, đau tay</text>
+  <text x="30" y="370" font-size="11" fill="#0F172A">• <tspan font-weight="800">Khúc trì:</tspan> Đầu ngoài nếp gấp khuỷu → Hạ sốt, liệt tay</text>
+  <text x="30" y="388" font-size="11" fill="#0F172A">• <tspan font-weight="800">Xích trạch:</tspan> Nếp khuỷu, lõm NGOÀI gân nhị đầu → Hen, ho</text>
+  <text x="30" y="406" font-size="11" fill="#0F172A">• <tspan font-weight="800">Thập tuyên:</tspan> 10 đầu ngón tay → Chích máu cấp cứu sốt/ngất</text>
+
+  <!-- Q4: Chi dưới -->
+  <rect x="388" y="274" width="354" height="148" rx="12" fill="#F8FAFC" stroke="#7C3AED" stroke-width="1.5"/>
+  <text x="400" y="295" font-size="13" font-weight="800" fill="#6D28D9">4. CHI DƯỚI (Tiêu hóa · Phụ khoa · TK Tọa)</text>
+  <text x="400" y="316" font-size="11" fill="#0F172A">• <tspan font-weight="800">Túc tam lý:</tspan> Dưới ngoài gối 3t → Dạ dày, tăng đề kháng</text>
+  <text x="400" y="334" font-size="11" fill="#0F172A">• <tspan font-weight="800">Tam âm giao:</tspan> Mắt cá trong lên 3t → Kinh nguyệt, tiểu buốt</text>
+  <text x="400" y="352" font-size="11" fill="#0F172A">• <tspan font-weight="800">Huyết hải:</tspan> Trên trong gối → Rong kinh, mẩn ngứa</text>
+  <text x="400" y="370" font-size="11" fill="#0F172A">• <tspan font-weight="800">Hoàn khiêu · Ủy trung · Thừa sơn · Côn lôn:</tspan> Đau TK tọa</text>
+  <text x="400" y="388" font-size="11" fill="#0F172A">• <tspan font-weight="800">Thái xung:</tspan> Kẽ ngón chân 1–2 lên 1,5t → THA, rong kinh</text>
+  <text x="400" y="406" font-size="11" fill="#0F172A">• <tspan font-weight="800">Dũng tuyền:</tspan> Lõm gan bàn chân → Bí đái sau đẻ, chóng mặt</text>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="100%" height="auto" font-family='system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'>
+  <rect width="760" height="420" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="0" y="0" width="760" height="46" rx="16" fill="#F0FDFA"/>
+  <rect x="0" y="30" width="760" height="16" fill="#F0FDFA"/>
+  <line x1="0" y1="46" x2="760" y2="46" stroke="#99F6E4" stroke-width="1.5"/>
+  <text x="380" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#115E59">BÀI 3 &amp; 4: BẢN ĐỒ TAM TIÊU – TẠNG PHỦ &amp; 3 NHÓM NGUYÊN NHÂN</text>
+
+  <!-- LEFT: Tam Tiêu & Ngũ Tạng -->
+  <rect x="18" y="60" width="354" height="344" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="195" y="82" text-anchor="middle" font-size="13" font-weight="800" fill="#0F172A">TẠNG (Tàng trữ) vs PHỦ (Tiêu hóa · Thải trừ)</text>
+
+  <!-- Thượng tiêu -->
+  <rect x="30" y="96" width="330" height="88" rx="10" fill="#FEE2E2" stroke="#FCA5A5"/>
+  <text x="42" y="114" font-size="12" font-weight="800" fill="#991B1B">▲ THƯỢNG TIÊU (Đầu → Cơ hoành)</text>
+  <text x="42" y="133" font-size="11.5" fill="#7F1D1D"><tspan font-weight="800">TÂM:</tspan> Chủ thần minh · Huyết mạch · Khai khiếu Lưỡi</text>
+  <text x="42" y="151" font-size="11.5" fill="#7F1D1D"><tspan font-weight="800">PHẾ:</tspan> Chủ khí · Tuyên phát túc giáng · Bì mao · Mũi</text>
+  <text x="42" y="170" font-size="10.5" fill="#991B1B">💡 Nhớ: Ngực có Tim &amp; Phổi = bơm máu &amp; hít thở</text>
+
+  <!-- Trung tiêu -->
+  <rect x="30" y="194" width="330" height="86" rx="10" fill="#FEF3C7" stroke="#FCD34D"/>
+  <text x="42" y="212" font-size="12" font-weight="800" fill="#92400E">● TRUNG TIÊU (Cơ hoành → Rốn)</text>
+  <text x="42" y="231" font-size="10.6" fill="#78350F"><tspan font-weight="800">TỲ:</tspan> Vận hóa thủy cốc · Thống nhiếp huyết · Cơ nhục · Miệng</text>
+  <text x="42" y="249" font-size="11.5" fill="#78350F"><tspan font-weight="800">VỊ &amp; ĐỞM:</tspan> Thu nạp thức ăn · Tiết mật · Chủ quyết đoán</text>
+  <text x="42" y="268" font-size="10.5" fill="#92400E">💡 Nhớ: Bụng trên = Nhà máy tiêu hóa (Tinh hậu thiên)</text>
+
+  <!-- Hạ tiêu -->
+  <rect x="30" y="290" width="330" height="102" rx="10" fill="#E0F2FE" stroke="#7DD3FC"/>
+  <text x="42" y="308" font-size="12" font-weight="800" fill="#075985">▼ HẠ TIÊU (Rốn → Hậu môn)</text>
+  <text x="42" y="327" font-size="11.5" fill="#0C4A6E"><tspan font-weight="800">CAN:</tspan> Tàng huyết · Chủ sơ tiết · Chủ cân · Mắt</text>
+  <text x="42" y="345" font-size="11.5" fill="#0C4A6E"><tspan font-weight="800">THẬN:</tspan> Tàng tinh · Chủ thủy · Cốt tủy · Nạp khí · Tai</text>
+  <text x="42" y="363" font-size="11.5" fill="#0C4A6E"><tspan font-weight="800">PHỦ:</tspan> Bàng quang (biểu lý Thận), Tiểu/Đại trường</text>
+  <text x="42" y="381" font-size="10.5" fill="#0369A1">💡 Nhớ: Bụng dưới = Lọc thải &amp; Gốc sinh dục (Tinh tiên thiên)</text>
+
+  <!-- RIGHT: 3 Nhóm Nguyên nhân -->
+  <rect x="386" y="60" width="356" height="344" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="564" y="82" text-anchor="middle" font-size="13" font-weight="800" fill="#0F172A">3 NHÓM NGUYÊN NHÂN GÂY BỆNH</text>
+
+  <!-- Ngoại nhân -->
+  <rect x="398" y="96" width="332" height="132" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="410" y="114" font-size="12" font-weight="800" fill="#0F766E">1. NGOẠI NHÂN — LỤC DÂM (6 Khí hậu bất thường)</text>
+  <!-- 6 tags 2x3 -->
+  <rect x="408" y="124" width="152" height="28" rx="6" fill="#DCFCE7"/>
+  <text x="414" y="142" font-size="10.3" font-weight="700" fill="#166534">Phong: Đột ngột, chạy</text>
+  <rect x="566" y="124" width="154" height="28" rx="6" fill="#E0F2FE"/>
+  <text x="572" y="142" font-size="10.3" font-weight="700" fill="#075985">Hàn: Co rút, đau tăng lạnh</text>
+
+  <rect x="408" y="158" width="152" height="28" rx="6" fill="#FEF3C7"/>
+  <text x="414" y="176" font-size="10.3" font-weight="700" fill="#92400E">Thử: Nắng hè, mất nước</text>
+  <rect x="566" y="158" width="154" height="28" rx="6" fill="#F1F5F9"/>
+  <text x="572" y="176" font-size="10.3" font-weight="700" fill="#334155">Thấp: Nặng, dính, đục</text>
+
+  <rect x="408" y="192" width="152" height="28" rx="6" fill="#FFEDD5"/>
+  <text x="414" y="210" font-size="10.3" font-weight="700" fill="#9A3412">Táo: Khô họng, ho khan</text>
+  <rect x="566" y="192" width="154" height="28" rx="6" fill="#FEE2E2"/>
+  <text x="572" y="210" font-size="10.3" font-weight="700" fill="#991B1B">Hỏa: Riêng gây chảy máu!</text>
+
+  <!-- Nội nhân -->
+  <rect x="398" y="238" width="332" height="82" rx="10" fill="#FFFBEB" stroke="#FCD34D"/>
+  <text x="410" y="256" font-size="12" font-weight="800" fill="#B45309">2. NỘI NHÂN — THẤT TÌNH (7 Tình chí hại Tạng)</text>
+  <text x="410" y="276" font-size="11" fill="#78350F">• <tspan font-weight="800">Giận</tspan> → hại Can   |   • <tspan font-weight="800">Vui quá</tspan> → hại Tâm</text>
+  <text x="410" y="293" font-size="11" fill="#78350F">• <tspan font-weight="800">Lo nghĩ</tspan> → hại Tỳ |   • <tspan font-weight="800">Buồn</tspan> → hại Phế</text>
+  <text x="410" y="310" font-size="11" fill="#78350F">• <tspan font-weight="800">Sợ hãi / Kinh</tspan> → hại Thận</text>
+
+  <!-- Bất nội ngoại nhân -->
+  <rect x="398" y="330" width="332" height="62" rx="10" fill="#F1F5F9" stroke="#94A3B8"/>
+  <text x="410" y="349" font-size="12" font-weight="800" fill="#334155">3. BẤT NỘI NGOẠI NHÂN (Lối sống &amp; Chấn thương)</text>
+  <text x="410" y="368" font-size="11" fill="#475569">Ăn uống thất điều · Lao lực quá độ · Ứ huyết · Té ngã,</text>
+  <text x="410" y="383" font-size="11" fill="#475569">sang chấn, trùng thú cắn.</text>
+</svg>
