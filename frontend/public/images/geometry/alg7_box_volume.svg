@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 280" width="100%" height="auto" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <rect x="2" y="2" width="556" height="276" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  
+  <text x="280" y="34" text-anchor="middle" font-size="17" font-weight="800" fill="#0F172A">Box Volume: Length × Width × Height</text>
+
+  <!-- 3D Box faces -->
+  <!-- Front face -->
+  <polygon points="150,126 350,126 350,214 150,214" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.5"/>
+  <!-- Top face -->
+  <polygon points="150,126 220,76 420,76 350,126" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.5"/>
+  <!-- Right face -->
+  <polygon points="350,126 420,76 420,164 350,214" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="2.5"/>
+
+  <!-- Labels -->
+  <text x="250" y="236" text-anchor="middle" font-size="16" font-weight="800" fill="#0F172A">length = a</text>
+  <text x="402" y="200" text-anchor="start" font-size="16" font-weight="800" fill="#0F172A">width = b</text>
+  <text x="434" y="122" text-anchor="start" dominant-baseline="central" font-size="16" font-weight="800" fill="#D97706">height = a + b</text>
+
+  <text x="250" y="176" text-anchor="middle" font-size="18" font-weight="800" fill="#1E3A8A">V = a · b · (a + b)</text>
+  <text x="280" y="260" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">Multiply all three edges together to find the volume.</text>
+
+</svg>

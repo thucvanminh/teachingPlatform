@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 280" width="100%" height="auto" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <rect x="2" y="2" width="556" height="276" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  
+  <text x="280" y="34" text-anchor="middle" font-size="17" font-weight="800" fill="#0F172A">Descending Order Train: Biggest Power First!</text>
+
+  <!-- Track -->
+  <line x1="28" y1="202" x2="532" y2="202" stroke="#64748B" stroke-width="4"/>
+
+  <!-- Car 1: x^4 -->
+  <rect x="34" y="102" width="90" height="74" rx="12" fill="#1D4ED8"/>
+  <text x="79" y="136" text-anchor="middle" font-size="21" font-weight="800" fill="#FFFFFF">−3x⁴</text>
+  <text x="79" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="#DBEAFE">power 4</text>
+  <circle cx="56" cy="188" r="10" fill="#334155"/><circle cx="102" cy="188" r="10" fill="#334155"/>
+
+  <!-- Car 2: missing x^3 -->
+  <rect x="136" y="102" width="90" height="74" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="6,4"/>
+  <text x="181" y="136" text-anchor="middle" font-size="19" font-weight="700" fill="#64748B">+0x³</text>
+  <text x="181" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="#94A3B8">missing!</text>
+  <circle cx="158" cy="188" r="10" fill="#CBD5E1"/><circle cx="204" cy="188" r="10" fill="#CBD5E1"/>
+
+  <!-- Car 3: x^2 -->
+  <rect x="238" y="114" width="88" height="62" rx="12" fill="#2563EB"/>
+  <text x="282" y="144" text-anchor="middle" font-size="20" font-weight="800" fill="#FFFFFF">+5x²</text>
+  <text x="282" y="165" text-anchor="middle" font-size="11" font-weight="700" fill="#DBEAFE">power 2</text>
+  <circle cx="260" cy="188" r="10" fill="#334155"/><circle cx="304" cy="188" r="10" fill="#334155"/>
+
+  <!-- Car 4: x^1 -->
+  <rect x="338" y="122" width="88" height="54" rx="12" fill="#3B82F6"/>
+  <text x="382" y="149" text-anchor="middle" font-size="20" font-weight="800" fill="#FFFFFF">−2x</text>
+  <text x="382" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#EFF6FF">power 1</text>
+  <circle cx="360" cy="188" r="10" fill="#334155"/><circle cx="404" cy="188" r="10" fill="#334155"/>
+
+  <!-- Car 5: constant -->
+  <rect x="438" y="130" width="88" height="46" rx="12" fill="#059669"/>
+  <text x="482" y="154" text-anchor="middle" font-size="20" font-weight="800" fill="#FFFFFF">+1</text>
+  <text x="482" y="170" text-anchor="middle" font-size="10" font-weight="700" fill="#ECFDF5">power 0</text>
+  <circle cx="460" cy="188" r="10" fill="#334155"/><circle cx="504" cy="188" r="10" fill="#334155"/>
+
+  <text x="280" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">4  &gt;  (3)  &gt;  2  &gt;  1  &gt;  0</text>
+  <text x="280" y="242" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">A missing term simply has coefficient 0.</text>
+
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 280" width="100%" height="auto" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <rect x="2" y="2" width="556" height="276" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  
+  
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowDark" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA580C"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <text x="280" y="34" text-anchor="middle" font-size="17" font-weight="800" fill="#0F172A">Root Detector: Does the Output Equal ZERO?</text>
+
+  <!-- Row 1: Root -->
+  <rect x="38" y="64" width="106" height="62" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="91" y="102" text-anchor="middle" font-size="20" font-weight="800" fill="#047857">x = 2</text>
+  <line x1="146" y1="95" x2="188" y2="95" stroke="#059669" stroke-width="3" marker-end="url(#arrowGreen)"/>
+  <rect x="196" y="64" width="168" height="62" rx="12" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
+  <text x="280" y="92" text-anchor="middle" font-size="15" font-weight="800" fill="#0F172A">G(x) = x² − 4</text>
+  <text x="280" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">2² − 4 = 4 − 4</text>
+  <line x1="366" y1="95" x2="408" y2="95" stroke="#059669" stroke-width="3" marker-end="url(#arrowGreen)"/>
+  <rect x="416" y="64" width="112" height="62" rx="12" fill="#059669"/>
+  <text x="472" y="94" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFFFF">0</text>
+  <text x="472" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="#ECFDF5">YES, A ROOT!</text>
+
+  <!-- Row 2: Not a root -->
+  <rect x="38" y="156" width="106" height="62" rx="12" fill="#F1F5F9" stroke="#64748B" stroke-width="2"/>
+  <text x="91" y="194" text-anchor="middle" font-size="20" font-weight="800" fill="#334155">x = 3</text>
+  <line x1="146" y1="187" x2="188" y2="187" stroke="#334155" stroke-width="3" marker-end="url(#arrowDark)"/>
+  <rect x="196" y="156" width="168" height="62" rx="12" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
+  <text x="280" y="184" text-anchor="middle" font-size="15" font-weight="800" fill="#0F172A">G(x) = x² − 4</text>
+  <text x="280" y="206" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">3² − 4 = 9 − 4</text>
+  <line x1="366" y1="187" x2="408" y2="187" stroke="#334155" stroke-width="3" marker-end="url(#arrowDark)"/>
+  <rect x="416" y="156" width="112" height="62" rx="12" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+  <text x="472" y="186" text-anchor="middle" font-size="22" font-weight="800" fill="#B91C1C">5</text>
+  <text x="472" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="#B91C1C">NOT a root</text>
+
+  <text x="280" y="252" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">Rule: a is a root of F(x) when F(a) = 0.</text>
+
+</svg>

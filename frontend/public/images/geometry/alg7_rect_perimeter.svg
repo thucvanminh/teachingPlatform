@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 280" width="100%" height="auto" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <rect x="2" y="2" width="556" height="276" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  
+  <text x="280" y="34" text-anchor="middle" font-size="17" font-weight="800" fill="#0F172A">Rectangle Perimeter: Walk All 4 Sides</text>
+
+  <rect x="130" y="76" width="300" height="128" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="3"/>
+  <!-- Right angle marks -->
+  <path d="M 130 92 L 146 92 L 146 76" fill="none" stroke="#2563EB" stroke-width="2"/>
+  <path d="M 414 76 L 414 92 L 430 92" fill="none" stroke="#2563EB" stroke-width="2"/>
+  <path d="M 130 188 L 146 188 L 146 204" fill="none" stroke="#2563EB" stroke-width="2"/>
+  <path d="M 414 204 L 414 188 L 430 188" fill="none" stroke="#2563EB" stroke-width="2"/>
+
+  <!-- Side labels -->
+  <text x="280" y="65" text-anchor="middle" font-size="16" font-weight="800" fill="#0F172A">x + 3 (cm)</text>
+  <text x="280" y="226" text-anchor="middle" font-size="16" font-weight="800" fill="#0F172A">x + 3 (cm)</text>
+  <text x="114" y="140" text-anchor="end" dominant-baseline="central" font-size="16" font-weight="800" fill="#D97706">x (cm)</text>
+  <text x="446" y="140" text-anchor="start" dominant-baseline="central" font-size="16" font-weight="800" fill="#D97706">x (cm)</text>
+
+  <text x="280" y="144" text-anchor="middle" font-size="17" font-weight="800" fill="#1D4ED8">P = 2(x + x + 3) = 4x + 6</text>
+  <text x="280" y="256" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">Length is 3 cm longer than width x.</text>
+
+</svg>

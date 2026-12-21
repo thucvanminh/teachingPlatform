@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 280" width="100%" height="auto" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <rect x="2" y="2" width="556" height="276" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  
+  <text x="280" y="34" text-anchor="middle" font-size="17" font-weight="800" fill="#0F172A">Numbers Only vs. Numbers + Mystery Letters</text>
+
+  <!-- Left Card: Numeric -->
+  <rect x="28" y="54" width="236" height="196" rx="14" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2"/>
+  <rect x="28" y="54" width="236" height="40" rx="14" fill="#475569"/>
+  <rect x="28" y="74" width="236" height="20" fill="#475569"/>
+  <text x="146" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">NUMERIC EXPRESSION</text>
+  <text x="146" y="138" text-anchor="middle" font-size="26" font-weight="800" fill="#0F172A">23 + 8 × 9</text>
+  <text x="146" y="176" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">(3⁴ − 5) ÷ 8</text>
+  <rect x="43" y="198" width="206" height="34" rx="17" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="146" y="220" text-anchor="middle" font-size="12.5" font-weight="700" fill="#475569">Only numbers — NO letters</text>
+
+  <!-- Right Card: Algebraic -->
+  <rect x="296" y="54" width="236" height="196" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/>
+  <rect x="296" y="54" width="236" height="40" rx="14" fill="#2563EB"/>
+  <rect x="296" y="74" width="236" height="20" fill="#2563EB"/>
+  <text x="414" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">ALGEBRAIC EXPRESSION</text>
+  <text x="380" y="142" text-anchor="middle" font-size="28" font-weight="800" fill="#0F172A">3 ·</text>
+  <rect x="404" y="112" width="42" height="42" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+  <text x="425" y="141" text-anchor="middle" font-size="24" font-weight="800" fill="#B45309">a</text>
+  <text x="476" y="142" text-anchor="middle" font-size="28" font-weight="800" fill="#0F172A">+ 7</text>
+  <text x="414" y="178" text-anchor="middle" font-size="15" font-weight="700" fill="#B45309">↑ mystery box = variable</text>
+  <rect x="311" y="198" width="206" height="34" rx="17" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="414" y="220" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1D4ED8">Letters stand for numbers!</text>
+
+</svg>

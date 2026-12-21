@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 280" width="100%" height="auto" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <rect x="2" y="2" width="556" height="276" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  
+  
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowDark" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA580C"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <text x="280" y="34" text-anchor="middle" font-size="17" font-weight="800" fill="#0F172A">Meet a Monomial: 3 Parts to Spot!</text>
+
+  <!-- Big Monomial Card -->
+  <rect x="160" y="64" width="240" height="106" rx="18" fill="#F8FAFC" stroke="#0F172A" stroke-width="2.5"/>
+  <text x="236" y="138" text-anchor="middle" font-size="56" font-weight="800" fill="#2563EB">−4</text>
+  <text x="296" y="138" text-anchor="middle" font-size="56" font-weight="800" fill="#0F172A">x</text>
+  <text x="330" y="108" text-anchor="middle" font-size="34" font-weight="800" fill="#EA580C">3</text>
+
+  <!-- Callout 1: Coefficient -->
+  <line x1="224" y1="154" x2="112" y2="196" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+  <rect x="28" y="200" width="160" height="58" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="108" y="224" text-anchor="middle" font-size="13" font-weight="800" fill="#1D4ED8">COEFFICIENT</text>
+  <text x="108" y="246" text-anchor="middle" font-size="15" font-weight="700" fill="#0F172A">−4 (number in front)</text>
+
+  <!-- Callout 2: Variable -->
+  <line x1="296" y1="154" x2="280" y2="196" stroke="#334155" stroke-width="2.5" marker-end="url(#arrowDark)"/>
+  <rect x="200" y="200" width="160" height="58" rx="12" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+  <text x="280" y="224" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">VARIABLE</text>
+  <text x="280" y="246" text-anchor="middle" font-size="15" font-weight="700" fill="#0F172A">x (the letter)</text>
+
+  <!-- Callout 3: Degree -->
+  <line x1="348" y1="108" x2="452" y2="196" stroke="#EA580C" stroke-width="2.5" marker-end="url(#arrowOrange)"/>
+  <rect x="372" y="200" width="160" height="58" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="452" y="224" text-anchor="middle" font-size="13" font-weight="800" fill="#C2410C">DEGREE</text>
+  <text x="452" y="246" text-anchor="middle" font-size="15" font-weight="700" fill="#0F172A">3 (the power of x)</text>
+
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 280" width="100%" height="auto" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <rect x="2" y="2" width="556" height="276" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  
+  
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowDark" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA580C"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <text x="280" y="32" text-anchor="middle" font-size="17" font-weight="800" fill="#0F172A">Ball Height: H(x) = −5x² + 15x</text>
+
+  <!-- Axes -->
+  <line x1="90" y1="224" x2="490" y2="224" stroke="#334155" stroke-width="2.5" marker-end="url(#arrowDark)"/>
+  <line x1="110" y1="238" x2="110" y2="54" stroke="#334155" stroke-width="2.5" marker-end="url(#arrowDark)"/>
+  <text x="502" y="228" font-size="13" font-weight="700" fill="#334155">x (s)</text>
+  <text x="108" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">H (m)</text>
+
+  <!-- Parabola from x=0 (110,224) to x=3 (410,224), peak x=1.5 H=11.25 (260, 74) -->
+  <!-- Points: x=0->(110,224), x=0.5->H=6.25->(160,141), x=1->H=10->(210,91), x=1.5->H=11.25->(260,74), x=2->H=10->(310,91), x=2.5->H=6.25->(360,141), x=3->(410,224) -->
+  <path d="M 110 224 Q 260 -76 410 224" fill="none" stroke="#2563EB" stroke-width="3.5"/>
+
+  <!-- Grid dots -->
+  <circle cx="110" cy="224" r="6" fill="#059669" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="210" cy="91" r="5" fill="#2563EB"/>
+  <circle cx="310" cy="91" r="5" fill="#2563EB"/>
+  <circle cx="410" cy="224" r="6" fill="#EA580C" stroke="#FFFFFF" stroke-width="2"/>
+
+  <!-- Tick labels -->
+  <text x="110" y="246" text-anchor="middle" font-size="13" font-weight="800" fill="#059669">0</text>
+  <text x="210" y="246" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">1</text>
+  <text x="310" y="246" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">2</text>
+  <text x="410" y="246" text-anchor="middle" font-size="13" font-weight="800" fill="#EA580C">3</text>
+
+  <!-- Annotations -->
+  <text x="260" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#1D4ED8">H(1) = 10 m,  H(2) = 10 m</text>
+  <text x="166" y="206" text-anchor="start" font-size="12" font-weight="800" fill="#059669">Start: H(0) = 0</text>
+  <text x="418" y="204" text-anchor="start" font-size="12" font-weight="800" fill="#EA580C">Lands: H(3) = 0</text>
+
+</svg>
