@@ -13,6 +13,7 @@ import {
   Clock,
   GraduationCap,
   Grid,
+  Layers,
   Lightbulb,
   Send,
   Volume2,
@@ -21,6 +22,7 @@ import {
 } from 'lucide-react';
 import { FormattedContent } from '@/components/KatexMath';
 import CasioStatCalculator from '@/components/CasioStatCalculator';
+import { ExerciseFlashcardDeck } from '@/components/ExerciseFlashcardDeck';
 import { CalculatorMode, detectCalculatorMode } from '@/lib/statCalculatorEngine';
 
 interface SectionGroup {
@@ -141,6 +143,7 @@ export function HighSchoolExamStudio({
   const [mobilePassageOpen, setMobilePassageOpen] = useState(true);
   const [passageSize, setPassageSize] = useState<'sm' | 'base' | 'lg'>('base');
   const [showExplanation, setShowExplanation] = useState(false);
+  const [flashcardMode, setFlashcardMode] = useState(false);
   const [showCalculator, setShowCalculator] = useState(false);
   const [calcMode, setCalcMode] = useState<CalculatorMode>('STAT');
   const studentUsername =
@@ -349,6 +352,20 @@ export function HighSchoolExamStudio({
 
             <button
               type="button"
+              onClick={() => setFlashcardMode((prev) => !prev)}
+              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 min-h-[40px] rounded-xl border text-xs font-extrabold transition-[background-color,border-color,color] duration-150 ${
+                flashcardMode
+                  ? 'bg-teal-400 border-teal-300 text-slate-950 shadow-xs'
+                  : 'bg-slate-800 border-teal-500/60 text-teal-300 hover:bg-slate-700 hover:text-white'
+              }`}
+              title={flashcardMode ? 'Quay lại chế độ làm bài trắc nghiệm' : 'Chuyển toàn bộ câu hỏi sang dạng Flashcard lật thẻ'}
+            >
+              <Layers className="w-3.5 h-3.5 shrink-0" />
+              <span>{flashcardMode ? 'Làm bài' : 'Flashcard'}</span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => setShowGridDrawer(true)}
               className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 min-h-[40px] rounded-xl border border-slate-600 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold tabular-nums transition-[background-color,border-color] duration-150"
               title="Mở bảng tổng quan câu hỏi"
@@ -425,6 +442,7 @@ export function HighSchoolExamStudio({
       </header>
 
       {/* 2. RESPONSIVE SECTION NAVIGATOR + ACTIVE SECTION TRACK */}
+      {!flashcardMode && (
       <div className="bg-white border-b-2 border-slate-300 shadow-xs">
         <div className="max-w-[1440px] w-full mx-auto px-3 sm:px-5 lg:px-6 py-2.5 space-y-2">
           {/* Mobile Section Selector (< md): Clean native dropdown saves vertical space */}
@@ -528,10 +546,18 @@ export function HighSchoolExamStudio({
           )}
         </div>
       </div>
+      )}
 
       {/* 3. RESPONSIVE MAIN EXAM WORKSPACE (NATURAL SCROLL — NEVER CLIPPED) */}
       <main className="flex-1 w-full max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 py-4 sm:py-6 pb-24 lg:pb-8">
-        {currentQ ? (
+        {flashcardMode ? (
+          <ExerciseFlashcardDeck
+            questions={questions}
+            initialIndex={currentIndex}
+            onSyncIndex={(idx) => setCurrentIndex(idx)}
+            onBackToQuiz={() => setFlashcardMode(false)}
+          />
+        ) : currentQ ? (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 lg:gap-6 items-start">
             {/* LEFT COLUMN: READING PASSAGE OR STANDALONE QUESTION STEM */}
             <section className="lg:col-span-7 rounded-2xl bg-white border-2 border-slate-300 shadow-md p-4 sm:p-6 flex flex-col">
@@ -903,7 +929,7 @@ export function HighSchoolExamStudio({
       </main>
 
       {/* 4. MOBILE & TABLET STICKY BOTTOM NAVIGATION BAR (< lg) */}
-      {currentQ && (
+      {!flashcardMode && currentQ && (
         <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t-2 border-slate-300 shadow-[0_-4px_16px_rgba(15,23,42,0.1)] px-3 py-2.5">
           <div className="max-w-3xl mx-auto flex items-center justify-between gap-2">
             <button

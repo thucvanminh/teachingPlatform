@@ -390,6 +390,12 @@ export class AttemptsService {
           (gkp.correct_text !== undefined ? [gkp.correct_text] : undefined) ||
           (gkp.expected_value !== undefined ? [gkp.expected_value] : undefined);
 
+        const explanationMarkdown =
+          gkp.explanation_markdown ||
+          gkp.explanation ||
+          qp.explanation_markdown ||
+          qp.explanation;
+
         if (isInSession && (correctOpt || acceptableAnswers)) {
           return {
             ...safeQ,
@@ -397,6 +403,7 @@ export class AttemptsService {
               ...qp,
               ...(correctOpt ? { correct_option_id: correctOpt } : {}),
               ...(acceptableAnswers ? { acceptable_answers: acceptableAnswers } : {}),
+              ...(explanationMarkdown ? { explanation_markdown: explanationMarkdown } : {}),
             },
           } as any;
         }
