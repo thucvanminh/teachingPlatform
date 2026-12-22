@@ -1,6 +1,8 @@
 const { PrismaClient } = require('@prisma/client');
-const part1 = require('./data/yhct_questions_part1');
-const part2 = require('./data/yhct_questions_part2');
+const card1 = require('./data/yhct_card1_60q');
+const card2 = require('./data/yhct_card2_60q');
+const card3 = require('./data/yhct_card3_60q');
+const card4 = require('./data/yhct_card4_60q');
 
 const prisma = new PrismaClient();
 
@@ -8,7 +10,7 @@ const CARDS = [
   {
     date: '2026-12-21',
     title: 'YHCT Chuyên đề 1: Lý luận cơ bản (Bài 1–4)',
-    description: 'Âm Dương, Ngũ Hành, Tạng Phủ & Nguyên nhân gây bệnh — tinh gọn bằng 3 sơ đồ SVG, mẹo học hiểu bản chất & 35 câu trắc nghiệm.',
+    description: 'Âm Dương, Ngũ Hành, Tạng Phủ & Nguyên nhân gây bệnh — tinh gọn bằng 3 sơ đồ SVG, mẹo học hiểu bản chất & 60 câu trắc nghiệm.',
     lectureUrl: '/lectures/yhct-01-ly-luan/index.html',
     markdown: `# YHCT Chuyên đề 1: Lý luận cơ bản (Bài 1–4)
 
@@ -23,12 +25,12 @@ Mở **Phòng Học Tương Tác** tại: [Mở Studio Bài giảng YHCT 01](/le
 ![Sơ đồ Học thuyết Ngũ Hành](/images/yhct/yhct_02_ngu_hanh.svg)
 ![Sơ đồ Tam Tiêu & Nguyên nhân gây bệnh](/images/yhct/yhct_03_tang_phu_nguyen_nhan.svg)
 `,
-    questions: part1.card1,
+    questions: card1,
   },
   {
     date: '2026-12-22',
     title: 'YHCT Chuyên đề 2: Chẩn đoán & Nguyên tắc điều trị (Bài 5–7)',
-    description: 'Tứ chẩn (Vọng–Văn–Vấn–Thiết), Bát cương & Bát pháp — 3 sơ đồ SVG, bí kíp đọc Mạch/Lưỡi & 15 câu trắc nghiệm.',
+    description: 'Tứ chẩn (Vọng–Văn–Vấn–Thiết), Bát cương & Bát pháp — 3 sơ đồ SVG, bí kíp đọc Mạch/Lưỡi & 60 câu trắc nghiệm.',
     lectureUrl: '/lectures/yhct-02-chan-doan/index.html',
     markdown: `# YHCT Chuyên đề 2: Chẩn đoán & Nguyên tắc điều trị (Bài 5–7)
 
@@ -43,12 +45,12 @@ Mở **Phòng Học Tương Tác** tại: [Mở Studio Bài giảng YHCT 02](/le
 ![Ma trận Bát cương](/images/yhct/yhct_05_bat_cuong.svg)
 ![Bản đồ Bát pháp](/images/yhct/yhct_06_bat_phap.svg)
 `,
-    questions: part1.card2,
+    questions: card2,
   },
   {
     date: '2026-12-23',
     title: 'YHCT Chuyên đề 3: Châm cứu, Huyệt vị & Lâm sàng (Bài 8–12)',
-    description: 'Góc độ châm kim, Bổ–Tả, đo Thốn (75–9–8), bản đồ Huyệt vị, 18 thủ thuật XBBH & Chăm sóc Điều dưỡng (15 câu trắc nghiệm).',
+    description: 'Góc độ châm kim, Bổ–Tả, đo Thốn (75–9–8), bản đồ Huyệt vị, 18 thủ thuật XBBH & Chăm sóc Điều dưỡng (60 câu trắc nghiệm).',
     lectureUrl: '/lectures/yhct-03-ky-thuat/index.html',
     markdown: `# YHCT Chuyên đề 3: Châm cứu, Huyệt vị & Lâm sàng (Bài 8–12)
 
@@ -63,12 +65,12 @@ Mở **Phòng Học Tương Tác** tại: [Mở Studio Bài giảng YHCT 03](/le
 ![Bản đồ Huyệt vị & Đo Thốn](/images/yhct/yhct_08_ban_do_huyet_vi.svg)
 ![4 Tầng Xoa bóp & Chăm sóc Điều dưỡng](/images/yhct/yhct_09_xoa_bop_lam_sang.svg)
 `,
-    questions: part2.card3,
+    questions: card3,
   },
   {
     date: '2026-12-24',
     title: 'YHCT Chuyên đề 4: Dược học & Toa căn bản (Bài 13–14)',
-    description: '8 nhóm thuốc YHCT, mẹo giải mã tên Hán-Việt tìm bộ phận dùng & sơ đồ 10 vị Toa căn bản thanh lọc cơ thể (15 câu trắc nghiệm).',
+    description: '8 nhóm thuốc YHCT, mẹo giải mã tên Hán-Việt tìm bộ phận dùng & sơ đồ 10 vị Toa căn bản thanh lọc cơ thể (60 câu trắc nghiệm).',
     lectureUrl: '/lectures/yhct-04-duoc-hoc/index.html',
     markdown: `# YHCT Chuyên đề 4: Dược học & Toa căn bản (Bài 13–14)
 
@@ -83,7 +85,7 @@ Mở **Phòng Học Tương Tác** tại: [Mở Studio Bài giảng YHCT 04](/le
 ![Mẹo giải mã Bộ phận dùng & Bẫy thi](/images/yhct/yhct_11_thuoc_bo_4_nhom.svg)
 ![Sơ đồ 10 Vị Toa căn bản](/images/yhct/yhct_12_toa_can_ban.svg)
 `,
-    questions: part2.card4,
+    questions: card4,
   },
 ];
 
@@ -152,7 +154,7 @@ async function main() {
         type: 'IN_SESSION_90M',
         title: `Trắc nghiệm ${card.title} (${card.questions.length} câu)`,
         instructions: `Hoàn thành ${card.questions.length} câu trắc nghiệm ôn thi theo giáo trình Y học cổ truyền (2025). Xem mẹo học hiểu sau khi nộp bài.`,
-        time_limit_minutes: 45,
+        time_limit_minutes: 60,
         max_score: 10.0,
       },
     });
@@ -187,7 +189,7 @@ async function main() {
           learning_unit_id: unit.id,
           assigned_by: teacher.id,
           assigned_date: targetDate,
-          custom_session_minutes: 60,
+          custom_session_minutes: 90,
           teacher_daily_note: `Bài giảng SVG tinh gọn + Flashcards + ${card.questions.length} câu trắc nghiệm tự lượng giá.`,
           is_published: true,
         },
