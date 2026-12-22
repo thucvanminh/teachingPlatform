@@ -83,6 +83,16 @@ export default function StudentDashboard() {
   };
 
   useEffect(() => {
+    const onMessage = (e: MessageEvent) => {
+      if (e.data && e.data.type === 'YHCT_CLOSE_LECTURE') {
+        setActiveLectureAssignment(null);
+      }
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, []);
+
+  useEffect(() => {
     const currentUser = getUser();
     if (!currentUser || currentUser.role !== 'STUDENT') {
       router.push('/login');
@@ -939,24 +949,35 @@ export default function StudentDashboard() {
     user?.username === 'thai' ||
     user?.full_name?.toLowerCase().includes('thái') ||
     user?.fullName?.toLowerCase().includes('thái');
+  const isMedicalStudent =
+    user?.username?.toLowerCase() === 'voyeu' ||
+    user?.username?.toLowerCase() === 'nuhosinh' ||
+    allAssignments.some((a) => ['YHCT_MED', 'STAT_MED'].includes(a.learning_units?.subjects?.code));
   const isNamViet =
-    user?.username === 'nam_viet' ||
-    user?.full_name?.toLowerCase().includes('việt') ||
-    user?.fullName?.toLowerCase().includes('việt');
+    !isMedicalStudent &&
+    (user?.username === 'nam_viet' ||
+      user?.full_name?.toLowerCase().includes('việt') ||
+      user?.fullName?.toLowerCase().includes('việt'));
 
-  const studentTarget = isThai
+  const studentTarget = isMedicalStudent
+    ? 'Ôn thi Điều dưỡng – Hộ sinh'
+    : isThai
     ? '8.5+ Giữa Kì & THPT Chuyên Sâu'
     : isNamViet
     ? '7+ THPT Quốc Gia (Bứt phá 8.0+)'
     : `${gradeLabel === 12 ? '7+ THPTQG' : '8.0+ Giữa Kì'}`;
 
-  const studentSubject = isThai
+  const studentSubject = isMedicalStudent
+    ? 'Y học cổ truyền & Thống kê Y học'
+    : isThai
     ? 'Tiếng Anh 11 • Global Success'
     : isNamViet
     ? 'Tiếng Anh 12 • Global Success'
     : `Tiếng Anh ${gradeLabel} • Global Success`;
 
-  const studentFocus = isThai
+  const studentFocus = isMedicalStudent
+    ? 'Học hiểu bản chất qua sơ đồ trực quan SVG, ôn nhanh bằng Flashcard 3D và luyện tập ngân hàng câu hỏi trắc nghiệm chuyên sâu.'
+    : isThai
     ? 'Khai phá từ vựng học thuật B2/C1, Collocations nâng cao, Cây từ loại (Word Family) và phương pháp giải đề đạt mốc 8.5+.'
     : isNamViet
     ? (todayAssignment?.learning_units?.title?.includes('Unit 7')
@@ -1014,7 +1035,7 @@ export default function StudentDashboard() {
                 <span>{studentTarget}</span>
               </span>
               <span className="text-xs text-slate-600 font-bold px-3 py-1 bg-slate-100 rounded-full border border-slate-200/80">
-                Lớp {gradeLabel}
+                {isMedicalStudent ? 'Hệ Cao đẳng' : `Lớp ${gradeLabel}`}
               </span>
             </div>
 
@@ -1032,7 +1053,7 @@ export default function StudentDashboard() {
                 <Quote className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
                 <div>
                   <span className="font-extrabold text-amber-900 block text-xs uppercase tracking-wider mb-1">
-                    Chiến lược học tập hôm nay từ Thầy Thức:
+                    {isMedicalStudent ? 'Ghi chú ôn tập hôm nay:' : 'Chiến lược học tập hôm nay từ Thầy Thức:'}
                   </span>
                   <p className="italic font-medium leading-relaxed text-slate-800">
                     "{todayAssignment.teacher_daily_note}"
@@ -1044,14 +1065,20 @@ export default function StudentDashboard() {
 
           {/* Quick Metrics & Target Counters */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-3 shrink-0 min-w-[240px]">
-            {/* Metric 1: Mục tiêu điểm số */}
+            {/* Metric 1: Mục tiêu điểm số / Số chuyên đề */}
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center shadow-xs transition hover:translate-y-[-2px] hover:shadow-sm">
               <div className="flex items-center justify-center gap-1.5 text-slate-500 text-xs font-semibold mb-1">
                 <Trophy className={`w-4 h-4 ${isNamViet ? 'text-amber-600' : 'text-emerald-600'}`} />
-                <span>Mục Tiêu Điểm</span>
+                <span>{isMedicalStudent ? 'Chuyên Đề Ôn' : 'Mục Tiêu Điểm'}</span>
               </div>
               <span className="text-lg sm:text-xl font-extrabold text-slate-900 block font-mono">
-                {isThai ? '8.5+ THPT' : isNamViet ? '7+ THPTQG' : `${gradeLabel === 12 ? '7+' : '8.0+'}`}
+                {isMedicalStudent
+                  ? `${allAssignments.length} Bài`
+                  : isThai
+                  ? '8.5+ THPT'
+                  : isNamViet
+                  ? '7+ THPTQG'
+                  : `${gradeLabel === 12 ? '7+' : '8.0+'}`}
               </span>
             </div>
 
@@ -1085,7 +1112,7 @@ export default function StudentDashboard() {
                 <span>Không Gian Học</span>
               </div>
               <span className="text-xs sm:text-sm font-extrabold text-blue-900 block">
-                Live Studio 3D
+                {isMedicalStudent ? 'Sơ đồ SVG & Quiz' : 'Live Studio 3D'}
               </span>
             </div>
           </div>
@@ -1566,12 +1593,10 @@ export default function StudentDashboard() {
                     )}
                     <button
                       onClick={() => setActiveLectureAssignment(null)}
-                      className="p-1.5 text-slate-400 hover:text-slate-800 rounded-lg hover:bg-slate-200/70 transition"
-                      aria-label="Đóng bài giảng"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 hover:text-slate-900 rounded-lg shadow-2xs transition"
+                      aria-label="Quay về trang chủ"
                     >
-                      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                      </svg>
+                      <span>← Trang chủ</span>
                     </button>
                   </div>
                 </div>
@@ -1608,7 +1633,11 @@ export default function StudentDashboard() {
                         <span className="font-mono bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200 text-slate-700">Esc: Thoát</span>
                       </div>
                     ) : (
-                      <span className="font-medium text-slate-600">Thầy Thức chúc bạn học tốt! Nắm chắc từ vựng & cấu trúc ngữ pháp.</span>
+                      <span className="font-medium text-slate-600">
+                        {isMedicalStudent
+                          ? 'Học hiểu bản chất qua sơ đồ trực quan & luyện trắc nghiệm đều đặn!'
+                          : 'Thầy Thức chúc bạn học tốt! Nắm chắc từ vựng & cấu trúc ngữ pháp.'}
+                      </span>
                     )}
                   </div>
                   <button

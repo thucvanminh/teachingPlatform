@@ -931,12 +931,20 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
   // Cosmic dark theme is permanently retired for Keithley in favor of Ultra-Minimalist Warm Paper Focus UI
   const isCosmic = false;
 
+  const subjectCode = attempt?.assessments?.learning_units?.subjects?.code || '';
+  const isMedicalStudent =
+    user?.username?.toLowerCase() === 'voyeu' ||
+    user?.username?.toLowerCase() === 'nuhosinh' ||
+    subjectCode === 'YHCT_MED' ||
+    subjectCode === 'STAT_MED';
+
   const isNamViet =
-    user?.username?.toLowerCase() === 'nam_viet' ||
-    user?.full_name?.toLowerCase().includes('nam việt') ||
-    user?.fullName?.toLowerCase().includes('nam việt') ||
-    user?.studentProfile?.grade_level === 12 ||
-    user?.student_profiles?.grade_level === 12;
+    !isMedicalStudent &&
+    (user?.username?.toLowerCase() === 'nam_viet' ||
+      user?.full_name?.toLowerCase().includes('nam việt') ||
+      user?.fullName?.toLowerCase().includes('nam việt') ||
+      user?.studentProfile?.grade_level === 12 ||
+      user?.student_profiles?.grade_level === 12);
 
   const isThai =
     user?.username?.toLowerCase() === 'thai' ||

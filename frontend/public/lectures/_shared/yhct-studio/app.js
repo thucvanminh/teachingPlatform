@@ -30,7 +30,12 @@
       <header class="yhct-header">
         <div class="yhct-header-inner">
           <div class="yhct-badge-row">
-            <span class="yhct-badge">${escapeHtml(data.badge || 'Y học cổ truyền')}</span>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="yhct-back-btn" id="yhct-back-home" aria-label="Quay về trang chủ">
+                ← Trang chủ
+              </button>
+              <span class="yhct-badge">${escapeHtml(data.badge || 'Y học cổ truyền')}</span>
+            </div>
             <span class="yhct-meta">${escapeHtml(data.meta || '')}</span>
           </div>
           <h1 class="yhct-title">${escapeHtml(data.title)}</h1>
@@ -183,6 +188,18 @@
       });
     });
     lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+
+    // Back to home button (works both inside dashboard iframe modal and standalone tab)
+    const backBtn = document.getElementById('yhct-back-home');
+    if (backBtn) {
+      backBtn.addEventListener('click', () => {
+        if (window.self !== window.top) {
+          window.parent.postMessage({ type: 'YHCT_CLOSE_LECTURE' }, '*');
+        } else {
+          window.location.href = '/student';
+        }
+      });
+    }
 
     // Tabs switching
     const tabBtns = root.querySelectorAll('.yhct-tab-btn');

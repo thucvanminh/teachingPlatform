@@ -274,10 +274,10 @@ export function HighSchoolExamStudio({
               type="button"
               onClick={onExit}
               className="shrink-0 inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 min-h-[40px] rounded-xl border border-slate-600 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition-[background-color,border-color] duration-150"
-              aria-label="Rời phòng thi"
+              aria-label="Quay về trang chủ"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span className="hidden sm:inline">Rời phòng</span>
+              <span>Trang chủ</span>
             </button>
 
             <div className="hidden md:flex items-center gap-2.5 min-w-0">
@@ -297,7 +297,7 @@ export function HighSchoolExamStudio({
                     ? 'Nam Việt · Lớp 12 · Mục tiêu 7.0+ THPTQG'
                     : isThai
                     ? 'Thái · Lớp 11 · Mục tiêu 8.5+ THPT'
-                    : 'Phòng luyện thi chuẩn hóa'}
+                    : 'Ôn tập chuyên ngành · Luyện đề trắc nghiệm'}
                 </div>
               </div>
             </div>
