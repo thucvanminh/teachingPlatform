@@ -55,7 +55,7 @@ export function ExerciseFlashcardDeck({
 
       let correctOptionText = '';
       if (matchedOpt) {
-        correctOptionText = `${correctOptionId}. ${matchedOpt.text}`;
+        correctOptionText = matchedOpt.text;
       } else {
         const acceptable =
           gkp.acceptable_answers ||
@@ -67,7 +67,7 @@ export function ExerciseFlashcardDeck({
         } else if (correctOptionId) {
           correctOptionText = `Đáp án ${correctOptionId}`;
         } else {
-          correctOptionText = 'Nộp bài để xem đáp án chi tiết';
+          correctOptionText = 'Chưa có đáp án mẫu';
         }
       }
 
@@ -109,7 +109,7 @@ export function ExerciseFlashcardDeck({
 
   const [selectedSection, setSelectedSection] = useState<string>('ALL');
   const [onlyUnmastered, setOnlyUnmastered] = useState(false);
-  const [showOptionsOnFront, setShowOptionsOnFront] = useState(true);
+  const [showOptionsOnFront, setShowOptionsOnFront] = useState(false);
   const [masteredIds, setMasteredIds] = useState<Record<string, boolean>>({});
   const [order, setOrder] = useState<number[]>(() => allCards.map((_, i) => i));
   const [deckPos, setDeckPos] = useState<number>(Math.min(initialIndex, Math.max(0, allCards.length - 1)));
@@ -279,52 +279,49 @@ export function ExerciseFlashcardDeck({
             <span className="truncate max-w-[60%] text-teal-800">{currentCard.section}</span>
           </div>
 
-          <div
-            role="button"
-            tabIndex={0}
-            onClick={() => setFlipped((f) => !f)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') setFlipped((f) => !f);
-            }}
-            aria-label="Chạm để lật thẻ flashcard"
-            className={`w-full min-h-[320px] sm:min-h-[360px] rounded-3xl border-2 p-5 sm:p-8 shadow-md cursor-pointer select-none flex flex-col justify-between transition-all duration-200 active:scale-[0.99] ${
-              flipped
-                ? 'bg-gradient-to-b from-teal-50 via-white to-white border-teal-500'
-                : 'bg-white border-slate-300 hover:border-blue-400'
-            }`}
-          >
-            {/* Card Face Header */}
-            <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-200/80">
-              <span
-                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider ${
-                  flipped
-                    ? 'bg-teal-600 text-white'
-                    : 'bg-blue-100 text-blue-800'
-                }`}
+          <div style={{ perspective: '1200px' }} className="w-full">
+            <div
+              role="button"
+              tabIndex={0}
+              onClick={() => setFlipped((f) => !f)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') setFlipped((f) => !f);
+              }}
+              aria-label="Chạm để lật thẻ flashcard"
+              style={{
+                transformStyle: 'preserve-3d',
+                transform: flipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
+                transition: 'transform 0.48s cubic-bezier(0.22, 1, 0.36, 1)',
+              }}
+              className="relative w-full min-h-[320px] sm:min-h-[360px] cursor-pointer select-none"
+            >
+              {/* FRONT FACE: PURE QUESTION */}
+              <div
+                style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
+                className="absolute inset-0 rounded-3xl border-2 border-slate-300 hover:border-blue-400 bg-white p-5 sm:p-8 shadow-md flex flex-col justify-between overflow-y-auto"
               >
-                {flipped ? '✅ MẶT SAU · ĐÁP ÁN & GIẢI THÍCH' : '❓ MẶT TRƯỚC · CÂU HỎI'}
-              </span>
-              {masteredIds[currentCard.id] && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">
-                  <CheckCircle2 className="w-3.5 h-3.5" /> Đã thuộc
-                </span>
-              )}
-            </div>
+                <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-200/80">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-blue-100 text-blue-800">
+                    ❓ CÂU HỎI
+                  </span>
+                  {masteredIds[currentCard.id] && (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">
+                      <CheckCircle2 className="w-3.5 h-3.5" /> Đã thuộc
+                    </span>
+                  )}
+                </div>
 
-            {/* Card Face Body */}
-            <div className="py-5 flex-1 flex flex-col justify-center">
-              {!flipped ? (
-                <div className="space-y-4">
-                  <div className="text-base sm:text-lg font-extrabold text-slate-900 leading-relaxed">
+                <div className="py-6 flex-1 flex flex-col justify-center items-center text-center">
+                  <div className="text-lg sm:text-xl font-extrabold text-slate-900 leading-relaxed max-w-2xl">
                     <FormattedContent variant="light" text={currentCard.prompt} />
                   </div>
 
                   {showOptionsOnFront && currentCard.options.length > 0 && (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
+                    <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-2 pt-5 text-left">
                       {currentCard.options.map((opt) => (
                         <div
                           key={opt.id}
-                          className="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-800 font-medium flex items-start gap-2"
+                          className="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-800 font-medium flex items-start gap-2"
                         >
                           <span className="font-extrabold text-blue-700 shrink-0">{opt.id}.</span>
                           <span className="min-w-0">
@@ -335,19 +332,42 @@ export function ExerciseFlashcardDeck({
                     </div>
                   )}
                 </div>
-              ) : (
-                <div className="space-y-4">
-                  <div className="p-4 sm:p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-400">
-                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 mb-1">
-                      Đáp án đúng
-                    </div>
-                    <div className="text-base sm:text-xl font-extrabold text-emerald-950 leading-snug">
+
+                <div className="pt-3 border-t border-slate-200/80 flex items-center justify-center gap-2 text-xs text-slate-500 font-semibold">
+                  <RotateCw className="w-3.5 h-3.5" />
+                  <span>Chạm vào thẻ để lật xem đáp án</span>
+                </div>
+              </div>
+
+              {/* BACK FACE: INSTANT ANSWER & TIP */}
+              <div
+                style={{
+                  backfaceVisibility: 'hidden',
+                  WebkitBackfaceVisibility: 'hidden',
+                  transform: 'rotateY(180deg)',
+                }}
+                className="absolute inset-0 rounded-3xl border-2 border-teal-500 bg-gradient-to-b from-teal-50 via-white to-white p-5 sm:p-8 shadow-md flex flex-col justify-between overflow-y-auto"
+              >
+                <div className="flex items-center justify-between gap-2 pb-3 border-b border-teal-200/80">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-teal-600 text-white">
+                    ✅ ĐÁP ÁN
+                  </span>
+                  {currentCard.correctOptionId && (
+                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold">
+                      Chọn {currentCard.correctOptionId}
+                    </span>
+                  )}
+                </div>
+
+                <div className="py-5 flex-1 flex flex-col justify-center items-center text-center space-y-4">
+                  <div className="w-full p-4 sm:p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-400">
+                    <div className="text-lg sm:text-2xl font-extrabold text-emerald-950 leading-snug">
                       <FormattedContent variant="light" text={currentCard.correctOptionText} />
                     </div>
                   </div>
 
                   {currentCard.explanation && (
-                    <div className="p-4 rounded-2xl bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-950 leading-relaxed">
+                    <div className="w-full p-4 rounded-2xl bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-950 leading-relaxed text-left">
                       <div className="font-extrabold text-amber-800 text-[11px] uppercase tracking-wider mb-1">
                         💡 Mẹo học hiểu / Giải thích
                       </div>
@@ -355,13 +375,12 @@ export function ExerciseFlashcardDeck({
                     </div>
                   )}
                 </div>
-              )}
-            </div>
 
-            {/* Card Face Footer Hint */}
-            <div className="pt-3 border-t border-slate-200/80 flex items-center justify-center gap-2 text-xs text-slate-500 font-semibold">
-              <RotateCw className="w-3.5 h-3.5" />
-              <span>{flipped ? 'Chạm vào thẻ để quay lại câu hỏi' : 'Chạm vào thẻ (hoặc phím Space) để lật xem đáp án'}</span>
+                <div className="pt-3 border-t border-teal-200/80 flex items-center justify-center gap-2 text-xs text-teal-700 font-semibold">
+                  <RotateCw className="w-3.5 h-3.5" />
+                  <span>Chạm vào thẻ để lật lại câu hỏi</span>
+                </div>
+              </div>
             </div>
           </div>
 
