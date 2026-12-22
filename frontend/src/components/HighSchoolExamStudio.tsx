@@ -339,7 +339,7 @@ export function HighSchoolExamStudio({
             )}
 
             <div
-              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 min-h-[40px] rounded-xl font-mono tabular-nums text-xs sm:text-sm font-extrabold border ${
+              className={`hidden md:inline-flex items-center gap-1.5 px-2.5 sm:px-3 min-h-[40px] rounded-xl font-mono tabular-nums text-xs sm:text-sm font-extrabold border ${
                 timeLeft < 600
                   ? 'bg-rose-600 border-rose-400 text-white'
                   : 'bg-slate-800 border-slate-600 text-amber-300'
@@ -367,7 +367,7 @@ export function HighSchoolExamStudio({
             <button
               type="button"
               onClick={() => setShowGridDrawer(true)}
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 min-h-[40px] rounded-xl border border-slate-600 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold tabular-nums transition-[background-color,border-color] duration-150"
+              className="hidden md:inline-flex items-center gap-1.5 px-2.5 sm:px-3 min-h-[40px] rounded-xl border border-slate-600 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold tabular-nums transition-[background-color,border-color] duration-150"
               title="Mở bảng tổng quan câu hỏi"
             >
               <Grid className="w-3.5 h-3.5 text-sky-400 shrink-0" />
@@ -385,7 +385,7 @@ export function HighSchoolExamStudio({
                   setCalcMode(detected || 'COMP');
                   setShowCalculator((prev) => !prev);
                 }}
-                className={`inline-flex items-center justify-center gap-1.5 px-2.5 min-h-[40px] rounded-xl border text-xs font-bold transition-[background-color,border-color] duration-150 ${
+                className={`hidden md:inline-flex items-center justify-center gap-1.5 px-2.5 min-h-[40px] rounded-xl border text-xs font-bold transition-[background-color,border-color] duration-150 ${
                   showCalculator
                     ? 'bg-emerald-500 border-emerald-400 text-slate-950'
                     : 'bg-slate-800 border-slate-600 text-white hover:bg-slate-700'
@@ -401,7 +401,7 @@ export function HighSchoolExamStudio({
             <button
               type="button"
               onClick={() => setSoundMuted((prev) => !prev)}
-              className={`inline-flex items-center justify-center gap-1.5 px-2.5 min-h-[40px] rounded-xl border text-xs font-bold transition-[background-color,border-color] duration-150 ${
+              className={`hidden md:inline-flex items-center justify-center gap-1.5 px-2.5 min-h-[40px] rounded-xl border text-xs font-bold transition-[background-color,border-color] duration-150 ${
                 soundMuted
                   ? 'bg-slate-800 border-slate-700 text-slate-400 hover:text-white'
                   : 'bg-slate-800 border-slate-600 text-white hover:bg-slate-700'
