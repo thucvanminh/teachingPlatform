@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 266" width="560" height="266" role="img" aria-label="Subtraction Sign Flip Rule">
+  <rect width="560" height="266" rx="14" fill="#FAF9F6" stroke="#E2E8F0" stroke-width="1.5"/>
+  <g font-family="'Inter', system-ui, -apple-system, sans-serif">
+    
+  <text x="280" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">Subtraction Rule: Flip Every Sign Inside the Second Brackets</text>
+
+  <!-- Top box -->
+  <rect x="44" y="58" width="472" height="58" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="64" y="93" font-size="19" font-weight="700" fill="#DC2626">−</text>
+  <text x="84" y="93" font-size="19" font-weight="600" fill="#0F172A">(</text>
+  <rect x="98" y="70" width="76" height="34" rx="6" fill="#FEE2E2" stroke="#DC2626" stroke-width="1"/>
+  <text x="136" y="93" text-anchor="middle" font-size="18" font-weight="700" fill="#B91C1C">− x³</text>
+  <rect x="190" y="70" width="84" height="34" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1"/>
+  <text x="232" y="93" text-anchor="middle" font-size="18" font-weight="700" fill="#1D4ED8">+ 4x²</text>
+  <rect x="290" y="70" width="76" height="34" rx="6" fill="#FEE2E2" stroke="#DC2626" stroke-width="1"/>
+  <text x="328" y="93" text-anchor="middle" font-size="18" font-weight="700" fill="#B91C1C">− 2x</text>
+  <rect x="382" y="70" width="76" height="34" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1"/>
+  <text x="420" y="93" text-anchor="middle" font-size="18" font-weight="700" fill="#1D4ED8">+ 1</text>
+  <text x="476" y="93" font-size="19" font-weight="600" fill="#0F172A">)</text>
+
+  <!-- Down arrows -->
+  <defs>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L10 5 L0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <line x1="136" y1="108" x2="136" y2="152" stroke="#475569" stroke-width="1.8" marker-end="url(#arrG)"/>
+  <line x1="232" y1="108" x2="232" y2="152" stroke="#475569" stroke-width="1.8" marker-end="url(#arrG)"/>
+  <line x1="328" y1="108" x2="328" y2="152" stroke="#475569" stroke-width="1.8" marker-end="url(#arrG)"/>
+  <line x1="420" y1="108" x2="420" y2="152" stroke="#475569" stroke-width="1.8" marker-end="url(#arrG)"/>
+  <text x="150" y="136" font-size="11" font-weight="700" fill="#059669">flip</text>
+  <text x="246" y="136" font-size="11" font-weight="700" fill="#DC2626">flip</text>
+  <text x="342" y="136" font-size="11" font-weight="700" fill="#059669">flip</text>
+  <text x="434" y="136" font-size="11" font-weight="700" fill="#DC2626">flip</text>
+
+  <!-- Bottom box -->
+  <rect x="44" y="158" width="472" height="58" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <rect x="98" y="170" width="76" height="34" rx="6" fill="#DCFCE7" stroke="#059669" stroke-width="1"/>
+  <text x="136" y="193" text-anchor="middle" font-size="18" font-weight="700" fill="#047857">+ x³</text>
+  <rect x="190" y="170" width="84" height="34" rx="6" fill="#FEE2E2" stroke="#DC2626" stroke-width="1"/>
+  <text x="232" y="193" text-anchor="middle" font-size="18" font-weight="700" fill="#B91C1C">− 4x²</text>
+  <rect x="290" y="170" width="76" height="34" rx="6" fill="#DCFCE7" stroke="#059669" stroke-width="1"/>
+  <text x="328" y="193" text-anchor="middle" font-size="18" font-weight="700" fill="#047857">+ 2x</text>
+  <rect x="382" y="170" width="76" height="34" rx="6" fill="#FEE2E2" stroke="#DC2626" stroke-width="1"/>
+  <text x="420" y="193" text-anchor="middle" font-size="18" font-weight="700" fill="#B91C1C">− 1</text>
+
+  <text x="280" y="246" text-anchor="middle" font-size="13" fill="#475569">−(−) becomes +, and −(+) becomes −. Every single term changes sign!</text>
+
+  </g>
+</svg>

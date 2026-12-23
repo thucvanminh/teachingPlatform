@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 266" width="560" height="266" role="img" aria-label="Two Vehicles Catch-Up Diagram">
+  <rect width="560" height="266" rx="14" fill="#FAF9F6" stroke="#E2E8F0" stroke-width="1.5"/>
+  <g font-family="'Inter', system-ui, -apple-system, sans-serif">
+    
+  <text x="280" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">Catch-Up Motion: When Does the Car Meet the Bus?</text>
+
+  <!-- Road line -->
+  <line x1="56" y1="158" x2="504" y2="158" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Start point A -->
+  <circle cx="76" cy="158" r="6" fill="#0F172A"/>
+  <text x="76" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">Start</text>
+  <text x="76" y="197" text-anchor="middle" font-size="11" fill="#64748B">0 km</text>
+
+  <!-- Head start point B (25 km) -->
+  <circle cx="196" cy="158" r="6" fill="#D97706"/>
+  <text x="196" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">Bus head start</text>
+  <text x="196" y="197" text-anchor="middle" font-size="11" fill="#B45309">25 km</text>
+
+  <!-- Meeting point M (85 km) -->
+  <circle cx="468" cy="158" r="7" fill="#059669"/>
+  <text x="468" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">Meet point</text>
+  <text x="468" y="197" text-anchor="middle" font-size="11" fill="#047857">85 km (x = 1 h)</text>
+
+  <!-- Top arrow: Car 85 km/h -->
+  <line x1="76" y1="92" x2="462" y2="92" stroke="#2563EB" stroke-width="2.5"/>
+  <polygon points="468,92 456,86 456,98" fill="#2563EB"/>
+  <rect x="206" y="64" width="136" height="22" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1"/>
+  <text x="274" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#1D4ED8">Car: D(x) = 85x</text>
+
+  <!-- Middle arrow: Bus 25 km + 60x -->
+  <line x1="76" y1="128" x2="192" y2="128" stroke="#D97706" stroke-width="2.5" stroke-dasharray="5,3"/>
+  <text x="134" y="121" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">25 min = 25 km</text>
+  <line x1="196" y1="128" x2="462" y2="128" stroke="#059669" stroke-width="2.5"/>
+  <polygon points="468,128 456,122 456,134" fill="#059669"/>
+  <text x="332" y="121" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">Bus: +60x (total K(x) = 60x + 25)</text>
+
+  <!-- Formula pill -->
+  <rect x="130" y="218" width="300" height="32" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="280" y="239" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">f(x) = K(x) − D(x) = 25 − 25x = 0  ⇒  x = 1</text>
+
+  </g>
+</svg>

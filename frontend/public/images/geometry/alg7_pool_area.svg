@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 290" width="560" height="290" role="img" aria-label="Rectangular Land Plot with Swimming Pool">
+  <rect width="560" height="290" rx="14" fill="#FAF9F6" stroke="#E2E8F0" stroke-width="1.5"/>
+  <g font-family="'Inter', system-ui, -apple-system, sans-serif">
+    
+  <text x="280" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">Swimming Pool Inside a Rectangular Plot</text>
+
+  <!-- Outer land plot -->
+  <rect x="115" y="76" width="330" height="170" fill="#E2E8F0" stroke="#0F172A" stroke-width="2"/>
+
+  <!-- Inner pool -->
+  <rect x="115" y="128" width="234" height="66" fill="#BFDBFE" stroke="#2563EB" stroke-width="2"/>
+  <text x="232" y="166" text-anchor="middle" font-size="15" font-weight="700" fill="#1E40AF">Pool (Area = 3x²)</text>
+
+  <!-- Top dimension 65 m -->
+  <line x1="115" y1="56" x2="445" y2="56" stroke="#0F172A" stroke-width="1.4"/>
+  <line x1="115" y1="50" x2="115" y2="62" stroke="#0F172A" stroke-width="1.4"/>
+  <line x1="445" y1="50" x2="445" y2="62" stroke="#0F172A" stroke-width="1.4"/>
+  <text x="280" y="51" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">65 m</text>
+
+  <!-- Pool length segments x | x | x -->
+  <line x1="115" y1="114" x2="349" y2="114" stroke="#2563EB" stroke-width="1.4"/>
+  <line x1="193" y1="109" x2="193" y2="119" stroke="#2563EB" stroke-width="1.4"/>
+  <line x1="271" y1="109" x2="271" y2="119" stroke="#2563EB" stroke-width="1.4"/>
+  <line x1="115" y1="109" x2="115" y2="119" stroke="#2563EB" stroke-width="1.4"/>
+  <line x1="349" y1="109" x2="349" y2="119" stroke="#2563EB" stroke-width="1.4"/>
+  <text x="154" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#2563EB">x</text>
+  <text x="232" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#2563EB">x</text>
+  <text x="310" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#2563EB">x</text>
+
+  <!-- Left vertical labels: 4 m, x, 5 m -->
+  <text x="103" y="106" text-anchor="end" font-size="13" font-weight="700" fill="#059669">4 m</text>
+  <text x="103" y="166" text-anchor="end" font-size="14" font-weight="700" fill="#2563EB">x</text>
+  <text x="103" y="222" text-anchor="end" font-size="13" font-weight="700" fill="#059669">5 m</text>
+
+  <!-- Left vertical bracket ticks -->
+  <line x1="109" y1="128" x2="115" y2="128" stroke="#0F172A" stroke-width="1.3"/>
+  <line x1="109" y1="194" x2="115" y2="194" stroke="#0F172A" stroke-width="1.3"/>
+
+  <!-- Summary note -->
+  <text x="280" y="272" text-anchor="middle" font-size="13" fill="#475569">Plot width = x + 4 + 5 = x + 9 (m) · Plot length = 65 m</text>
+
+  </g>
+</svg>
