@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 300" width="650" height="300" font-family="Inter, Arial, sans-serif">
+  <title>The Milky Way Galaxy Structure</title>
+  <rect width="650" height="300" fill="#FAF9F6" rx="12" stroke="#E2E0D8" stroke-width="1.5"/>
+  <defs>
+    <marker id="arrMW" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <text x="325" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#1E293B">The Milky Way Galaxy (Top View &amp; Dimensions)</text>
+
+  <!-- Outer disk -->
+  <circle cx="215" cy="162" r="102" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <!-- 4 Spiral arms -->
+  <path d="M 215 162 Q 245 120 292 128 Q 305 142 300 175" fill="none" stroke="#3B82F6" stroke-width="10" stroke-linecap="round" opacity="0.45"/>
+  <path d="M 215 162 Q 185 204 138 196 Q 125 182 130 149" fill="none" stroke="#3B82F6" stroke-width="10" stroke-linecap="round" opacity="0.45"/>
+  <path d="M 215 162 Q 257 192 248 238 Q 232 252 200 247" fill="none" stroke="#3B82F6" stroke-width="10" stroke-linecap="round" opacity="0.45"/>
+  <path d="M 215 162 Q 173 132 182 86 Q 198 72 230 77" fill="none" stroke="#3B82F6" stroke-width="10" stroke-linecap="round" opacity="0.45"/>
+  <!-- Core -->
+  <circle cx="215" cy="162" r="22" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+  <text x="215" y="166" text-anchor="middle" font-size="10" font-weight="700" fill="#92400E">Center</text>
+
+  <!-- Solar System marker -->
+  <circle cx="274" cy="126" r="6" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.5"/>
+  <line x1="215" y1="162" x2="270" y2="128" stroke="#DC2626" stroke-width="2"/>
+  <text x="274" y="109" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B91C1C">Solar System</text>
+  <text x="260" y="154" font-size="10" font-weight="700" fill="#B91C1C">~26,000 ly</text>
+
+  <!-- Diameter line -->
+  <line x1="113" y1="278" x2="317" y2="278" stroke="#2563EB" stroke-width="2" marker-start="url(#arrMW)" marker-end="url(#arrMW)"/>
+  <text x="215" y="294" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">Diameter ≈ 100,000 light-years</text>
+
+  <!-- Key Facts panel on right -->
+  <rect x="355" y="58" width="272" height="205" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="491" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#1E293B">Key Milky Way Facts</text>
+  <text x="372" y="112" font-size="11.5" fill="#334155">• Shape: Spiral galaxy (4 main arms)</text>
+  <text x="372" y="136" font-size="11.5" fill="#334155">• Contents: Hundreds of billions</text>
+  <text x="382" y="152" font-size="11.5" fill="#334155">of bodies held by gravity</text>
+  <text x="372" y="176" font-size="11.5" fill="#334155">• Thickness: ≈ 300 light-years</text>
+  <text x="372" y="200" font-size="11.5" fill="#334155">• Sun speed: ≈ 220,000 m/s</text>
+  <text x="372" y="224" font-size="11.5" fill="#334155">• Galactic orbit: ≈ 230 million years</text>
+  <text x="372" y="248" font-size="11" font-weight="600" fill="#1D4ED8">1 light-year ≈ 9.46 × 10¹² km</text>
+</svg>
