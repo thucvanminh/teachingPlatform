@@ -936,7 +936,8 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
     user?.username?.toLowerCase() === 'voyeu' ||
     user?.username?.toLowerCase() === 'nuhosinh' ||
     subjectCode === 'YHCT_MED' ||
-    subjectCode === 'STAT_MED';
+    subjectCode === 'STAT_MED' ||
+    subjectCode === 'YDUC_TCYT';
 
   const isNamViet =
     !isMedicalStudent &&

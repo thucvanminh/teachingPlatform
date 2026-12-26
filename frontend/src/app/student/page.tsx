@@ -952,7 +952,7 @@ export default function StudentDashboard() {
   const isMedicalStudent =
     user?.username?.toLowerCase() === 'voyeu' ||
     user?.username?.toLowerCase() === 'nuhosinh' ||
-    allAssignments.some((a) => ['YHCT_MED', 'STAT_MED'].includes(a.learning_units?.subjects?.code));
+    allAssignments.some((a) => ['YHCT_MED', 'STAT_MED', 'YDUC_TCYT'].includes(a.learning_units?.subjects?.code));
   const isNamViet =
     !isMedicalStudent &&
     (user?.username === 'nam_viet' ||
@@ -968,7 +968,7 @@ export default function StudentDashboard() {
     : `${gradeLabel === 12 ? '7+ THPTQG' : '8.0+ Giữa Kì'}`;
 
   const studentSubject = isMedicalStudent
-    ? 'Y học cổ truyền & Thống kê Y học'
+    ? 'Y học cổ truyền · Thống kê Y học · Y đức'
     : isThai
     ? 'Tiếng Anh 11 • Global Success'
     : isNamViet
