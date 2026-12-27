@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" width="680" height="260">
+  <rect width="680" height="260" rx="12" fill="#FAF9F6" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="340" y="32" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Speed Formula Triangle &amp; Unit Conversion</text>
+
+  <!-- Formula Triangle (Left) -->
+  <g transform="translate(45, 52)">
+    <polygon points="120,8 14,178 226,178" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5" stroke-linejoin="round"/>
+    <line x1="67" y1="93" x2="173" y2="93" stroke="#2563EB" stroke-width="2"/>
+    <line x1="120" y1="93" x2="120" y2="178" stroke="#2563EB" stroke-width="2"/>
+    <text x="120" y="72" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="30" font-weight="700" font-style="italic" fill="#2563EB">s</text>
+    <text x="120" y="88" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#475569">distance</text>
+    <text x="82" y="142" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="28" font-weight="700" font-style="italic" fill="#16A34A">v</text>
+    <text x="82" y="160" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#475569">speed</text>
+    <text x="158" y="142" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="28" font-weight="700" font-style="italic" fill="#D97706">t</text>
+    <text x="158" y="160" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#475569">time</text>
+    <text x="120" y="196" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" fill="#475569">Cover the letter you want to find</text>
+  </g>
+
+  <!-- 3 Formulas (Middle) -->
+  <g transform="translate(300, 62)">
+    <rect x="0" y="0" width="136" height="44" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+    <text x="68" y="28" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" font-weight="700" fill="#0F172A">v = s / t</text>
+
+    <rect x="0" y="56" width="136" height="44" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="68" y="84" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" font-weight="700" fill="#0F172A">s = v × t</text>
+
+    <rect x="0" y="112" width="136" height="44" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+    <text x="68" y="140" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" font-weight="700" fill="#0F172A">t = s / v</text>
+  </g>
+
+  <!-- Unit Conversion Box (Right) -->
+  <g transform="translate(466, 62)">
+    <rect x="0" y="0" width="184" height="156" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="92" y="24" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Unit Conversion</text>
+
+    <rect x="16" y="42" width="60" height="36" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="46" y="65" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="14" font-weight="700" fill="#2563EB">m/s</text>
+
+    <rect x="108" y="42" width="60" height="36" rx="6" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+    <text x="138" y="65" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="14" font-weight="700" fill="#16A34A">km/h</text>
+
+    <!-- Arrow m/s -> km/h -->
+    <line x1="76" y1="52" x2="104" y2="52" stroke="#0F172A" stroke-width="1.5"/>
+    <polygon points="107,52 101,48 101,56" fill="#0F172A"/>
+    <text x="92" y="39" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="700" fill="#16A34A">× 3.6</text>
+
+    <!-- Arrow km/h -> m/s -->
+    <line x1="108" y1="70" x2="80" y2="70" stroke="#0F172A" stroke-width="1.5"/>
+    <polygon points="77,70 83,66 83,74" fill="#0F172A"/>
+    <text x="92" y="88" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="700" fill="#2563EB">÷ 3.6</text>
+
+    <line x1="16" y1="102" x2="168" y2="102" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="92" y="122" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" fill="#475569">1 m/s = 3.6 km/h</text>
+    <text x="92" y="142" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" fill="#475569">1 km/h ≈ 0.28 m/s</text>
+  </g>
+</svg>

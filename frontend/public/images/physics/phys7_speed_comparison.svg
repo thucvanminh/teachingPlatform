@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250" width="680" height="250">
+  <rect width="680" height="250" rx="12" fill="#FAF9F6" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="340" y="30" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Two Ways to Compare How Fast Objects Move</text>
+
+  <!-- Method 1 -->
+  <g transform="translate(24, 48)">
+    <rect x="0" y="0" width="304" height="178" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <rect x="0" y="0" width="304" height="32" rx="10" fill="#EFF6FF"/>
+    <rect x="0" y="16" width="304" height="16" fill="#EFF6FF"/>
+    <text x="152" y="21" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="700" fill="#2563EB">Method 1: Same Time (t = 10 s)</text>
+
+    <!-- Track A -->
+    <text x="18" y="64" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Runner A</text>
+    <line x1="18" y1="74" x2="264" y2="74" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="18" y1="74" x2="210" y2="74" stroke="#16A34A" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="210" cy="74" r="7" fill="#16A34A"/>
+    <text x="114" y="92" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" fill="#16A34A" font-weight="700">60 m (longer → FASTER)</text>
+
+    <!-- Track B -->
+    <text x="18" y="122" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Runner B</text>
+    <line x1="18" y1="132" x2="264" y2="132" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="18" y1="132" x2="135" y2="132" stroke="#D97706" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="135" cy="132" r="7" fill="#D97706"/>
+    <text x="78" y="150" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" fill="#D97706" font-weight="700">40 m (shorter)</text>
+
+    <text x="152" y="170" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" fill="#475569">Same time → greater distance is faster</text>
+  </g>
+
+  <!-- Method 2 -->
+  <g transform="translate(352, 48)">
+    <rect x="0" y="0" width="304" height="178" rx="10" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.5"/>
+    <rect x="0" y="0" width="304" height="32" rx="10" fill="#F0FDF4"/>
+    <rect x="0" y="16" width="304" height="16" fill="#F0FDF4"/>
+    <text x="152" y="21" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="700" fill="#16A34A">Method 2: Same Distance (s = 100 m)</text>
+
+    <!-- Start/Finish -->
+    <line x1="28" y1="48" x2="28" y2="148" stroke="#0F172A" stroke-width="1.5"/>
+    <line x1="240" y1="48" x2="240" y2="148" stroke="#DC2626" stroke-width="2" stroke-dasharray="4 2"/>
+    <text x="240" y="158" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#DC2626" font-weight="700">100 m</text>
+
+    <!-- Cyclist A -->
+    <text x="36" y="64" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Cyclist A</text>
+    <rect x="28" y="70" width="212" height="14" rx="4" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+    <text x="134" y="81" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" font-weight="700" fill="#16A34A">12 s (less time → FASTER)</text>
+
+    <!-- Cyclist B -->
+    <text x="36" y="114" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Cyclist B</text>
+    <rect x="28" y="120" width="212" height="14" rx="4" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+    <text x="134" y="131" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" font-weight="700" fill="#D97706">18 s (more time → slower)</text>
+
+    <text x="152" y="172" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" fill="#475569">Same distance → shorter time is faster</text>
+  </g>
+</svg>

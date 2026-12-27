@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" width="680" height="260">
+  <rect width="680" height="260" rx="12" fill="#FAF9F6" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="340" y="30" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Typical Speeds of Common Objects (m/s &amp; km/h)</text>
+
+  <g transform="translate(150, 50)">
+    <!-- Grid lines -->
+    <line x1="0" y1="0" x2="0" y2="180" stroke="#CBD5E1" stroke-width="1.5"/>
+
+    <!-- Bars (log-like visual scale so tortoise & plane are both clear) -->
+    <!-- Tortoise 0.055 m/s -->
+    <text x="-12" y="20" text-anchor="end" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Tortoise</text>
+    <rect x="0" y="7" width="12" height="18" rx="3" fill="#94A3B8"/>
+    <text x="20" y="21" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" fill="#475569">0.055 m/s  (0.2 km/h)</text>
+
+    <!-- Walking 1.5 m/s -->
+    <text x="-12" y="50" text-anchor="end" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Walking person</text>
+    <rect x="0" y="37" width="52" height="18" rx="3" fill="#60A5FA"/>
+    <text x="60" y="51" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" fill="#475569">1.5 m/s  (5.4 km/h)</text>
+
+    <!-- Cyclist 4 m/s -->
+    <text x="-12" y="80" text-anchor="end" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Cyclist</text>
+    <rect x="0" y="67" width="104" height="18" rx="3" fill="#2563EB"/>
+    <text x="112" y="81" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" fill="#475569">4 m/s  (14.4 km/h)</text>
+
+    <!-- E-bike 7 m/s -->
+    <text x="-12" y="110" text-anchor="end" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Electric motorbike</text>
+    <rect x="0" y="97" width="160" height="18" rx="3" fill="#16A34A"/>
+    <text x="168" y="111" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" fill="#475569">7 m/s  (25.2 km/h)</text>
+
+    <!-- Car 14 m/s -->
+    <text x="-12" y="140" text-anchor="end" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Car (city/road)</text>
+    <rect x="0" y="127" width="248" height="18" rx="3" fill="#D97706"/>
+    <text x="256" y="141" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" fill="#475569">14 m/s  (50.4 km/h)</text>
+
+    <!-- Airplane 200 m/s -->
+    <text x="-12" y="170" text-anchor="end" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Airplane</text>
+    <rect x="0" y="157" width="380" height="18" rx="3" fill="#DC2626"/>
+    <text x="388" y="171" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" fill="#475569">200 m/s  (720 km/h)</text>
+  </g>
+  <text x="340" y="248" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" fill="#475569">Note: Bar lengths are scaled for easy visual comparison (not linear).</text>
+</svg>

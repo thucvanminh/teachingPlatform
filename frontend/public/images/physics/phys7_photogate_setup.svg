@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250" width="680" height="250">
+  <rect width="680" height="250" rx="12" fill="#FAF9F6" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="340" y="30" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Measuring Speed with Photogates &amp; Digital Timer</text>
+
+  <!-- Horizontal track -->
+  <rect x="70" y="128" width="540" height="14" rx="3" fill="#CBD5E1" stroke="#64748B" stroke-width="1.5"/>
+  <!-- Stand legs -->
+  <rect x="100" y="142" width="14" height="58" fill="#475569"/>
+  <rect x="566" y="142" width="14" height="58" fill="#475569"/>
+
+  <!-- Electromagnet (1) -->
+  <rect x="115" y="78" width="28" height="32" rx="4" fill="#2563EB" stroke="#1E40AF" stroke-width="1.5"/>
+  <text x="129" y="68" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="700" fill="#2563EB">(1) Magnet</text>
+  <!-- Steel ball -->
+  <circle cx="152" cy="118" r="10" fill="#64748B" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="168" y="100" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#0F172A">(2) Ball</text>
+
+  <!-- Photogate 1 (3) -->
+  <rect x="245" y="88" width="18" height="44" rx="2" fill="#D97706" stroke="#92400E" stroke-width="1.5"/>
+  <line x1="254" y1="98" x2="254" y2="128" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="254" y="76" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="700" fill="#D97706">(3) Photogate A</text>
+  <text x="254" y="63" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#475569">Starts timer</text>
+
+  <!-- Photogate 2 (4) -->
+  <rect x="485" y="88" width="18" height="44" rx="2" fill="#D97706" stroke="#92400E" stroke-width="1.5"/>
+  <line x1="494" y1="98" x2="494" y2="128" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="494" y="76" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="700" fill="#D97706">(4) Photogate B</text>
+  <text x="494" y="63" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#475569">Stops timer</text>
+
+  <!-- Distance arrow between photogates -->
+  <line x1="262" y1="158" x2="486" y2="158" stroke="#2563EB" stroke-width="2"/>
+  <polygon points="256,158 264,154 264,162" fill="#2563EB"/>
+  <polygon points="492,158 484,154 484,162" fill="#2563EB"/>
+  <text x="374" y="153" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="700" fill="#2563EB">Distance s</text>
+
+  <!-- Digital Timer (6) -->
+  <rect x="304" y="176" width="140" height="50" rx="6" fill="#1E293B" stroke="#0F172A" stroke-width="1.5"/>
+  <rect x="322" y="186" width="104" height="24" rx="3" fill="#0F172A" stroke="#334155"/>
+  <text x="374" y="203" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700" fill="#22C55E">0.420 s</text>
+  <text x="374" y="220" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#CBD5E1">Digital Timer (Mode A ↔ B)</text>
+
+  <!-- Wires to timer -->
+  <path d="M254,132 L254,200 L304,200" fill="none" stroke="#64748B" stroke-width="1.5"/>
+  <path d="M494,132 L494,200 L444,200" fill="none" stroke="#64748B" stroke-width="1.5"/>
+
+  <!-- Switch (5) -->
+  <rect x="136" y="184" width="66" height="32" rx="5" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+  <text x="169" y="204" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="700" fill="#16A34A">(5) Switch</text>
+  <path d="M129,110 L129,200 L136,200" fill="none" stroke="#64748B" stroke-width="1.5"/>
+
+  <!-- Motion arrow -->
+  <line x1="172" y1="118" x2="232" y2="118" stroke="#0F172A" stroke-width="2"/>
+  <polygon points="238,118 230,114 230,122" fill="#0F172A"/>
+</svg>
