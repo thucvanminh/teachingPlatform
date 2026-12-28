@@ -4,7 +4,8 @@
   const SLIDES = [
     {
       title: '👑 Dividing Fractions: Keep • Change • Flip!',
-      desc: 'Welcome, Princess An! Dividing fractions (<strong>÷</strong>) has a super catchy magic chant: <strong>KEEP the 1st • CHANGE ÷ to × • FLIP the 2nd!</strong> Then multiply straight across!',
+      desc: 'Welcome, Princess An! Watch the magic video below first, then learn the chant: <strong>KEEP the 1st • CHANGE ÷ to × • FLIP the 2nd!</strong>',
+      youtubeId: 'XdgHtdpHmuw',
       img: '/images/lop1/div_frac_2812/lecture_div_frac_2812.svg',
       steps: []
     },
@@ -75,6 +76,11 @@
     ).join('');
 
     let html = `<div class="slide-title">${s.title}</div><div class="slide-desc">${s.desc}</div>`;
+    if (s.youtubeId) {
+      html += `<div style="position:relative;width:100%;max-width:760px;aspect-ratio:16/9;margin:12px auto 16px;border-radius:20px;overflow:hidden;border:4px solid #C4B5FD;box-shadow:0 12px 26px rgba(124,58,237,0.16);background:#0F172A;">
+        <iframe src="https://www.youtube.com/embed/${s.youtubeId}?rel=0" title="Lesson Video" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>`;
+    }
     if (s.img) {
       html += `<div class="lecture-img-wrap" style="margin:12px 0;"><img src="${s.img}" alt="${s.title}" /></div>`;
     }

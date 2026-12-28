@@ -20,6 +20,8 @@ async function main() {
 
 Interactive Simulation Studio: \`/lectures/an-lake-div-frac-2812/index.html\`
 
+🎬 **Lesson Video (Watch First!):** [Dividing Fractions — Pixel Magic Show](https://youtu.be/XdgHtdpHmuw)
+
 ---
 
 ### 📖 1. The Magic Chant: Keep • Change • Flip!
