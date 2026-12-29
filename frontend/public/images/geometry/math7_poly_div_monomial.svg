@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280" width="680" height="280" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="680" height="280" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="680" height="44" rx="14" fill="#F1F5F9"/>
+  <rect x="0" y="28" width="680" height="16" fill="#F1F5F9"/>
+  <text x="340" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">Dividing Two Monomials: Split Coefficients &amp; Subtract Exponents</text>
+
+  <!-- Left box: Problem -->
+  <rect x="34" y="68" width="230" height="90" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="149" y="92" text-anchor="middle" font-size="12" font-weight="600" fill="#64748B">DIVIDEND ÷ DIVISOR</text>
+
+  <!-- 6 and (-2) highlighted blue -->
+  <rect x="58" y="106" width="30" height="34" rx="6" fill="#DBEAFE"/>
+  <text x="73" y="130" text-anchor="middle" font-size="24" font-weight="700" fill="#1D4ED8">6</text>
+
+  <!-- x^4 highlighted green -->
+  <rect x="90" y="106" width="36" height="34" rx="6" fill="#D1FAE5"/>
+  <text x="108" y="130" text-anchor="middle" font-size="22" font-weight="700" fill="#047857">x⁴</text>
+
+  <text x="142" y="130" text-anchor="middle" font-size="22" font-weight="700" fill="#334155">÷</text>
+
+  <!-- (-2) highlighted blue -->
+  <text x="164" y="130" text-anchor="middle" font-size="22" font-weight="600" fill="#334155">(</text>
+  <rect x="171" y="106" width="34" height="34" rx="6" fill="#DBEAFE"/>
+  <text x="188" y="130" text-anchor="middle" font-size="22" font-weight="700" fill="#1D4ED8">-2</text>
+
+  <!-- x^3 highlighted green -->
+  <rect x="207" y="106" width="34" height="34" rx="6" fill="#D1FAE5"/>
+  <text x="224" y="130" text-anchor="middle" font-size="22" font-weight="700" fill="#047857">x³</text>
+  <text x="247" y="130" text-anchor="middle" font-size="22" font-weight="600" fill="#334155">)</text>
+
+  <!-- Arrows -->
+  <path d="M264,95 C295,95 295,86 322,86" fill="none" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <path d="M264,132 C295,132 295,144 322,144" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+
+  <!-- Middle boxes: Two steps -->
+  <rect x="330" y="62" width="192" height="48" rx="8" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.5"/>
+  <text x="426" y="81" text-anchor="middle" font-size="11" font-weight="700" fill="#1E40AF">1. DIVIDE COEFFICIENTS</text>
+  <text x="426" y="100" text-anchor="middle" font-size="16" font-weight="700" fill="#1D4ED8">6 ÷ (-2) = -3</text>
+
+  <rect x="330" y="120" width="192" height="48" rx="8" fill="#ECFDF5" stroke="#34D399" stroke-width="1.5"/>
+  <text x="426" y="139" text-anchor="middle" font-size="11" font-weight="700" fill="#065F46">2. SUBTRACT EXPONENTS</text>
+  <text x="426" y="158" text-anchor="middle" font-size="16" font-weight="700" fill="#047857">x⁴⁻³ = x¹ = x</text>
+
+  <!-- Converge arrow -->
+  <path d="M522,86 L548,112" fill="none" stroke="#2563EB" stroke-width="2"/>
+  <path d="M522,144 L548,118" fill="none" stroke="#059669" stroke-width="2"/>
+  <polygon points="554,115 544,109 544,121" fill="#0F172A"/>
+
+  <!-- Result box -->
+  <rect x="558" y="82" width="90" height="66" rx="10" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+  <text x="603" y="103" text-anchor="middle" font-size="11" font-weight="700" fill="#92400E">QUOTIENT</text>
+  <text x="603" y="132" text-anchor="middle" font-size="26" font-weight="800" fill="#B45309">-3x</text>
+
+  <!-- Bottom general rule -->
+  <rect x="34" y="194" width="614" height="66" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="341" y="218" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">General Rule (for m ≥ n, b ≠ 0, convention x⁰ = 1)</text>
+  <text x="341" y="246" text-anchor="middle" font-size="20" font-weight="700" fill="#0F172A">axᵐ ÷ bxⁿ  =  (a / b) · xᵐ⁻ⁿ</text>
+</svg>
