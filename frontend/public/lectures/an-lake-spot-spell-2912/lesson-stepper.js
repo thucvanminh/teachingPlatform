@@ -4,8 +4,8 @@
   const SLIDES = [
     {
       title: '👑 Spot the Spell: All 4 Fraction Operations!',
-      desc: 'Welcome back, Princess An! You know <strong>+</strong>, <strong>−</strong>, <strong>×</strong>, and <strong>÷</strong>! Today is all about looking at the sign FIRST and picking the right spell!',
-      // youtubeId: 'YOUR_YOUTUBE_ID_HERE', // Drop your uploaded YouTube ID here!
+      desc: 'Welcome back, Princess An! Watch the magic video first, then look at the sign FIRST and pick the right spell for <strong>+</strong>, <strong>−</strong>, <strong>×</strong>, and <strong>÷</strong>!',
+      youtubeId: 'nB6Qpo_lIio',
       img: '/images/lop1/spot_spell_2912/lecture_spot_spell_2912.svg',
       steps: []
     },

@@ -20,6 +20,8 @@ async function main() {
 
 Interactive Simulation Studio: \`/lectures/an-lake-spot-spell-2912/index.html\`
 
+🎬 **Lesson Video (Watch First!):** [Spot the Spell: All 4 Fraction Operations](https://youtu.be/nB6Qpo_lIio)
+
 ---
 
 ### 📖 1. Look at the Sign First!
