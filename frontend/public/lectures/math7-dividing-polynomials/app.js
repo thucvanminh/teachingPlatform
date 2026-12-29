@@ -11,6 +11,23 @@ window.MATH7_LESSON = {
       badge: 'Part 1',
       steps: [
         {
+          title: 'Watch the Video Lesson',
+          html: `
+            <p class="intro">Watch Aria and Guy walk through every division method step by step (7 min 20 sec), then flip through the cards to practice!</p>
+            <div style="position:relative;width:100%;max-width:760px;margin:14px auto;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:2px solid #CBD5E1;background:#0F172A;">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/tNcpXUD1poQ?rel=0"
+                title="Lesson 28: Dividing One-Variable Polynomials"
+                style="position:absolute;inset:0;width:100%;height:100%;border:0;"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            </div>
+            <p class="intro" style="text-align:center;font-size:13px;color:#64748B;">If the video doesn’t load, <a href="https://youtu.be/tNcpXUD1poQ" target="_blank" rel="noopener noreferrer" style="color:#2563EB;font-weight:600;">open it directly on YouTube ↗</a>.</p>
+          `
+        },
+        {
           title: 'What Is Exact Division?',
           html: `
             <p class="intro">Given two polynomials $A$ and $B$ ($B \\ne 0$), if there is a polynomial $Q$ such that:</p>
