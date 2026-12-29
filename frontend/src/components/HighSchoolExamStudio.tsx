@@ -152,6 +152,7 @@ export function HighSchoolExamStudio({
     attempt?.assessments?.learning_units?.subjects?.code === 'STAT_MED' ||
     studentUsername === 'voyeu' ||
     studentUsername === 'nuhosinh';
+  const isEng6 = attempt?.assessments?.learning_units?.subjects?.code === 'ENG_6';
 
   useEffect(() => {
     setShowExplanation(false);
@@ -267,9 +268,32 @@ export function HighSchoolExamStudio({
       : 'Trắc nghiệm';
 
   return (
-    <div className="min-h-dvh w-full flex flex-col bg-[#E8EEF5] text-slate-950 font-sans">
-      {/* 1. HIGH-CONTRAST DEEP NAVY COMMAND HEADER (STICKY) */}
-      <header className="sticky top-0 z-30 bg-[#0F172A] text-white border-b border-slate-800 shadow-md">
+    <div
+      className={`min-h-dvh w-full flex flex-col font-sans relative ${
+        isEng6
+          ? 'bg-gradient-to-br from-[#FFF1F5] via-[#FFF9F2] to-[#F5F0FF] text-[#3B1D2E]'
+          : 'bg-[#E8EEF5] text-slate-950'
+      }`}
+    >
+      {isEng6 && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 overflow-hidden z-0 opacity-45 select-none"
+        >
+          <span className="absolute top-24 left-4 text-3xl">🌸</span>
+          <span className="absolute top-36 right-6 text-2xl">✨</span>
+          <span className="absolute bottom-28 left-8 text-2xl">🌷</span>
+          <span className="absolute bottom-20 right-10 text-3xl">🌸</span>
+        </div>
+      )}
+      {/* 1. HIGH-CONTRAST COMMAND HEADER (STICKY) */}
+      <header
+        className={`sticky top-0 z-30 text-white shadow-md border-b ${
+          isEng6
+            ? 'bg-gradient-to-r from-[#E14D7F] via-[#F06D95] to-[#FF9A76] border-pink-300/60'
+            : 'bg-[#0F172A] border-slate-800'
+        }`}
+      >
         <div className="max-w-[1440px] w-full mx-auto px-3 sm:px-5 lg:px-6 py-2.5 flex items-center justify-between gap-2 sm:gap-4">
           {/* Left: Back & Student Context */}
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -286,17 +310,24 @@ export function HighSchoolExamStudio({
             <div className="hidden md:flex items-center gap-2.5 min-w-0">
               <div
                 className={`w-8 h-8 rounded-xl shrink-0 flex items-center justify-center text-white font-bold shadow-xs ${
-                  isNamViet ? 'bg-blue-600' : 'bg-indigo-500'
+                  isEng6 ? 'bg-white/25 ring-1 ring-white/50' : isNamViet ? 'bg-blue-600' : 'bg-indigo-500'
                 }`}
               >
-                <GraduationCap className="w-4 h-4" />
+                {isEng6 ? <span className="text-base">🌸</span> : <GraduationCap className="w-4 h-4" />}
               </div>
               <div className="min-w-0 leading-tight">
                 <div className="text-xs sm:text-sm font-bold text-white truncate max-w-[260px] lg:max-w-[380px] xl:max-w-[480px]">
-                  {attempt?.assessments?.title || (isNamViet ? 'Bài Luyện Tập Tiếng Anh 12' : 'Bài Luyện Tập Tiếng Anh 11')}
+                  {attempt?.assessments?.title ||
+                    (isEng6
+                      ? 'Unit 6: Our Tet Holiday'
+                      : isNamViet
+                      ? 'Bài Luyện Tập Tiếng Anh 12'
+                      : 'Bài Luyện Tập Tiếng Anh 11')}
                 </div>
-                <div className="text-[11px] text-slate-300 font-medium mt-0.5">
-                  {isNamViet
+                <div className={`text-[11px] font-medium mt-0.5 ${isEng6 ? 'text-pink-50' : 'text-slate-300'}`}>
+                  {isEng6
+                    ? 'Tiếng Anh 6 · Global Success · Chúc hai bé làm bài thật vui! ✨'
+                    : isNamViet
                     ? 'Nam Việt · Lớp 12 · Mục tiêu 7.0+ THPTQG'
                     : isThai
                     ? 'Thái · Lớp 11 · Mục tiêu 8.5+ THPT'
@@ -433,9 +464,13 @@ export function HighSchoolExamStudio({
         </div>
 
         {/* High-Visibility Progress Bar */}
-        <div className="w-full h-1.5 bg-slate-800 overflow-hidden">
+        <div className={`w-full h-1.5 overflow-hidden ${isEng6 ? 'bg-pink-200/60' : 'bg-slate-800'}`}>
           <div
-            className="h-full bg-gradient-to-r from-sky-400 via-blue-500 to-emerald-400 transition-[width] duration-300 ease-out"
+            className={`h-full transition-[width] duration-300 ease-out ${
+              isEng6
+                ? 'bg-gradient-to-r from-[#FFF099] via-[#FFE066] to-[#6EE7B7]'
+                : 'bg-gradient-to-r from-sky-400 via-blue-500 to-emerald-400'
+            }`}
             style={{ width: `${solvedProgressPercent}%` }}
           />
         </div>
@@ -443,7 +478,11 @@ export function HighSchoolExamStudio({
 
       {/* 2. RESPONSIVE SECTION NAVIGATOR + ACTIVE SECTION TRACK */}
       {!flashcardMode && (
-      <div className="bg-white border-b-2 border-slate-300 shadow-xs">
+      <div
+        className={`relative z-10 border-b-2 shadow-xs ${
+          isEng6 ? 'bg-white/90 border-pink-200 backdrop-blur-xs' : 'bg-white border-slate-300'
+        }`}
+      >
         <div className="max-w-[1440px] w-full mx-auto px-3 sm:px-5 lg:px-6 py-2.5 space-y-2">
           {/* Mobile Section Selector (< md): Clean native dropdown saves vertical space */}
           {sections.length > 1 && (
@@ -549,7 +588,7 @@ export function HighSchoolExamStudio({
       )}
 
       {/* 3. RESPONSIVE MAIN EXAM WORKSPACE (NATURAL SCROLL — NEVER CLIPPED) */}
-      <main className="flex-1 w-full max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 py-4 sm:py-6 pb-24 lg:pb-8">
+      <main className="relative z-10 flex-1 w-full max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 py-4 sm:py-6 pb-24 lg:pb-8">
         {flashcardMode ? (
           <ExerciseFlashcardDeck
             questions={questions}
@@ -560,11 +599,28 @@ export function HighSchoolExamStudio({
         ) : currentQ ? (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 lg:gap-6 items-start">
             {/* LEFT COLUMN: READING PASSAGE OR STANDALONE QUESTION STEM */}
-            <section className="lg:col-span-7 rounded-2xl bg-white border-2 border-slate-300 shadow-md p-4 sm:p-6 flex flex-col">
+            <section
+              className={`lg:col-span-7 bg-white border-2 shadow-md p-4 sm:p-6 flex flex-col ${
+                isEng6
+                  ? 'rounded-3xl border-pink-200 shadow-pink-100/80'
+                  : 'rounded-2xl border-slate-300'
+              }`}
+            >
               {/* Metadata Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-slate-200 pb-3 mb-4">
+              <div
+                className={`flex flex-wrap items-center justify-between gap-2 border-b-2 pb-3 mb-4 ${
+                  isEng6 ? 'border-pink-100' : 'border-slate-200'
+                }`}
+              >
                 <div className="flex flex-wrap items-center gap-2 min-w-0">
-                  <span className="inline-flex items-center px-3 py-1 rounded-lg bg-blue-700 text-white text-xs font-extrabold tracking-wide max-w-full sm:max-w-[440px] truncate shadow-2xs">
+                  <span
+                    className={`inline-flex items-center px-3 py-1 text-xs font-extrabold tracking-wide max-w-full sm:max-w-[440px] truncate shadow-2xs text-white ${
+                      isEng6
+                        ? 'rounded-full bg-gradient-to-r from-[#E14D7F] to-[#FF8A7A]'
+                        : 'rounded-lg bg-blue-700'
+                    }`}
+                  >
+                    {isEng6 ? '🌸 ' : ''}
                     {currentQ.question_payload?.sectionName ||
                       currentQ.question_payload?.section_name ||
                       questionTypeBadge}

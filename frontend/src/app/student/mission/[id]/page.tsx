@@ -961,6 +961,7 @@ export default function MissionRoomPage({ params }: { params: Promise<{ id: stri
       isThai ||
       user?.studentProfile?.ui_theme === 'HIGH_SCHOOL_EXAM' ||
       user?.student_profiles?.ui_theme === 'HIGH_SCHOOL_EXAM' ||
+      attempt?.assessments?.learning_units?.subjects?.code?.startsWith('ENG_6') ||
       attempt?.assessments?.learning_units?.subjects?.code?.startsWith('ENG_11') ||
       attempt?.assessments?.learning_units?.subjects?.code?.startsWith('ENG_12'));
 
