@@ -24,6 +24,9 @@ Chào **Ni** và **Na**! Hôm nay hai bé sẽ học và luyện tập trọn b�
 ## 🎀 Phòng Học Tương Tác Hoa Đào (Flashcard 3D + Ngữ Pháp)
 👉 **[Mở Phòng Học Tương Tác Unit 6: Our Tet Holiday](${STUDIO_URL})**
 
+## 🎬 Video Bài Giảng Sổ Tay Hoa Đào
+👉 **[Xem video Unit 6: Our Tet Holiday trên YouTube](https://youtu.be/NAANfO_qaFE)**
+
 ## 🌷 Tóm Tắt Nhanh Kiến Thức Trọng Tâm
 - **Từ vựng ngày Tết:** *lucky money, peach flowers, fireworks, furniture, special food, red envelope, family gathering, celebrate, decorate, behave well, relatives, plant trees, make a wish, traditional, permission...*
 - **Ngữ pháp 1 — Lời khuyên (\`should / shouldn't\`):**
