@@ -1,0 +1,247 @@
+/* ========================================================
+   PEACH BLOSSOM & SPRING STATIONERY THEME (ENG_6 Girls)
+   Overrides shared eng-studio tokens with a sweet, bright,
+   high-contrast pastel aesthetic for two 11-year-old girls.
+   ======================================================== */
+
+body.tet-cute-theme {
+  --bg-primary: #fff5f7;
+  --bg-card: #ffffff;
+  --bg-subtle: #fff0f4;
+  --bg-hover: #fff8fa;
+
+  --text-main: #3b1d2e;
+  --text-muted: #704960;
+  --text-subtle: #9d7188;
+
+  --border-color: #f6cedb;
+  --border-subtle: #fbe2ea;
+  --border-hover: #efabc1;
+  --border-focus: #e85586;
+
+  --primary-blue: #e14d7f;
+  --primary-blue-hover: #c9386a;
+  --primary-blue-bg: #fff0f5;
+  --primary-blue-border: #f7bfd2;
+
+  --emerald-accent: #10966e;
+  --emerald-bg: #ecfbf5;
+  --emerald-border: #a7e8cf;
+
+  --amber-accent: #c97a16;
+  --amber-bg: #fff8eb;
+  --amber-border: #f7dca6;
+
+  --purple-accent: #8b5cf6;
+  --purple-bg: #f6f1ff;
+  --purple-border: #d8c8ff;
+
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-2xl: 28px;
+
+  font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(255, 205, 222, 0.55) 0%, transparent 38%),
+    radial-gradient(circle at 88% 12%, rgba(255, 232, 185, 0.55) 0%, transparent 36%),
+    radial-gradient(circle at 82% 85%, rgba(226, 212, 255, 0.45) 0%, transparent 38%),
+    linear-gradient(180deg, #fff6f8 0%, #fffaf2 55%, #fff4f7 100%);
+  position: relative;
+  overflow-x: hidden;
+}
+
+body.tet-cute-theme h1,
+body.tet-cute-theme h2,
+body.tet-cute-theme h3,
+body.tet-cute-theme h4 {
+  font-family: "Fredoka", "Nunito", sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.tet-blossom-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.tet-blossom-bg .blossom {
+  position: absolute;
+  font-size: 26px;
+  opacity: 0.42;
+  animation: tetFloat 12s ease-in-out infinite;
+}
+.tet-blossom-bg .b1 { top: 8%; left: 3%; font-size: 32px; animation-delay: 0s; }
+.tet-blossom-bg .b2 { top: 18%; right: 4%; font-size: 22px; animation-delay: 2s; }
+.tet-blossom-bg .b3 { top: 44%; right: 2%; font-size: 28px; animation-delay: 4s; }
+.tet-blossom-bg .b4 { top: 68%; left: 2%; font-size: 30px; animation-delay: 1s; }
+.tet-blossom-bg .b5 { top: 82%; right: 6%; font-size: 24px; animation-delay: 3s; }
+.tet-blossom-bg .b6 { top: 32%; left: 5%; font-size: 20px; animation-delay: 5s; }
+
+@keyframes tetFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(8deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tet-blossom-bg .blossom { animation: none; }
+}
+
+.app-container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Header Card */
+.tet-hero-header {
+  background: linear-gradient(135deg, #fffafd 0%, #fff1f5 52%, #fff8ec 100%) !important;
+  border: 2px solid #f7c7d8 !important;
+  border-radius: 26px !important;
+  box-shadow: 0 12px 28px -8px rgba(225, 77, 127, 0.16), 0 2px 6px rgba(255, 180, 120, 0.12) !important;
+  padding: 20px 22px !important;
+}
+
+.tet-hero-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  margin-bottom: 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff7aa8, #ff9a76);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  box-shadow: 0 4px 12px rgba(225, 77, 127, 0.25);
+}
+
+.tet-hero-subtitle {
+  margin: 10px 0 14px;
+  color: #6b4358;
+  font-size: 14.5px;
+  line-height: 1.55;
+  font-weight: 600;
+}
+
+.unit-tag-pill {
+  background: linear-gradient(135deg, #e14d7f, #f06d95) !important;
+  color: #ffffff !important;
+  border-radius: 999px !important;
+  font-weight: 800 !important;
+}
+
+.lecture-meta-pill {
+  background: #fff8eb !important;
+  border: 1.5px solid #f6d59c !important;
+  color: #a96310 !important;
+  font-weight: 700 !important;
+  border-radius: 999px !important;
+}
+
+.lecture-grammar-box {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1.5px dashed #f2a9c2 !important;
+  border-radius: 20px !important;
+}
+
+.grammar-item-chip {
+  background: #fff7fa !important;
+  border: 1px solid #f7d2df !important;
+  border-radius: 14px !important;
+}
+
+/* Navigation Tabs */
+.tabs-bar {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 2px solid #f6cedb !important;
+  border-radius: 999px !important;
+  padding: 6px !important;
+  box-shadow: 0 6px 18px rgba(225, 77, 127, 0.08) !important;
+}
+
+.tab-btn {
+  border-radius: 999px !important;
+  font-family: "Fredoka", "Nunito", sans-serif !important;
+  font-weight: 600 !important;
+  color: #704960 !important;
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, #e14d7f, #ff7e9f) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 14px rgba(225, 77, 127, 0.28) !important;
+}
+
+/* Flashcards & Cards */
+.fc-control-card,
+.section-box,
+.grammar-card {
+  border: 2px solid #f6d3df !important;
+  border-radius: 24px !important;
+  box-shadow: 0 10px 24px -10px rgba(225, 77, 127, 0.14) !important;
+}
+
+.fc-side {
+  border: 2.5px solid #f4bdd0 !important;
+  border-radius: 28px !important;
+  background: linear-gradient(160deg, #ffffff 0%, #fff5f8 100%) !important;
+  box-shadow: 0 16px 34px -12px rgba(225, 77, 127, 0.22) !important;
+}
+
+.fc-side-back {
+  background: linear-gradient(160deg, #fffdf5 0%, #fff3f7 100%) !important;
+}
+
+.fc-flip-btn {
+  background: linear-gradient(135deg, #e14d7f, #ff7d9e) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 999px !important;
+  box-shadow: 0 6px 14px rgba(225, 77, 127, 0.28) !important;
+}
+
+.fc-nav-btn,
+.fc-audio-btn,
+.fc-btn-sm,
+.fc-view-pill {
+  border-radius: 999px !important;
+}
+
+.fc-nav-btn.primary {
+  background: linear-gradient(135deg, #ff8f6b, #e14d7f) !important;
+  border: none !important;
+  color: #ffffff !important;
+}
+
+.vocab-card {
+  border: 1.5px solid #f6d0dd !important;
+  border-radius: 20px !important;
+  transition: transform 180ms ease, box-shadow 180ms ease !important;
+}
+
+.vocab-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -8px rgba(225, 77, 127, 0.2) !important;
+}
+
+.vocab-stat-badge {
+  background: linear-gradient(135deg, #ffe6ee, #fff3d6) !important;
+  color: #b83260 !important;
+  border: 1.5px solid #f4bdd0 !important;
+  border-radius: 999px !important;
+  font-weight: 800 !important;
+}
+
+.footer-card {
+  background: linear-gradient(135deg, #fff0f5, #fff8eb) !important;
+  border: 2px solid #f6cedb !important;
+  border-radius: 24px !important;
+}
+
+.footer-avatar {
+  background: #ffffff !important;
+  border: 2px solid #f4bdd0 !important;
+}

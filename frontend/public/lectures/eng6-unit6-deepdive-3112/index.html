@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 6 Part 2: Our Tet Holiday (Deep-Dive) — Phòng Học Hoa Đào (Ni &amp; Na)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/lectures/_shared/eng-studio/style.css">
+  <link rel="stylesheet" href="tet-theme.css">
+</head>
+<body>
+  <div class="petal-layer" aria-hidden="true">
+    <span class="petal">🌸</span>
+    <span class="petal">🌺</span>
+    <span class="petal">🌸</span>
+    <span class="petal">✨</span>
+    <span class="petal">🌸</span>
+    <span class="petal">🎀</span>
+    <span class="petal">🌸</span>
+    <span class="petal">🌷</span>
+  </div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <span class="brand-badge">🌸 UNIT 6 • PART 2</span>
+        <div>
+          <h1 class="brand-title">Our Tet Holiday — Deep-Dive</h1>
+          <div class="brand-sub">Tiếng Anh 6 • Global Success (SGK 62–66) • Dành riêng cho Ni &amp; Na ✨</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="meta-pill">🎀 Ni &amp; Na</span>
+        <span class="meta-pill">✍️ 30 Writing Qs</span>
+        <span class="meta-pill">👨‍🏫 Thầy Thức</span>
+        <span class="meta-pill">📅 31/12/2026</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-tab="flashcard">🃏 1. Flashcard 3D (24 Từ Mở Rộng)</button>
+    <button class="tab-btn" data-tab="compendium">📖 2. Lý Thuyết, Chúc Tết &amp; Email Writing</button>
+  </nav>
+
+  <main class="app-main">
+    <section class="panel" style="margin-bottom:20px; border:1.5px solid #ffd1e0; background:linear-gradient(135deg,#fff5f8 0%,#fffdf5 100%);">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+        <div>
+          <h2 style="margin:0 0 4px; color:#b82a5b; font-size:1.1rem;">🎬 Video Bài Giảng Sổ Tay Hoa Đào (Part 2 + OmniVoice)</h2>
+          <p style="margin:0; font-size:0.9rem; color:#6b3b4e;">
+            Video song ngữ Thầy Thức + giọng Anh chuẩn sắp được gắn vào đây ngay khi upload YouTube! Hai bé cứ ôn Flashcard và Quick Check Drills trước nhé 🌸
+          </p>
+        </div>
+        <span class="meta-pill" style="background:#ffe6ee; color:#b82a5b; border-color:#f9b8cf;">⏳ Đang chờ link YouTube</span>
+      </div>
+    </section>
+
+    <section id="tab-flashcard" class="tab-pane active">
+      <div class="fc-toolbar">
+        <div class="fc-mode-group">
+          <button id="mode-en-vi" class="mode-btn active">EN ➔ VI</button>
+          <button id="mode-vi-en" class="mode-btn">VI ➔ EN</button>
+        </div>
+        <div class="fc-mode-group">
+          <button id="view-deck" class="view-btn active">🗂️ Luyện Từng Thẻ</button>
+          <button id="view-grid" class="view-btn">⊞ Lưới Thẻ</button>
+        </div>
+        <div class="fc-progress-pill" id="fc-progress">1 / 24</div>
+        <button id="fc-shuffle" class="tool-btn" title="Xáo trộn thẻ">🔀 Xáo</button>
+        <button id="fc-fullscreen" class="tool-btn" title="Toàn màn hình (F)">⛶ Phóng to</button>
+      </div>
+
+      <div id="fc-filter-bar" class="filter-bar"></div>
+
+      <div id="deck-container" class="deck-container">
+        <div class="fc-scene">
+          <div class="fc-card" id="fc-card">
+            <div class="fc-face fc-front">
+              <div class="fc-face-top">
+                <span class="fc-badge" id="fc-front-unit">Lời Chúc Tết</span>
+                <button class="fc-audio-btn" id="fc-front-audio" title="Nghe phát âm (P)">🔊</button>
+              </div>
+              <div class="fc-main-text" id="fc-front-text">laughter</div>
+              <div class="fc-ipa" id="fc-front-ipa">/ˈlɑːftə(r)/</div>
+              <div class="fc-pos" id="fc-front-pos">n. (U)</div>
+              <div class="fc-hint">✨ Nhấn thẻ hoặc phím Space để lật ✨</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-face-top">
+                <span class="fc-badge fc-badge-back" id="fc-back-unit">Nghĩa &amp; Ví dụ</span>
+                <button class="fc-audio-btn" id="fc-back-audio" title="Nghe phát âm (P)">🔊</button>
+              </div>
+              <div class="fc-back-meaning" id="fc-back-meaning">tiếng cười vui vẻ</div>
+              <div class="fc-back-colloc" id="fc-back-colloc"></div>
+              <div class="fc-example-box">
+                <div class="fc-ex-en" id="fc-ex-en"></div>
+                <div class="fc-ex-vi" id="fc-ex-vi"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-nav-row">
+          <button id="fc-prev" class="nav-btn">← Thẻ trước</button>
+          <button id="fc-flip" class="nav-btn nav-btn-primary">🔄 Lật thẻ</button>
+          <button id="fc-next" class="nav-btn">Thẻ sau →</button>
+        </div>
+
+        <div class="fc-shortcuts">
+          <span><kbd>Space</kbd> Lật</span>
+          <span><kbd>←</kbd> <kbd>→</kbd> Chuyển</span>
+          <span><kbd>P</kbd> Nghe</span>
+          <span><kbd>1</kbd> EN➔VI</span>
+          <span><kbd>2</kbd> VI➔EN</span>
+          <span><kbd>F</kbd> Toàn màn hình</span>
+        </div>
+      </div>
+
+      <div id="grid-container" class="fc-grid" style="display:none;"></div>
+    </section>
+
+    <section id="tab-compendium" class="tab-pane">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">🌷 Bảng 24 Từ &amp; Cụm Từ Mở Rộng (Part 2)</h2>
+            <p class="panel-desc">Tập trung vào lời chúc Tết, phong tục năm mới thế giới, đọc hiểu Skills 1 &amp; viết email Skills 2.</p>
+          </div>
+          <input type="text" id="vocab-search" class="search-input" placeholder="🔍 Tìm từ hoặc nghĩa tiếng Việt...">
+        </div>
+        <div id="vocab-filter-bar" class="filter-bar"></div>
+        <div id="vocab-list-container" class="vocab-list"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">🎀 Chuyên Đề Deep-Dive &amp; Quick Check Drills</h2>
+            <p class="panel-desc">Bấm vào từng thẻ để học bí kíp chúc Tết, bẫy Some/Any, bản đồ phong tục &amp; công thức Writing!</p>
+          </div>
+        </div>
+        <div id="grammar-accordion" class="accordion"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="/lectures/_shared/eng-studio/app.js"></script>
+</body>
+</html>
