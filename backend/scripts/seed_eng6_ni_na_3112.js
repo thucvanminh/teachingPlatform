@@ -23,6 +23,9 @@ Chào **Ni** và **Na**! Hôm nay hai bé học tiếp **Unit 6 Part 2** (SGK tr
 ## 🎀 Phòng Học Tương Tác Hoa Đào (Part 2)
 👉 **[Mở Phòng Học Tương Tác Unit 6 Deep-Dive](${STUDIO_URL})**
 
+## 🎬 Video Bài Giảng Sổ Tay Hoa Đào (Part 2 + OmniVoice)
+👉 **[Xem video Unit 6 Part 2 trên YouTube](https://youtu.be/wJ68a30TTBU)**
+
 ## 🌷 Tóm Tắt Nhanh Kiến Thức Part 2
 - **Lời chúc Tết (Communication p.63):** *Wishing you joy and laughter from January to December! / I wish you success in your studies! / Thank you! The same to you!*
 - **Tết khắp thế giới (p.63–64):** Japan (108 bells, mochi), Spain (12 grapes), Switzerland (ice cream), Romania (coins), Thailand (throw water), USA (Times Square, fireworks), Viet Nam (give rice, buy salt).
